@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.12",
+  "revision": "1.13",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -153,6 +153,18 @@
       "id": "dosing-reset-command-isolation",
       "number": "A2/025",
       "name": "Dosing reset command disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-inlet-pressure-test",
+      "number": "A2/026",
+      "name": "Filter inlet analog voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-outlet-pressure-test",
+      "number": "A2/027",
+      "name": "Filter outlet analog voltage test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -915,6 +927,122 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "x51",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X51",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT25",
+        "position": "1",
+        "marking": "B1 PLC-side voltage test",
+        "comment": ""
+      },
+      "sheetId": "dosing-inlet-pressure-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x52",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X52",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT25",
+        "position": "2",
+        "marking": "Analog reference test",
+        "comment": ""
+      },
+      "sheetId": "dosing-inlet-pressure-test"
+    },
+    {
+      "id": "b1-analog-test-signal-cabinet",
+      "sheetId": "dosing-inlet-pressure-isolation",
+      "kind": "wire",
+      "potential": "B1 inlet pressure to AI 0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "b1-analog-test-signal-field",
+      "sheetId": "dosing-inlet-pressure-test",
+      "kind": "wire",
+      "potential": "B1 inlet pressure to AI 0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x51",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "b1-analog-test-reference-cabinet",
+      "sheetId": "dosing-pressure-monitoring",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 300,
+      "y": 480,
+      "x1": 300,
+      "y1": 480,
+      "x2": 215,
+      "y2": 550,
+      "bends": [
+        {
+          "x": 300,
+          "y": 550
+        }
+      ]
+    },
+    {
+      "id": "b1-analog-test-reference-field",
+      "sheetId": "dosing-inlet-pressure-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x52",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "x29",
       "componentId": "phoenix-contact-3210156",
       "ref": "X29",
@@ -1061,6 +1189,122 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x11-3"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x53",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X53",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT26",
+        "position": "1",
+        "marking": "B2 PLC-side voltage test",
+        "comment": ""
+      },
+      "sheetId": "dosing-outlet-pressure-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x54",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X54",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT26",
+        "position": "2",
+        "marking": "Analog reference test",
+        "comment": ""
+      },
+      "sheetId": "dosing-outlet-pressure-test"
+    },
+    {
+      "id": "b2-analog-test-signal-cabinet",
+      "sheetId": "dosing-outlet-pressure-isolation",
+      "kind": "wire",
+      "potential": "B2 outlet pressure to AI 1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "b2-analog-test-signal-field",
+      "sheetId": "dosing-outlet-pressure-test",
+      "kind": "wire",
+      "potential": "B2 outlet pressure to AI 1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x53",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "b2-analog-test-reference-cabinet",
+      "sheetId": "dosing-pressure-monitoring",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 350,
+      "y": 480,
+      "x1": 350,
+      "y1": 480,
+      "x2": 215,
+      "y2": 570,
+      "bends": [
+        {
+          "x": 350,
+          "y": 570
+        }
+      ]
+    },
+    {
+      "id": "b2-analog-test-reference-field",
+      "sheetId": "dosing-outlet-pressure-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x54",
+          "pinId": "level-1-left"
         },
         "end": null
       }
@@ -4362,6 +4606,38 @@
       "text": "Opening X49 separates DQ a.5 from K4 A1. The coil return and dry-contact wiring stay connected."
     },
     {
+      "id": "dosing-inlet-pressure-test-note-0",
+      "sheetId": "dosing-inlet-pressure-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER INLET ANALOG VOLTAGE TEST · XT25"
+    },
+    {
+      "id": "dosing-inlet-pressure-test-note-1",
+      "sheetId": "dosing-inlet-pressure-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X51 follows AI 0 on the PLC side of X27. X52 provides the analog reference."
+    },
+    {
+      "id": "dosing-outlet-pressure-test-note-0",
+      "sheetId": "dosing-outlet-pressure-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER OUTLET ANALOG VOLTAGE TEST · XT26"
+    },
+    {
+      "id": "dosing-outlet-pressure-test-note-1",
+      "sheetId": "dosing-outlet-pressure-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X53 follows AI 1 on the PLC side of X29. X54 provides the analog reference."
+    },
+    {
       "id": "dosing-digital-input-schedule-title",
       "sheetId": "dosing-digital-input-schedule",
       "kind": "text",
@@ -4375,7 +4651,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.12 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.13 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -4519,7 +4795,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.12 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.13 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -4631,7 +4907,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.12 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.13 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -4650,6 +4926,14 @@
       "text": "A2/002 B1:2 · A2/014 X27:1 · A2/014 X27:2 · A2/014 X28:1 · A2/014 X28:2"
     },
     {
+      "id": "dosing-analog-input-schedule-X11:2-pins-1",
+      "sheetId": "dosing-analog-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 227,
+      "text": "A2/026 X51:1 · A2/026 X51:2"
+    },
+    {
       "id": "dosing-analog-input-schedule-X11:3-channel",
       "sheetId": "dosing-analog-input-schedule",
       "kind": "text",
@@ -4664,6 +4948,14 @@
       "x": 105,
       "y": 264,
       "text": "A2/002 B2:2 · A2/015 X29:1 · A2/015 X29:2 · A2/015 X30:1 · A2/015 X30:2"
+    },
+    {
+      "id": "dosing-analog-input-schedule-X11:3-pins-1",
+      "sheetId": "dosing-analog-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 279,
+      "text": "A2/027 X53:1 · A2/027 X53:2"
     }
   ],
   "crossSheetConnections": [
@@ -4828,6 +5120,70 @@
       ]
     },
     {
+      "id": "b1-analog-test-signal",
+      "name": "B1 inlet pressure to AI 0",
+      "endpoints": [
+        {
+          "sheetId": "dosing-inlet-pressure-isolation",
+          "wireId": "b1-analog-test-signal-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-inlet-pressure-test",
+            "targetRef": "X51"
+          }
+        },
+        {
+          "sheetId": "dosing-inlet-pressure-test",
+          "wireId": "b1-analog-test-signal-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-inlet-pressure-isolation",
+            "targetRef": "X28"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-analog-test-reference",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-pressure-monitoring",
+          "wireId": "b1-analog-test-reference-cabinet",
+          "point": {
+            "x": 215,
+            "y": 550
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-inlet-pressure-test",
+            "targetRef": "X52"
+          }
+        },
+        {
+          "sheetId": "dosing-inlet-pressure-test",
+          "wireId": "b1-analog-test-reference-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-pressure-monitoring",
+            "targetRef": "B1"
+          }
+        }
+      ]
+    },
+    {
       "id": "b2-voltage",
       "name": "B2 outlet pressure to AI 1",
       "endpoints": [
@@ -4887,6 +5243,70 @@
             "direction": "right",
             "targetSheetId": "dosing-outlet-pressure-isolation",
             "targetRef": "X30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-analog-test-signal",
+      "name": "B2 outlet pressure to AI 1",
+      "endpoints": [
+        {
+          "sheetId": "dosing-outlet-pressure-isolation",
+          "wireId": "b2-analog-test-signal-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-outlet-pressure-test",
+            "targetRef": "X53"
+          }
+        },
+        {
+          "sheetId": "dosing-outlet-pressure-test",
+          "wireId": "b2-analog-test-signal-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-outlet-pressure-isolation",
+            "targetRef": "X30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-analog-test-reference",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-pressure-monitoring",
+          "wireId": "b2-analog-test-reference-cabinet",
+          "point": {
+            "x": 215,
+            "y": 570
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-outlet-pressure-test",
+            "targetRef": "X54"
+          }
+        },
+        {
+          "sheetId": "dosing-outlet-pressure-test",
+          "wireId": "b2-analog-test-reference-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-pressure-monitoring",
+            "targetRef": "B2"
           }
         }
       ]

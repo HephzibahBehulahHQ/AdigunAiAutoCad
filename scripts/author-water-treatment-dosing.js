@@ -31,13 +31,15 @@ const leakInput = 'dosing-cabinet-leak-input';
 const localAlarm = 'dosing-local-alarm-indication';
 const remoteReset = 'dosing-remote-reset-interface';
 const resetIsolation = 'dosing-reset-command-isolation';
+const inletTest = 'dosing-inlet-pressure-test';
+const outletTest = 'dosing-outlet-pressure-test';
 const ioSchedules = [
   { id: 'dosing-digital-input-schedule', number: 'A4/001', name: 'Dosing digital input schedule', projectSectionId: 'A4' },
   { id: 'dosing-digital-output-schedule', number: 'A4/002', name: 'Dosing digital output schedule', projectSectionId: 'A4' },
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.12',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.13',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -66,6 +68,8 @@ const project = {
     { id: localAlarm, number: 'A2/023', name: 'Local dosing alarm indication', projectSectionId: 'A2' },
     { id: remoteReset, number: 'A2/024', name: 'Isolated dosing reset request contact', projectSectionId: 'A2' },
     { id: resetIsolation, number: 'A2/025', name: 'Dosing reset command disconnect', projectSectionId: 'A2' },
+    { id: inletTest, number: 'A2/026', name: 'Filter inlet analog voltage test terminals', projectSectionId: 'A2' },
+    { id: outletTest, number: 'A2/027', name: 'Filter outlet analog voltage test terminals', projectSectionId: 'A2' },
     ...ioSchedules
   ],
   objects: [], crossSheetConnections: []
@@ -156,9 +160,9 @@ wire(sensing, 'outlet-feed', '+24 V DC', fieldFeed, pin(outlet, '1'), [{ x: 385,
 wire(sensing, 'inlet-return', '0 V', fieldReturn, pin(inlet, '3'), [{ x: 445, y: 315 }]);
 wire(sensing, 'outlet-return', '0 V', fieldReturn, pin(outlet, '3'));
 
-for (const [sensor, sheet, disconnectRef, terminalRef, strip, channel, signal, edgeY, bends] of [
-  [inlet, inletIsolation, 'X27', 'X28', 'XT13', 'X11:2', 'B1 inlet pressure to AI 0', 252, undefined],
-  [outlet, outletIsolation, 'X29', 'X30', 'XT14', 'X11:3', 'B2 outlet pressure to AI 1', 296,
+for (const [sensor, sheet, disconnectRef, terminalRef, strip, channel, signal, testSheet, testStrip, testSignalRef, testReturnRef, returnX, returnY, edgeY, bends] of [
+  [inlet, inletIsolation, 'X27', 'X28', 'XT13', 'X11:2', 'B1 inlet pressure to AI 0', inletTest, 'XT25', 'X51', 'X52', 300, 550, 252, undefined],
+  [outlet, outletIsolation, 'X29', 'X30', 'XT14', 'X11:3', 'B2 outlet pressure to AI 1', outletTest, 'XT26', 'X53', 'X54', 350, 570, 296,
     [{ x: 935, y: 270 }, { x: 935, y: 296 }]]
 ]) {
   const disconnect = device(sheet, disconnectRef, 'phoenix-contact-3210156', 450, 330,
@@ -170,6 +174,14 @@ for (const [sensor, sheet, disconnectRef, terminalRef, strip, channel, signal, e
   wire(sheet, sensor.id + '-disconnect-link', signal, pin(disconnect, '2'), pin(downstream, '1'));
   connect(sensor.id + '-plc-analog', signal, port(sheet, downstream.ref, pin(downstream, '2'), 965, 330, 'right'),
     port(cabinet, plc.ref, pin(plc, channel), 1020, edgeY, 'right', bends));
+  const testSignal = terminal(testSheet, testSignalRef, 560, 300, testStrip, '1', sensor.ref + ' PLC-side voltage test');
+  const testReturn = terminal(testSheet, testReturnRef, 560, 390, testStrip, '2', 'Analog reference test');
+  connect(sensor.id + '-analog-test-signal', signal,
+    port(sheet, downstream.ref, { x: 850, y: 330 }, 965, 410, 'right', [{ x: 850, y: 410 }]),
+    port(testSheet, testSignal.ref, pin(testSignal, '1'), 215, 300, 'left'));
+  connect(sensor.id + '-analog-test-reference', '0 V',
+    port(sensing, sensor.ref, { x: returnX, y: 480 }, 215, returnY, 'left', [{ x: returnX, y: returnY }]),
+    port(testSheet, testReturn.ref, pin(testReturn, '1'), 215, 390, 'left'));
 }
 
 function connectRelayCommand(sheet, strip, disconnectRef, terminalRef, outputPin, signal, outputRelay) {
@@ -319,7 +331,9 @@ for (const [sheetId, title, note] of [
   [leakInput, 'DOSING CABINET LEAK STATUS · XT21', 'DI a.7 reports an external leak-status contact. The sensing device and PLC response remain unassigned.'],
   [localAlarm, 'LOCAL DOSING ALARM INDICATION · XT22', 'H2 follows DQ a.4. The program condition for this output remains unassigned.'],
   [remoteReset, 'EXTERNAL RESET REQUEST CONTACT · XT23', 'DQ a.5 drives K4. XT23 exposes a dry normally open contact. PLC timing and external reset handling remain unassigned.'],
-  [resetIsolation, 'DOSING RESET COMMAND DISCONNECT · XT24', 'Opening X49 separates DQ a.5 from K4 A1. The coil return and dry-contact wiring stay connected.']
+  [resetIsolation, 'DOSING RESET COMMAND DISCONNECT · XT24', 'Opening X49 separates DQ a.5 from K4 A1. The coil return and dry-contact wiring stay connected.'],
+  [inletTest, 'FILTER INLET ANALOG VOLTAGE TEST · XT25', 'X51 follows AI 0 on the PLC side of X27. X52 provides the analog reference.'],
+  [outletTest, 'FILTER OUTLET ANALOG VOLTAGE TEST · XT26', 'X53 follows AI 1 on the PLC side of X29. X54 provides the analog reference.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text

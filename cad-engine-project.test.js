@@ -3106,15 +3106,15 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [28, 42, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [30, 46, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X5:1,X5:2,X7:1,X7:2,X9:1,X9:2',
     'A1:X10:10,X18:1,X18:2', 'A1:X10:11,X20:1,X20:2', 'A1:X10:12,X40:1,X40:2', 'A1:X10:13,X42:1,X42:2',
     'A1:X10:14,X44:1,X44:2',
-    'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,K1:A2,K2:A2,K3:A2,K4:A2,PS1:-,X26:1,X26:2,X2:1,X2:2,X46:1,X46:2',
+    'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,K1:A2,K2:A2,K3:A2,K4:A2,PS1:-,X26:1,X26:2,X2:1,X2:2,X46:1,X46:2,X52:1,X52:2,X54:1,X54:2',
     'A1:X10:7,X6:1,X6:2', 'A1:X10:8,X8:1,X8:2', 'A1:X10:9,X10:1,X10:2',
-    'A1:X11:2,B1:2,X27:1,X27:2,X28:1,X28:2', 'A1:X11:3,B2:2,X29:1,X29:2,X30:1,X30:2',
+    'A1:X11:2,B1:2,X27:1,X27:2,X28:1,X28:2,X51:1,X51:2', 'A1:X11:3,B2:2,X29:1,X29:2,X30:1,X30:2,X53:1,X53:2',
     'A1:X12:3,K1:A1,X33:1,X33:2,X34:1,X34:2', 'A1:X12:4,K2:A1,X35:1,X35:2,X36:1,X36:2',
     'A1:X12:5,K3:A1,X37:1,X37:2,X38:1,X38:2', 'A1:X12:6,H1:X1,X25:1,X25:2', 'A1:X12:7,H2:X1,X45:1,X45:2',
     'A1:X12:8,K4:A1,X49:1,X49:2,X50:1,X50:2',
@@ -3181,8 +3181,8 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.equal(supplyNet('B2','2'),supplyNet('A1','X11:3'));
   assert.equal(supplyNet('B1','3'),supplyNet('PS1','-'));
   assert.equal(supplyNet('B2','3'),supplyNet('PS1','-'));
-  for (const [disconnect, sensor, channel, otherSensor, otherChannel] of [
-    ['X27','B1','X11:2','B2','X11:3'], ['X29','B2','X11:3','B1','X11:2']
+  for (const [disconnect, sensor, channel, otherSensor, otherChannel, signalTest, referenceTest] of [
+    ['X27','B1','X11:2','B2','X11:3','X51','X52'], ['X29','B2','X11:3','B1','X11:2','X53','X54']
   ]) {
     const isolated = structuredClone(project);
     isolated.objects.find(object=>object.ref===disconnect).properties.knifePosition='open';
@@ -3192,6 +3192,8 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
     const net = (ref, number) => opened.globalNets.find(item=>item.pins.some(pin=>pin.ref===ref&&pin.number===number));
     assert.equal(net(sensor,'2'),net(disconnect,'1'));
     assert.equal(net('A1',channel),net(disconnect,'2'));
+    assert.equal(net(signalTest,'1'),net('A1',channel));
+    assert.equal(net(referenceTest,'1'),net('A1','X11:1'));
     assert.notEqual(net(sensor,'2'),net('A1',channel));
     assert.equal(net(otherSensor,'2'),net('A1',otherChannel));
     for(const ref of ['B1','B2']){
