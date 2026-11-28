@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.10",
+  "revision": "1.11",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -141,6 +141,18 @@
       "id": "dosing-local-alarm-indication",
       "number": "A2/023",
       "name": "Local dosing alarm indication",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-remote-reset-interface",
+      "number": "A2/024",
+      "name": "Isolated dosing reset request contact",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-reset-command-isolation",
+      "number": "A2/025",
+      "name": "Dosing reset command disconnect",
       "projectSectionId": "A2"
     }
   ],
@@ -3234,6 +3246,303 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "k4",
+      "componentId": "phoenix-contact-2966171",
+      "ref": "K4",
+      "x": 605,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "",
+        "marking": "External reset request",
+        "comment": ""
+      },
+      "sheetId": "dosing-remote-reset-interface"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x47",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X47",
+      "x": 905,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT23",
+        "position": "1",
+        "marking": "External reset dry common",
+        "comment": ""
+      },
+      "sheetId": "dosing-remote-reset-interface"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x48",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X48",
+      "x": 905,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT23",
+        "position": "2",
+        "marking": "External reset dry NO",
+        "comment": ""
+      },
+      "sheetId": "dosing-remote-reset-interface"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x49",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X49",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT24",
+        "position": "1",
+        "marking": "K4 coil command disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-reset-command-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x50",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X50",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT24",
+        "position": "2",
+        "marking": "K4 coil side",
+        "comment": ""
+      },
+      "sheetId": "dosing-reset-command-isolation"
+    },
+    {
+      "id": "dosing-reset-command-isolation-plc-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "DQ a.5 reset request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 464,
+      "x1": 860,
+      "y1": 464,
+      "x2": 1020,
+      "y2": 464,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-8"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-reset-command-isolation-plc-field",
+      "sheetId": "dosing-reset-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.5 reset request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 205,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x49",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-reset-command-isolation-switched-command",
+      "sheetId": "dosing-reset-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.5 reset request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x49",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x50",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-cabinet",
+      "sheetId": "dosing-reset-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.5 reset request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x50",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-field",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "wire",
+      "potential": "DQ a.5 reset request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 535,
+      "y": 370,
+      "x1": 535,
+      "y1": 370,
+      "x2": 215,
+      "y2": 370,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k4",
+          "pinId": "coil-a1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-reset-return-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 990,
+      "y": 550,
+      "x1": 990,
+      "y1": 550,
+      "x2": 1020,
+      "y2": 590,
+      "bends": [
+        {
+          "x": 1003,
+          "y": 550
+        },
+        {
+          "x": 1003,
+          "y": 590
+        }
+      ]
+    },
+    {
+      "id": "dosing-reset-return-field",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 535,
+      "y": 330,
+      "x1": 535,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k4",
+          "pinId": "coil-a2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-reset-contact-common",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "wire",
+      "potential": "Reset dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 350,
+      "x1": 675,
+      "y1": 350,
+      "x2": 870,
+      "y2": 350,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k4",
+          "pinId": "contact-11"
+        },
+        "end": {
+          "instanceId": "x47",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-reset-contact-no",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "wire",
+      "potential": "Reset dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 375,
+      "x1": 675,
+      "y1": 375,
+      "x2": 870,
+      "y2": 420,
+      "bends": [
+        {
+          "x": 770,
+          "y": 375
+        },
+        {
+          "x": 770,
+          "y": 420
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k4",
+          "pinId": "contact-14"
+        },
+        "end": {
+          "instanceId": "x48",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "ps1",
       "componentId": "siemens-sitop-psu100c-6ep1332-5ba00",
       "ref": "PS1",
@@ -4001,6 +4310,38 @@
       "x": 105,
       "y": 585,
       "text": "H2 follows DQ a.4. The program condition for this output remains unassigned."
+    },
+    {
+      "id": "dosing-remote-reset-interface-note-0",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "EXTERNAL RESET REQUEST CONTACT · XT23"
+    },
+    {
+      "id": "dosing-remote-reset-interface-note-1",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "DQ a.5 drives K4. XT23 exposes a dry normally open contact. PLC timing and external reset handling remain unassigned."
+    },
+    {
+      "id": "dosing-reset-command-isolation-note-0",
+      "sheetId": "dosing-reset-command-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING RESET COMMAND DISCONNECT · XT24"
+    },
+    {
+      "id": "dosing-reset-command-isolation-note-1",
+      "sheetId": "dosing-reset-command-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X49 separates DQ a.5 from K4 A1. The coil return and dry-contact wiring stay connected."
     }
   ],
   "crossSheetConnections": [
@@ -5150,6 +5491,102 @@
           },
           "connector": {
             "direction": "right",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-reset-command-isolation-plc",
+      "name": "DQ a.5 reset request",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-reset-command-isolation-plc-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 464
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-reset-command-isolation",
+            "targetRef": "X49"
+          }
+        },
+        {
+          "sheetId": "dosing-reset-command-isolation",
+          "wireId": "dosing-reset-command-isolation-plc-field",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil",
+      "name": "DQ a.5 reset request",
+      "endpoints": [
+        {
+          "sheetId": "dosing-reset-command-isolation",
+          "wireId": "dosing-reset-command-isolation-coil-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-remote-reset-interface",
+            "targetRef": "K4"
+          }
+        },
+        {
+          "sheetId": "dosing-remote-reset-interface",
+          "wireId": "dosing-reset-command-isolation-coil-field",
+          "point": {
+            "x": 215,
+            "y": 370
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-reset-command-isolation",
+            "targetRef": "X50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-reset-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-reset-return-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 590
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-remote-reset-interface",
+            "targetRef": "K4"
+          }
+        },
+        {
+          "sheetId": "dosing-remote-reset-interface",
+          "wireId": "dosing-reset-return-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
             "targetSheetId": "dosing-controller",
             "targetRef": "A1"
           }

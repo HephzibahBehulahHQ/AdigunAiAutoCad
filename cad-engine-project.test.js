@@ -3106,19 +3106,21 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [23, 39, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [25, 42, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X5:1,X5:2,X7:1,X7:2,X9:1,X9:2',
     'A1:X10:10,X18:1,X18:2', 'A1:X10:11,X20:1,X20:2', 'A1:X10:12,X40:1,X40:2', 'A1:X10:13,X42:1,X42:2',
     'A1:X10:14,X44:1,X44:2',
-    'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,K1:A2,K2:A2,K3:A2,PS1:-,X26:1,X26:2,X2:1,X2:2,X46:1,X46:2',
+    'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,K1:A2,K2:A2,K3:A2,K4:A2,PS1:-,X26:1,X26:2,X2:1,X2:2,X46:1,X46:2',
     'A1:X10:7,X6:1,X6:2', 'A1:X10:8,X8:1,X8:2', 'A1:X10:9,X10:1,X10:2',
     'A1:X11:2,B1:2,X27:1,X27:2,X28:1,X28:2', 'A1:X11:3,B2:2,X29:1,X29:2,X30:1,X30:2',
     'A1:X12:3,K1:A1,X33:1,X33:2,X34:1,X34:2', 'A1:X12:4,K2:A1,X35:1,X35:2,X36:1,X36:2',
     'A1:X12:5,K3:A1,X37:1,X37:2,X38:1,X38:2', 'A1:X12:6,H1:X1,X25:1,X25:2', 'A1:X12:7,H2:X1,X45:1,X45:2',
+    'A1:X12:8,K4:A1,X49:1,X49:2,X50:1,X50:2',
     'K1:11,X3:1,X3:2', 'K1:14,X4:1,X4:2',
     'K2:11,X21:1,X21:2', 'K2:14,X22:1,X22:2', 'K3:11,X23:1,X23:2', 'K3:14,X24:1,X24:2',
+    'K4:11,X47:1,X47:2', 'K4:14,X48:1,X48:2',
     'PS1:L,X11:1,X11:2', 'PS1:N,X12:1,X12:2', 'PS1:PE,X13:1,X13:2,X14:1,X14:2,X15:1,X15:2,X16:1,X16:2'
   ]);
   const io = engine.plcIoList(project);
@@ -3132,7 +3134,8 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const commands = [
     ['X33', 'X34', 'K1', 'X12:3', 'A2/003', 'A2/017', 'X4'],
     ['X35', 'X36', 'K2', 'X12:4', 'A2/011', 'A2/018', 'X22'],
-    ['X37', 'X38', 'K3', 'X12:5', 'A2/012', 'A2/019', 'X24']
+    ['X37', 'X38', 'K3', 'X12:5', 'A2/012', 'A2/019', 'X24'],
+    ['X49', 'X50', 'K4', 'X12:8', 'A2/024', 'A2/025', 'X48']
   ];
   for(const [disconnect, terminal, relay, output, relaySheet, switchSheet, dryOutput] of commands){
     assert.deepEqual(io.rows.find(row=>row.terminal===output).connectedPins,
