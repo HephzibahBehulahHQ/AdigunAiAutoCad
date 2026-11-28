@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.20",
+  "revision": "3.21",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -263,6 +263,12 @@
       "id": "b3-switch-isolation",
       "number": "A2/042",
       "name": "XT30 B3 switching signal isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b3-analog-isolation",
+      "number": "A2/043",
+      "name": "XT31 B3 analog signal isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -5963,6 +5969,130 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "b3-analog-isolation-x73",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X73",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT31",
+        "position": "1",
+        "marking": "B3 OUT2 output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "b3-analog-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-analog-isolation-x74",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X74",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT31",
+        "position": "2",
+        "marking": "XT17 side"
+      },
+      "sheetId": "b3-analog-isolation"
+    },
+    {
+      "id": "b3-analog-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "b3-analog-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "B3 analog output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b3-analog-isolation-x73",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-analog-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "b3-analog-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "B3 analog output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-analog-isolation-x74",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b3-analog-isolation-signal",
+      "kind": "wire",
+      "sheetId": "b3-analog-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "B3 analog output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-analog-isolation-x73",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b3-analog-isolation-x74",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-analog-isolation-title",
+      "kind": "text",
+      "sheetId": "b3-analog-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT31 · B3 OUT2 SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-analog-isolation-signal",
+      "kind": "text",
+      "sheetId": "b3-analog-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X73 opens the B3 OUT2 output path to XT17. X74 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-analog-isolation-scope",
+      "kind": "text",
+      "sheetId": "b3-analog-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X73 separates PLC AI1 from B3 OUT2. B3 supply, reference and OUT1 to K5 stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -9452,16 +9582,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "b3-field-terminations",
-            "targetRef": "X43"
+            "targetSheetId": "b3-analog-isolation",
+            "targetRef": "X73"
           }
         },
         {
-          "sheetId": "b3-field-terminations",
-          "wireId": "b3-analog-test-access-signal-xt17",
+          "sheetId": "b3-analog-isolation",
+          "wireId": "b3-analog-isolation-incoming",
           "point": {
-            "x": 210,
-            "y": 350
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -9915,6 +10045,38 @@
             "direction": "left",
             "targetSheetId": "b3-switch-isolation",
             "targetRef": "X72"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-analog-isolation-plc-input",
+      "name": "XT31 switched path to XT17",
+      "endpoints": [
+        {
+          "sheetId": "b3-analog-isolation",
+          "wireId": "b3-analog-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-field-terminations",
+            "targetRef": "X43"
+          }
+        },
+        {
+          "sheetId": "b3-field-terminations",
+          "wireId": "b3-analog-test-access-signal-xt17",
+          "point": {
+            "x": 210,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b3-analog-isolation",
+            "targetRef": "X74"
           }
         }
       ]
