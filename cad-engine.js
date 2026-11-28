@@ -4913,6 +4913,8 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
         return endpoint.sheetId === sheetId && endpoint.connector;
       }).map(function (endpoint) {
         const target = sheets.get(endpoint.connector.targetSheetId);
+        const destinations = connection.endpoints.filter(item => item.sheetId === endpoint.connector.targetSheetId);
+        const destination = destinations.length === 1 ? destinations[0] : null;
         return {
           id: connection.id + ':' + endpoint.sheetId,
           name: connection.name,
@@ -4920,7 +4922,8 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
           direction: endpoint.connector.direction,
           targetSheetId: endpoint.connector.targetSheetId,
           targetSheetNumber: target && target.number || endpoint.connector.targetSheetId,
-          targetRef: endpoint.connector.targetRef
+          targetRef: endpoint.connector.targetRef,
+          ...(destination ? { targetWireId: destination.wireId, targetPoint: { ...destination.point } } : {})
         };
       });
     });

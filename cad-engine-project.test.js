@@ -833,6 +833,14 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await verifySidebarLayout(await context.newPage(), address);
     await verifyDraftShortcuts(await context.newPage(), address);
     await verifyPlcLoopback(await context.newPage(), address);
+    const continuationPage = await context.newPage();
+    await continuationPage.goto(address+'?example=sitop-24v-dc-distribution&sheet=supply');
+    const supplyMarker = continuationPage.getByRole('link',{name:/\+24 V DC/}).first();
+    await supplyMarker.focus();
+    await continuationPage.keyboard.press('Enter');
+    await continuationPage.locator('#sheetTabs [data-sheet="distribution"][aria-selected="true"]').waitFor();
+    await continuationPage.locator('#userDrawings [data-object="positive-trunk"].selected-object').waitFor();
+    await continuationPage.close({runBeforeUnload:false});
     await verifyToolbar(await context.newPage(), address);
 
     await page.getByRole('button', { name: 'New project' }).click();

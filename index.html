@@ -1758,16 +1758,15 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function openCrossSheetConnector(connector){
     if(state.tool!=='select'||wireReconnection||wireReroute||regionExport)return;
     if(!setSheet(connector.targetSheetId))return;
-    if(!connector.targetRef){
-      notify('Opened '+connector.targetSheetNumber+' from '+connector.name+'.');
-      return;
+    const device=connector.targetRef&&state.objects.find(object=>object.kind==='component-instance'&&object.ref===connector.targetRef);
+    const wire=connector.targetWireId&&state.objects.find(object=>object.kind==='wire'&&object.id===connector.targetWireId);
+    const target=device||wire;
+    if(target){
+      setSelection([target.id],true);
+      openInspector('Properties');
+      focusObjectInView(device||connector.targetPoint||wire,false);
     }
-    const target=state.objects.find(function(object){return object.kind==='component-instance'&&object.ref===connector.targetRef;});
-    if(!target)return;
-    setSelection([target.id],true);
-    openInspector('Properties');
-    focusObjectInView(target,false);
-    notify('Opened '+connector.targetSheetNumber+' · '+connector.targetRef+' from '+connector.name+'.');
+    notify('Opened '+connector.targetSheetNumber+(device?' · '+device.ref:'')+' from '+connector.name+'.');
   }
   const componentPropertyLabels={terminalStrip:'Terminal strip',position:'Position',marking:'Marking',comment:'Comment',
     overloadSettingA:'Overload setting (A)',delaySeconds:'Transition time (s)',sensingTarget:'Sensing target',
