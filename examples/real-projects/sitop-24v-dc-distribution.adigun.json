@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.27",
+  "revision": "3.28",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -329,6 +329,18 @@
       "id": "h1-feed-isolation",
       "number": "A2/053",
       "name": "XT41 H1 annunciator feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h7-feed-isolation",
+      "number": "A2/054",
+      "name": "XT42 H7 monitor feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h8-feed-isolation",
+      "number": "A2/055",
+      "name": "XT43 H8 switched feed isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -8918,6 +8930,254 @@
       "y": 460,
       "text": "H8 shows relay state. H7 indicates external supply presence on A2/033.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h7-feed-isolation-x95",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X95",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT42",
+        "position": "1",
+        "marking": "H7 monitor feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h7-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h7-feed-isolation-x96",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X96",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT42",
+        "position": "2",
+        "marking": "H7 X1 side"
+      },
+      "sheetId": "h7-feed-isolation"
+    },
+    {
+      "id": "h7-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h7-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h7-feed-isolation-x95",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h7-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h7-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h7-feed-isolation-x96",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h7-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h7-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h7-feed-isolation-x95",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h7-feed-isolation-x96",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h7-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "h7-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT42 · H7 monitor feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h7-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "h7-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X95 opens the H7 monitor feed output path to H7 X1. X96 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h7-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "h7-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X95 separates the H7 monitor. K5 common and both pressure status lamp feeds stay wired.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h8-feed-isolation-x97",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X97",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT43",
+        "position": "1",
+        "marking": "H8 switched feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h8-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h8-feed-isolation-x98",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X98",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT43",
+        "position": "2",
+        "marking": "H8 X1 side"
+      },
+      "sheetId": "h8-feed-isolation"
+    },
+    {
+      "id": "h8-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h8-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K5 dry normally closed output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h8-feed-isolation-x97",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h8-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h8-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K5 dry normally closed output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h8-feed-isolation-x98",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h8-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h8-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K5 dry normally closed output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h8-feed-isolation-x97",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h8-feed-isolation-x98",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h8-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "h8-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT43 · H8 switched feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h8-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "h8-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X97 opens the H8 switched feed output path to H8 X1. X98 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h8-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "h8-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X97 separates H8. The independent H7 monitor and the H6 switched feed stay wired.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -12064,13 +12324,13 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "b3-indicator-supply-monitor",
-            "targetRef": "X52"
+            "targetSheetId": "h7-feed-isolation",
+            "targetRef": "X95"
           }
         },
         {
-          "sheetId": "b3-indicator-supply-monitor",
-          "wireId": "b3-indicator-supply-monitor-feed-receive",
+          "sheetId": "h7-feed-isolation",
+          "wireId": "h7-feed-isolation-incoming",
           "point": {
             "x": 205,
             "y": 330
@@ -12128,13 +12388,13 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "b3-relay-idle-indicator",
-            "targetRef": "X55"
+            "targetSheetId": "h8-feed-isolation",
+            "targetRef": "X97"
           }
         },
         {
-          "sheetId": "b3-relay-idle-indicator",
-          "wireId": "b3-relay-idle-indicator-feed-receive",
+          "sheetId": "h8-feed-isolation",
+          "wireId": "h8-feed-isolation-incoming",
           "point": {
             "x": 205,
             "y": 330
@@ -12175,6 +12435,70 @@
             "direction": "right",
             "targetSheetId": "b3-indicator-supply-monitor",
             "targetRef": "X53"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h7-feed-isolation-plc-input",
+      "name": "XT42 switched path to H7 X1",
+      "endpoints": [
+        {
+          "sheetId": "h7-feed-isolation",
+          "wireId": "h7-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-indicator-supply-monitor",
+            "targetRef": "X52"
+          }
+        },
+        {
+          "sheetId": "b3-indicator-supply-monitor",
+          "wireId": "b3-indicator-supply-monitor-feed-receive",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h7-feed-isolation",
+            "targetRef": "X96"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h8-feed-isolation-plc-input",
+      "name": "XT43 switched path to H8 X1",
+      "endpoints": [
+        {
+          "sheetId": "h8-feed-isolation",
+          "wireId": "h8-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-relay-idle-indicator",
+            "targetRef": "X55"
+          }
+        },
+        {
+          "sheetId": "b3-relay-idle-indicator",
+          "wireId": "b3-relay-idle-indicator-feed-receive",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h8-feed-isolation",
+            "targetRef": "X98"
           }
         }
       ]

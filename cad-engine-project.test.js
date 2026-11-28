@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [53, 102, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [55, 104, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2349,10 +2349,10 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['X22:1', 'X22:2', 'A1:X11:3', 'B3:2', 'X43:1', 'X43:2', 'X57:1', 'X57:2', 'X73:1', 'X73:2', 'X74:1', 'X74:2'],
     ['B2:4', 'X12:1', 'X12:2', 'A1:X10:13', 'X69:1', 'X69:2', 'X70:1', 'X70:2'],
     ['B3:4', 'X45:1', 'X45:2', 'X46:1', 'X46:2', 'K5:A1', 'X71:1', 'X71:2', 'X72:1', 'X72:2'],
-    ['K5:11', 'X48:1', 'X48:2', 'X50:1', 'X50:2', 'X52:1', 'X52:2', 'H7:X1'],
+    ['K5:11', 'X48:1', 'X48:2', 'X50:1', 'X50:2', 'X52:1', 'X52:2', 'H7:X1', 'X95:1', 'X95:2', 'X96:1', 'X96:2'],
     ['K5:14', 'X49:1', 'X49:2', 'H6:X1'],
     ['H6:X2', 'X51:1', 'X51:2', 'X53:1', 'X53:2', 'H7:X2', 'X56:1', 'X56:2', 'H8:X2'],
-    ['K5:12', 'X54:1', 'X54:2', 'X55:1', 'X55:2', 'H8:X1'],
+    ['K5:12', 'X54:1', 'X54:2', 'X55:1', 'X55:2', 'H8:X1', 'X97:1', 'X97:2', 'X98:1', 'X98:2'],
     ['KM1:A1', 'K1:14', 'X81:1', 'X81:2', 'X82:1', 'X82:2'],
     ['KM1:14', 'A1:X10:8', 'X83:1', 'X83:2', 'X84:1', 'X84:2'],
     ['A1:X12:3', 'K1:A1', 'X77:1', 'X77:2', 'X78:1', 'X78:2'],
@@ -2543,6 +2543,23 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   assert.equal(lampNet('K3', 'A1'), lampNet('A1', 'X12:5'));
   assert.equal(lampNet('K3', 'A2'), lampNet('PS1', '-'));
   assert.equal(lampNet('H1', 'X2'), lampNet('X29', '2'));
+  for (const [disconnect, terminal, lamp, stripTerminal, otherLamp, otherContact] of [
+    ['X95', 'X96', 'H7', 'X52', 'H8', '12'],
+    ['X97', 'X98', 'H8', 'X55', 'H7', '11']
+  ]) {
+    const isolatedIndicator = structuredClone(reopened.project);
+    isolatedIndicator.objects.find(object => object.ref === disconnect).properties.knifePosition = 'open';
+    const indicatorReport = engine.analyzeProject(isolatedIndicator);
+    assert.equal(indicatorReport.valid, true, indicatorReport.errors.join(' '));
+    assert.equal(indicatorReport.findings.some(finding=>finding.ruleId==='ERC-CABLE-CORE-DISCONNECTED'),false);
+    const indicatorNet = (ref, number) => indicatorReport.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+    assert.deepEqual(indicatorNet(lamp, 'X1').pins.map(pin => pin.ref + ':' + pin.number).sort(),
+      [lamp + ':X1', stripTerminal + ':1', stripTerminal + ':2', disconnect + ':2', terminal + ':1', terminal + ':2']);
+    assert.equal(indicatorNet(otherLamp, 'X1'), indicatorNet('K5', otherContact));
+    assert.equal(indicatorNet('H6', 'X1'), indicatorNet('K5', '14'));
+    assert.equal(indicatorNet(lamp, 'X2'), indicatorNet('H6', 'X2'));
+    assert.equal(indicatorNet('K5', '11'), indicatorNet('X50', '1'));
+  }
   const io = engine.plcIoList(reopened.project);
   assert.equal(io.valid, true);
   assert.equal(io.rows.length, 16);

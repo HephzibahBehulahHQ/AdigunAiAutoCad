@@ -43,11 +43,13 @@ const k1FeedbackIsolation = { id: 'k1-feedback-isolation', number: 'A2/050', nam
 const startIsolation = { id: 'start-request-isolation', number: 'A2/051', name: 'XT39 S1 start request isolation', projectSectionId: 'A2' };
 const stopIsolation = { id: 'stop-request-isolation', number: 'A2/052', name: 'XT40 S2 operational stop request isolation', projectSectionId: 'A2' };
 const fieldIndicatorIsolation = { id: 'h1-feed-isolation', number: 'A2/053', name: 'XT41 H1 annunciator feed isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation];
+const indicatorSupplyIsolation = { id: 'h7-feed-isolation', number: 'A2/054', name: 'XT42 H7 monitor feed isolation', projectSectionId: 'A2' };
+const indicatorIdleIsolation = { id: 'h8-feed-isolation', number: 'A2/055', name: 'XT43 H8 switched feed isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.27';
+project.revision = '3.28';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -723,6 +725,17 @@ author(pressureIdleLamp, ({ device, pin, wire, link, notes }) => {
     ['scope', 460, 'H8 shows relay state. H7 indicates external supply presence on A2/033.']
   ]);
 });
+
+authorSignalIsolation(indicatorSupplyIsolation, { strip: 'XT42', disconnectRef: 'X95', terminalRef: 'X96',
+  sensorId: pressureLamp.id + '-x50', sensorPin: '1', signalRef: 'H7 monitor feed',
+  sourceId: pressureLampSupply.id + '-feed-send', destinationId: pressureLampSupply.id + '-feed-receive',
+  destinationRef: 'X52', connectionId: pressureLampSupply.id + '-feed', input: 'H7 X1',
+  scope: 'Opening X95 separates the H7 monitor. K5 common and both pressure status lamp feeds stay wired.' });
+authorSignalIsolation(indicatorIdleIsolation, { strip: 'XT43', disconnectRef: 'X97', terminalRef: 'X98',
+  sensorId: pressureRelay.id + '-x54', sensorPin: '2', signalRef: 'H8 switched feed',
+  sourceId: pressureIdleLamp.id + '-feed-send', destinationId: pressureIdleLamp.id + '-feed-receive',
+  destinationRef: 'X55', connectionId: pressureIdleLamp.id + '-feed', input: 'H8 X1',
+  scope: 'Opening X97 separates H8. The independent H7 monitor and the H6 switched feed stay wired.' });
 
 const analysis = engine.analyzeProject(project);
 const errors = (analysis.findings || []).filter(finding => finding.severity === 'error');
