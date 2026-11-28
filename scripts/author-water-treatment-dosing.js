@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.13',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.14',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -218,7 +218,7 @@ for (const [sheet, ref, title, channel, pinNumber, strip, commonRef, outputRef, 
     [{ x: 770, y: 375 }, { x: 770, y: 420 }]);
 }
 
-for (const [sheet, stateLabel, inputPin, channel, strip, cableId, feedRef, returnRef, feedY, elbow, signalY] of [
+const fieldContacts = [
   [ready, 'Ready', 'X10:7', 'DI a.0', 'XT3', 'W-01', 'X5', 'X6', 168, 545, 365],
   [running, 'Running', 'X10:8', 'DI a.1', 'XT4', 'W-02', 'X7', 'X8', 194, 565, 410],
   [fault, 'Fault', 'X10:9', 'DI a.2', 'XT5', 'W-03', 'X9', 'X10', 220, 585, 455],
@@ -227,15 +227,35 @@ for (const [sheet, stateLabel, inputPin, channel, strip, cableId, feedRef, retur
   [tankHigh, 'Tank high level', 'X10:12', 'DI a.5', 'XT19', 'W-06', 'X39', 'X40', 298, 645, 558],
   [serviceComplete, 'Service complete', 'X10:13', 'DI a.6', 'XT20', 'W-07', 'X41', 'X42', 324, 655, 595],
   [leakInput, 'Cabinet leak', 'X10:14', 'DI a.7', 'XT21', 'W-08', 'X43', 'X44', 342, 515, 628]
-]) {
+];
+for (const [index, [sheet, stateLabel, inputPin, channel, strip, cableId, feedRef, returnRef, feedY, elbow, signalY]] of fieldContacts.entries()) {
   const feed = terminal(sheet, feedRef, 470, 265, strip, '1', stateLabel + ' contact feed');
   const feedback = terminal(sheet, returnRef, 470, 390, strip, '2', stateLabel + ' contact return');
   const input = pin(plc, inputPin);
-  connect(sheet + '-feed', '+24 V DC', port(cabinet, source.ref, { x: 975, y: feedY }, 1020, feedY, 'right'),
+  const isolationSheet = sheet + '-feed-disconnect';
+  const isolationStrip = 'XT' + (27 + index);
+  const name = stateLabel + ' contact feed disconnect';
+  project.sheets.splice(project.sheets.length - ioSchedules.length, 0, {
+    id: isolationSheet, number: 'A2/' + String(28 + index).padStart(3, '0'), name, projectSectionId: 'A2'
+  });
+  const disconnect = device(isolationSheet, 'X' + (55 + index * 2), 'phoenix-contact-3210156', 450, 330,
+    { terminalStrip: isolationStrip, position: '1', marking: stateLabel + ' contact feed', knifePosition: 'closed' });
+  const downstream = terminal(isolationSheet, 'X' + (56 + index * 2), 750, 330, isolationStrip, '2',
+    cableId + ' core 1 switched feed');
+  connect(sheet + '-isolation-feed', '+24 V DC', port(cabinet, source.ref, { x: 975, y: feedY }, 1020, feedY, 'right'),
+    port(isolationSheet, disconnect.ref, pin(disconnect, '1'), 215, 330, 'left'));
+  wire(isolationSheet, isolationSheet + '-switched-feed', '+24 V DC', pin(disconnect, '2'), pin(downstream, '1'));
+  connect(sheet + '-feed', '+24 V DC', port(isolationSheet, downstream.ref, pin(downstream, '2'), 965, 330, 'right'),
     port(sheet, feed.ref, pin(feed, '1'), 215, 265, 'left'), { cableId, coreId: '1' });
   connect(sheet + '-input', strip + ' ' + stateLabel.toLowerCase() + ' feedback to ' + channel,
     port(cabinet, plc.ref, input, 215, signalY, 'left', [{ x: elbow, y: input.y }, { x: elbow, y: signalY }]),
     port(sheet, feedback.ref, pin(feedback, '1'), 215, 390, 'left'), { cableId, coreId: '2' });
+  project.objects.push(
+    { id: isolationSheet + '-title', sheetId: isolationSheet, kind: 'text', x: 105, y: 100,
+      text: name.toUpperCase() + ' · ' + isolationStrip },
+    { id: isolationSheet + '-note', sheetId: isolationSheet, kind: 'text', x: 105, y: 585,
+      text: 'Opening ' + disconnect.ref + ' disconnects ' + cableId + ' core 1. Core 2 stays wired to ' + channel + '.' }
+  );
 }
 
 const indicator = device(indication, 'H1', 'schneider-electric-xb5avb3', 620, 330, { marking: 'Dosing status indication' });
@@ -363,7 +383,8 @@ for (const [index, type] of ['DI', 'DQ', 'AI'].entries()) {
 const serialized = engine.serializeProject(project);
 const report = engine.analyzeProject(JSON.parse(serialized));
 if (!report.valid || report.openEndpointCount || report.geometryErrorCount || report.findings.some(row => row.severity === 'error')) {
-  throw new Error('Water-treatment controller failed electrical validation.');
+  const errors = report.findings.filter(row => row.severity === 'error').map(row => row.message);
+  throw new Error('Water-treatment controller failed electrical validation: ' + [...new Set([...report.errors, ...errors])].join('; '));
 }
 if (process.argv.includes('--write')) fs.writeFileSync(file, serialized + '\n');
 else if (fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') !== serialized + '\n') {

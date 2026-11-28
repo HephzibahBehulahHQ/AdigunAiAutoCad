@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.13",
+  "revision": "1.14",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -165,6 +165,54 @@
       "id": "dosing-outlet-pressure-test",
       "number": "A2/027",
       "name": "Filter outlet analog voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-ready-feedback-feed-disconnect",
+      "number": "A2/028",
+      "name": "Ready contact feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-running-feedback-feed-disconnect",
+      "number": "A2/029",
+      "name": "Running contact feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-fault-feedback-feed-disconnect",
+      "number": "A2/030",
+      "name": "Fault contact feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-chemical-available-feed-disconnect",
+      "number": "A2/031",
+      "name": "Chemical available contact feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-operational-stop-feed-disconnect",
+      "number": "A2/032",
+      "name": "Operational stop contact feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-tank-high-input-feed-disconnect",
+      "number": "A2/033",
+      "name": "Tank high level contact feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-filter-service-complete-feed-disconnect",
+      "number": "A2/034",
+      "name": "Service complete contact feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-feed-disconnect",
+      "number": "A2/035",
+      "name": "Cabinet leak contact feed disconnect",
       "projectSectionId": "A2"
     },
     {
@@ -2154,7 +2202,42 @@
       "sheetId": "dosing-ready-feedback"
     },
     {
-      "id": "dosing-ready-feedback-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x55",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X55",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT27",
+        "position": "1",
+        "marking": "Ready contact feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-ready-feedback-feed-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x56",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X56",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT27",
+        "position": "2",
+        "marking": "W-01 core 1 switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-ready-feedback-feed-disconnect"
+    },
+    {
+      "id": "dosing-ready-feedback-isolation-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -2165,7 +2248,73 @@
       "x1": 975,
       "y1": 168,
       "x2": 1020,
-      "y2": 168,
+      "y2": 168
+    },
+    {
+      "id": "dosing-ready-feedback-isolation-feed-field",
+      "sheetId": "dosing-ready-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x55",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-feed-disconnect-switched-feed",
+      "sheetId": "dosing-ready-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x55",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x56",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-feed-cabinet",
+      "sheetId": "dosing-ready-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x56",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-01",
       "coreId": "1"
     },
@@ -2249,6 +2398,22 @@
       "coreId": "2"
     },
     {
+      "id": "dosing-ready-feedback-feed-disconnect-title",
+      "sheetId": "dosing-ready-feedback-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "READY CONTACT FEED DISCONNECT · XT27"
+    },
+    {
+      "id": "dosing-ready-feedback-feed-disconnect-note",
+      "sheetId": "dosing-ready-feedback-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X55 disconnects W-01 core 1. Core 2 stays wired to DI a.0."
+    },
+    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x7",
@@ -2283,7 +2448,42 @@
       "sheetId": "dosing-running-feedback"
     },
     {
-      "id": "dosing-running-feedback-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x57",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X57",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT28",
+        "position": "1",
+        "marking": "Running contact feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-running-feedback-feed-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x58",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X58",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT28",
+        "position": "2",
+        "marking": "W-02 core 1 switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-running-feedback-feed-disconnect"
+    },
+    {
+      "id": "dosing-running-feedback-isolation-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -2294,7 +2494,73 @@
       "x1": 975,
       "y1": 194,
       "x2": 1020,
-      "y2": 194,
+      "y2": 194
+    },
+    {
+      "id": "dosing-running-feedback-isolation-feed-field",
+      "sheetId": "dosing-running-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x57",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-running-feedback-feed-disconnect-switched-feed",
+      "sheetId": "dosing-running-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x57",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x58",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-running-feedback-feed-cabinet",
+      "sheetId": "dosing-running-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x58",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-02",
       "coreId": "1"
     },
@@ -2378,6 +2644,22 @@
       "coreId": "2"
     },
     {
+      "id": "dosing-running-feedback-feed-disconnect-title",
+      "sheetId": "dosing-running-feedback-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "RUNNING CONTACT FEED DISCONNECT · XT28"
+    },
+    {
+      "id": "dosing-running-feedback-feed-disconnect-note",
+      "sheetId": "dosing-running-feedback-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X57 disconnects W-02 core 1. Core 2 stays wired to DI a.1."
+    },
+    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x9",
@@ -2412,7 +2694,42 @@
       "sheetId": "dosing-fault-feedback"
     },
     {
-      "id": "dosing-fault-feedback-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x59",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X59",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT29",
+        "position": "1",
+        "marking": "Fault contact feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-fault-feedback-feed-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x60",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X60",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT29",
+        "position": "2",
+        "marking": "W-03 core 1 switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-fault-feedback-feed-disconnect"
+    },
+    {
+      "id": "dosing-fault-feedback-isolation-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -2423,7 +2740,73 @@
       "x1": 975,
       "y1": 220,
       "x2": 1020,
-      "y2": 220,
+      "y2": 220
+    },
+    {
+      "id": "dosing-fault-feedback-isolation-feed-field",
+      "sheetId": "dosing-fault-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x59",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-feed-disconnect-switched-feed",
+      "sheetId": "dosing-fault-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x59",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x60",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-feed-cabinet",
+      "sheetId": "dosing-fault-feedback-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x60",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-03",
       "coreId": "1"
     },
@@ -2507,6 +2890,22 @@
       "coreId": "2"
     },
     {
+      "id": "dosing-fault-feedback-feed-disconnect-title",
+      "sheetId": "dosing-fault-feedback-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FAULT CONTACT FEED DISCONNECT · XT29"
+    },
+    {
+      "id": "dosing-fault-feedback-feed-disconnect-note",
+      "sheetId": "dosing-fault-feedback-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X59 disconnects W-03 core 1. Core 2 stays wired to DI a.2."
+    },
+    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x17",
@@ -2541,7 +2940,42 @@
       "sheetId": "dosing-chemical-available"
     },
     {
-      "id": "dosing-chemical-available-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x61",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X61",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT30",
+        "position": "1",
+        "marking": "Chemical available contact feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-chemical-available-feed-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x62",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X62",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT30",
+        "position": "2",
+        "marking": "W-04 core 1 switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-chemical-available-feed-disconnect"
+    },
+    {
+      "id": "dosing-chemical-available-isolation-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -2552,7 +2986,73 @@
       "x1": 975,
       "y1": 246,
       "x2": 1020,
-      "y2": 246,
+      "y2": 246
+    },
+    {
+      "id": "dosing-chemical-available-isolation-feed-field",
+      "sheetId": "dosing-chemical-available-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x61",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-chemical-available-feed-disconnect-switched-feed",
+      "sheetId": "dosing-chemical-available-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x61",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x62",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-chemical-available-feed-cabinet",
+      "sheetId": "dosing-chemical-available-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x62",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-04",
       "coreId": "1"
     },
@@ -2636,6 +3136,22 @@
       "coreId": "2"
     },
     {
+      "id": "dosing-chemical-available-feed-disconnect-title",
+      "sheetId": "dosing-chemical-available-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CHEMICAL AVAILABLE CONTACT FEED DISCONNECT · XT30"
+    },
+    {
+      "id": "dosing-chemical-available-feed-disconnect-note",
+      "sheetId": "dosing-chemical-available-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X61 disconnects W-04 core 1. Core 2 stays wired to DI a.3."
+    },
+    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x19",
@@ -2670,7 +3186,42 @@
       "sheetId": "dosing-operational-stop"
     },
     {
-      "id": "dosing-operational-stop-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x63",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X63",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT31",
+        "position": "1",
+        "marking": "Operational stop contact feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-operational-stop-feed-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x64",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X64",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT31",
+        "position": "2",
+        "marking": "W-05 core 1 switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-operational-stop-feed-disconnect"
+    },
+    {
+      "id": "dosing-operational-stop-isolation-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -2681,7 +3232,73 @@
       "x1": 975,
       "y1": 272,
       "x2": 1020,
-      "y2": 272,
+      "y2": 272
+    },
+    {
+      "id": "dosing-operational-stop-isolation-feed-field",
+      "sheetId": "dosing-operational-stop-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x63",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-operational-stop-feed-disconnect-switched-feed",
+      "sheetId": "dosing-operational-stop-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x63",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x64",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-operational-stop-feed-cabinet",
+      "sheetId": "dosing-operational-stop-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x64",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-05",
       "coreId": "1"
     },
@@ -2765,6 +3382,22 @@
       "coreId": "2"
     },
     {
+      "id": "dosing-operational-stop-feed-disconnect-title",
+      "sheetId": "dosing-operational-stop-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "OPERATIONAL STOP CONTACT FEED DISCONNECT · XT31"
+    },
+    {
+      "id": "dosing-operational-stop-feed-disconnect-note",
+      "sheetId": "dosing-operational-stop-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X63 disconnects W-05 core 1. Core 2 stays wired to DI a.4."
+    },
+    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x39",
@@ -2799,7 +3432,42 @@
       "sheetId": "dosing-tank-high-input"
     },
     {
-      "id": "dosing-tank-high-input-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x65",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X65",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT32",
+        "position": "1",
+        "marking": "Tank high level contact feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-tank-high-input-feed-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x66",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X66",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT32",
+        "position": "2",
+        "marking": "W-06 core 1 switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-tank-high-input-feed-disconnect"
+    },
+    {
+      "id": "dosing-tank-high-input-isolation-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -2810,7 +3478,73 @@
       "x1": 975,
       "y1": 298,
       "x2": 1020,
-      "y2": 298,
+      "y2": 298
+    },
+    {
+      "id": "dosing-tank-high-input-isolation-feed-field",
+      "sheetId": "dosing-tank-high-input-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x65",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-feed-disconnect-switched-feed",
+      "sheetId": "dosing-tank-high-input-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x65",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x66",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-feed-cabinet",
+      "sheetId": "dosing-tank-high-input-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x66",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-06",
       "coreId": "1"
     },
@@ -2894,6 +3628,22 @@
       "coreId": "2"
     },
     {
+      "id": "dosing-tank-high-input-feed-disconnect-title",
+      "sheetId": "dosing-tank-high-input-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "TANK HIGH LEVEL CONTACT FEED DISCONNECT · XT32"
+    },
+    {
+      "id": "dosing-tank-high-input-feed-disconnect-note",
+      "sheetId": "dosing-tank-high-input-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X65 disconnects W-06 core 1. Core 2 stays wired to DI a.5."
+    },
+    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x41",
@@ -2928,7 +3678,42 @@
       "sheetId": "dosing-filter-service-complete"
     },
     {
-      "id": "dosing-filter-service-complete-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x67",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X67",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT33",
+        "position": "1",
+        "marking": "Service complete contact feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-filter-service-complete-feed-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x68",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X68",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT33",
+        "position": "2",
+        "marking": "W-07 core 1 switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-complete-feed-disconnect"
+    },
+    {
+      "id": "dosing-filter-service-complete-isolation-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -2939,7 +3724,73 @@
       "x1": 975,
       "y1": 324,
       "x2": 1020,
-      "y2": 324,
+      "y2": 324
+    },
+    {
+      "id": "dosing-filter-service-complete-isolation-feed-field",
+      "sheetId": "dosing-filter-service-complete-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x67",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-feed-disconnect-switched-feed",
+      "sheetId": "dosing-filter-service-complete-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x67",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x68",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-feed-cabinet",
+      "sheetId": "dosing-filter-service-complete-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x68",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-07",
       "coreId": "1"
     },
@@ -3023,6 +3874,22 @@
       "coreId": "2"
     },
     {
+      "id": "dosing-filter-service-complete-feed-disconnect-title",
+      "sheetId": "dosing-filter-service-complete-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "SERVICE COMPLETE CONTACT FEED DISCONNECT · XT33"
+    },
+    {
+      "id": "dosing-filter-service-complete-feed-disconnect-note",
+      "sheetId": "dosing-filter-service-complete-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X67 disconnects W-07 core 1. Core 2 stays wired to DI a.6."
+    },
+    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x43",
@@ -3057,7 +3924,42 @@
       "sheetId": "dosing-cabinet-leak-input"
     },
     {
-      "id": "dosing-cabinet-leak-input-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x69",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X69",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT34",
+        "position": "1",
+        "marking": "Cabinet leak contact feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-cabinet-leak-input-feed-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x70",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X70",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT34",
+        "position": "2",
+        "marking": "W-08 core 1 switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-cabinet-leak-input-feed-disconnect"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-isolation-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -3068,7 +3970,73 @@
       "x1": 975,
       "y1": 342,
       "x2": 1020,
-      "y2": 342,
+      "y2": 342
+    },
+    {
+      "id": "dosing-cabinet-leak-input-isolation-feed-field",
+      "sheetId": "dosing-cabinet-leak-input-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x69",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-feed-disconnect-switched-feed",
+      "sheetId": "dosing-cabinet-leak-input-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x69",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x70",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-feed-cabinet",
+      "sheetId": "dosing-cabinet-leak-input-feed-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x70",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-08",
       "coreId": "1"
     },
@@ -3150,6 +4118,22 @@
       },
       "cableId": "W-08",
       "coreId": "2"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-feed-disconnect-title",
+      "sheetId": "dosing-cabinet-leak-input-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CABINET LEAK CONTACT FEED DISCONNECT · XT34"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-feed-disconnect-note",
+      "sheetId": "dosing-cabinet-leak-input-feed-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X69 disconnects W-08 core 1. Core 2 stays wired to DI a.7."
     },
     {
       "schemaVersion": 1,
@@ -4651,7 +5635,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.13 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.14 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -4795,7 +5779,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.13 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.14 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -4907,7 +5891,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.13 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.14 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -5600,15 +6584,47 @@
       ]
     },
     {
-      "id": "dosing-ready-feedback-feed",
+      "id": "dosing-ready-feedback-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-ready-feedback-feed-cabinet",
+          "wireId": "dosing-ready-feedback-isolation-feed-cabinet",
           "point": {
             "x": 1020,
             "y": 168
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-ready-feedback-feed-disconnect",
+            "targetRef": "X55"
+          }
+        },
+        {
+          "sheetId": "dosing-ready-feedback-feed-disconnect",
+          "wireId": "dosing-ready-feedback-isolation-feed-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-ready-feedback-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-ready-feedback-feed-disconnect",
+          "wireId": "dosing-ready-feedback-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -5625,8 +6641,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-ready-feedback-feed-disconnect",
+            "targetRef": "X56"
           }
         }
       ]
@@ -5664,15 +6680,47 @@
       ]
     },
     {
-      "id": "dosing-running-feedback-feed",
+      "id": "dosing-running-feedback-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-running-feedback-feed-cabinet",
+          "wireId": "dosing-running-feedback-isolation-feed-cabinet",
           "point": {
             "x": 1020,
             "y": 194
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-running-feedback-feed-disconnect",
+            "targetRef": "X57"
+          }
+        },
+        {
+          "sheetId": "dosing-running-feedback-feed-disconnect",
+          "wireId": "dosing-running-feedback-isolation-feed-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-running-feedback-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-running-feedback-feed-disconnect",
+          "wireId": "dosing-running-feedback-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -5689,8 +6737,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-running-feedback-feed-disconnect",
+            "targetRef": "X58"
           }
         }
       ]
@@ -5728,15 +6776,47 @@
       ]
     },
     {
-      "id": "dosing-fault-feedback-feed",
+      "id": "dosing-fault-feedback-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-fault-feedback-feed-cabinet",
+          "wireId": "dosing-fault-feedback-isolation-feed-cabinet",
           "point": {
             "x": 1020,
             "y": 220
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-fault-feedback-feed-disconnect",
+            "targetRef": "X59"
+          }
+        },
+        {
+          "sheetId": "dosing-fault-feedback-feed-disconnect",
+          "wireId": "dosing-fault-feedback-isolation-feed-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-fault-feedback-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-fault-feedback-feed-disconnect",
+          "wireId": "dosing-fault-feedback-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -5753,8 +6833,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-fault-feedback-feed-disconnect",
+            "targetRef": "X60"
           }
         }
       ]
@@ -5792,15 +6872,47 @@
       ]
     },
     {
-      "id": "dosing-chemical-available-feed",
+      "id": "dosing-chemical-available-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-chemical-available-feed-cabinet",
+          "wireId": "dosing-chemical-available-isolation-feed-cabinet",
           "point": {
             "x": 1020,
             "y": 246
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-chemical-available-feed-disconnect",
+            "targetRef": "X61"
+          }
+        },
+        {
+          "sheetId": "dosing-chemical-available-feed-disconnect",
+          "wireId": "dosing-chemical-available-isolation-feed-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-chemical-available-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-chemical-available-feed-disconnect",
+          "wireId": "dosing-chemical-available-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -5817,8 +6929,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-chemical-available-feed-disconnect",
+            "targetRef": "X62"
           }
         }
       ]
@@ -5856,15 +6968,47 @@
       ]
     },
     {
-      "id": "dosing-operational-stop-feed",
+      "id": "dosing-operational-stop-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-operational-stop-feed-cabinet",
+          "wireId": "dosing-operational-stop-isolation-feed-cabinet",
           "point": {
             "x": 1020,
             "y": 272
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-operational-stop-feed-disconnect",
+            "targetRef": "X63"
+          }
+        },
+        {
+          "sheetId": "dosing-operational-stop-feed-disconnect",
+          "wireId": "dosing-operational-stop-isolation-feed-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-operational-stop-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-operational-stop-feed-disconnect",
+          "wireId": "dosing-operational-stop-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -5881,8 +7025,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-operational-stop-feed-disconnect",
+            "targetRef": "X64"
           }
         }
       ]
@@ -5920,15 +7064,47 @@
       ]
     },
     {
-      "id": "dosing-tank-high-input-feed",
+      "id": "dosing-tank-high-input-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-tank-high-input-feed-cabinet",
+          "wireId": "dosing-tank-high-input-isolation-feed-cabinet",
           "point": {
             "x": 1020,
             "y": 298
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-tank-high-input-feed-disconnect",
+            "targetRef": "X65"
+          }
+        },
+        {
+          "sheetId": "dosing-tank-high-input-feed-disconnect",
+          "wireId": "dosing-tank-high-input-isolation-feed-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-tank-high-input-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-tank-high-input-feed-disconnect",
+          "wireId": "dosing-tank-high-input-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -5945,8 +7121,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-tank-high-input-feed-disconnect",
+            "targetRef": "X66"
           }
         }
       ]
@@ -5984,15 +7160,47 @@
       ]
     },
     {
-      "id": "dosing-filter-service-complete-feed",
+      "id": "dosing-filter-service-complete-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-filter-service-complete-feed-cabinet",
+          "wireId": "dosing-filter-service-complete-isolation-feed-cabinet",
           "point": {
             "x": 1020,
             "y": 324
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-complete-feed-disconnect",
+            "targetRef": "X67"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-complete-feed-disconnect",
+          "wireId": "dosing-filter-service-complete-isolation-feed-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-complete-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-complete-feed-disconnect",
+          "wireId": "dosing-filter-service-complete-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -6009,8 +7217,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-filter-service-complete-feed-disconnect",
+            "targetRef": "X68"
           }
         }
       ]
@@ -6048,15 +7256,47 @@
       ]
     },
     {
-      "id": "dosing-cabinet-leak-input-feed",
+      "id": "dosing-cabinet-leak-input-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-cabinet-leak-input-feed-cabinet",
+          "wireId": "dosing-cabinet-leak-input-isolation-feed-cabinet",
           "point": {
             "x": 1020,
             "y": 342
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-cabinet-leak-input-feed-disconnect",
+            "targetRef": "X69"
+          }
+        },
+        {
+          "sheetId": "dosing-cabinet-leak-input-feed-disconnect",
+          "wireId": "dosing-cabinet-leak-input-isolation-feed-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cabinet-leak-input-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-cabinet-leak-input-feed-disconnect",
+          "wireId": "dosing-cabinet-leak-input-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -6073,8 +7313,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-cabinet-leak-input-feed-disconnect",
+            "targetRef": "X70"
           }
         }
       ]
