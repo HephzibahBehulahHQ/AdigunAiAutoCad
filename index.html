@@ -3301,7 +3301,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       svg.replaceChildren(...paths,...devices);
       $('#overviewNet').replaceChildren(...rows);
       status.textContent=sheet.number+' · '+sheet.name+' · '+devices.length+' devices · '+paths.length+' wires';
-      svg.hidden=false;
+      svg.removeAttribute('hidden');
     }catch{
       status.textContent='The drawing preview is unavailable. Open the editable example to inspect its wiring.';
     }
