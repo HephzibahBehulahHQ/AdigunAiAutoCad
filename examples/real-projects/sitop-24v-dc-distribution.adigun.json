@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.17",
+  "revision": "3.18",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -245,6 +245,12 @@
       "id": "b1-signal-isolation",
       "number": "A2/039",
       "name": "XT27 B1 signal isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b2-analog-isolation",
+      "number": "A2/040",
+      "name": "XT28 B2 analog signal isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -931,7 +937,13 @@
       "strokeWidth": 1.5,
       "potential": "B2 analog output",
       "cableId": "W-B2",
-      "coreId": "2"
+      "coreId": "2",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2",
+          "pinId": "pin-2-out2"
+        }
+      }
     },
     {
       "id": "b2-ai0",
@@ -5537,7 +5549,7 @@
       "sheetId": "b1-signal-isolation",
       "x": 110,
       "y": 108,
-      "text": "XT27 · B1 SWITCHING SIGNAL DISCONNECT",
+      "text": "XT27 · B1 SIGNAL DISCONNECT",
       "stroke": "#13263b"
     },
     {
@@ -5546,7 +5558,7 @@
       "sheetId": "b1-signal-isolation",
       "x": 110,
       "y": 175,
-      "text": "X65 opens the B1 output path to PLC DI a.0. X66 provides PLC-side terminal access.",
+      "text": "X65 opens the B1 output path to PLC DI a.0. X66 provides PLC-side access.",
       "stroke": "#13263b"
     },
     {
@@ -5555,7 +5567,131 @@
       "sheetId": "b1-signal-isolation",
       "x": 110,
       "y": 465,
-      "text": "B1 supply and return stay connected. XT26 separately controls the modeled +24 V feed.",
+      "text": "B1 supply and return stay connected. XT26 separately controls the +24 V feed.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b2-analog-isolation-x67",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X67",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT28",
+        "position": "1",
+        "marking": "B2 output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "b2-analog-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b2-analog-isolation-x68",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X68",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT28",
+        "position": "2",
+        "marking": "PLC input side"
+      },
+      "sheetId": "b2-analog-isolation"
+    },
+    {
+      "id": "b2-analog-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "b2-analog-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "B2 analog output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b2-analog-isolation-x67",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b2-analog-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "b2-analog-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "B2 analog output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2-analog-isolation-x68",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b2-analog-isolation-signal",
+      "kind": "wire",
+      "sheetId": "b2-analog-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "B2 analog output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2-analog-isolation-x67",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b2-analog-isolation-x68",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b2-analog-isolation-title",
+      "kind": "text",
+      "sheetId": "b2-analog-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT28 · B2 SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b2-analog-isolation-signal",
+      "kind": "text",
+      "sheetId": "b2-analog-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X67 opens the B2 output path to PLC AI0. X68 provides PLC-side access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b2-analog-isolation-scope",
+      "kind": "text",
+      "sheetId": "b2-analog-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "B2 supply, return and OUT1 stay connected when X67 opens.",
       "stroke": "#13263b"
     },
     {
@@ -8027,16 +8163,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "pressure-signal-terminals",
-            "targetRef": "X11"
+            "targetSheetId": "b2-analog-isolation",
+            "targetRef": "X67"
           }
         },
         {
-          "sheetId": "pressure-signal-terminals",
-          "wireId": "x11-b2-analog-in",
+          "sheetId": "b2-analog-isolation",
+          "wireId": "b2-analog-isolation-incoming",
           "point": {
-            "x": 180,
-            "y": 250
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -9417,6 +9553,38 @@
             "direction": "left",
             "targetSheetId": "b1-signal-isolation",
             "targetRef": "X66"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-analog-isolation-plc-input",
+      "name": "XT28 switched path to PLC AI0",
+      "endpoints": [
+        {
+          "sheetId": "b2-analog-isolation",
+          "wireId": "b2-analog-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pressure-signal-terminals",
+            "targetRef": "X11"
+          }
+        },
+        {
+          "sheetId": "pressure-signal-terminals",
+          "wireId": "x11-b2-analog-in",
+          "point": {
+            "x": 180,
+            "y": 250
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b2-analog-isolation",
+            "targetRef": "X68"
           }
         }
       ]
