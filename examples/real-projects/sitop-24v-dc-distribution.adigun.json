@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.19",
+  "revision": "3.20",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -257,6 +257,12 @@
       "id": "b2-switch-isolation",
       "number": "A2/041",
       "name": "XT29 B2 switching signal isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b3-switch-isolation",
+      "number": "A2/042",
+      "name": "XT30 B3 switching signal isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -5487,7 +5493,7 @@
       "properties": {
         "terminalStrip": "XT27",
         "position": "2",
-        "marking": "PLC input side"
+        "marking": "PLC DI a.0 side"
       },
       "sheetId": "b1-signal-isolation"
     },
@@ -5570,7 +5576,7 @@
       "sheetId": "b1-signal-isolation",
       "x": 110,
       "y": 175,
-      "text": "X65 opens the B1 output path to PLC DI a.0. X66 provides PLC-side access.",
+      "text": "X65 opens the B1 output path to PLC DI a.0. X66 provides downstream access.",
       "stroke": "#13263b"
     },
     {
@@ -5611,7 +5617,7 @@
       "properties": {
         "terminalStrip": "XT28",
         "position": "2",
-        "marking": "PLC input side"
+        "marking": "PLC AI0 side"
       },
       "sheetId": "b2-analog-isolation"
     },
@@ -5694,7 +5700,7 @@
       "sheetId": "b2-analog-isolation",
       "x": 110,
       "y": 175,
-      "text": "X67 opens the B2 output path to PLC AI0. X68 provides PLC-side access.",
+      "text": "X67 opens the B2 output path to PLC AI0. X68 provides downstream access.",
       "stroke": "#13263b"
     },
     {
@@ -5735,7 +5741,7 @@
       "properties": {
         "terminalStrip": "XT29",
         "position": "2",
-        "marking": "PLC input side"
+        "marking": "PLC DI a.6 side"
       },
       "sheetId": "b2-switch-isolation"
     },
@@ -5818,7 +5824,7 @@
       "sheetId": "b2-switch-isolation",
       "x": 110,
       "y": 175,
-      "text": "X69 opens the B2 output path to PLC DI a.6. X70 provides PLC-side access.",
+      "text": "X69 opens the B2 output path to PLC DI a.6. X70 provides downstream access.",
       "stroke": "#13263b"
     },
     {
@@ -5828,6 +5834,130 @@
       "x": 110,
       "y": 465,
       "text": "B2 supply, return and analog OUT2 stay connected when X69 opens.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-switch-isolation-x71",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X71",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT30",
+        "position": "1",
+        "marking": "B3 output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "b3-switch-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-switch-isolation-x72",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X72",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT30",
+        "position": "2",
+        "marking": "K5 A1 side"
+      },
+      "sheetId": "b3-switch-isolation"
+    },
+    {
+      "id": "b3-switch-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "b3-switch-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "B3 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b3-switch-isolation-x71",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-switch-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "b3-switch-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "B3 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-switch-isolation-x72",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b3-switch-isolation-signal",
+      "kind": "wire",
+      "sheetId": "b3-switch-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "B3 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-switch-isolation-x71",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b3-switch-isolation-x72",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-switch-isolation-title",
+      "kind": "text",
+      "sheetId": "b3-switch-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT30 · B3 SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-switch-isolation-signal",
+      "kind": "text",
+      "sheetId": "b3-switch-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X71 opens the B3 output path to K5 A1. X72 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-switch-isolation-scope",
+      "kind": "text",
+      "sheetId": "b3-switch-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "B3 supply, return and OUT2 to AI1 stay connected when X71 opens.",
       "stroke": "#13263b"
     },
     {
@@ -9418,16 +9548,16 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "b3-switching-boundary",
-            "targetRef": "X46"
+            "targetSheetId": "b3-switch-isolation",
+            "targetRef": "X71"
           }
         },
         {
-          "sheetId": "b3-switching-boundary",
-          "wireId": "b3-switching-boundary-switch-receive",
+          "sheetId": "b3-switch-isolation",
+          "wireId": "b3-switch-isolation-incoming",
           "point": {
-            "x": 215,
-            "y": 280
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -9753,6 +9883,38 @@
             "direction": "left",
             "targetSheetId": "b2-switch-isolation",
             "targetRef": "X70"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-switch-isolation-plc-input",
+      "name": "XT30 switched path to K5 A1",
+      "endpoints": [
+        {
+          "sheetId": "b3-switch-isolation",
+          "wireId": "b3-switch-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-switching-boundary",
+            "targetRef": "X46"
+          }
+        },
+        {
+          "sheetId": "b3-switching-boundary",
+          "wireId": "b3-switching-boundary-switch-receive",
+          "point": {
+            "x": 215,
+            "y": 280
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b3-switch-isolation",
+            "targetRef": "X72"
           }
         }
       ]

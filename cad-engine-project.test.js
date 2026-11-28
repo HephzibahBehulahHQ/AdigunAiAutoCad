@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [41, 90, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [42, 91, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2348,7 +2348,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['B2:2', 'X11:1', 'X11:2', 'A1:X11:2', 'X67:1', 'X67:2', 'X68:1', 'X68:2'],
     ['X22:1', 'X22:2', 'A1:X11:3', 'B3:2', 'X43:1', 'X43:2', 'X57:1', 'X57:2'],
     ['B2:4', 'X12:1', 'X12:2', 'A1:X10:13', 'X69:1', 'X69:2', 'X70:1', 'X70:2'],
-    ['B3:4', 'X45:1', 'X45:2', 'X46:1', 'X46:2', 'K5:A1'],
+    ['B3:4', 'X45:1', 'X45:2', 'X46:1', 'X46:2', 'K5:A1', 'X71:1', 'X71:2', 'X72:1', 'X72:2'],
     ['K5:11', 'X48:1', 'X48:2', 'X50:1', 'X50:2', 'X52:1', 'X52:2', 'H7:X1'],
     ['K5:14', 'X49:1', 'X49:2', 'H6:X1'],
     ['H6:X2', 'X51:1', 'X51:2', 'X53:1', 'X53:2', 'H7:X2', 'X56:1', 'X56:2', 'H8:X2'],
@@ -2438,6 +2438,18 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   assert.equal(switchNetAt('B2', '2'), switchNetAt('A1', 'X11:2'));
   assert.equal(switchNetAt('B2', '1'), switchNetAt('PS1', '+'));
   assert.equal(switchNetAt('B2', '3'), switchNetAt('PS1', '-'));
+  const relayIsolated = structuredClone(reopened.project);
+  relayIsolated.objects.find(object => object.ref === 'X71').properties.knifePosition = 'open';
+  const relayReport = engine.analyzeProject(relayIsolated);
+  assert.equal(relayReport.valid, true);
+  const relayNetAt = (ref, number) => relayReport.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+  assert.deepEqual(relayNetAt('B3', '4').pins.map(pin => pin.ref + ':' + pin.number).sort(),
+    ['B3:4', 'X45:1', 'X45:2', 'X71:1']);
+  assert.deepEqual(relayNetAt('K5', 'A1').pins.map(pin => pin.ref + ':' + pin.number).sort(),
+    ['K5:A1', 'X46:1', 'X46:2', 'X71:2', 'X72:1', 'X72:2']);
+  assert.equal(relayNetAt('B3', '2'), relayNetAt('A1', 'X11:3'));
+  assert.equal(relayNetAt('B3', '1'), relayNetAt('PS1', '+'));
+  assert.equal(relayNetAt('B3', '3'), relayNetAt('PS1', '-'));
   const io = engine.plcIoList(reopened.project);
   assert.equal(io.valid, true);
   assert.equal(io.rows.length, 16);
