@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.29",
+  "revision": "3.30",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -347,6 +347,18 @@
       "id": "h6-feed-isolation",
       "number": "A2/056",
       "name": "XT44 H6 switched feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h3-feed-isolation",
+      "number": "A2/057",
+      "name": "XT45 H3 switched feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h4-feed-isolation",
+      "number": "A2/058",
+      "name": "XT46 H4 switched feed isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -8192,9 +8204,7 @@
           "instanceId": "branch-b-remote-indicator-x36",
           "pinId": "level-1-left"
         }
-      },
-      "cableId": "W-H3",
-      "coreId": "1"
+      }
     },
     {
       "id": "branch-b-remote-indicator-core-2-send",
@@ -8280,9 +8290,7 @@
           "instanceId": "branch-b-remote-indicator-x39",
           "pinId": "level-1-left"
         }
-      },
-      "cableId": "W-H3",
-      "coreId": "3"
+      }
     },
     {
       "id": "branch-b-remote-indicator-title",
@@ -9307,6 +9315,258 @@
       "x": 110,
       "y": 465,
       "text": "W-H6 core 2 terminates at X99. Opening X99 separates H6 while H7, H8 and the shared return stay wired.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h3-feed-isolation-x101",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X101",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT45",
+        "position": "1",
+        "marking": "H3 switched feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h3-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h3-feed-isolation-x102",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X102",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT45",
+        "position": "2",
+        "marking": "H3 X1 side"
+      },
+      "sheetId": "h3-feed-isolation"
+    },
+    {
+      "id": "h3-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h3-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K4 Normally closed",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h3-feed-isolation-x101",
+          "pinId": "level-1-left"
+        }
+      },
+      "cableId": "W-H3",
+      "coreId": "1"
+    },
+    {
+      "id": "h3-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h3-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K4 Normally closed",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h3-feed-isolation-x102",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h3-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h3-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K4 Normally closed",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h3-feed-isolation-x101",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h3-feed-isolation-x102",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h3-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "h3-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT45 · H3 switched feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h3-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "h3-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X101 opens the H3 switched feed output path to H3 X1. X102 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h3-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "h3-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "W-H3 core 1 terminates at X101. Opening the disconnect separates H3 while the shared return stays wired.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h4-feed-isolation-x103",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X103",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT46",
+        "position": "1",
+        "marking": "H4 switched feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h4-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h4-feed-isolation-x104",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X104",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT46",
+        "position": "2",
+        "marking": "H4 X1 side"
+      },
+      "sheetId": "h4-feed-isolation"
+    },
+    {
+      "id": "h4-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h4-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K4 Normally open",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h4-feed-isolation-x103",
+          "pinId": "level-1-left"
+        }
+      },
+      "cableId": "W-H3",
+      "coreId": "3"
+    },
+    {
+      "id": "h4-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h4-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K4 Normally open",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h4-feed-isolation-x104",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h4-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h4-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K4 Normally open",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h4-feed-isolation-x103",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h4-feed-isolation-x104",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h4-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "h4-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT46 · H4 switched feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h4-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "h4-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X103 opens the H4 switched feed output path to H4 X1. X104 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h4-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "h4-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "W-H3 core 3 terminates at X103. Opening the disconnect separates H4 while the shared return stays wired.",
       "stroke": "#13263b"
     }
   ],
@@ -12294,16 +12554,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "branch-b-remote-indicator",
-            "targetRef": "X36"
+            "targetSheetId": "h3-feed-isolation",
+            "targetRef": "X101"
           }
         },
         {
-          "sheetId": "branch-b-remote-indicator",
-          "wireId": "branch-b-remote-indicator-core-1-receive",
+          "sheetId": "h3-feed-isolation",
+          "wireId": "h3-feed-isolation-incoming",
           "point": {
-            "x": 200,
-            "y": 370
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -12358,16 +12618,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "branch-b-remote-indicator",
-            "targetRef": "X39"
+            "targetSheetId": "h4-feed-isolation",
+            "targetRef": "X103"
           }
         },
         {
-          "sheetId": "branch-b-remote-indicator",
-          "wireId": "branch-b-remote-indicator-core-3-receive",
+          "sheetId": "h4-feed-isolation",
+          "wireId": "h4-feed-isolation-incoming",
           "point": {
-            "x": 200,
-            "y": 270
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -12661,6 +12921,70 @@
             "direction": "left",
             "targetSheetId": "h6-feed-isolation",
             "targetRef": "X100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h3-feed-isolation-plc-input",
+      "name": "XT45 switched path to H3 X1",
+      "endpoints": [
+        {
+          "sheetId": "h3-feed-isolation",
+          "wireId": "h3-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "branch-b-remote-indicator",
+            "targetRef": "X36"
+          }
+        },
+        {
+          "sheetId": "branch-b-remote-indicator",
+          "wireId": "branch-b-remote-indicator-core-1-receive",
+          "point": {
+            "x": 200,
+            "y": 370
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h3-feed-isolation",
+            "targetRef": "X102"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h4-feed-isolation-plc-input",
+      "name": "XT46 switched path to H4 X1",
+      "endpoints": [
+        {
+          "sheetId": "h4-feed-isolation",
+          "wireId": "h4-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "branch-b-remote-indicator",
+            "targetRef": "X39"
+          }
+        },
+        {
+          "sheetId": "branch-b-remote-indicator",
+          "wireId": "branch-b-remote-indicator-core-3-receive",
+          "point": {
+            "x": 200,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h4-feed-isolation",
+            "targetRef": "X104"
           }
         }
       ]

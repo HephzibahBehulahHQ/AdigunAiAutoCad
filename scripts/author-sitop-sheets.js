@@ -46,11 +46,13 @@ const fieldIndicatorIsolation = { id: 'h1-feed-isolation', number: 'A2/053', nam
 const indicatorSupplyIsolation = { id: 'h7-feed-isolation', number: 'A2/054', name: 'XT42 H7 monitor feed isolation', projectSectionId: 'A2' };
 const indicatorIdleIsolation = { id: 'h8-feed-isolation', number: 'A2/055', name: 'XT43 H8 switched feed isolation', projectSectionId: 'A2' };
 const pressureLampIsolation = { id: 'h6-feed-isolation', number: 'A2/056', name: 'XT44 H6 switched feed isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation];
+const h3FeedIsolation = { id: 'h3-feed-isolation', number: 'A2/057', name: 'XT45 H3 switched feed isolation', projectSectionId: 'A2' };
+const h4FeedIsolation = { id: 'h4-feed-isolation', number: 'A2/058', name: 'XT46 H4 switched feed isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.29';
+project.revision = '3.30';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -749,6 +751,17 @@ authorSignalIsolation(pressureLampIsolation, { strip: 'XT44', disconnectRef: 'X9
   sourceId: pressureLamp.id + '-core-2-relay', destinationId: pressureLamp.id + '-core-2-indicator',
   destinationRef: 'H6', connectionId: pressureLamp.id + '-core-2', input: 'H6 X1', terminateCable: true,
   scope: 'W-H6 core 2 terminates at X99. Opening X99 separates H6 while H7, H8 and the shared return stay wired.' });
+
+authorSignalIsolation(h3FeedIsolation, { strip: 'XT45', disconnectRef: 'X101', terminalRef: 'X102',
+  sensorId: branchBLossAlert.id + '-x35', sensorPin: '2', signalRef: 'H3 switched feed',
+  sourceId: remoteLossIndicator.id + '-core-1-send', destinationId: remoteLossIndicator.id + '-core-1-receive',
+  destinationRef: 'X36', connectionId: remoteLossIndicator.id + '-core-1', input: 'H3 X1', terminateCable: true,
+  scope: 'W-H3 core 1 terminates at X101. Opening the disconnect separates H3 while the shared return stays wired.' });
+authorSignalIsolation(h4FeedIsolation, { strip: 'XT46', disconnectRef: 'X103', terminalRef: 'X104',
+  sensorId: branchBLossAlert.id + '-x38', sensorPin: '2', signalRef: 'H4 switched feed',
+  sourceId: remoteLossIndicator.id + '-core-3-send', destinationId: remoteLossIndicator.id + '-core-3-receive',
+  destinationRef: 'X39', connectionId: remoteLossIndicator.id + '-core-3', input: 'H4 X1', terminateCable: true,
+  scope: 'W-H3 core 3 terminates at X103. Opening the disconnect separates H4 while the shared return stays wired.' });
 
 const analysis = engine.analyzeProject(project);
 const errors = (analysis.findings || []).filter(finding => finding.severity === 'error');

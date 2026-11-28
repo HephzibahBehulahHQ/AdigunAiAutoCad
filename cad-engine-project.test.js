@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [56, 105, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [58, 107, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2369,8 +2369,8 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['K2:12', 'X17:1', 'X17:2'],
     ['K2:14', 'X18:1', 'X18:2'],
     ['K4:11', 'X30:1', 'X30:2', 'X33:1', 'X33:2', 'X40:1', 'X40:2', 'H5:X1'],
-    ['K4:12', 'X31:1', 'X31:2', 'X35:1', 'X35:2', 'X36:1', 'X36:2', 'H3:X1'],
-    ['K4:14', 'X32:1', 'X32:2', 'X38:1', 'X38:2', 'X39:1', 'X39:2', 'H4:X1'],
+    ['K4:12', 'X31:1', 'X31:2', 'X35:1', 'X35:2', 'X36:1', 'X36:2', 'H3:X1', 'X101:1', 'X101:2', 'X102:1', 'X102:2'],
+    ['K4:14', 'X32:1', 'X32:2', 'X38:1', 'X38:2', 'X39:1', 'X39:2', 'H4:X1', 'X103:1', 'X103:2', 'X104:1', 'X104:2'],
     ['H3:X2', 'H4:X2', 'X34:1', 'X34:2', 'X37:1', 'X37:2', 'X41:1', 'X41:2', 'H5:X2'],
     ['X20:1', 'X20:2', 'A1:X10:14']
   ]));
@@ -2587,9 +2587,28 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     assert.ok(cables.includes(`"W-B3","${core}","b3-field-terminations","ai1-pressure-sensor-${route}-cable-send"`));
     assert.ok(cables.includes(`"W-B3","${core}","ai1-pressure-sensor","ai1-pressure-sensor-${route}"`));
   }
-  for (const core of ['1', '2', '3']) {
-    assert.match(cables, new RegExp('"W-H3","' + core + '","branch-b-loss-alert","branch-b-remote-indicator-core-' + core + '-send"'));
-    assert.match(cables, new RegExp('"W-H3","' + core + '","branch-b-remote-indicator","branch-b-remote-indicator-core-' + core + '-receive"'));
+  for (const [core, sheet, wireId] of [
+    ['1', 'h3-feed-isolation', 'h3-feed-isolation-incoming'],
+    ['2', 'branch-b-remote-indicator', 'branch-b-remote-indicator-core-2-receive'],
+    ['3', 'h4-feed-isolation', 'h4-feed-isolation-incoming']
+  ]) {
+    assert.ok(cables.includes(`"W-H3","${core}","branch-b-loss-alert","branch-b-remote-indicator-core-${core}-send"`));
+    assert.ok(cables.includes(`"W-H3","${core}","${sheet}","${wireId}"`));
+  }
+  for (const [disconnect, lamp, contact, otherLamp, otherContact] of [
+    ['X101','H3','12','H4','14'], ['X103','H4','14','H3','12']
+  ]) {
+    const isolatedRemote = structuredClone(reopened.project);
+    isolatedRemote.objects.find(object => object.ref === disconnect).properties.knifePosition = 'open';
+    const remoteReport = engine.analyzeProject(isolatedRemote);
+    assert.equal(remoteReport.valid, true, remoteReport.errors.join(' '));
+    assert.equal(remoteReport.findings.some(finding => finding.ruleId === 'ERC-CABLE-CORE-DISCONNECTED'), false);
+    const remoteNet = (ref, number) => remoteReport.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+    assert.equal(remoteNet(lamp, 'X1'), remoteNet(disconnect, '2'));
+    assert.notEqual(remoteNet(lamp, 'X1'), remoteNet('K4', contact));
+    assert.equal(remoteNet(disconnect, '1'), remoteNet('K4', contact));
+    assert.equal(remoteNet(otherLamp, 'X1'), remoteNet('K4', otherContact));
+    assert.equal(remoteNet(lamp, 'X2'), remoteNet(otherLamp, 'X2'));
   }
   assert.match(cables, /"W-B1","4","branch-a","b1-signal-send"/);
   assert.match(cables, /"W-B2","2","branch-b","b2-signal-send"/);
