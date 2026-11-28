@@ -1203,7 +1203,7 @@
       "briefId": null,
       "role": "standalone-example",
       "path": "examples/real-projects/sitop-24v-dc-distribution.adigun.json",
-      "revision": "3.36",
+      "revision": "3.37",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1220,9 +1220,13 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 30,
+        "additionalAuthoredSheetsRequired": 27,
         "additionalConnectedSheetsRequired": 0,
-        "sheetIdsWithoutElectricalConnectivity": []
+        "sheetIdsWithoutElectricalConnectivity": [
+          "sitop-digital-input-schedule",
+          "sitop-digital-output-schedule",
+          "sitop-analog-input-schedule"
+        ]
       },
       "wirePreview": {
         "sheetId": "supply",
@@ -1238,13 +1242,13 @@
         "plcIo": "908e5d120d4af48cae0e6895477416d265526c4a7886a41d70c0276415578aba",
         "cables": "42f03ddb0b131f5243eeb10c22614a1b0417e98caf5bc1ec2ff00e7c022faaaa",
         "devices": "3c8b9e835af54d845975fadf5b738ef70b0afd32626ead08de51348fda9f6c81",
-        "sheets": "4670269e48b144236e89addd18c26705dd961677d4bb45f50afb39868741a240"
+        "sheets": "390b7539ab865b0d5dacf3c4b69cbe19a06613315b0ab91dbc15f704359b6e67"
       },
       "metrics": {
-        "sheetCount": 70,
-        "authoredSheetCount": 70,
+        "sheetCount": 73,
+        "authoredSheetCount": 73,
         "connectedSheetCount": 70,
-        "contentObjectCount": 725,
+        "contentObjectCount": 772,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 150,

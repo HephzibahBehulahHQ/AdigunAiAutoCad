@@ -327,7 +327,9 @@ A2/067 adds X121 upstream of the B1 field feed while keeping the H2 cabinet moni
 
 A2/069 adds X125 for the field distribution bus. A2/070 places H9 downstream of X125 to indicate bus voltage. Opening X125 separates the bus and H9 feed from PS1 while the direct CPU feeds and common returns stay connected.
 
-Reproduce A2/020–A2/070 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A4/001, A4/002, and A4/003 show the CPU digital input, digital output, and analog input schedules. Their terminal and connected-pin rows come from the saved wiring model. Use **Export PLC I/O List** for current assignments after edits.
+
+Reproduce A2/020–A2/070 and A4/001–A4/003 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 
