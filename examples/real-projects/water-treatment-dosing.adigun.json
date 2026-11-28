@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.15",
+  "revision": "1.16",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -261,6 +261,30 @@
       "id": "dosing-cabinet-leak-input-return-disconnect",
       "number": "A2/043",
       "name": "Cabinet leak PLC input disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect",
+      "number": "A2/044",
+      "name": "Dosing enable field contact disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect",
+      "number": "A2/045",
+      "name": "Dosing alarm field contact disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect",
+      "number": "A2/046",
+      "name": "Filter service request field contact disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect",
+      "number": "A2/047",
+      "name": "Dosing reset field contact disconnect",
       "projectSectionId": "A2"
     },
     {
@@ -5773,6 +5797,710 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "x87",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X87",
+      "x": 450,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT43",
+        "position": "1",
+        "marking": "Dosing enable NO disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-enable-interface-field-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x88",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X88",
+      "x": 750,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT43",
+        "position": "2",
+        "marking": "Dosing enable field NO",
+        "comment": ""
+      },
+      "sheetId": "dosing-enable-interface-field-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x89",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X89",
+      "x": 750,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT43",
+        "position": "3",
+        "marking": "Dosing enable field common",
+        "comment": ""
+      },
+      "sheetId": "dosing-enable-interface-field-disconnect"
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-common-cabinet",
+      "sheetId": "dosing-enable-interface",
+      "kind": "wire",
+      "potential": "Dosing contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 940,
+      "y": 350,
+      "x1": 940,
+      "y1": 350,
+      "x2": 1020,
+      "y2": 350,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x3",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-common-field",
+      "sheetId": "dosing-enable-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 715,
+      "y": 300,
+      "x1": 715,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x89",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-no-cabinet",
+      "sheetId": "dosing-enable-interface",
+      "kind": "wire",
+      "potential": "Dosing contact enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 940,
+      "y": 420,
+      "x1": 940,
+      "y1": 420,
+      "x2": 1020,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x4",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-no-field",
+      "sheetId": "dosing-enable-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing contact enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 420,
+      "x1": 415,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x87",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-field-no",
+      "sheetId": "dosing-enable-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing contact enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 420,
+      "x1": 485,
+      "y1": 420,
+      "x2": 715,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x87",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x88",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-title",
+      "sheetId": "dosing-enable-interface-field-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING ENABLE FIELD CONTACT DISCONNECT · XT43"
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-note",
+      "sheetId": "dosing-enable-interface-field-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X87 interrupts the NO path. The field common remains connected."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x90",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X90",
+      "x": 450,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT44",
+        "position": "1",
+        "marking": "Dosing alarm NO disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-alarm-interface-field-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x91",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X91",
+      "x": 750,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT44",
+        "position": "2",
+        "marking": "Dosing alarm field NO",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-interface-field-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x92",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X92",
+      "x": 750,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT44",
+        "position": "3",
+        "marking": "Dosing alarm field common",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-interface-field-disconnect"
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-common-cabinet",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "wire",
+      "potential": "Dosing alarm dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 940,
+      "y": 350,
+      "x1": 940,
+      "y1": 350,
+      "x2": 1020,
+      "y2": 350,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x21",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-common-field",
+      "sheetId": "dosing-alarm-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing alarm dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 715,
+      "y": 300,
+      "x1": 715,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x92",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-no-cabinet",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "wire",
+      "potential": "Dosing alarm dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 940,
+      "y": 420,
+      "x1": 940,
+      "y1": 420,
+      "x2": 1020,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x22",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-no-field",
+      "sheetId": "dosing-alarm-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing alarm dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 420,
+      "x1": 415,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x90",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-field-no",
+      "sheetId": "dosing-alarm-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing alarm dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 420,
+      "x1": 485,
+      "y1": 420,
+      "x2": 715,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x90",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x91",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-title",
+      "sheetId": "dosing-alarm-interface-field-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING ALARM FIELD CONTACT DISCONNECT · XT44"
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-note",
+      "sheetId": "dosing-alarm-interface-field-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X90 interrupts the NO path. The field common remains connected."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x93",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X93",
+      "x": 450,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT45",
+        "position": "1",
+        "marking": "Filter service request NO disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-filter-service-interface-field-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x94",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X94",
+      "x": 750,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT45",
+        "position": "2",
+        "marking": "Filter service request field NO",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-interface-field-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x95",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X95",
+      "x": 750,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT45",
+        "position": "3",
+        "marking": "Filter service request field common",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-interface-field-disconnect"
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-common-cabinet",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "wire",
+      "potential": "Filter service request dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 940,
+      "y": 350,
+      "x1": 940,
+      "y1": 350,
+      "x2": 1020,
+      "y2": 350,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x23",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-common-field",
+      "sheetId": "dosing-filter-service-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Filter service request dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 715,
+      "y": 300,
+      "x1": 715,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x95",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-no-cabinet",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "wire",
+      "potential": "Filter service request dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 940,
+      "y": 420,
+      "x1": 940,
+      "y1": 420,
+      "x2": 1020,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x24",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-no-field",
+      "sheetId": "dosing-filter-service-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Filter service request dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 420,
+      "x1": 415,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x93",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-field-no",
+      "sheetId": "dosing-filter-service-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Filter service request dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 420,
+      "x1": 485,
+      "y1": 420,
+      "x2": 715,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x93",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x94",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-title",
+      "sheetId": "dosing-filter-service-interface-field-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER SERVICE REQUEST FIELD CONTACT DISCONNECT · XT45"
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-note",
+      "sheetId": "dosing-filter-service-interface-field-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X93 interrupts the NO path. The field common remains connected."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x96",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X96",
+      "x": 450,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT46",
+        "position": "1",
+        "marking": "Dosing reset NO disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-remote-reset-interface-field-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x97",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X97",
+      "x": 750,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT46",
+        "position": "2",
+        "marking": "Dosing reset field NO",
+        "comment": ""
+      },
+      "sheetId": "dosing-remote-reset-interface-field-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x98",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X98",
+      "x": 750,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT46",
+        "position": "3",
+        "marking": "Dosing reset field common",
+        "comment": ""
+      },
+      "sheetId": "dosing-remote-reset-interface-field-disconnect"
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-common-cabinet",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "wire",
+      "potential": "Reset dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 940,
+      "y": 350,
+      "x1": 940,
+      "y1": 350,
+      "x2": 1020,
+      "y2": 350,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x47",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-common-field",
+      "sheetId": "dosing-remote-reset-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Reset dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 715,
+      "y": 300,
+      "x1": 715,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x98",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-no-cabinet",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "wire",
+      "potential": "Reset dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 940,
+      "y": 420,
+      "x1": 940,
+      "y1": 420,
+      "x2": 1020,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x48",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-no-field",
+      "sheetId": "dosing-remote-reset-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Reset dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 420,
+      "x1": 415,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x96",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-field-no",
+      "sheetId": "dosing-remote-reset-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Reset dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 420,
+      "x1": 485,
+      "y1": 420,
+      "x2": 715,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x96",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x97",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-title",
+      "sheetId": "dosing-remote-reset-interface-field-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING RESET FIELD CONTACT DISCONNECT · XT46"
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-note",
+      "sheetId": "dosing-remote-reset-interface-field-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X96 interrupts the NO path. The field common remains connected."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "ps1",
       "componentId": "siemens-sitop-psu100c-6ep1332-5ba00",
       "ref": "PS1",
@@ -6619,7 +7347,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.15 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.16 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -6827,7 +7555,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.15 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.16 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -6939,7 +7667,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.15 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.16 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -8875,6 +9603,262 @@
             "direction": "left",
             "targetSheetId": "dosing-controller",
             "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-common",
+      "name": "Dosing contact common",
+      "endpoints": [
+        {
+          "sheetId": "dosing-enable-interface",
+          "wireId": "dosing-enable-interface-field-disconnect-common-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-enable-interface-field-disconnect",
+            "targetRef": "X89"
+          }
+        },
+        {
+          "sheetId": "dosing-enable-interface-field-disconnect",
+          "wireId": "dosing-enable-interface-field-disconnect-common-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-enable-interface",
+            "targetRef": "X3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-enable-interface-field-disconnect-no",
+      "name": "Dosing contact enable",
+      "endpoints": [
+        {
+          "sheetId": "dosing-enable-interface",
+          "wireId": "dosing-enable-interface-field-disconnect-no-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-enable-interface-field-disconnect",
+            "targetRef": "X87"
+          }
+        },
+        {
+          "sheetId": "dosing-enable-interface-field-disconnect",
+          "wireId": "dosing-enable-interface-field-disconnect-no-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-enable-interface",
+            "targetRef": "X4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-common",
+      "name": "Dosing alarm dry common",
+      "endpoints": [
+        {
+          "sheetId": "dosing-alarm-interface",
+          "wireId": "dosing-alarm-interface-field-disconnect-common-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-alarm-interface-field-disconnect",
+            "targetRef": "X92"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-interface-field-disconnect",
+          "wireId": "dosing-alarm-interface-field-disconnect-common-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-alarm-interface",
+            "targetRef": "X21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-interface-field-disconnect-no",
+      "name": "Dosing alarm dry NO",
+      "endpoints": [
+        {
+          "sheetId": "dosing-alarm-interface",
+          "wireId": "dosing-alarm-interface-field-disconnect-no-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-alarm-interface-field-disconnect",
+            "targetRef": "X90"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-interface-field-disconnect",
+          "wireId": "dosing-alarm-interface-field-disconnect-no-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-alarm-interface",
+            "targetRef": "X22"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-common",
+      "name": "Filter service request dry common",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-interface",
+          "wireId": "dosing-filter-service-interface-field-disconnect-common-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-interface-field-disconnect",
+            "targetRef": "X95"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-interface-field-disconnect",
+          "wireId": "dosing-filter-service-interface-field-disconnect-common-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-filter-service-interface",
+            "targetRef": "X23"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-interface-field-disconnect-no",
+      "name": "Filter service request dry NO",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-interface",
+          "wireId": "dosing-filter-service-interface-field-disconnect-no-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-interface-field-disconnect",
+            "targetRef": "X93"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-interface-field-disconnect",
+          "wireId": "dosing-filter-service-interface-field-disconnect-no-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-filter-service-interface",
+            "targetRef": "X24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-common",
+      "name": "Reset dry common",
+      "endpoints": [
+        {
+          "sheetId": "dosing-remote-reset-interface",
+          "wireId": "dosing-remote-reset-interface-field-disconnect-common-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-remote-reset-interface-field-disconnect",
+            "targetRef": "X98"
+          }
+        },
+        {
+          "sheetId": "dosing-remote-reset-interface-field-disconnect",
+          "wireId": "dosing-remote-reset-interface-field-disconnect-common-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-remote-reset-interface",
+            "targetRef": "X47"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-disconnect-no",
+      "name": "Reset dry NO",
+      "endpoints": [
+        {
+          "sheetId": "dosing-remote-reset-interface",
+          "wireId": "dosing-remote-reset-interface-field-disconnect-no-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-remote-reset-interface-field-disconnect",
+            "targetRef": "X96"
+          }
+        },
+        {
+          "sheetId": "dosing-remote-reset-interface-field-disconnect",
+          "wireId": "dosing-remote-reset-interface-field-disconnect-no-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-remote-reset-interface",
+            "targetRef": "X48"
           }
         }
       ]
