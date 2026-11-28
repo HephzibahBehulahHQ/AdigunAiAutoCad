@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.3",
+  "revision": "1.4",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -63,6 +63,18 @@
       "id": "dosing-operational-stop",
       "number": "A2/010",
       "name": "Dosing operational stop request",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-alarm-interface",
+      "number": "A2/011",
+      "name": "Isolated dosing alarm contact",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-filter-service-interface",
+      "number": "A2/012",
+      "name": "Isolated filter service request contact",
       "projectSectionId": "A2"
     }
   ],
@@ -785,6 +797,378 @@
         },
         "end": {
           "instanceId": "x4",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k2",
+      "componentId": "phoenix-contact-2966171",
+      "ref": "K2",
+      "x": 605,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "",
+        "marking": "Dosing alarm",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-interface"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x21",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X21",
+      "x": 905,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT10",
+        "position": "1",
+        "marking": "Dosing alarm common",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-interface"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x22",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X22",
+      "x": 905,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT10",
+        "position": "2",
+        "marking": "Dosing alarm NO",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-interface"
+    },
+    {
+      "id": "dosing-alarm-interface-command-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "DQ a.1 Dosing alarm",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 400,
+      "x1": 860,
+      "y1": 400,
+      "x2": 1020,
+      "y2": 400,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-4"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-command-field",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "wire",
+      "potential": "DQ a.1 Dosing alarm",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 535,
+      "y": 370,
+      "x1": 535,
+      "y1": 370,
+      "x2": 215,
+      "y2": 370,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k2",
+          "pinId": "coil-a1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-return-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 950,
+      "y": 493,
+      "x1": 950,
+      "y1": 493,
+      "x2": 1020,
+      "y2": 493
+    },
+    {
+      "id": "dosing-alarm-interface-return-field",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 535,
+      "y": 330,
+      "x1": 535,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k2",
+          "pinId": "coil-a2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-common",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "wire",
+      "potential": "Dosing alarm dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 350,
+      "x1": 675,
+      "y1": 350,
+      "x2": 870,
+      "y2": 350,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k2",
+          "pinId": "contact-11"
+        },
+        "end": {
+          "instanceId": "x21",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-no",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "wire",
+      "potential": "Dosing alarm dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 375,
+      "x1": 675,
+      "y1": 375,
+      "x2": 870,
+      "y2": 420,
+      "bends": [
+        {
+          "x": 770,
+          "y": 375
+        },
+        {
+          "x": 770,
+          "y": 420
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k2",
+          "pinId": "contact-14"
+        },
+        "end": {
+          "instanceId": "x22",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k3",
+      "componentId": "phoenix-contact-2966171",
+      "ref": "K3",
+      "x": 605,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "",
+        "marking": "Filter service request",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-interface"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x23",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X23",
+      "x": 905,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT11",
+        "position": "1",
+        "marking": "Filter service request common",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-interface"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x24",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X24",
+      "x": 905,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT11",
+        "position": "2",
+        "marking": "Filter service request NO",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-interface"
+    },
+    {
+      "id": "dosing-filter-service-interface-command-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "DQ a.2 Filter service request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 416,
+      "x1": 860,
+      "y1": 416,
+      "x2": 1020,
+      "y2": 416,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-5"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-command-field",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "wire",
+      "potential": "DQ a.2 Filter service request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 535,
+      "y": 370,
+      "x1": 535,
+      "y1": 370,
+      "x2": 215,
+      "y2": 370,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k3",
+          "pinId": "coil-a1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-return-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 950,
+      "y": 512,
+      "x1": 950,
+      "y1": 512,
+      "x2": 1020,
+      "y2": 512
+    },
+    {
+      "id": "dosing-filter-service-interface-return-field",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 535,
+      "y": 330,
+      "x1": 535,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k3",
+          "pinId": "coil-a2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-common",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "wire",
+      "potential": "Filter service request dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 350,
+      "x1": 675,
+      "y1": 350,
+      "x2": 870,
+      "y2": 350,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k3",
+          "pinId": "contact-11"
+        },
+        "end": {
+          "instanceId": "x23",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-no",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "wire",
+      "potential": "Filter service request dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 375,
+      "x1": 675,
+      "y1": 375,
+      "x2": 870,
+      "y2": 420,
+      "bends": [
+        {
+          "x": 770,
+          "y": 375
+        },
+        {
+          "x": 770,
+          "y": 420
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k3",
+          "pinId": "contact-14"
+        },
+        "end": {
+          "instanceId": "x24",
           "pinId": "level-1-left"
         }
       }
@@ -1996,6 +2380,38 @@
       "x": 105,
       "y": 585,
       "text": "An external normally closed contact opens on stop request. DI a.4 reports the contact state."
+    },
+    {
+      "id": "dosing-alarm-interface-note-0",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING ALARM CONTACT · XT10"
+    },
+    {
+      "id": "dosing-alarm-interface-note-1",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "DQ a.1 drives K2. XT10 exposes an isolated normally open contact for external annunciation."
+    },
+    {
+      "id": "dosing-filter-service-interface-note-0",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER SERVICE REQUEST CONTACT · XT11"
+    },
+    {
+      "id": "dosing-filter-service-interface-note-1",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "DQ a.2 drives K3. The external circuit and PLC filter service logic remain unassigned."
     }
   ],
   "crossSheetConnections": [
@@ -2179,6 +2595,134 @@
         {
           "sheetId": "dosing-enable-interface",
           "wireId": "dosing-return-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-interface-command",
+      "name": "DQ a.1 Dosing alarm",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-alarm-interface-command-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 400
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-alarm-interface",
+            "targetRef": "K2"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-interface",
+          "wireId": "dosing-alarm-interface-command-field",
+          "point": {
+            "x": 215,
+            "y": 370
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-interface-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-alarm-interface-return-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 493
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-alarm-interface",
+            "targetRef": "K2"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-interface",
+          "wireId": "dosing-alarm-interface-return-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-interface-command",
+      "name": "DQ a.2 Filter service request",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-filter-service-interface-command-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 416
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-interface",
+            "targetRef": "K3"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-interface",
+          "wireId": "dosing-filter-service-interface-command-field",
+          "point": {
+            "x": 215,
+            "y": 370
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-interface-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-filter-service-interface-return-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 512
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-interface",
+            "targetRef": "K3"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-interface",
+          "wireId": "dosing-filter-service-interface-return-field",
           "point": {
             "x": 215,
             "y": 330

@@ -1560,7 +1560,7 @@
       "briefId": "12",
       "role": "standalone-example",
       "path": "examples/real-projects/water-treatment-dosing.adigun.json",
-      "revision": "1.3",
+      "revision": "1.4",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1577,43 +1577,43 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 90,
-        "additionalConnectedSheetsRequired": 60,
+        "additionalAuthoredSheetsRequired": 88,
+        "additionalConnectedSheetsRequired": 58,
         "sheetIdsWithoutElectricalConnectivity": []
       },
       "wirePreview": {
         "sheetId": "dosing-controller",
         "sheetName": "PLC supply, analog inputs and dosing output",
-        "segments": "24,11,48,11 24,18,31,18 31,18,31,13 31,13,48,13 34,11,34,0 34,0,94,0 94,0,94,26 94,26,80,26 31,18,31,48 31,48,91,48 91,48,91,28 91,28,80,28 37,13,37,4 37,4,86,4 86,4,86,11 86,11,80,11 40,13,40,22 40,22,48,22 15,11,0,11 15,18,0,18 80,13,100,13 80,16,89,16 89,16,89,19 89,19,100,19 80,30,100,30 91,41,100,41 94,3,100,3 48,24,41,24 41,24,41,27 41,27,0,27 94,6,100,6 48,27,43,27 43,27,43,33 43,33,0,33 94,9,100,9 48,29,46,29 46,29,46,39 46,39,0,39 94,13,100,13 48,31,48,31 48,31,48,43 48,43,0,43 94,16,100,16 48,33,51,33 51,33,51,47 51,47,0,47 11,11,11,14 11,14,0,14 11,18,11,22 11,22,0,22"
+        "segments": "24,11,48,11 24,18,31,18 31,18,31,13 31,13,48,13 34,11,34,0 34,0,94,0 94,0,94,26 94,26,80,26 31,18,31,48 31,48,91,48 91,48,91,28 91,28,80,28 37,13,37,4 37,4,86,4 86,4,86,11 86,11,80,11 40,13,40,22 40,22,48,22 15,11,0,11 15,18,0,18 80,13,100,13 80,16,89,16 89,16,89,19 89,19,100,19 80,30,100,30 91,41,100,41 80,32,100,32 91,43,100,43 80,34,100,34 91,46,100,46 94,3,100,3 48,24,41,24 41,24,41,27 41,27,0,27 94,6,100,6 48,27,43,27 43,27,43,33 43,33,0,33 94,9,100,9 48,29,46,29 46,29,46,39 46,39,0,39 94,13,100,13 48,31,48,31 48,31,48,43 48,43,0,43 94,16,100,16 48,33,51,33 51,33,51,47 51,47,0,47 11,11,11,14 11,14,0,14 11,18,11,22 11,22,0,22"
       },
-      "topologySha256": "ccb557c6b93facf4a02c0fa78cdd070bdd29ad068cca4460592f9969a194c4a4",
-      "electricalStructureSha256": "b440521db2f00cd24cc63b7fb94f8e3765a6abb49d8a89d62f81261c4b3f23d4",
+      "topologySha256": "8314c89847d3e303fe986927662882a7ee7f342489c4ff3ff0f1c8e93d462ae7",
+      "electricalStructureSha256": "e7184234fea0a526020fd9be5f6b06fb520cf6bbdb955392e257038722353cb1",
       "csvSha256": {
-        "bom": "b4722fa9922f66e5a32a1a1d3112cf1a6660c84d9216c6222663b20087d8ce48",
-        "wires": "43af070c24a822f494bd659d08353493dfcc902f35d5101b81f6b4a9bda955d7",
-        "terminals": "35d8a01ae7b72b339da3839b80d29d14ea0652e0d02f5f571a9fa0a7f1b31dac",
-        "plcIo": "f4e7ffa77e5f8bd75714e8a3820d7574cd99ebc2aac15261c62375f7c70b43c3",
-        "cables": "07cfda313db4f5a96c43fc2a678e4d9872a660f7cea4b47dfd18ffbb1c5a7889",
-        "devices": "3d554b42db15392e25b9ad4b9895ebad6de32e31560901003d415c0eadc34101",
-        "sheets": "529a160e9774b1d5ebfb3bbe1d135184b10ff53727e8034e3b0ffb1c5fe1b55b"
+        "bom": "4dffa2688ba7c5c4714c0b568726a77a2802364b17df4b2d3ca443a6cb1f509c",
+        "wires": "d80609ca803de1c1f5140f8908609e1d16f51946048e7dfbdd552238c65d5fc2",
+        "terminals": "1db4e1635a5850238005208a56cdb90b8cce338846d13e75648528eda5cd0a4e",
+        "plcIo": "d32628e344c346a73cab0d809b82032322814b801598723c6bc6cdd79934781f",
+        "cables": "64692c456d49887330f6e51b46a39cb5be0ea976c60e9c5ad871500a14f3045c",
+        "devices": "bd72130dcda9850e248b902b5185ff5786ebb3e69c4677ee36289a29bb280e33",
+        "sheets": "734522b634e2aad628e355206e98e0cf30f6c6279a72f76ee7ed990220f70456"
       },
       "metrics": {
-        "sheetCount": 10,
-        "authoredSheetCount": 10,
-        "connectedSheetCount": 10,
-        "contentObjectCount": 101,
+        "sheetCount": 12,
+        "authoredSheetCount": 12,
+        "connectedSheetCount": 12,
+        "contentObjectCount": 123,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 25,
-        "wireCount": 56,
-        "netCount": 34,
-        "globalNetCount": 15,
-        "crossSheetConnectionCount": 19,
+        "componentCount": 31,
+        "wireCount": 68,
+        "netCount": 44,
+        "globalNetCount": 21,
+        "crossSheetConnectionCount": 23,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 6,
-        "wireListRowCount": 56,
-        "terminalListRowCount": 40
+        "wireListRowCount": 68,
+        "terminalListRowCount": 48
       },
       "errors": []
     },
