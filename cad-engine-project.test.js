@@ -2318,7 +2318,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [33, 80, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [34, 82, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2333,7 +2333,8 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['B3:4', 'X45:1', 'X45:2', 'X46:1', 'X46:2', 'K5:A1'],
     ['K5:11', 'X48:1', 'X48:2', 'X50:1', 'X50:2', 'X52:1', 'X52:2', 'H7:X1'],
     ['K5:14', 'X49:1', 'X49:2', 'H6:X1'],
-    ['H6:X2', 'X51:1', 'X51:2', 'X53:1', 'X53:2', 'H7:X2'],
+    ['H6:X2', 'X51:1', 'X51:2', 'X53:1', 'X53:2', 'H7:X2', 'X56:1', 'X56:2', 'H8:X2'],
+    ['K5:12', 'X54:1', 'X54:2', 'X55:1', 'X55:2', 'H8:X1'],
     ['KM1:A1', 'K1:14'],
     ['KM1:14', 'A1:X10:8'],
     ['A1:X12:3', 'K1:A1'],

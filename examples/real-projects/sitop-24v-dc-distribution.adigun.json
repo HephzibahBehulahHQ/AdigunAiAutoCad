@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.11",
+  "revision": "3.12",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -209,6 +209,12 @@
       "id": "b3-indicator-supply-monitor",
       "number": "A2/033",
       "name": "XT21 B3 indicator supply monitoring",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b3-relay-idle-indicator",
+      "number": "A2/034",
+      "name": "XT22 B3 relay de-energized indication",
       "projectSectionId": "A2"
     }
   ],
@@ -4600,6 +4606,46 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-switching-relay-x54",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X54",
+      "x": 790,
+      "y": 305,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT19",
+        "position": "3",
+        "marking": "Dry normally closed output"
+      },
+      "sheetId": "b3-switching-relay"
+    },
+    {
+      "id": "b3-switching-relay-nc-terminal",
+      "kind": "wire",
+      "sheetId": "b3-switching-relay",
+      "x": 550,
+      "y": 305,
+      "x1": 550,
+      "y1": 305,
+      "x2": 755,
+      "y2": 305,
+      "potential": "K5 dry normally closed output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-switching-relay-k5",
+          "pinId": "contact-12"
+        },
+        "end": {
+          "instanceId": "b3-switching-relay-x54",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
       "id": "b3-switching-relay-title",
       "kind": "text",
       "sheetId": "b3-switching-relay",
@@ -4623,7 +4669,7 @@
       "sheetId": "b3-switching-relay",
       "x": 110,
       "y": 465,
-      "text": "K5 presents a dry common and normally open contact at XT19. Terminal 12 is unused.",
+      "text": "XT19 presents the dry common, normally open output and normally closed output.",
       "stroke": "#13263b"
     },
     {
@@ -6131,6 +6177,201 @@
       "x": 110,
       "y": 510,
       "text": "External source, circuit protection and installed wiring details remain unassigned.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-relay-idle-indicator-h8",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H8",
+      "x": 620,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "marking": "K5 de-energized"
+      },
+      "sheetId": "b3-relay-idle-indicator"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-relay-idle-indicator-x55",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X55",
+      "x": 385,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT22",
+        "position": "1",
+        "marking": "K5 normally closed feed"
+      },
+      "sheetId": "b3-relay-idle-indicator"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-relay-idle-indicator-x56",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X56",
+      "x": 850,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT22",
+        "position": "2",
+        "marking": "External indicator 0 V"
+      },
+      "sheetId": "b3-relay-idle-indicator"
+    },
+    {
+      "id": "b3-relay-idle-indicator-feed-send",
+      "kind": "wire",
+      "sheetId": "b3-switching-relay",
+      "x": 825,
+      "y": 305,
+      "x1": 825,
+      "y1": 305,
+      "x2": 950,
+      "y2": 305,
+      "potential": "K5 dry normally closed output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-switching-relay-x54",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b3-relay-idle-indicator-feed-receive",
+      "kind": "wire",
+      "sheetId": "b3-relay-idle-indicator",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 350,
+      "y2": 330,
+      "potential": "K5 dry normally closed output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b3-relay-idle-indicator-x55",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-relay-idle-indicator-feed-lamp",
+      "kind": "wire",
+      "sheetId": "b3-relay-idle-indicator",
+      "x": 420,
+      "y": 330,
+      "x1": 420,
+      "y1": 330,
+      "x2": 593,
+      "y2": 330,
+      "potential": "K5 dry normally closed output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-relay-idle-indicator-x55",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b3-relay-idle-indicator-h8",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "id": "b3-relay-idle-indicator-return-send",
+      "kind": "wire",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 950,
+      "y": 330,
+      "x1": 950,
+      "y1": 330,
+      "x2": 950,
+      "y2": 400,
+      "potential": "H6 external indicator 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "b3-relay-idle-indicator-return-receive",
+      "kind": "wire",
+      "sheetId": "b3-relay-idle-indicator",
+      "x": 1020,
+      "y": 330,
+      "x1": 1020,
+      "y1": 330,
+      "x2": 885,
+      "y2": 330,
+      "potential": "H6 external indicator 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b3-relay-idle-indicator-x56",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b3-relay-idle-indicator-return-lamp",
+      "kind": "wire",
+      "sheetId": "b3-relay-idle-indicator",
+      "x": 647,
+      "y": 330,
+      "x1": 647,
+      "y1": 330,
+      "x2": 815,
+      "y2": 330,
+      "potential": "H6 external indicator 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-relay-idle-indicator-h8",
+          "pinId": "x2"
+        },
+        "end": {
+          "instanceId": "b3-relay-idle-indicator-x56",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-relay-idle-indicator-title",
+      "kind": "text",
+      "sheetId": "b3-relay-idle-indicator",
+      "x": 110,
+      "y": 108,
+      "text": "XT22 · K5 DE-ENERGIZED INDICATOR",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-relay-idle-indicator-feed",
+      "kind": "text",
+      "sheetId": "b3-relay-idle-indicator",
+      "x": 110,
+      "y": 195,
+      "text": "K5 contact 11–12 supplies H8 when the coil is de-energized and the external supply is present.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-relay-idle-indicator-scope",
+      "kind": "text",
+      "sheetId": "b3-relay-idle-indicator",
+      "x": 110,
+      "y": 460,
+      "text": "H8 shows relay state. H7 indicates external supply presence on A2/033.",
       "stroke": "#13263b"
     }
   ],
@@ -8685,6 +8926,70 @@
             "direction": "right",
             "targetSheetId": "b3-pressure-status-lamp",
             "targetRef": "X51"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-relay-idle-indicator-feed",
+      "name": "K5 normally closed feed to H8",
+      "endpoints": [
+        {
+          "sheetId": "b3-switching-relay",
+          "wireId": "b3-relay-idle-indicator-feed-send",
+          "point": {
+            "x": 950,
+            "y": 305
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-relay-idle-indicator",
+            "targetRef": "X55"
+          }
+        },
+        {
+          "sheetId": "b3-relay-idle-indicator",
+          "wireId": "b3-relay-idle-indicator-feed-receive",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b3-switching-relay",
+            "targetRef": "X54"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-relay-idle-indicator-return",
+      "name": "H8 return to XT21",
+      "endpoints": [
+        {
+          "sheetId": "b3-indicator-supply-monitor",
+          "wireId": "b3-relay-idle-indicator-return-send",
+          "point": {
+            "x": 950,
+            "y": 400
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-relay-idle-indicator",
+            "targetRef": "X56"
+          }
+        },
+        {
+          "sheetId": "b3-relay-idle-indicator",
+          "wireId": "b3-relay-idle-indicator-return-receive",
+          "point": {
+            "x": 1020,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-indicator-supply-monitor",
+            "targetRef": "X53"
           }
         }
       ]
