@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.5",
+  "revision": "1.6",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -81,6 +81,18 @@
       "id": "dosing-local-status-indication",
       "number": "A2/013",
       "name": "Local dosing status indication",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-inlet-pressure-isolation",
+      "number": "A2/014",
+      "name": "Filter inlet analog signal disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-outlet-pressure-isolation",
+      "number": "A2/015",
+      "name": "Filter outlet analog signal disconnect",
       "projectSectionId": "A2"
     }
   ],
@@ -579,28 +591,42 @@
       }
     },
     {
-      "id": "b1-voltage-cabinet",
-      "sheetId": "dosing-controller",
-      "kind": "wire",
-      "potential": "B1 inlet pressure to AI 0",
-      "stroke": "#38734b",
-      "strokeWidth": 1.5,
-      "x": 860,
-      "y": 252,
-      "x1": 860,
-      "y1": 252,
-      "x2": 1020,
-      "y2": 252,
-      "pinAttachments": {
-        "start": {
-          "instanceId": "a1",
-          "pinId": "x11-2"
-        },
-        "end": null
-      }
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x27",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X27",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT13",
+        "position": "1",
+        "marking": "B1 analog disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-inlet-pressure-isolation"
     },
     {
-      "id": "b1-voltage-field",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x28",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X28",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT13",
+        "position": "2",
+        "marking": "PLC analog input side",
+        "comment": ""
+      },
+      "sheetId": "dosing-inlet-pressure-isolation"
+    },
+    {
+      "id": "b1-voltage-cabinet",
       "sheetId": "dosing-pressure-monitoring",
       "kind": "wire",
       "potential": "B1 inlet pressure to AI 0",
@@ -621,7 +647,216 @@
       }
     },
     {
+      "id": "b1-voltage-field",
+      "sheetId": "dosing-inlet-pressure-isolation",
+      "kind": "wire",
+      "potential": "B1 inlet pressure to AI 0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 205,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x27",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "b1-disconnect-link",
+      "sheetId": "dosing-inlet-pressure-isolation",
+      "kind": "wire",
+      "potential": "B1 inlet pressure to AI 0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x27",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x28",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b1-plc-analog-cabinet",
+      "sheetId": "dosing-inlet-pressure-isolation",
+      "kind": "wire",
+      "potential": "B1 inlet pressure to AI 0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x28",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "b1-plc-analog-field",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "B1 inlet pressure to AI 0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 252,
+      "x1": 860,
+      "y1": 252,
+      "x2": 1020,
+      "y2": 252,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x11-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x29",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X29",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "1",
+        "marking": "B2 analog disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-outlet-pressure-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x30",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X30",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "2",
+        "marking": "PLC analog input side",
+        "comment": ""
+      },
+      "sheetId": "dosing-outlet-pressure-isolation"
+    },
+    {
       "id": "b2-voltage-cabinet",
+      "sheetId": "dosing-pressure-monitoring",
+      "kind": "wire",
+      "potential": "B2 outlet pressure to AI 1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 430,
+      "x1": 675,
+      "y1": 430,
+      "x2": 960,
+      "y2": 430,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2",
+          "pinId": "pin-2-out2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "b2-voltage-field",
+      "sheetId": "dosing-outlet-pressure-isolation",
+      "kind": "wire",
+      "potential": "B2 outlet pressure to AI 1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 205,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x29",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "b2-disconnect-link",
+      "sheetId": "dosing-outlet-pressure-isolation",
+      "kind": "wire",
+      "potential": "B2 outlet pressure to AI 1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x29",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x30",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b2-plc-analog-cabinet",
+      "sheetId": "dosing-outlet-pressure-isolation",
+      "kind": "wire",
+      "potential": "B2 outlet pressure to AI 1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x30",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "b2-plc-analog-field",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "B2 outlet pressure to AI 1",
@@ -647,27 +882,6 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x11-3"
-        },
-        "end": null
-      }
-    },
-    {
-      "id": "b2-voltage-field",
-      "sheetId": "dosing-pressure-monitoring",
-      "kind": "wire",
-      "potential": "B2 outlet pressure to AI 1",
-      "stroke": "#38734b",
-      "strokeWidth": 1.5,
-      "x": 675,
-      "y": 430,
-      "x1": 675,
-      "y1": 430,
-      "x2": 960,
-      "y2": 430,
-      "pinAttachments": {
-        "start": {
-          "instanceId": "b2",
-          "pinId": "pin-2-out2"
         },
         "end": null
       }
@@ -2608,6 +2822,38 @@
       "x": 105,
       "y": 585,
       "text": "H1 indicates the DQ a.3 output state. The PLC condition that drives this output remains unassigned."
+    },
+    {
+      "id": "dosing-inlet-pressure-isolation-note-0",
+      "sheetId": "dosing-inlet-pressure-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER INLET ANALOG DISCONNECT · XT13"
+    },
+    {
+      "id": "dosing-inlet-pressure-isolation-note-1",
+      "sheetId": "dosing-inlet-pressure-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X27 separates B1 OUT2 from AI 0. Both transmitter supplies and references stay wired."
+    },
+    {
+      "id": "dosing-outlet-pressure-isolation-note-0",
+      "sheetId": "dosing-outlet-pressure-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER OUTLET ANALOG DISCONNECT · XT14"
+    },
+    {
+      "id": "dosing-outlet-pressure-isolation-note-1",
+      "sheetId": "dosing-outlet-pressure-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X29 separates B2 OUT2 from AI 1. Both transmitter supplies and references stay wired."
     }
   ],
   "crossSheetConnections": [
@@ -2680,29 +2926,61 @@
       "name": "B1 inlet pressure to AI 0",
       "endpoints": [
         {
-          "sheetId": "dosing-controller",
-          "wireId": "b1-voltage-cabinet",
-          "point": {
-            "x": 1020,
-            "y": 252
-          },
-          "connector": {
-            "direction": "right",
-            "targetSheetId": "dosing-pressure-monitoring",
-            "targetRef": "B1"
-          }
-        },
-        {
           "sheetId": "dosing-pressure-monitoring",
-          "wireId": "b1-voltage-field",
+          "wireId": "b1-voltage-cabinet",
           "point": {
             "x": 960,
             "y": 265
           },
           "connector": {
             "direction": "right",
+            "targetSheetId": "dosing-inlet-pressure-isolation",
+            "targetRef": "X27"
+          }
+        },
+        {
+          "sheetId": "dosing-inlet-pressure-isolation",
+          "wireId": "b1-voltage-field",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-pressure-monitoring",
+            "targetRef": "B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-plc-analog",
+      "name": "B1 inlet pressure to AI 0",
+      "endpoints": [
+        {
+          "sheetId": "dosing-inlet-pressure-isolation",
+          "wireId": "b1-plc-analog-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-controller",
             "targetRef": "A1"
+          }
+        },
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "b1-plc-analog-field",
+          "point": {
+            "x": 1020,
+            "y": 252
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-inlet-pressure-isolation",
+            "targetRef": "X28"
           }
         }
       ]
@@ -2712,29 +2990,61 @@
       "name": "B2 outlet pressure to AI 1",
       "endpoints": [
         {
-          "sheetId": "dosing-controller",
-          "wireId": "b2-voltage-cabinet",
-          "point": {
-            "x": 1020,
-            "y": 296
-          },
-          "connector": {
-            "direction": "right",
-            "targetSheetId": "dosing-pressure-monitoring",
-            "targetRef": "B2"
-          }
-        },
-        {
           "sheetId": "dosing-pressure-monitoring",
-          "wireId": "b2-voltage-field",
+          "wireId": "b2-voltage-cabinet",
           "point": {
             "x": 960,
             "y": 430
           },
           "connector": {
             "direction": "right",
+            "targetSheetId": "dosing-outlet-pressure-isolation",
+            "targetRef": "X29"
+          }
+        },
+        {
+          "sheetId": "dosing-outlet-pressure-isolation",
+          "wireId": "b2-voltage-field",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-pressure-monitoring",
+            "targetRef": "B2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-plc-analog",
+      "name": "B2 outlet pressure to AI 1",
+      "endpoints": [
+        {
+          "sheetId": "dosing-outlet-pressure-isolation",
+          "wireId": "b2-plc-analog-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-controller",
             "targetRef": "A1"
+          }
+        },
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "b2-plc-analog-field",
+          "point": {
+            "x": 1020,
+            "y": 296
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-outlet-pressure-isolation",
+            "targetRef": "X30"
           }
         }
       ]
