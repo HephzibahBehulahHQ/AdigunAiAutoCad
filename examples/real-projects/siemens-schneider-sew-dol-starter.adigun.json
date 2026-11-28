@@ -224,7 +224,13 @@
       "x2": 600,
       "y2": 70,
       "stroke": "#8b4513",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-x1",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "id": "W002",
@@ -236,7 +242,13 @@
       "x2": 600,
       "y2": 110,
       "stroke": "#8b4513",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "dol-q1",
+          "pinId": "line-l1"
+        }
+      }
     },
     {
       "id": "W003",
@@ -248,7 +260,13 @@
       "x2": 650,
       "y2": 130,
       "stroke": "#1f2937",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-x2",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "id": "W004",
@@ -260,7 +278,13 @@
       "x2": 650,
       "y2": 110,
       "stroke": "#1f2937",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "dol-q1",
+          "pinId": "line-l2"
+        }
+      }
     },
     {
       "id": "W005",
@@ -272,7 +296,13 @@
       "x2": 700,
       "y2": 190,
       "stroke": "#64748b",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-x3",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "id": "W006",
@@ -284,7 +314,13 @@
       "x2": 700,
       "y2": 110,
       "stroke": "#64748b",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "dol-q1",
+          "pinId": "line-l3"
+        }
+      }
     },
     {
       "id": "W007",
@@ -296,7 +332,17 @@
       "x2": 600,
       "y2": 345,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-q1",
+          "pinId": "load-t1"
+        },
+        "end": {
+          "instanceId": "dol-km1",
+          "pinId": "power-l1"
+        }
+      }
     },
     {
       "id": "W008",
@@ -308,7 +354,17 @@
       "x2": 650,
       "y2": 345,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-q1",
+          "pinId": "load-t2"
+        },
+        "end": {
+          "instanceId": "dol-km1",
+          "pinId": "power-l2"
+        }
+      }
     },
     {
       "id": "W009",
@@ -320,7 +376,17 @@
       "x2": 700,
       "y2": 345,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-q1",
+          "pinId": "load-t3"
+        },
+        "end": {
+          "instanceId": "dol-km1",
+          "pinId": "power-l3"
+        }
+      }
     },
     {
       "id": "W010",
@@ -332,7 +398,17 @@
       "x2": 600,
       "y2": 500,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-km1",
+          "pinId": "power-t1"
+        },
+        "end": {
+          "instanceId": "dol-m1",
+          "pinId": "winding-u1"
+        }
+      }
     },
     {
       "id": "W011",
@@ -344,7 +420,17 @@
       "x2": 650,
       "y2": 500,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-km1",
+          "pinId": "power-t2"
+        },
+        "end": {
+          "instanceId": "dol-m1",
+          "pinId": "winding-v1"
+        }
+      }
     },
     {
       "id": "W012",
@@ -356,7 +442,17 @@
       "x2": 700,
       "y2": 500,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-km1",
+          "pinId": "power-t3"
+        },
+        "end": {
+          "instanceId": "dol-m1",
+          "pinId": "winding-w1"
+        }
+      }
     },
     {
       "id": "W013",
@@ -368,7 +464,13 @@
       "x2": 600,
       "y2": 660,
       "stroke": "#334155",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-m1",
+          "pinId": "winding-u2"
+        }
+      }
     },
     {
       "id": "W014",
@@ -380,7 +482,13 @@
       "x2": 650,
       "y2": 660,
       "stroke": "#334155",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-m1",
+          "pinId": "winding-v2"
+        }
+      }
     },
     {
       "id": "W015",
@@ -392,7 +500,13 @@
       "x2": 700,
       "y2": 660,
       "stroke": "#334155",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-m1",
+          "pinId": "winding-w2"
+        }
+      }
     },
     {
       "id": "W016",
@@ -416,7 +530,17 @@
       "x2": 915,
       "y2": 560,
       "stroke": "#16803c",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-m1",
+          "pinId": "protective-earth"
+        },
+        "end": {
+          "instanceId": "dol-x4",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "id": "W018",
@@ -428,7 +552,13 @@
       "x2": 1315,
       "y2": 150,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-x5",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "id": "W019",
@@ -452,7 +582,13 @@
       "x2": 845,
       "y2": 200,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "dol-s0",
+          "pinId": "contact-21"
+        }
+      }
     },
     {
       "id": "W021",
@@ -464,7 +600,13 @@
       "x2": 955,
       "y2": 540,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-s0",
+          "pinId": "contact-22"
+        }
+      }
     },
     {
       "id": "W022",
@@ -476,7 +618,13 @@
       "x2": 750,
       "y2": 300,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-km1",
+          "pinId": "aux-13"
+        }
+      }
     },
     {
       "id": "W023",
@@ -536,7 +684,13 @@
       "x2": 1045,
       "y2": 400,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "dol-s1",
+          "pinId": "contact-13"
+        }
+      }
     },
     {
       "id": "W028",
@@ -548,7 +702,13 @@
       "x2": 750,
       "y2": 680,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-km1",
+          "pinId": "aux-14"
+        }
+      }
     },
     {
       "id": "W029",
@@ -596,7 +756,13 @@
       "x2": 1155,
       "y2": 400,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "dol-s1",
+          "pinId": "contact-14"
+        }
+      }
     },
     {
       "id": "W033",
@@ -608,7 +774,13 @@
       "x2": 520,
       "y2": 375,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-km1",
+          "pinId": "coil-a1"
+        }
+      }
     },
     {
       "id": "W034",
@@ -644,7 +816,13 @@
       "x2": 500,
       "y2": 425,
       "stroke": "#1d4ed8",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "dol-km1",
+          "pinId": "coil-a2"
+        }
+      }
     },
     {
       "id": "W037",
@@ -668,7 +846,13 @@
       "x2": 1315,
       "y2": 750,
       "stroke": "#1d4ed8",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "dol-x6",
+          "pinId": "connection-1"
+        }
+      }
     }
   ]
 }

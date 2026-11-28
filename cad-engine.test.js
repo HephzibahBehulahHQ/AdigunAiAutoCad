@@ -3839,6 +3839,34 @@ test('project-level cross-sheet links merge only explicitly referenced wire nets
 });
 
 
+function assertExampleWireAnchors(project){
+  const pinsByPosition=new Map();
+  for(const component of project.objects.filter(object=>object.kind==='component-instance')){
+    for(const pin of engine.worldPins(component)){
+      const key=JSON.stringify([component.sheetId??project.sheets[0].id,pin.x,pin.y]);
+      if(!pinsByPosition.has(key))pinsByPosition.set(key,[]);
+      pinsByPosition.get(key).push({instanceId:component.id,pinId:pin.id});
+    }
+  }
+  for(const wire of project.objects.filter(object=>object.kind==='wire')){
+    for(const [end,index] of [['start',1],['end',2]]){
+      const matches=pinsByPosition.get(JSON.stringify([wire.sheetId??project.sheets[0].id,wire['x'+index],wire['y'+index]]));
+      if(matches?.length===1)assert.deepEqual(wire.pinAttachments?.[end],matches[0],wire.id+' '+end);
+    }
+  }
+}
+
+test('relay and motor-starter examples retain terminal IDs at unambiguous wire ends',()=>{
+  const names=['24v-relay-contactor-control','siemens-3rm12-reversing-starter',
+    'siemens-schneider-sew-dol-reference','siemens-schneider-sew-dol-starter','siemens-sew-star-delta-starter'];
+  for(const name of names){
+    const file=path.join(__dirname,'examples','real-projects',name+'.adigun.json');
+    const parsed=engine.parseProject(fs.readFileSync(file,'utf8'));
+    assert.equal(parsed.valid,true,name+': '+parsed.errors.join(' '));
+    assertExampleWireAnchors(parsed.project);
+  }
+});
+
 test('A1/007 preserves the source-backed IFM sensor and Siemens PLC example with linked source-backed power through A1/027', () => {
   const file = path.join(__dirname, 'examples', 'real-projects', 'siemens-sew-star-delta-reference.adigun.json');
   const parsed = engine.parseProject(fs.readFileSync(file, 'utf8'));
@@ -3849,20 +3877,7 @@ test('A1/007 preserves the source-backed IFM sensor and Siemens PLC example with
   assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.crossSheetConnectionCount, report.openEndpointCount], [100,43,360,79,32,0]);
   assert.deepEqual(report.sheets.slice(-90,-70).map(sheet => [sheet.analysis.componentCount,sheet.analysis.wireCount,sheet.analysis.netCount,sheet.analysis.openEndpointCount]), [[1,9,5,5],[2,10,3,4],[0,0,0,0],[1,2,1,2],[1,2,1,2],[1,2,1,2],[0,0,0,0],[1,2,1,2],[2,2,2,2],[2,4,2,4],[0,0,0,0],[1,5,3,3],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
   assert.equal(report.globalNetCount,44);
-  const pinsByPosition=new Map();
-  for(const component of project.objects.filter(object=>object.kind==='component-instance')){
-    for(const pin of engine.worldPins(component)){
-      const key=JSON.stringify([component.sheetId,pin.x,pin.y]);
-      if(!pinsByPosition.has(key))pinsByPosition.set(key,[]);
-      pinsByPosition.get(key).push({instanceId:component.id,pinId:pin.id});
-    }
-  }
-  for(const wire of project.objects.filter(object=>object.kind==='wire')){
-    for(const [end,index] of [['start',1],['end',2]]){
-      const matches=pinsByPosition.get(JSON.stringify([wire.sheetId,wire['x'+index],wire['y'+index]]));
-      if(matches?.length===1)assert.deepEqual(wire.pinAttachments?.[end],matches[0],wire.id+' '+end);
-    }
-  }
+  assertExampleWireAnchors(project);
   const cableRows=engine.cableScheduleCsv(project).split(/\r?\n/).filter(line=>line.startsWith('"W-B2",'));
   assert.equal(cableRows.length,8);
   for(const [core,terminal,count] of [['1','X49-1',2],['2','X49-3',2],['3','X49-2',4]]){
