@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.25",
+  "revision": "3.26",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -305,6 +305,24 @@
       "id": "contactor-nc-feedback-isolation",
       "number": "A2/049",
       "name": "XT37 KM1 normally closed feedback isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "k1-feedback-isolation",
+      "number": "A2/050",
+      "name": "XT38 K1 NC feedback isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "start-request-isolation",
+      "number": "A2/051",
+      "name": "XT39 S1 start request isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "stop-request-isolation",
+      "number": "A2/052",
+      "name": "XT40 S2 operational stop request isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -1479,7 +1497,13 @@
       "y2": 295,
       "potential": "Start request",
       "stroke": "#38734b",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "s1",
+          "pinId": "contact-14"
+        }
+      }
     },
     {
       "id": "start-request-receive-signal",
@@ -1579,7 +1603,13 @@
       "y2": 295,
       "potential": "Stop request",
       "stroke": "#38734b",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "s2",
+          "pinId": "contact-22"
+        }
+      }
     },
     {
       "id": "stop-request-receive-signal",
@@ -2074,7 +2104,13 @@
       "y2": 300,
       "potential": "K1 NC status",
       "stroke": "#38734b",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k1",
+          "pinId": "contact-12"
+        }
+      }
     },
     {
       "id": "x10-status-in",
@@ -6885,6 +6921,378 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "k1-feedback-isolation-x87",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X87",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT38",
+        "position": "1",
+        "marking": "K1 NC feedback output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "k1-feedback-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k1-feedback-isolation-x88",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X88",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT38",
+        "position": "2",
+        "marking": "X10 and PLC DI a.5 side"
+      },
+      "sheetId": "k1-feedback-isolation"
+    },
+    {
+      "id": "k1-feedback-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "k1-feedback-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K1 NC status",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "k1-feedback-isolation-x87",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k1-feedback-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "k1-feedback-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K1 NC status",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k1-feedback-isolation-x88",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "k1-feedback-isolation-signal",
+      "kind": "wire",
+      "sheetId": "k1-feedback-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K1 NC status",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k1-feedback-isolation-x87",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "k1-feedback-isolation-x88",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k1-feedback-isolation-title",
+      "kind": "text",
+      "sheetId": "k1-feedback-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT38 · K1 NC feedback SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "k1-feedback-isolation-signal",
+      "kind": "text",
+      "sheetId": "k1-feedback-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X87 opens the K1 NC feedback output path to X10 and PLC DI a.5. X88 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "k1-feedback-isolation-scope",
+      "kind": "text",
+      "sheetId": "k1-feedback-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "K1 coil and KM1 wiring stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "start-request-isolation-x89",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X89",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT39",
+        "position": "1",
+        "marking": "S1 start request output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "start-request-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "start-request-isolation-x90",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X90",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT39",
+        "position": "2",
+        "marking": "PLC DI a.2 side"
+      },
+      "sheetId": "start-request-isolation"
+    },
+    {
+      "id": "start-request-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "start-request-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "start-request-isolation-x89",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "start-request-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "start-request-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "start-request-isolation-x90",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "start-request-isolation-signal",
+      "kind": "wire",
+      "sheetId": "start-request-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "start-request-isolation-x89",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "start-request-isolation-x90",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "start-request-isolation-title",
+      "kind": "text",
+      "sheetId": "start-request-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT39 · S1 start request SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "start-request-isolation-signal",
+      "kind": "text",
+      "sheetId": "start-request-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X89 opens the S1 start request output path to PLC DI a.2. X90 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "start-request-isolation-scope",
+      "kind": "text",
+      "sheetId": "start-request-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "S1 supply and the S2 stop request stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "stop-request-isolation-x91",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X91",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT40",
+        "position": "1",
+        "marking": "S2 stop request output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "stop-request-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "stop-request-isolation-x92",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X92",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT40",
+        "position": "2",
+        "marking": "PLC DI a.3 side"
+      },
+      "sheetId": "stop-request-isolation"
+    },
+    {
+      "id": "stop-request-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "stop-request-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "Stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "stop-request-isolation-x91",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "stop-request-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "stop-request-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "Stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "stop-request-isolation-x92",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "stop-request-isolation-signal",
+      "kind": "wire",
+      "sheetId": "stop-request-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "Stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "stop-request-isolation-x91",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "stop-request-isolation-x92",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "stop-request-isolation-title",
+      "kind": "text",
+      "sheetId": "stop-request-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT40 · S2 stop request SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "stop-request-isolation-signal",
+      "kind": "text",
+      "sheetId": "stop-request-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X91 opens the S2 stop request output path to PLC DI a.3. X92 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "stop-request-isolation-scope",
+      "kind": "text",
+      "sheetId": "stop-request-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "S2 supply and the S1 start request stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -8969,16 +9377,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "plc-inputs",
-            "targetRef": "A1"
+            "targetSheetId": "start-request-isolation",
+            "targetRef": "X89"
           }
         },
         {
-          "sheetId": "plc-inputs",
-          "wireId": "start-request-receive-signal",
+          "sheetId": "start-request-isolation",
+          "wireId": "start-request-isolation-incoming",
           "point": {
-            "x": 385,
-            "y": 438
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -9032,16 +9440,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "plc-inputs",
-            "targetRef": "A1"
+            "targetSheetId": "stop-request-isolation",
+            "targetRef": "X91"
           }
         },
         {
-          "sheetId": "plc-inputs",
-          "wireId": "stop-request-receive-signal",
+          "sheetId": "stop-request-isolation",
+          "wireId": "stop-request-isolation-incoming",
           "point": {
-            "x": 300,
-            "y": 500
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -9287,16 +9695,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "relay-status-marshalling",
-            "targetRef": "X10"
+            "targetSheetId": "k1-feedback-isolation",
+            "targetRef": "X87"
           }
         },
         {
-          "sheetId": "relay-status-marshalling",
-          "wireId": "x10-status-in",
+          "sheetId": "k1-feedback-isolation",
+          "wireId": "k1-feedback-isolation-incoming",
           "point": {
-            "x": 180,
-            "y": 270
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -11061,6 +11469,102 @@
             "direction": "left",
             "targetSheetId": "contactor-nc-feedback-isolation",
             "targetRef": "X86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k1-feedback-isolation-plc-input",
+      "name": "XT38 switched path to X10 and PLC DI a.5",
+      "endpoints": [
+        {
+          "sheetId": "k1-feedback-isolation",
+          "wireId": "k1-feedback-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "relay-status-marshalling",
+            "targetRef": "X10"
+          }
+        },
+        {
+          "sheetId": "relay-status-marshalling",
+          "wireId": "x10-status-in",
+          "point": {
+            "x": 180,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "k1-feedback-isolation",
+            "targetRef": "X88"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-request-isolation-plc-input",
+      "name": "XT39 switched path to PLC DI a.2",
+      "endpoints": [
+        {
+          "sheetId": "start-request-isolation",
+          "wireId": "start-request-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "plc-inputs",
+            "targetRef": "A1"
+          }
+        },
+        {
+          "sheetId": "plc-inputs",
+          "wireId": "start-request-receive-signal",
+          "point": {
+            "x": 385,
+            "y": 438
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "start-request-isolation",
+            "targetRef": "X90"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop-request-isolation-plc-input",
+      "name": "XT40 switched path to PLC DI a.3",
+      "endpoints": [
+        {
+          "sheetId": "stop-request-isolation",
+          "wireId": "stop-request-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "plc-inputs",
+            "targetRef": "A1"
+          }
+        },
+        {
+          "sheetId": "plc-inputs",
+          "wireId": "stop-request-receive-signal",
+          "point": {
+            "x": 300,
+            "y": 500
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "stop-request-isolation",
+            "targetRef": "X92"
           }
         }
       ]

@@ -305,7 +305,9 @@ A2/047 adds X81 on XT35 between K1 contact 14 and KM1 coil terminal A1. Opening 
 
 A2/048 and A2/049 add independent KM1 feedback disconnects. X83 separates the normally open feedback to DI a.1. X85 separates the normally closed feedback to DI a.4 through X6. Each leaves the other feedback path and the coil wiring connected.
 
-Reproduce A2/020–A2/049 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A2/050, A2/051, and A2/052 add independent disconnects for K1 normally closed feedback at DI a.5, the S1 start request at DI a.2, and the S2 operational stop request at DI a.3.
+
+Reproduce A2/020–A2/052 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 

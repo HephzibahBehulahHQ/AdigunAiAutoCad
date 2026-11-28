@@ -39,11 +39,14 @@ const remoteCommandIsolation = { id: 'remote-status-command-isolation', number: 
 const contactorCoilIsolation = { id: 'contactor-coil-isolation', number: 'A2/047', name: 'XT35 KM1 coil feed isolation', projectSectionId: 'A2' };
 const contactorNoIsolation = { id: 'contactor-no-feedback-isolation', number: 'A2/048', name: 'XT36 KM1 normally open feedback isolation', projectSectionId: 'A2' };
 const contactorNcIsolation = { id: 'contactor-nc-feedback-isolation', number: 'A2/049', name: 'XT37 KM1 normally closed feedback isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation];
+const k1FeedbackIsolation = { id: 'k1-feedback-isolation', number: 'A2/050', name: 'XT38 K1 NC feedback isolation', projectSectionId: 'A2' };
+const startIsolation = { id: 'start-request-isolation', number: 'A2/051', name: 'XT39 S1 start request isolation', projectSectionId: 'A2' };
+const stopIsolation = { id: 'stop-request-isolation', number: 'A2/052', name: 'XT40 S2 operational stop request isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.25';
+project.revision = '3.26';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -507,6 +510,19 @@ authorSignalIsolation(contactorNcIsolation, { strip: 'XT37', disconnectRef: 'X85
   sensorId: 'km1', sensorPin: '22', signalRef: 'KM1 NC feedback', sourceId: 'km1-nc-send',
   destinationId: 'x6-feedback-receive', destinationRef: 'X6', connectionId: 'km1-nc-return-link', input: 'X6 and PLC DI a.4',
   scope: 'Opening X85 separates the normally closed feedback. The NO feedback and KM1 coil wiring stay connected.' });
+
+authorSignalIsolation(k1FeedbackIsolation, { strip: 'XT38', disconnectRef: 'X87', terminalRef: 'X88',
+  sensorId: 'k1', sensorPin: '12', signalRef: 'K1 NC feedback', sourceId: 'k1-nc-send',
+  destinationId: 'x10-status-in', destinationRef: 'X10', connectionId: 'k1-nc-marshalling', input: 'X10 and PLC DI a.5',
+  scope: 'K1 coil and KM1 wiring stay connected.' });
+authorSignalIsolation(startIsolation, { strip: 'XT39', disconnectRef: 'X89', terminalRef: 'X90',
+  sensorId: 's1', sensorPin: '14', signalRef: 'S1 start request', sourceId: 'start-request-send-signal',
+  destinationId: 'start-request-receive-signal', destinationRef: 'A1', connectionId: 'start-request-signal', input: 'PLC DI a.2',
+  scope: 'S1 supply and the S2 stop request stay connected.' });
+authorSignalIsolation(stopIsolation, { strip: 'XT40', disconnectRef: 'X91', terminalRef: 'X92',
+  sensorId: 's2', sensorPin: '22', signalRef: 'S2 stop request', sourceId: 'stop-request-send-signal',
+  destinationId: 'stop-request-receive-signal', destinationRef: 'A1', connectionId: 'stop-request-signal', input: 'PLC DI a.3',
+  scope: 'S2 supply and the S1 start request stay connected.' });
 
 author(branchBMonitor, ({ device, pin, wire, link, notes }) => {
   const relay = device('K4', 'phoenix-contact-2966171', 475, 330, { marking: 'Branch B voltage present' });
