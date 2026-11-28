@@ -3106,7 +3106,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [50, 70, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [58, 70, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X55:1,X55:2,X56:1,X56:2,X57:1,X57:2,X58:1,X58:2,X59:1,X59:2,X5:1,X5:2,X60:1,X60:2,X61:1,X61:2,X62:1,X62:2,X63:1,X63:2,X64:1,X64:2,X65:1,X65:2,X66:1,X66:2,X67:1,X67:2,X68:1,X68:2,X69:1,X69:2,X70:1,X70:2,X7:1,X7:2,X9:1,X9:2',
@@ -3200,6 +3200,24 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
       assert.equal(net(ref,'1'),net('PS1','+'));
       assert.equal(net(ref,'3'),net('PS1','-'));
     }
+  }
+  const cableCells = project.objects.filter(object => object.sheetId === 'dosing-field-cable-schedule-1' && /-W-\d+-\d+$/.test(object.id));
+  assert.equal(cableCells.length, 16);
+  const sheetNumbers = new Map(project.sheets.map(sheet => [sheet.id, sheet.number]));
+  for (const row of engine.wireList(project).rows.filter(row => row.cableId)) {
+    const cell = cableCells.find(object => object.id.endsWith('-' + row.cableId + '-' + row.coreId));
+    assert.ok(cell.text.endsWith(' · ' + row.netId));
+    for (const ref of [...row.startPinRefs, ...row.endPinRefs]) {
+      assert.ok(cell.text.includes(sheetNumbers.get(row.sheetId) + ' ' + ref));
+    }
+  }
+  const terminalCells = project.objects.filter(object => /^dosing-terminal-schedule-\d+-X\d+$/.test(object.id));
+  const terminalRows = engine.terminalList(project).rows;
+  assert.equal(terminalCells.length, new Set(terminalRows.map(row => row.ref)).size);
+  for (const row of terminalRows) {
+    const cell = terminalCells.find(object => object.id.endsWith('-' + row.ref));
+    assert.ok(cell.text.startsWith(row.strip + ':' + row.position + ' · ' + row.sheet + ' ' + row.ref + ' · '));
+    assert.ok(cell.text.includes(row.pin + '=' + (row.netId || 'Unwired')));
   }
   const fieldInputs = [['X5','X6'], ['X7','X8'], ['X9','X10'], ['X17','X18'],
     ['X19','X20'], ['X39','X40'], ['X41','X42'], ['X43','X44']];

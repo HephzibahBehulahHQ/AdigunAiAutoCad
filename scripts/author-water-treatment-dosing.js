@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.16',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.17',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -410,13 +410,18 @@ for (const [sheetId, title, note] of [
   }));
 }
 
+function scheduleLabel(sheetId, id, text, y) {
+  project.objects.push({ id: sheetId + '-' + id, sheetId, kind: 'text', x: 105, y, text });
+}
+
 project.sheets.push(...ioSchedules);
-const ioReport = engine.plcIoList(JSON.parse(engine.serializeProject(project)));
+const wiredProject = JSON.parse(engine.serializeProject(project));
+const ioReport = engine.plcIoList(wiredProject);
 if (!ioReport.valid) throw new Error(ioReport.errors.join(' '));
 for (const [index, type] of ['DI', 'DQ', 'AI'].entries()) {
   const sheet = ioSchedules[index];
   function label(id, text, y) {
-    project.objects.push({ id: sheet.id + '-' + id, sheetId: sheet.id, kind: 'text', x: 105, y, text });
+    scheduleLabel(sheet.id, id, text, y);
   }
   label('title', sheet.name.toUpperCase(), 100);
   label('revision', 'Revision ' + project.revision + ' · PLC terminal assignments and connected pins', 145);
@@ -430,6 +435,49 @@ for (const [index, type] of ['DI', 'DQ', 'AI'].entries()) {
     lines.forEach((line, lineIndex) => label(row.terminal + '-pins-' + lineIndex, line, y + 17 + 15 * lineIndex));
   });
 }
+
+const wireReport = engine.wireList(wiredProject);
+const terminalReport = engine.terminalList(wiredProject);
+if (!wireReport.valid || !terminalReport.valid) {
+  throw new Error([...wireReport.errors, ...terminalReport.errors].join(' '));
+}
+const sheetNumbers = new Map(wiredProject.sheets.map(sheet => [sheet.id, sheet.number]));
+const cableCores = new Map();
+for (const row of wireReport.rows.filter(row => row.cableId)) {
+  const key = row.cableId + '/' + row.coreId;
+  if (!cableCores.has(key)) cableCores.set(key, []);
+  cableCores.get(key).push(row);
+}
+const terminalsByRef = new Map();
+for (const row of terminalReport.rows) {
+  if (!terminalsByRef.has(row.ref)) terminalsByRef.set(row.ref, []);
+  terminalsByRef.get(row.ref).push(row);
+}
+let scheduleNumber = 4;
+function addSchedule(id, title, rows, pageSize, renderRow) {
+  const pages = Math.ceil(rows.length / pageSize);
+  for (let page = 0; page < pages; page++) {
+    const sheetId = id + '-' + (page + 1);
+    const name = title + ' (' + (page + 1) + ' of ' + pages + ')';
+    project.sheets.push({ id: sheetId, number: 'A4/' + String(scheduleNumber++).padStart(3, '0'), name, projectSectionId: 'A4' });
+    scheduleLabel(sheetId, 'title', name.toUpperCase(), 100);
+    scheduleLabel(sheetId, 'revision', 'Revision ' + project.revision + ' · Saved wiring', 145);
+    rows.slice(page * pageSize, (page + 1) * pageSize).forEach((row, index) => renderRow(sheetId, row, 185 + index * 33));
+  }
+}
+addSchedule('dosing-field-cable-schedule', 'Dosing field cable terminations', [...cableCores].sort(), 16, (sheetId, [core, segments], y) => {
+  const terminations = segments.flatMap(row => [...row.startPinRefs, ...row.endPinRefs]
+    .map(pinRef => sheetNumbers.get(row.sheetId) + ' ' + pinRef)).sort();
+  scheduleLabel(sheetId, core.replace('/', '-'), core + ' · ' + terminations.join(' ↔ ') + ' · ' + segments[0].netId, y);
+});
+const terminals = [...terminalsByRef.values()].sort((a, b) => a[0].strip.localeCompare(b[0].strip, 'en', { numeric: true })
+  || a[0].position.localeCompare(b[0].position, 'en', { numeric: true }));
+addSchedule('dosing-terminal-schedule', 'Dosing terminal strip index', terminals, 16, (sheetId, rows, y) => {
+  const [terminal] = rows;
+  const pins = rows.map(row => row.pin + '=' + (row.netId || 'Unwired'));
+  scheduleLabel(sheetId, terminal.ref, [terminal.strip + ':' + terminal.position, terminal.sheet + ' ' + terminal.ref,
+    terminal.marking, pins.join(' · ')].join(' · '), y);
+});
 
 const serialized = engine.serializeProject(project);
 const report = engine.analyzeProject(JSON.parse(serialized));
