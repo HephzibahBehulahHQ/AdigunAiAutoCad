@@ -3849,6 +3849,20 @@ test('A1/007 preserves the source-backed IFM sensor and Siemens PLC example with
   assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.crossSheetConnectionCount, report.openEndpointCount], [100,43,360,79,32,0]);
   assert.deepEqual(report.sheets.slice(-90,-70).map(sheet => [sheet.analysis.componentCount,sheet.analysis.wireCount,sheet.analysis.netCount,sheet.analysis.openEndpointCount]), [[1,9,5,5],[2,10,3,4],[0,0,0,0],[1,2,1,2],[1,2,1,2],[1,2,1,2],[0,0,0,0],[1,2,1,2],[2,2,2,2],[2,4,2,4],[0,0,0,0],[1,5,3,3],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
   assert.equal(report.globalNetCount,44);
+  const pinsByPosition=new Map();
+  for(const component of project.objects.filter(object=>object.kind==='component-instance')){
+    for(const pin of engine.worldPins(component)){
+      const key=JSON.stringify([component.sheetId,pin.x,pin.y]);
+      if(!pinsByPosition.has(key))pinsByPosition.set(key,[]);
+      pinsByPosition.get(key).push({instanceId:component.id,pinId:pin.id});
+    }
+  }
+  for(const wire of project.objects.filter(object=>object.kind==='wire')){
+    for(const [end,index] of [['start',1],['end',2]]){
+      const matches=pinsByPosition.get(JSON.stringify([wire.sheetId,wire['x'+index],wire['y'+index]]));
+      if(matches?.length===1)assert.deepEqual(wire.pinAttachments?.[end],matches[0],wire.id+' '+end);
+    }
+  }
   const cableRows=engine.cableScheduleCsv(project).split(/\r?\n/).filter(line=>line.startsWith('"W-B2",'));
   assert.equal(cableRows.length,8);
   for(const [core,terminal,count] of [['1','X49-1',2],['2','X49-3',2],['3','X49-2',4]]){
