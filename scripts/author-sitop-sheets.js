@@ -52,11 +52,13 @@ const h1SupplyIsolation = { id: 'h1-external-supply-isolation', number: 'A2/059'
 const k4SupplyIsolation = { id: 'k4-external-supply-isolation', number: 'A2/060', name: 'XT48 K4 indicator supply isolation', projectSectionId: 'A2' };
 const k5SupplyIsolation = { id: 'k5-external-supply-isolation', number: 'A2/061', name: 'XT49 K5 indicator supply isolation', projectSectionId: 'A2' };
 const h5FeedIsolation = { id: 'h5-feed-isolation', number: 'A2/062', name: 'XT50 H5 supply monitor isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation];
+const h2FeedIsolation = { id: 'h2-feed-isolation', number: 'A2/063', name: 'XT51 H2 Branch A monitor isolation', projectSectionId: 'A2' };
+const k4CoilIsolation = { id: 'k4-coil-isolation', number: 'A2/064', name: 'XT52 K4 Branch B monitor isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.32';
+project.revision = '3.33';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -788,6 +790,15 @@ authorSignalIsolation(h5FeedIsolation, { strip: 'XT50', disconnectRef: 'X111', t
   sourceId: indicatorSupplyTest.id + '-feed-send', destinationId: indicatorSupplyTest.id + '-feed-receive',
   destinationRef: 'X40', connectionId: indicatorSupplyTest.id + '-feed', input: 'H5 X1',
   scope: 'Opening X111 separates the H5 supply monitor while K4 common and the shared return stay wired.' });
+
+authorSignalIsolation(h2FeedIsolation, { strip: 'XT51', disconnectRef: 'X113', terminalRef: 'X114',
+  sensorId: 'x1', signalRef: 'H2 Branch A feed', sourceId: branchIndicator.id + '-feed-send',
+  destinationId: branchIndicator.id + '-feed-receive', destinationRef: 'H2', connectionId: branchIndicator.id + '-feed',
+  input: 'H2 X1', scope: 'Opening X113 separates H2 from the Branch A supply. B1 supply and the H2 return stay wired.' });
+authorSignalIsolation(k4CoilIsolation, { strip: 'XT52', disconnectRef: 'X115', terminalRef: 'X116',
+  sensorId: pressureB2Isolation.id + '-x61', signalRef: 'K4 Branch B feed', sourceId: branchBMonitor.id + '-feed-send',
+  destinationId: branchBMonitor.id + '-feed-receive', destinationRef: 'K4', connectionId: branchBMonitor.id + '-feed',
+  input: 'K4 A1', scope: 'Opening X115 separates the K4 monitor coil from Branch B. B2 and B3 supplies stay wired.' });
 
 const analysis = engine.analyzeProject(project);
 const errors = (analysis.findings || []).filter(finding => finding.severity === 'error');
