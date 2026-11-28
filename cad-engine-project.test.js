@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [47, 96, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [49, 98, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2354,11 +2354,11 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['H6:X2', 'X51:1', 'X51:2', 'X53:1', 'X53:2', 'H7:X2', 'X56:1', 'X56:2', 'H8:X2'],
     ['K5:12', 'X54:1', 'X54:2', 'X55:1', 'X55:2', 'H8:X1'],
     ['KM1:A1', 'K1:14', 'X81:1', 'X81:2', 'X82:1', 'X82:2'],
-    ['KM1:14', 'A1:X10:8'],
+    ['KM1:14', 'A1:X10:8', 'X83:1', 'X83:2', 'X84:1', 'X84:2'],
     ['A1:X12:3', 'K1:A1', 'X77:1', 'X77:2', 'X78:1', 'X78:2'],
     ['A1:X10:9', 'S1:14'],
     ['A1:X10:10', 'S2:22'],
-    ['X6:1', 'X6:2', 'KM1:22', 'A1:X10:11'],
+    ['X6:1', 'X6:2', 'KM1:22', 'A1:X10:11', 'X85:1', 'X85:2', 'X86:1', 'X86:2'],
     ['K1:12', 'X10:1', 'X10:2', 'A1:X10:12'],
     ['A1:X12:4', 'K2:A1', 'X79:1', 'X79:2', 'X80:1', 'X80:2'],
     ['A1:X12:5', 'K3:A1', 'X75:1', 'X75:2', 'X76:1', 'X76:2'],
@@ -2497,6 +2497,22 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   assert.equal(coilNet('KM1', 'A2'), coilNet('PS1', '-'));
   assert.equal(coilNet('K1', 'A1'), coilNet('A1', 'X12:3'));
   assert.equal(coilNet('KM1', '14'), coilNet('A1', 'X10:8'));
+  for (const [disconnect, downstream, contact, input, otherContact, otherInput, terminals] of [
+    ['X83', 'X84', '14', 'X10:8', '22', 'X10:11', []],
+    ['X85', 'X86', '22', 'X10:11', '14', 'X10:8', ['X6:1', 'X6:2']]
+  ]) {
+    const isolatedFeedback = structuredClone(reopened.project);
+    isolatedFeedback.objects.find(object => object.ref === disconnect).properties.knifePosition = 'open';
+    const feedbackReport = engine.analyzeProject(isolatedFeedback);
+    assert.equal(feedbackReport.valid, true, feedbackReport.errors.join(' '));
+    const feedbackNet = (ref, number) => feedbackReport.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+    assert.deepEqual(feedbackNet('KM1', contact).pins.map(pin => pin.ref + ':' + pin.number).sort(), ['KM1:' + contact, disconnect + ':1']);
+    assert.deepEqual(feedbackNet('A1', input).pins.map(pin => pin.ref + ':' + pin.number).sort(),
+      ['A1:' + input, disconnect + ':2', downstream + ':1', downstream + ':2', ...terminals].sort());
+    assert.equal(feedbackNet('KM1', otherContact), feedbackNet('A1', otherInput));
+    assert.equal(feedbackNet('KM1', 'A1'), feedbackNet('K1', '14'));
+    assert.equal(feedbackNet('KM1', 'A2'), feedbackNet('PS1', '-'));
+  }
   const io = engine.plcIoList(reopened.project);
   assert.equal(io.valid, true);
   assert.equal(io.rows.length, 16);
