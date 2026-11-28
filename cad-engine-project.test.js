@@ -3106,14 +3106,14 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [70, 92, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [79, 108, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
-    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X100:1,X100:2,X105:1,X105:2,X106:1,X106:2,X107:1,X107:2,X109:1,X109:2,X111:1,X111:2,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X55:1,X55:2,X56:1,X56:2,X57:1,X57:2,X58:1,X58:2,X59:1,X59:2,X5:1,X5:2,X60:1,X60:2,X61:1,X61:2,X62:1,X62:2,X63:1,X63:2,X64:1,X64:2,X65:1,X65:2,X66:1,X66:2,X67:1,X67:2,X68:1,X68:2,X69:1,X69:2,X70:1,X70:2,X7:1,X7:2,X99:1,X99:2,X9:1,X9:2',
-    'A1:X10:10,X18:1,X18:2,X77:1,X77:2,X78:1,X78:2', 'A1:X10:11,X20:1,X20:2,X79:1,X79:2,X80:1,X80:2', 'A1:X10:12,X40:1,X40:2,X81:1,X81:2,X82:1,X82:2', 'A1:X10:13,X42:1,X42:2,X83:1,X83:2,X84:1,X84:2',
-    'A1:X10:14,X44:1,X44:2,X85:1,X85:2,X86:1,X86:2',
+    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X100:1,X100:2,X105:1,X105:2,X106:1,X106:2,X107:1,X107:2,X109:1,X109:2,X111:1,X111:2,X121:1,X121:2,X123:1,X123:2,X125:1,X125:2,X127:1,X127:2,X129:1,X129:2,X131:1,X131:2,X133:1,X133:2,X135:1,X135:2,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X55:1,X55:2,X56:1,X56:2,X57:1,X57:2,X58:1,X58:2,X59:1,X59:2,X5:1,X5:2,X60:1,X60:2,X61:1,X61:2,X62:1,X62:2,X63:1,X63:2,X64:1,X64:2,X65:1,X65:2,X66:1,X66:2,X67:1,X67:2,X68:1,X68:2,X69:1,X69:2,X70:1,X70:2,X7:1,X7:2,X99:1,X99:2,X9:1,X9:2',
+    'A1:X10:10,X128:1,X128:2,X18:1,X18:2,X77:1,X77:2,X78:1,X78:2', 'A1:X10:11,X130:1,X130:2,X20:1,X20:2,X79:1,X79:2,X80:1,X80:2', 'A1:X10:12,X132:1,X132:2,X40:1,X40:2,X81:1,X81:2,X82:1,X82:2', 'A1:X10:13,X134:1,X134:2,X42:1,X42:2,X83:1,X83:2,X84:1,X84:2',
+    'A1:X10:14,X136:1,X136:2,X44:1,X44:2,X85:1,X85:2,X86:1,X86:2',
     'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,K1:A2,K2:A2,K3:A2,K4:A2,PS1:-,X108:1,X108:2,X110:1,X110:2,X112:1,X112:2,X26:1,X26:2,X2:1,X2:2,X46:1,X46:2,X52:1,X52:2,X54:1,X54:2',
-    'A1:X10:7,X6:1,X6:2,X71:1,X71:2,X72:1,X72:2', 'A1:X10:8,X73:1,X73:2,X74:1,X74:2,X8:1,X8:2', 'A1:X10:9,X10:1,X10:2,X75:1,X75:2,X76:1,X76:2',
+    'A1:X10:7,X122:1,X122:2,X6:1,X6:2,X71:1,X71:2,X72:1,X72:2', 'A1:X10:8,X124:1,X124:2,X73:1,X73:2,X74:1,X74:2,X8:1,X8:2', 'A1:X10:9,X10:1,X10:2,X126:1,X126:2,X75:1,X75:2,X76:1,X76:2',
     'A1:X11:2,B1:2,X27:1,X27:2,X28:1,X28:2,X51:1,X51:2', 'A1:X11:3,B2:2,X29:1,X29:2,X30:1,X30:2,X53:1,X53:2',
     'A1:X12:3,K1:A1,X33:1,X33:2,X34:1,X34:2', 'A1:X12:4,K2:A1,X35:1,X35:2,X36:1,X36:2',
     'A1:X12:5,K3:A1,X37:1,X37:2,X38:1,X38:2', 'A1:X12:6,H1:X1,X101:1,X101:2,X102:1,X102:2,X25:1,X25:2', 'A1:X12:7,H2:X1,X103:1,X103:2,X104:1,X104:2,X45:1,X45:2',
@@ -3127,9 +3127,9 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.equal(io.valid, true);
   assert.ok(io.rows.find(row=>row.terminal==='X10:10').connectedPins.includes('A2/009 X18:2'));
   assert.ok(io.rows.find(row=>row.terminal==='X10:11').connectedPins.includes('A2/010 X20:2'));
-  assert.deepEqual(io.rows.find(row=>row.terminal==='X10:12').connectedPins,['A2/020 X40:1','A2/020 X40:2','A2/041 X81:1','A2/041 X81:2','A2/041 X82:1','A2/041 X82:2']);
-  assert.deepEqual(io.rows.find(row=>row.terminal==='X10:13').connectedPins,['A2/021 X42:1','A2/021 X42:2','A2/042 X83:1','A2/042 X83:2','A2/042 X84:1','A2/042 X84:2']);
-  assert.deepEqual(io.rows.find(row=>row.terminal==='X10:14').connectedPins,['A2/022 X44:1','A2/022 X44:2','A2/043 X85:1','A2/043 X85:2','A2/043 X86:1','A2/043 X86:2']);
+  assert.deepEqual(io.rows.find(row=>row.terminal==='X10:12').connectedPins,['A2/020 X40:1','A2/020 X40:2','A2/041 X81:1','A2/041 X81:2','A2/041 X82:1','A2/041 X82:2','A2/064 X132:1','A2/064 X132:2']);
+  assert.deepEqual(io.rows.find(row=>row.terminal==='X10:13').connectedPins,['A2/021 X42:1','A2/021 X42:2','A2/042 X83:1','A2/042 X83:2','A2/042 X84:1','A2/042 X84:2','A2/065 X134:1','A2/065 X134:2']);
+  assert.deepEqual(io.rows.find(row=>row.terminal==='X10:14').connectedPins,['A2/022 X44:1','A2/022 X44:2','A2/043 X85:1','A2/043 X85:2','A2/043 X86:1','A2/043 X86:2','A2/066 X136:1','A2/066 X136:2']);
   assert.deepEqual(io.rows.find(row=>row.terminal==='X12:7').connectedPins,['A2/023 H2:X1','A2/023 X45:1','A2/023 X45:2','A2/050 X103:1','A2/050 X103:2','A2/050 X104:1','A2/050 X104:2']);
   for (const [type, sheet] of [
     ['DI','dosing-digital-input-schedule'], ['DQ','dosing-digital-output-schedule'], ['AI','dosing-analog-input-schedule']
@@ -3231,6 +3231,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
     const net = (ref, number) => opened.globalNets.find(item => item.pins.some(pin => pin.ref === ref && pin.number === number));
     assert.ok(net(feed, '1'));
     assert.equal(net(feed, '1'), net(disconnect, '2'));
+    assert.equal(net(feed, '1'), net('X' + (121 + index * 2), '1'));
     assert.equal(net('PS1', '+'), net(disconnect, '1'));
     assert.notEqual(net(feed, '1'), net('PS1', '+'));
     assert.equal(net(feedback, '1'), net('A1', 'X10:' + (7 + index)));
@@ -3248,6 +3249,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
     const net = (ref, number) => opened.globalNets.find(item => item.pins.some(pin => pin.ref === ref && pin.number === number));
     assert.ok(net(feedback, '1'));
     assert.equal(net(feedback, '1'), net(disconnect, '2'));
+    assert.equal(net(feedback, '1'), net('X' + (122 + index * 2), '1'));
     assert.equal(net('A1', channel), net(disconnect, '1'));
     assert.notEqual(net(feedback, '1'), net('A1', channel));
     assert.equal(net(feed, '1'), net('PS1', '+'));

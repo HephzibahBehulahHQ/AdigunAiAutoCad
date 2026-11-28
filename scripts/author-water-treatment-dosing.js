@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.21',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.22',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -269,6 +269,20 @@ for (const [index, [sheet, stateLabel, inputPin, channel, strip, cableId, feedRe
   connect(sheet + '-input', feedbackPotential,
     port(feedbackSheet, fieldReturn.ref, pin(fieldReturn, '2'), 965, 330, 'right'),
     port(sheet, feedback.ref, pin(feedback, '1'), 215, 390, 'left'), { cableId, coreId: '2' });
+  const testSheet = sheet + '-loop-test';
+  const testStrip = 'XT' + (58 + index);
+  const testName = stateLabel + ' field loop test terminals';
+  project.sheets.push({ id: testSheet, number: 'A2/0' + (59 + index), name: testName, projectSectionId: 'A2' });
+  const feedTest = terminal(testSheet, 'X' + (121 + index * 2), 560, 265, testStrip, '1', cableId + ' core 1 feed test');
+  const returnTest = terminal(testSheet, 'X' + (122 + index * 2), 560, 390, testStrip, '2', cableId + ' core 2 return test');
+  for (const [field, test, potential, y] of [[feed, feedTest, '+24 V DC', 265], [feedback, returnTest, feedbackPotential, 390]]) {
+    connect(testSheet + '-' + test.id, potential,
+      port(sheet, field.ref, pin(field, '2'), 965, y, 'right'),
+      port(testSheet, test.ref, pin(test, '1'), 215, y, 'left'));
+  }
+  drawingLabel(testSheet, 'title', testName.toUpperCase() + ' · ' + testStrip, 100);
+  drawingLabel(testSheet, 'note', feedTest.ref + ' follows ' + cableId + ' core 1 downstream of ' + disconnect.ref
+    + '. ' + returnTest.ref + ' follows core 2 on the field side of ' + feedbackDisconnect.ref + '.', 585);
   project.objects.push(
     { id: isolationSheet + '-title', sheetId: isolationSheet, kind: 'text', x: 105, y: 100,
       text: name.toUpperCase() + ' · ' + isolationStrip },
