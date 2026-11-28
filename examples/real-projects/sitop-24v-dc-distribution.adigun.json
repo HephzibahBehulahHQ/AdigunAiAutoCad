@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.33",
+  "revision": "3.34",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -395,6 +395,18 @@
       "id": "k4-coil-isolation",
       "number": "A2/064",
       "name": "XT52 K4 Branch B monitor isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "cpu-logic-supply-isolation",
+      "number": "A2/065",
+      "name": "XT53 CPU logic supply isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "cpu-output-supply-isolation",
+      "number": "A2/066",
+      "name": "XT54 CPU digital-output supply isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -10348,6 +10360,254 @@
       "y": 465,
       "text": "Opening X115 separates the K4 monitor coil from Branch B. B2 and B3 supplies stay wired.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cpu-logic-supply-isolation-x117",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X117",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT53",
+        "position": "1",
+        "marking": "CPU logic supply output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "cpu-logic-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cpu-logic-supply-isolation-x118",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X118",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT53",
+        "position": "2",
+        "marking": "A1 X10:1 side"
+      },
+      "sheetId": "cpu-logic-supply-isolation"
+    },
+    {
+      "id": "cpu-logic-supply-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "cpu-logic-supply-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "cpu-logic-supply-isolation-x117",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "cpu-logic-supply-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "cpu-logic-supply-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cpu-logic-supply-isolation-x118",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "cpu-logic-supply-isolation-signal",
+      "kind": "wire",
+      "sheetId": "cpu-logic-supply-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cpu-logic-supply-isolation-x117",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "cpu-logic-supply-isolation-x118",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "cpu-logic-supply-isolation-title",
+      "kind": "text",
+      "sheetId": "cpu-logic-supply-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT53 · CPU logic supply SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "cpu-logic-supply-isolation-signal",
+      "kind": "text",
+      "sheetId": "cpu-logic-supply-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X117 opens the CPU logic supply output path to A1 X10:1. X118 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "cpu-logic-supply-isolation-scope",
+      "kind": "text",
+      "sheetId": "cpu-logic-supply-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X117 separates CPU L+. Output-group 3L+ and all return wiring stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cpu-output-supply-isolation-x119",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X119",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT54",
+        "position": "1",
+        "marking": "CPU output supply output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "cpu-output-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cpu-output-supply-isolation-x120",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X120",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT54",
+        "position": "2",
+        "marking": "A1 X12:1 side"
+      },
+      "sheetId": "cpu-output-supply-isolation"
+    },
+    {
+      "id": "cpu-output-supply-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "cpu-output-supply-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "cpu-output-supply-isolation-x119",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "cpu-output-supply-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "cpu-output-supply-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cpu-output-supply-isolation-x120",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "cpu-output-supply-isolation-signal",
+      "kind": "wire",
+      "sheetId": "cpu-output-supply-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cpu-output-supply-isolation-x119",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "cpu-output-supply-isolation-x120",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "cpu-output-supply-isolation-title",
+      "kind": "text",
+      "sheetId": "cpu-output-supply-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT54 · CPU output supply SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "cpu-output-supply-isolation-signal",
+      "kind": "text",
+      "sheetId": "cpu-output-supply-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X119 opens the CPU output supply output path to A1 X12:1. X120 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "cpu-output-supply-isolation-scope",
+      "kind": "text",
+      "sheetId": "cpu-output-supply-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X119 separates 3L+ from the supply. CPU L+ and all return wiring stay connected.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -10554,16 +10814,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "plc-inputs",
-            "targetRef": "A1"
+            "targetSheetId": "cpu-logic-supply-isolation",
+            "targetRef": "X117"
           }
         },
         {
-          "sheetId": "plc-inputs",
-          "wireId": "cpu-feed",
+          "sheetId": "cpu-logic-supply-isolation",
+          "wireId": "cpu-logic-supply-isolation-incoming",
           "point": {
-            "x": 180,
-            "y": 294
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -10650,19 +10910,19 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "plc-inputs",
-            "targetRef": "A1"
+            "targetSheetId": "cpu-output-supply-isolation",
+            "targetRef": "X119"
           }
         },
         {
-          "sheetId": "plc-inputs",
-          "wireId": "plc-1l-receive",
+          "sheetId": "cpu-output-supply-isolation",
+          "wireId": "cpu-output-supply-isolation-incoming",
           "point": {
-            "x": 780,
-            "y": 390
+            "x": 205,
+            "y": 330
           },
           "connector": {
-            "direction": "right",
+            "direction": "left",
             "targetSheetId": "supply",
             "targetRef": "PS1"
           }
@@ -13957,6 +14217,70 @@
             "direction": "left",
             "targetSheetId": "k4-coil-isolation",
             "targetRef": "X116"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-logic-supply-isolation-plc-input",
+      "name": "XT53 switched path to A1 X10:1",
+      "endpoints": [
+        {
+          "sheetId": "cpu-logic-supply-isolation",
+          "wireId": "cpu-logic-supply-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "plc-inputs",
+            "targetRef": "A1"
+          }
+        },
+        {
+          "sheetId": "plc-inputs",
+          "wireId": "cpu-feed",
+          "point": {
+            "x": 180,
+            "y": 294
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "cpu-logic-supply-isolation",
+            "targetRef": "X118"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-output-supply-isolation-plc-input",
+      "name": "XT54 switched path to A1 X12:1",
+      "endpoints": [
+        {
+          "sheetId": "cpu-output-supply-isolation",
+          "wireId": "cpu-output-supply-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "plc-inputs",
+            "targetRef": "A1"
+          }
+        },
+        {
+          "sheetId": "plc-inputs",
+          "wireId": "plc-1l-receive",
+          "point": {
+            "x": 780,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "cpu-output-supply-isolation",
+            "targetRef": "X120"
           }
         }
       ]
