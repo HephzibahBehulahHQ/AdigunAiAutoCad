@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.16",
+  "revision": "3.17",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -239,6 +239,12 @@
       "id": "b1-supply-isolation",
       "number": "A2/038",
       "name": "XT26 B1 supply isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b1-signal-isolation",
+      "number": "A2/039",
+      "name": "XT27 B1 signal isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -889,7 +895,13 @@
       "strokeWidth": 1.5,
       "potential": "B1 switching output",
       "cableId": "W-B1",
-      "coreId": "4"
+      "coreId": "4",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b1",
+          "pinId": "pin-4-output"
+        }
+      }
     },
     {
       "id": "b1-di0",
@@ -5425,6 +5437,130 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "b1-signal-isolation-x65",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X65",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT27",
+        "position": "1",
+        "marking": "B1 output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "b1-signal-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b1-signal-isolation-x66",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X66",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT27",
+        "position": "2",
+        "marking": "PLC input side"
+      },
+      "sheetId": "b1-signal-isolation"
+    },
+    {
+      "id": "b1-signal-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "b1-signal-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "B1 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b1-signal-isolation-x65",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b1-signal-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "b1-signal-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "B1 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b1-signal-isolation-x66",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b1-signal-isolation-signal",
+      "kind": "wire",
+      "sheetId": "b1-signal-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "B1 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b1-signal-isolation-x65",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b1-signal-isolation-x66",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b1-signal-isolation-title",
+      "kind": "text",
+      "sheetId": "b1-signal-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT27 · B1 SWITCHING SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b1-signal-isolation-signal",
+      "kind": "text",
+      "sheetId": "b1-signal-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X65 opens the B1 output path to PLC DI a.0. X66 provides PLC-side terminal access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b1-signal-isolation-scope",
+      "kind": "text",
+      "sheetId": "b1-signal-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "B1 supply and return stay connected. XT26 separately controls the modeled +24 V feed.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -7190,16 +7326,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "ifs204-field-interface",
-            "targetRef": "X15"
+            "targetSheetId": "b1-signal-isolation",
+            "targetRef": "X65"
           }
         },
         {
-          "sheetId": "ifs204-field-interface",
-          "wireId": "x15-field-in",
+          "sheetId": "b1-signal-isolation",
+          "wireId": "b1-signal-isolation-incoming",
           "point": {
-            "x": 180,
-            "y": 445
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -9249,6 +9385,38 @@
             "direction": "left",
             "targetSheetId": "b1-supply-isolation",
             "targetRef": "X64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-signal-isolation-plc-input",
+      "name": "XT27 switched path to PLC DI a.0",
+      "endpoints": [
+        {
+          "sheetId": "b1-signal-isolation",
+          "wireId": "b1-signal-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "ifs204-field-interface",
+            "targetRef": "X15"
+          }
+        },
+        {
+          "sheetId": "ifs204-field-interface",
+          "wireId": "x15-field-in",
+          "point": {
+            "x": 180,
+            "y": 445
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b1-signal-isolation",
+            "targetRef": "X66"
           }
         }
       ]

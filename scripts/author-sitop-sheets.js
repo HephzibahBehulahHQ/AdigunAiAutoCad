@@ -28,11 +28,12 @@ const pressureAnalogAccess = { id: 'b3-analog-test-access', number: 'A2/035', na
 const pressureIsolation = { id: 'b3-supply-isolation', number: 'A2/036', name: 'XT24 B3 supply isolation', projectSectionId: 'A2' };
 const pressureB2Isolation = { id: 'b2-supply-isolation', number: 'A2/037', name: 'XT25 B2 supply isolation', projectSectionId: 'A2' };
 const proximityIsolation = { id: 'b1-supply-isolation', number: 'A2/038', name: 'XT26 B1 supply isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation];
+const proximitySignalIsolation = { id: 'b1-signal-isolation', number: 'A2/039', name: 'XT27 B1 signal isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.16';
+project.revision = '3.17';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -423,6 +424,34 @@ authorSensorIsolation(pressureB2Isolation, { strip: 'XT25', sensorId: 'b2', disc
 authorSensorIsolation(proximityIsolation, { strip: 'XT26', sensorId: 'b1', disconnectRef: 'X63',
   terminalRef: 'X64', linkId: 'a-positive-xt5', sourceRef: 'X13', receiveId: 'a-positive-receive',
   scope: 'H2 monitors Branch A upstream of X63. B1 signal and return stay connected.' });
+
+author(proximitySignalIsolation, ({ device, pin, wire, link, notes }) => {
+  const sheet = proximitySignalIsolation.id;
+  const disconnect = device('X65', 'phoenix-contact-3210156', 450, 330,
+    { terminalStrip: 'XT27', position: '1', marking: 'B1 output disconnect', knifePosition: 'closed' });
+  const terminal = device('X66', 'phoenix-contact-3209510', 750, 330,
+    { terminalStrip: 'XT27', position: '2', marking: 'PLC input side' });
+  const sensor = project.objects.find(object => object.id === 'b1');
+  const source = project.objects.find(object => object.id === 'b1-signal-send');
+  const destination = project.objects.find(object => object.id === 'x15-field-in');
+  const potential = source.potential;
+  const incoming = pin(disconnect, '1'), outgoing = pin(terminal, '2');
+  const receive = wire('incoming', sheet, { x: 205, y: incoming.y }, incoming, potential);
+  const send = wire('outgoing', sheet, outgoing, { x: 965, y: outgoing.y }, potential);
+  wire('signal', sheet, pin(disconnect, '2'), pin(terminal, '1'), potential);
+  (source.pinAttachments ??= {}).start = pin(sensor, '4').attachment;
+  const existing = project.crossSheetConnections.find(item => item.id === 'plc-b1-di0');
+  existing.endpoints[0].connector = { direction: 'right', targetSheetId: sheet, targetRef: disconnect.ref };
+  existing.endpoints[1] = { sheetId: sheet, wireId: receive.id,
+    point: { x: receive.x1, y: receive.y1 },
+    connector: { direction: 'left', targetSheetId: sensor.sheetId, targetRef: sensor.ref } };
+  link('plc-input', 'XT27 switched path to PLC DI a.0', send, destination, terminal.ref, 'X15');
+  notes([
+    ['title', 108, 'XT27 · B1 SWITCHING SIGNAL DISCONNECT'],
+    ['signal', 175, 'X65 opens the B1 output path to PLC DI a.0. X66 provides PLC-side terminal access.'],
+    ['scope', 465, 'B1 supply and return stay connected. XT26 separately controls the modeled +24 V feed.']
+  ]);
+});
 
 author(branchBMonitor, ({ device, pin, wire, link, notes }) => {
   const relay = device('K4', 'phoenix-contact-2966171', 475, 330, { marking: 'Branch B voltage present' });
