@@ -23,11 +23,12 @@ const pressureStatus = { id: 'b3-switching-boundary', number: 'A2/030', name: 'X
 const pressureRelay = { id: 'b3-switching-relay', number: 'A2/031', name: 'K5 pressure status relay and dry output', projectSectionId: 'A2' };
 const pressureLamp = { id: 'b3-pressure-status-lamp', number: 'A2/032', name: 'XT20 externally powered B3 pressure indication', projectSectionId: 'A2' };
 const pressureLampSupply = { id: 'b3-indicator-supply-monitor', number: 'A2/033', name: 'XT21 B3 indicator supply monitoring', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply];
+const pressureIdleLamp = { id: 'b3-relay-idle-indicator', number: 'A2/034', name: 'XT22 B3 relay de-energized indication', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.11';
+project.revision = '3.12';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -305,10 +306,13 @@ author(pressureRelay, ({ device, pin, wire, link, notes }) => {
   wire('no-pin', pressureRelay.id, no, turn, 'K5 dry normally open output');
   wire('no-drop', pressureRelay.id, turn, drop, 'K5 dry normally open output');
   wire('no-terminal', pressureRelay.id, drop, output, 'K5 dry normally open output');
+  const idle = device('X54', 'phoenix-contact-3209510', 790, 305,
+    { terminalStrip: 'XT19', position: '3', marking: 'Dry normally closed output' });
+  wire('nc-terminal', pressureRelay.id, pin(relay, '12'), pin(idle, '1'), 'K5 dry normally closed output');
   notes([
     ['title', 108, 'XT19 · B3 PRESSURE STATUS RELAY'],
     ['configuration', 210, 'The circuit assumes B3 OUT1 is configured as a PNP sourcing output.'],
-    ['terminal', 465, 'K5 presents a dry common and normally open contact at XT19. Terminal 12 is unused.'],
+    ['terminal', 465, 'XT19 presents the dry common, normally open output and normally closed output.'],
     ['scope', 510, 'Verify voltage at K5 and actual loading. See A2/032 for the external indicator circuit.']
   ]);
 });
@@ -501,6 +505,35 @@ author(pressureLampSupply, ({ device, pin, wire, link, notes }) => {
     ['feed', 195, 'H7 monitors the external 24 V supply at XT20 ahead of the K5 pressure-status contact.'],
     ['function', 455, 'H7 shows supply presence. H6 separately indicates the switched pressure-status circuit.'],
     ['scope', 510, 'External source, circuit protection and installed wiring details remain unassigned.']
+  ]);
+});
+
+author(pressureIdleLamp, ({ device, pin, wire, link, notes }) => {
+  const lamp = device('H8', 'schneider-electric-xb5avb3', 620, 330,
+    { marking: 'K5 de-energized' });
+  const feed = device('X55', 'phoenix-contact-3209510', 385, 330,
+    { terminalStrip: 'XT22', position: '1', marking: 'K5 normally closed feed' });
+  const ret = device('X56', 'phoenix-contact-3209510', 850, 330,
+    { terminalStrip: 'XT22', position: '2', marking: 'External indicator 0 V' });
+  const contact = project.objects.find(object => object.id === pressureRelay.id + '-x54');
+  const start = pin(contact, '2');
+  const switched = 'K5 dry normally closed output';
+  const common = 'H6 external indicator 0 V';
+  const feedSend = wire('feed-send', pressureRelay.id, start, { x: 950, y: start.y }, switched);
+  const feedReceive = wire('feed-receive', pressureIdleLamp.id, { x: 205, y: 330 }, pin(feed, '1'), switched);
+  link('feed', 'K5 normally closed feed to H8', feedSend, feedReceive, 'X54', feed.ref);
+  wire('feed-lamp', pressureIdleLamp.id, pin(feed, '2'), pin(lamp, 'X1'), switched);
+  const trunk = project.objects.find(object => object.id === pressureLampSupply.id + '-return-receive');
+  const tapX = 950;
+  if (trunk.y1 !== trunk.y2 || tapX <= trunk.x2 || tapX >= trunk.x1) throw new Error('H8 return tap misses the XT21 return');
+  const returnSend = wire('return-send', pressureLampSupply.id, { x: tapX, y: trunk.y1 }, { x: tapX, y: 400 }, common);
+  const returnReceive = wire('return-receive', pressureIdleLamp.id, { x: 1020, y: 330 }, pin(ret, '2'), common);
+  link('return', 'H8 return to XT21', returnSend, returnReceive, 'X53', ret.ref, ['right', 'right']);
+  wire('return-lamp', pressureIdleLamp.id, pin(lamp, 'X2'), pin(ret, '1'), common);
+  notes([
+    ['title', 108, 'XT22 · K5 DE-ENERGIZED INDICATOR'],
+    ['feed', 195, 'K5 contact 11–12 supplies H8 when the coil is de-energized and the external supply is present.'],
+    ['scope', 460, 'H8 shows relay state. H7 indicates external supply presence on A2/033.']
   ]);
 });
 
