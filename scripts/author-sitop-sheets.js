@@ -32,11 +32,12 @@ const proximitySignalIsolation = { id: 'b1-signal-isolation', number: 'A2/039', 
 const pressureAnalogIsolation = { id: 'b2-analog-isolation', number: 'A2/040', name: 'XT28 B2 analog signal isolation', projectSectionId: 'A2' };
 const pressureSwitchIsolation = { id: 'b2-switch-isolation', number: 'A2/041', name: 'XT29 B2 switching signal isolation', projectSectionId: 'A2' };
 const pressureB3SwitchIsolation = { id: 'b3-switch-isolation', number: 'A2/042', name: 'XT30 B3 switching signal isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation];
+const pressureB3AnalogIsolation = { id: 'b3-analog-isolation', number: 'A2/043', name: 'XT31 B3 analog signal isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.20';
+project.revision = '3.21';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -471,6 +472,11 @@ authorSignalIsolation(pressureB3SwitchIsolation, { strip: 'XT30', disconnectRef:
   sensorId: pressureTerminations.id + '-x45', sensorPin: '1', signalRef: 'B3',
   sourceId: pressureStatus.id + '-switch-send', destinationId: pressureStatus.id + '-switch-receive', destinationRef: 'X46',
   connectionId: pressureStatus.id + '-switch', input: 'K5 A1', scope: 'B3 supply, return and OUT2 to AI1 stay connected when X71 opens.' });
+authorSignalIsolation(pressureB3AnalogIsolation, { strip: 'XT31', disconnectRef: 'X73', terminalRef: 'X74',
+  sensorId: pressureAnalogAccess.id + '-x57', sensorPin: '2', signalRef: 'B3 OUT2',
+  sourceId: pressureAnalogAccess.id + '-signal-access-out', destinationId: pressureAnalogAccess.id + '-signal-xt17', destinationRef: 'X43',
+  connectionId: pressureAnalogAccess.id + '-signal-field', input: 'XT17',
+  scope: 'Opening X73 separates PLC AI1 from B3 OUT2. B3 supply, reference and OUT1 to K5 stay connected.' });
 
 author(branchBMonitor, ({ device, pin, wire, link, notes }) => {
   const relay = device('K4', 'phoenix-contact-2966171', 475, 330, { marking: 'Branch B voltage present' });
