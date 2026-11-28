@@ -7120,6 +7120,14 @@
       "kind": "wire",
       "id": "a1-022-w-b2-lplus",
       "sheetId": "ref-022",
+      "cableId": "W-B2",
+      "coreId": "1",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "sensor-pressure-a1-022",
+          "pinId": "pin-1-lplus"
+        }
+      },
       "name": "B2 pin 1 BN L+ · +24 V DC",
       "x1": 275,
       "y1": 335,
@@ -7132,6 +7140,14 @@
       "kind": "wire",
       "id": "a1-022-w-b2-out2",
       "sheetId": "ref-022",
+      "cableId": "W-B2",
+      "coreId": "2",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "sensor-pressure-a1-022",
+          "pinId": "pin-2-out2"
+        }
+      },
       "name": "B2 pin 2 WH OUT2 · 0–10 V to CPU AI0",
       "x1": 405,
       "y1": 335,
@@ -7144,6 +7160,14 @@
       "kind": "wire",
       "id": "a1-022-w-b2-lminus-1",
       "sheetId": "ref-022",
+      "cableId": "W-B2",
+      "coreId": "3",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "sensor-pressure-a1-022",
+          "pinId": "pin-3-lminus"
+        }
+      },
       "name": "B2 pin 3 BU L− · 0 V DC and CPU 2M common",
       "x1": 275,
       "y1": 385,
@@ -7156,6 +7180,8 @@
       "kind": "wire",
       "id": "a1-022-w-b2-lminus-2",
       "sheetId": "ref-022",
+      "cableId": "W-B2",
+      "coreId": "3",
       "name": "B2 L− return route",
       "x1": 200,
       "y1": 385,
@@ -7168,6 +7194,8 @@
       "kind": "wire",
       "id": "a1-022-w-b2-lminus-3",
       "sheetId": "ref-022",
+      "cableId": "W-B2",
+      "coreId": "3",
       "name": "B2 L− to CPU 2M common link",
       "x1": 200,
       "y1": 500,
@@ -12624,6 +12652,8 @@
       "kind": "wire",
       "id": "pn2070-marshalling-x49-1-sensor",
       "sheetId": "ref-049",
+      "cableId": "W-B2",
+      "coreId": "1",
       "x1": 600,
       "y1": 275,
       "x2": 950,
@@ -12673,6 +12703,8 @@
       "kind": "wire",
       "id": "pn2070-marshalling-x49-2-sensor",
       "sheetId": "ref-049",
+      "cableId": "W-B2",
+      "coreId": "3",
       "x1": 600,
       "y1": 365,
       "x2": 950,
@@ -12722,6 +12754,8 @@
       "kind": "wire",
       "id": "pn2070-marshalling-x49-3-sensor",
       "sheetId": "ref-049",
+      "cableId": "W-B2",
+      "coreId": "2",
       "x1": 600,
       "y1": 455,
       "x2": 950,
@@ -12740,7 +12774,7 @@
       "sheetId": "ref-049",
       "x": 76,
       "y": 570,
-      "text": "XT49 cabinet marshalling: X49-1 +24 V, X49-2 0 V, X49-3 OUT2. B2 pin functions follow A1/021–022.",
+      "text": "W-B2 field cable: core 1 +24 V → X49-1; core 3 0 V → X49-2; core 2 OUT2 → X49-3.",
       "stroke": "#13263b"
     }
   ],
