@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.9",
+  "revision": "1.10",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -129,6 +129,18 @@
       "id": "dosing-filter-service-complete",
       "number": "A2/021",
       "name": "Filter service completion contact",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-cabinet-leak-input",
+      "number": "A2/022",
+      "name": "Dosing cabinet leak status contact",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-local-alarm-indication",
+      "number": "A2/023",
+      "name": "Local dosing alarm indication",
       "projectSectionId": "A2"
     }
   ],
@@ -2739,6 +2751,135 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "x43",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X43",
+      "x": 470,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT21",
+        "position": "1",
+        "marking": "Cabinet leak contact feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-cabinet-leak-input"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x44",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X44",
+      "x": 470,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT21",
+        "position": "2",
+        "marking": "Cabinet leak contact return",
+        "comment": ""
+      },
+      "sheetId": "dosing-cabinet-leak-input"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-feed-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 975,
+      "y": 342,
+      "x1": 975,
+      "y1": 342,
+      "x2": 1020,
+      "y2": 342,
+      "cableId": "W-08",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-feed-field",
+      "sheetId": "dosing-cabinet-leak-input",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 265,
+      "x1": 435,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x43",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-08",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-input-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "XT21 cabinet leak feedback to DI a.7",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 600,
+      "y": 468,
+      "x1": 600,
+      "y1": 468,
+      "x2": 215,
+      "y2": 628,
+      "bends": [
+        {
+          "x": 515,
+          "y": 468
+        },
+        {
+          "x": 515,
+          "y": 628
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-14"
+        },
+        "end": null
+      },
+      "cableId": "W-08",
+      "coreId": "2"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-input-field",
+      "sheetId": "dosing-cabinet-leak-input",
+      "kind": "wire",
+      "potential": "XT21 cabinet leak feedback to DI a.7",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 390,
+      "x1": 435,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x44",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-08",
+      "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "h1",
       "componentId": "schneider-electric-xb5avb3",
       "ref": "H1",
@@ -2906,6 +3047,186 @@
         },
         "end": {
           "instanceId": "x26",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h2",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H2",
+      "x": 620,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "marking": "Local alarm indication",
+        "comment": ""
+      },
+      "sheetId": "dosing-local-alarm-indication"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x45",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X45",
+      "x": 385,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT22",
+        "position": "1",
+        "marking": "Local alarm switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-local-alarm-indication"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x46",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X46",
+      "x": 850,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT22",
+        "position": "2",
+        "marking": "Local alarm 0 V return",
+        "comment": ""
+      },
+      "sheetId": "dosing-local-alarm-indication"
+    },
+    {
+      "id": "dosing-local-alarm-command-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "DQ a.4 local alarm indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 448,
+      "x1": 860,
+      "y1": 448,
+      "x2": 1020,
+      "y2": 448,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-7"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-alarm-command-field",
+      "sheetId": "dosing-local-alarm-indication",
+      "kind": "wire",
+      "potential": "DQ a.4 local alarm indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 350,
+      "y": 330,
+      "x1": 350,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x45",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-alarm-return-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 990,
+      "y": 529,
+      "x1": 990,
+      "y1": 529,
+      "x2": 1020,
+      "y2": 560,
+      "bends": [
+        {
+          "x": 990,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "dosing-local-alarm-return-field",
+      "sheetId": "dosing-local-alarm-indication",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 885,
+      "y": 330,
+      "x1": 885,
+      "y1": 330,
+      "x2": 1020,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x46",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-alarm-lamp-feed",
+      "sheetId": "dosing-local-alarm-indication",
+      "kind": "wire",
+      "potential": "DQ a.4 local alarm indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 420,
+      "y": 330,
+      "x1": 420,
+      "y1": 330,
+      "x2": 593,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x45",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h2",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "id": "dosing-local-alarm-lamp-return",
+      "sheetId": "dosing-local-alarm-indication",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 647,
+      "y": 330,
+      "x1": 647,
+      "y1": 330,
+      "x2": 815,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h2",
+          "pinId": "x2"
+        },
+        "end": {
+          "instanceId": "x46",
           "pinId": "level-1-left"
         }
       }
@@ -3648,6 +3969,38 @@
       "x": 105,
       "y": 585,
       "text": "DI a.6 reports an external completion contact independently of the K3 filter-service request."
+    },
+    {
+      "id": "dosing-cabinet-leak-input-note-0",
+      "sheetId": "dosing-cabinet-leak-input",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING CABINET LEAK STATUS · XT21"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-note-1",
+      "sheetId": "dosing-cabinet-leak-input",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "DI a.7 reports an external leak-status contact. The sensing device and PLC response remain unassigned."
+    },
+    {
+      "id": "dosing-local-alarm-indication-note-0",
+      "sheetId": "dosing-local-alarm-indication",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "LOCAL DOSING ALARM INDICATION · XT22"
+    },
+    {
+      "id": "dosing-local-alarm-indication-note-1",
+      "sheetId": "dosing-local-alarm-indication",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "H2 follows DQ a.4. The program condition for this output remains unassigned."
     }
   ],
   "crossSheetConnections": [
@@ -4612,6 +4965,70 @@
       ]
     },
     {
+      "id": "dosing-cabinet-leak-input-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-cabinet-leak-input-feed-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 342
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-cabinet-leak-input",
+            "targetRef": "X43"
+          }
+        },
+        {
+          "sheetId": "dosing-cabinet-leak-input",
+          "wireId": "dosing-cabinet-leak-input-feed-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cabinet-leak-input-input",
+      "name": "XT21 cabinet leak feedback to DI a.7",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-cabinet-leak-input-input-cabinet",
+          "point": {
+            "x": 215,
+            "y": 628
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-cabinet-leak-input",
+            "targetRef": "X44"
+          }
+        },
+        {
+          "sheetId": "dosing-cabinet-leak-input",
+          "wireId": "dosing-cabinet-leak-input-input-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-status-command",
       "name": "DQ a.3 dosing status indication",
       "endpoints": [
@@ -4663,6 +5080,70 @@
         {
           "sheetId": "dosing-local-status-indication",
           "wireId": "dosing-status-return-field",
+          "point": {
+            "x": 1020,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-local-alarm-command",
+      "name": "DQ a.4 local alarm indication",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-local-alarm-command-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 448
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-local-alarm-indication",
+            "targetRef": "X45"
+          }
+        },
+        {
+          "sheetId": "dosing-local-alarm-indication",
+          "wireId": "dosing-local-alarm-command-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-local-alarm-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-local-alarm-return-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 560
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-local-alarm-indication",
+            "targetRef": "X46"
+          }
+        },
+        {
+          "sheetId": "dosing-local-alarm-indication",
+          "wireId": "dosing-local-alarm-return-field",
           "point": {
             "x": 1020,
             "y": 330

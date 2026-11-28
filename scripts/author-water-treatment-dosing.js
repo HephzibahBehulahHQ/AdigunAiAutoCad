@@ -27,8 +27,10 @@ const alarmIsolation = 'dosing-alarm-command-isolation';
 const serviceIsolation = 'dosing-service-command-isolation';
 const tankHigh = 'dosing-tank-high-input';
 const serviceComplete = 'dosing-filter-service-complete';
+const leakInput = 'dosing-cabinet-leak-input';
+const localAlarm = 'dosing-local-alarm-indication';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.9',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.10',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -52,7 +54,9 @@ const project = {
     { id: alarmIsolation, number: 'A2/018', name: 'Dosing alarm command disconnect', projectSectionId: 'A2' },
     { id: serviceIsolation, number: 'A2/019', name: 'Filter-service command disconnect', projectSectionId: 'A2' },
     { id: tankHigh, number: 'A2/020', name: 'Dosing tank high-level status contact', projectSectionId: 'A2' },
-    { id: serviceComplete, number: 'A2/021', name: 'Filter service completion contact', projectSectionId: 'A2' }
+    { id: serviceComplete, number: 'A2/021', name: 'Filter service completion contact', projectSectionId: 'A2' },
+    { id: leakInput, number: 'A2/022', name: 'Dosing cabinet leak status contact', projectSectionId: 'A2' },
+    { id: localAlarm, number: 'A2/023', name: 'Local dosing alarm indication', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -199,7 +203,8 @@ for (const [sheet, stateLabel, inputPin, channel, strip, cableId, feedRef, retur
   [available, 'Chemical available', 'X10:10', 'DI a.3', 'XT8', 'W-04', 'X17', 'X18', 246, 605, 490],
   [stop, 'Operational stop', 'X10:11', 'DI a.4', 'XT9', 'W-05', 'X19', 'X20', 272, 625, 520],
   [tankHigh, 'Tank high level', 'X10:12', 'DI a.5', 'XT19', 'W-06', 'X39', 'X40', 298, 645, 558],
-  [serviceComplete, 'Service complete', 'X10:13', 'DI a.6', 'XT20', 'W-07', 'X41', 'X42', 324, 655, 595]
+  [serviceComplete, 'Service complete', 'X10:13', 'DI a.6', 'XT20', 'W-07', 'X41', 'X42', 324, 655, 595],
+  [leakInput, 'Cabinet leak', 'X10:14', 'DI a.7', 'XT21', 'W-08', 'X43', 'X44', 342, 515, 628]
 ]) {
   const feed = terminal(sheet, feedRef, 470, 265, strip, '1', stateLabel + ' contact feed');
   const feedback = terminal(sheet, returnRef, 470, 390, strip, '2', stateLabel + ' contact return');
@@ -222,6 +227,18 @@ connect('dosing-status-return', '0 V', port(cabinet, plc.ref, { x: 950, y: 529 }
   port(indication, indicatorReturn.ref, pin(indicatorReturn, '2'), 1020, 330, 'right'));
 wire(indication, 'dosing-status-lamp-feed', statusSignal, pin(indicatorFeed, '2'), pin(indicator, 'X1'));
 wire(indication, 'dosing-status-lamp-return', '0 V', pin(indicator, 'X2'), pin(indicatorReturn, '1'));
+
+const alarmLamp = device(localAlarm, 'H2', 'schneider-electric-xb5avb3', 620, 330, { marking: 'Local alarm indication' });
+const alarmFeed = terminal(localAlarm, 'X45', 385, 330, 'XT22', '1', 'Local alarm switched feed');
+const alarmReturn = terminal(localAlarm, 'X46', 850, 330, 'XT22', '2', 'Local alarm 0 V return');
+const alarmOutput = pin(plc, 'X12:7');
+const alarmSignal = 'DQ a.4 local alarm indication';
+connect('dosing-local-alarm-command', alarmSignal, port(cabinet, plc.ref, alarmOutput, 1020, alarmOutput.y, 'right'),
+  port(localAlarm, alarmFeed.ref, pin(alarmFeed, '1'), 215, 330, 'left'));
+connect('dosing-local-alarm-return', '0 V', port(cabinet, plc.ref, { x: 990, y: 529 }, 1020, 560, 'right',
+  [{ x: 990, y: 560 }]), port(localAlarm, alarmReturn.ref, pin(alarmReturn, '2'), 1020, 330, 'right'));
+wire(localAlarm, 'dosing-local-alarm-lamp-feed', alarmSignal, pin(alarmFeed, '2'), pin(alarmLamp, 'X1'));
+wire(localAlarm, 'dosing-local-alarm-lamp-return', '0 V', pin(alarmLamp, 'X2'), pin(alarmReturn, '1'));
 
 const ps1 = device(power, 'PS1', 'siemens-sitop-psu100c-6ep1332-5ba00', 585, 345, { marking: 'Dosing cabinet control supply' });
 const earthInlet = device(power, 'X13', 'phoenix-contact-3209536', 300, 460,
@@ -278,7 +295,9 @@ for (const [sheetId, title, note] of [
   [alarmIsolation, 'DOSING ALARM COMMAND DISCONNECT · XT17', 'Opening X35 separates DQ a.1 from K2 A1. The K2 return and dry-contact wiring stay connected.'],
   [serviceIsolation, 'FILTER SERVICE COMMAND DISCONNECT · XT18', 'Opening X37 separates DQ a.2 from K3 A1. The K3 return and dry-contact wiring stay connected.'],
   [tankHigh, 'DOSING TANK HIGH LEVEL CONTACT · XT19', 'DI a.5 reports an external contact that closes at high tank level. The level device and PLC response remain unassigned.'],
-  [serviceComplete, 'FILTER SERVICE COMPLETION CONTACT · XT20', 'DI a.6 reports an external completion contact independently of the K3 filter-service request.']
+  [serviceComplete, 'FILTER SERVICE COMPLETION CONTACT · XT20', 'DI a.6 reports an external completion contact independently of the K3 filter-service request.'],
+  [leakInput, 'DOSING CABINET LEAK STATUS · XT21', 'DI a.7 reports an external leak-status contact. The sensing device and PLC response remain unassigned.'],
+  [localAlarm, 'LOCAL DOSING ALARM INDICATION · XT22', 'H2 follows DQ a.4. The program condition for this output remains unassigned.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text
