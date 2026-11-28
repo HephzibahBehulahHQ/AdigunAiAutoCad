@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.2",
+  "revision": "1.3",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -51,6 +51,18 @@
       "id": "dosing-protective-earth",
       "number": "A2/008",
       "name": "Cabinet and dosing enclosure PE terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-chemical-available",
+      "number": "A2/009",
+      "name": "Chemical supply available contact",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-operational-stop",
+      "number": "A2/010",
+      "name": "Dosing operational stop request",
       "projectSectionId": "A2"
     }
   ],
@@ -1167,6 +1179,264 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "x17",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X17",
+      "x": 470,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT8",
+        "position": "1",
+        "marking": "Chemical available contact feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-chemical-available"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x18",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X18",
+      "x": 470,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT8",
+        "position": "2",
+        "marking": "Chemical available contact return",
+        "comment": ""
+      },
+      "sheetId": "dosing-chemical-available"
+    },
+    {
+      "id": "dosing-chemical-available-feed-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 975,
+      "y": 246,
+      "x1": 975,
+      "y1": 246,
+      "x2": 1020,
+      "y2": 246,
+      "cableId": "W-04",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-chemical-available-feed-field",
+      "sheetId": "dosing-chemical-available",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 265,
+      "x1": 435,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x17",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-chemical-available-input-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "XT8 chemical available feedback to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 600,
+      "y": 396,
+      "x1": 600,
+      "y1": 396,
+      "x2": 215,
+      "y2": 490,
+      "bends": [
+        {
+          "x": 605,
+          "y": 396
+        },
+        {
+          "x": 605,
+          "y": 490
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-10"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "2"
+    },
+    {
+      "id": "dosing-chemical-available-input-field",
+      "sheetId": "dosing-chemical-available",
+      "kind": "wire",
+      "potential": "XT8 chemical available feedback to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 390,
+      "x1": 435,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x18",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x19",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X19",
+      "x": 470,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT9",
+        "position": "1",
+        "marking": "Operational stop contact feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-operational-stop"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x20",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X20",
+      "x": 470,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT9",
+        "position": "2",
+        "marking": "Operational stop contact return",
+        "comment": ""
+      },
+      "sheetId": "dosing-operational-stop"
+    },
+    {
+      "id": "dosing-operational-stop-feed-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 975,
+      "y": 272,
+      "x1": 975,
+      "y1": 272,
+      "x2": 1020,
+      "y2": 272,
+      "cableId": "W-05",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-operational-stop-feed-field",
+      "sheetId": "dosing-operational-stop",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 265,
+      "x1": 435,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x19",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-05",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-operational-stop-input-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "XT9 operational stop feedback to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 600,
+      "y": 414,
+      "x1": 600,
+      "y1": 414,
+      "x2": 215,
+      "y2": 520,
+      "bends": [
+        {
+          "x": 625,
+          "y": 414
+        },
+        {
+          "x": 625,
+          "y": 520
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-11"
+        },
+        "end": null
+      },
+      "cableId": "W-05",
+      "coreId": "2"
+    },
+    {
+      "id": "dosing-operational-stop-input-field",
+      "sheetId": "dosing-operational-stop",
+      "kind": "wire",
+      "potential": "XT9 operational stop feedback to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 390,
+      "x1": 435,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x20",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-05",
+      "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "ps1",
       "componentId": "siemens-sitop-psu100c-6ep1332-5ba00",
       "ref": "PS1",
@@ -1694,6 +1964,38 @@
       "x": 105,
       "y": 585,
       "text": "XT7 carries PE to the cabinet and dosing equipment enclosure terminal boundaries. Physical bonding and conductor sizing remain unassigned."
+    },
+    {
+      "id": "dosing-chemical-available-note-0",
+      "sheetId": "dosing-chemical-available",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CHEMICAL SUPPLY AVAILABLE · XT8"
+    },
+    {
+      "id": "dosing-chemical-available-note-1",
+      "sheetId": "dosing-chemical-available",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "An external contact closes when chemical supply is available. DI a.3 reports that contact."
+    },
+    {
+      "id": "dosing-operational-stop-note-0",
+      "sheetId": "dosing-operational-stop",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING OPERATIONAL STOP REQUEST · XT9"
+    },
+    {
+      "id": "dosing-operational-stop-note-1",
+      "sheetId": "dosing-operational-stop",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "An external normally closed contact opens on stop request. DI a.4 reports the contact state."
     }
   ],
   "crossSheetConnections": [
@@ -2069,6 +2371,134 @@
         {
           "sheetId": "dosing-fault-feedback",
           "wireId": "dosing-fault-feedback-input-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-chemical-available-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-chemical-available-feed-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 246
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-chemical-available",
+            "targetRef": "X17"
+          }
+        },
+        {
+          "sheetId": "dosing-chemical-available",
+          "wireId": "dosing-chemical-available-feed-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-chemical-available-input",
+      "name": "XT8 chemical available feedback to DI a.3",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-chemical-available-input-cabinet",
+          "point": {
+            "x": 215,
+            "y": 490
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-chemical-available",
+            "targetRef": "X18"
+          }
+        },
+        {
+          "sheetId": "dosing-chemical-available",
+          "wireId": "dosing-chemical-available-input-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-operational-stop-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-operational-stop-feed-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 272
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-operational-stop",
+            "targetRef": "X19"
+          }
+        },
+        {
+          "sheetId": "dosing-operational-stop",
+          "wireId": "dosing-operational-stop-feed-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-operational-stop-input",
+      "name": "XT9 operational stop feedback to DI a.4",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-operational-stop-input-cabinet",
+          "point": {
+            "x": 215,
+            "y": 520
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-operational-stop",
+            "targetRef": "X20"
+          }
+        },
+        {
+          "sheetId": "dosing-operational-stop",
+          "wireId": "dosing-operational-stop-input-field",
           "point": {
             "x": 215,
             "y": 390
