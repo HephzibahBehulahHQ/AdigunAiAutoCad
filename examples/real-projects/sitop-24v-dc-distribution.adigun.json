@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.18",
+  "revision": "3.19",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -251,6 +251,12 @@
       "id": "b2-analog-isolation",
       "number": "A2/040",
       "name": "XT28 B2 analog signal isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b2-switch-isolation",
+      "number": "A2/041",
+      "name": "XT29 B2 switching signal isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -2187,7 +2193,13 @@
       "stroke": "#38734b",
       "strokeWidth": 1.5,
       "cableId": "W-B2",
-      "coreId": "4"
+      "coreId": "4",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2",
+          "pinId": "pin-4-out1"
+        }
+      }
     },
     {
       "id": "x12-b2-switch-in",
@@ -5697,6 +5709,130 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "b2-switch-isolation-x69",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X69",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT29",
+        "position": "1",
+        "marking": "B2 output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "b2-switch-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b2-switch-isolation-x70",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X70",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT29",
+        "position": "2",
+        "marking": "PLC input side"
+      },
+      "sheetId": "b2-switch-isolation"
+    },
+    {
+      "id": "b2-switch-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "b2-switch-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "B2 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b2-switch-isolation-x69",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b2-switch-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "b2-switch-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "B2 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2-switch-isolation-x70",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b2-switch-isolation-signal",
+      "kind": "wire",
+      "sheetId": "b2-switch-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "B2 switching output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2-switch-isolation-x69",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b2-switch-isolation-x70",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b2-switch-isolation-title",
+      "kind": "text",
+      "sheetId": "b2-switch-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT29 · B2 SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b2-switch-isolation-signal",
+      "kind": "text",
+      "sheetId": "b2-switch-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X69 opens the B2 output path to PLC DI a.6. X70 provides PLC-side access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b2-switch-isolation-scope",
+      "kind": "text",
+      "sheetId": "b2-switch-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "B2 supply, return and analog OUT2 stay connected when X69 opens.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -8227,16 +8363,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "pressure-signal-terminals",
-            "targetRef": "X12"
+            "targetSheetId": "b2-switch-isolation",
+            "targetRef": "X69"
           }
         },
         {
-          "sheetId": "pressure-signal-terminals",
-          "wireId": "x12-b2-switch-in",
+          "sheetId": "b2-switch-isolation",
+          "wireId": "b2-switch-isolation-incoming",
           "point": {
-            "x": 180,
-            "y": 365
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -9585,6 +9721,38 @@
             "direction": "left",
             "targetSheetId": "b2-analog-isolation",
             "targetRef": "X68"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-switch-isolation-plc-input",
+      "name": "XT29 switched path to PLC DI a.6",
+      "endpoints": [
+        {
+          "sheetId": "b2-switch-isolation",
+          "wireId": "b2-switch-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pressure-signal-terminals",
+            "targetRef": "X12"
+          }
+        },
+        {
+          "sheetId": "pressure-signal-terminals",
+          "wireId": "x12-b2-switch-in",
+          "point": {
+            "x": 180,
+            "y": 365
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b2-switch-isolation",
+            "targetRef": "X70"
           }
         }
       ]
