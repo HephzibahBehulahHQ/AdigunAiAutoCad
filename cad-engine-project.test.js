@@ -839,7 +839,9 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await supplyMarker.focus();
     await continuationPage.keyboard.press('Enter');
     await continuationPage.locator('#sheetTabs [data-sheet="distribution"][aria-selected="true"]').waitFor();
-    await continuationPage.locator('#userDrawings [data-object="positive-trunk"].selected-object').waitFor();
+    const continuedWire = continuationPage.locator('#userDrawings [data-object="positive-trunk"].selected-object');
+    await continuedWire.waitFor({state:'attached'});
+    assert.equal(await continuedWire.evaluate(node=>getComputedStyle(node).display==='none'),false);
     await continuationPage.close({runBeforeUnload:false});
     await verifyToolbar(await context.newPage(), address);
 
