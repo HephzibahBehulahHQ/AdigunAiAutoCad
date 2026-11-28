@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.18',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.19',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -135,8 +135,8 @@ const dryContactOutputs = [
 
 wire(cabinet, 'plc-power', '+24 V DC', pin(source, '2'), { x: 490, y: 234 });
 wire(cabinet, 'plc-return', '0 V', pin(common, '2'), pin(plc, 'X10:2'), [{ x: 465, y: 292 }, { x: 465, y: 252 }]);
-wire(cabinet, 'plc-output-feed', '+24 V DC', { x: 490, y: 234 }, pin(plc, 'X12:1'),
-  [{ x: 490, y: 145 }, { x: 975, y: 145 }, { x: 975, y: 352 }]);
+wire(cabinet, 'plc-field-feed-bus', '+24 V DC', { x: 490, y: 234 }, { x: 975, y: 342 },
+  [{ x: 490, y: 145 }, { x: 975, y: 145 }]);
 wire(cabinet, 'plc-output-reference', '0 V', { x: 465, y: 292 }, pin(plc, 'X12:2'),
   [{ x: 465, y: 535 }, { x: 950, y: 535 }, { x: 950, y: 368 }]);
 wire(cabinet, 'plc-analog-reference', '0 V', { x: 510, y: 252 }, pin(plc, 'X11:1'),
@@ -423,7 +423,11 @@ const serviceDisconnects = [
       port(sheet, feed.ref, pin(feed, '2'), 1020, 445, 'right', [{ x: 470, y: 330 }, { x: 470, y: 445 }]),
       port(sheet, lamp.ref, pin(lamp, 'X1'), 215, 225, 'left', [{ x: 525, y: 330 }, { x: 525, y: 225 }]),
       'The lamp return remains connected.'
-    ])
+    ]),
+  ['dosing-output-group-disconnect', 'PLC output-group supply', '+24 V DC',
+    port(cabinet, source.ref, { x: 975, y: 145 }, 1020, 145, 'right'),
+    port(cabinet, plc.ref, pin(plc, 'X12:1'), 1020, 352, 'right'),
+    'The CPU supply and field-contact feeds remain connected.']
 ];
 for (const [index, [sheetId, title, potential, upstream, downstream, note]] of serviceDisconnects.entries()) {
   const strip = 'XT' + (47 + index);

@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.18",
+  "revision": "1.19",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -306,6 +306,12 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "dosing-output-group-disconnect",
+      "number": "A2/051",
+      "name": "PLC output-group supply disconnect",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "dosing-digital-input-schedule",
       "number": "A4/001",
       "name": "Dosing digital input schedule",
@@ -566,7 +572,7 @@
       }
     },
     {
-      "id": "plc-output-feed",
+      "id": "plc-field-feed-bus",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -576,8 +582,8 @@
       "y": 234,
       "x1": 490,
       "y1": 234,
-      "x2": 860,
-      "y2": 352,
+      "x2": 975,
+      "y2": 342,
       "bends": [
         {
           "x": 490,
@@ -586,19 +592,8 @@
         {
           "x": 975,
           "y": 145
-        },
-        {
-          "x": 975,
-          "y": 352
         }
-      ],
-      "pinAttachments": {
-        "start": null,
-        "end": {
-          "instanceId": "a1",
-          "pinId": "x12-1"
-        }
-      }
+      ]
     },
     {
       "id": "plc-output-reference",
@@ -7875,6 +7870,158 @@
       "text": "Opening X103 interrupts this feed. The lamp return remains connected."
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x105",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X105",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT50",
+        "position": "1",
+        "marking": "PLC output-group supply disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-output-group-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x106",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X106",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT50",
+        "position": "2",
+        "marking": "PLC output-group supply load",
+        "comment": ""
+      },
+      "sheetId": "dosing-output-group-disconnect"
+    },
+    {
+      "id": "dosing-output-group-disconnect-upstream-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 975,
+      "y": 145,
+      "x1": 975,
+      "y1": 145,
+      "x2": 1020,
+      "y2": 145
+    },
+    {
+      "id": "dosing-output-group-disconnect-upstream-field",
+      "sheetId": "dosing-output-group-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x105",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-output-group-disconnect-isolated-feed",
+      "sheetId": "dosing-output-group-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x105",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x106",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-output-group-disconnect-downstream-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 352,
+      "x1": 860,
+      "y1": 352,
+      "x2": 1020,
+      "y2": 352,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-output-group-disconnect-downstream-field",
+      "sheetId": "dosing-output-group-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x106",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-output-group-disconnect-title",
+      "sheetId": "dosing-output-group-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "PLC OUTPUT-GROUP SUPPLY DISCONNECT · XT50"
+    },
+    {
+      "id": "dosing-output-group-disconnect-note",
+      "sheetId": "dosing-output-group-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X105 interrupts this feed. The CPU supply and field-contact feeds remain connected."
+    },
+    {
       "id": "dosing-digital-input-schedule-title",
       "sheetId": "dosing-digital-input-schedule",
       "kind": "text",
@@ -7888,7 +8035,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.19 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -8096,7 +8243,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.19 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -8224,7 +8371,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.19 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -8288,7 +8435,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · Saved wiring"
+      "text": "Revision 1.19 · Saved wiring"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-01-1",
@@ -8432,7 +8579,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · Saved wiring"
+      "text": "Revision 1.19 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-1-X1",
@@ -8576,7 +8723,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · Saved wiring"
+      "text": "Revision 1.19 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-2-X17",
@@ -8720,7 +8867,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · Saved wiring"
+      "text": "Revision 1.19 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-3-X33",
@@ -8864,7 +9011,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · Saved wiring"
+      "text": "Revision 1.19 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-4-X49",
@@ -9008,7 +9155,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · Saved wiring"
+      "text": "Revision 1.19 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-5-X65",
@@ -9152,7 +9299,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · Saved wiring"
+      "text": "Revision 1.19 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-6-X81",
@@ -9296,7 +9443,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.18 · Saved wiring"
+      "text": "Revision 1.19 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-7-X97",
@@ -9361,6 +9508,22 @@
       "x": 105,
       "y": 416,
       "text": "XT49:2 · A2/050 X104 · H2 lamp feed load · 1=global-net-12 · 2=global-net-12"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X105",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT50:1 · A2/051 X105 · PLC output-group supply disconnect · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X106",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT50:2 · A2/051 X106 · PLC output-group supply load · 1=global-net-5 · 2=global-net-5"
     }
   ],
   "crossSheetConnections": [
@@ -11792,6 +11955,70 @@
             "direction": "right",
             "targetSheetId": "dosing-local-alarm-indication",
             "targetRef": "H2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-output-group-disconnect-upstream",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-output-group-disconnect-upstream-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 145
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-output-group-disconnect",
+            "targetRef": "X105"
+          }
+        },
+        {
+          "sheetId": "dosing-output-group-disconnect",
+          "wireId": "dosing-output-group-disconnect-upstream-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-output-group-disconnect-downstream",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-output-group-disconnect-downstream-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 352
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-output-group-disconnect",
+            "targetRef": "X106"
+          }
+        },
+        {
+          "sheetId": "dosing-output-group-disconnect",
+          "wireId": "dosing-output-group-disconnect-downstream-field",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
           }
         }
       ]
