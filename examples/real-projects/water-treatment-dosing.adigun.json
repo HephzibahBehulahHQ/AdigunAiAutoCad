@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.20",
+  "revision": "1.21",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -330,6 +330,30 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "dosing-enable-interface-field-test",
+      "number": "A2/055",
+      "name": "Dosing enable dry-contact test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-alarm-interface-field-test",
+      "number": "A2/056",
+      "name": "Dosing alarm dry-contact test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-filter-service-interface-field-test",
+      "number": "A2/057",
+      "name": "Filter service request dry-contact test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test",
+      "number": "A2/058",
+      "name": "Dosing reset dry-contact test terminals",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "dosing-digital-input-schedule",
       "number": "A4/001",
       "name": "Dosing digital input schedule",
@@ -356,43 +380,49 @@
     {
       "id": "dosing-terminal-schedule-1",
       "number": "A4/005",
-      "name": "Dosing terminal strip index (1 of 7)",
+      "name": "Dosing terminal strip index (1 of 8)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-2",
       "number": "A4/006",
-      "name": "Dosing terminal strip index (2 of 7)",
+      "name": "Dosing terminal strip index (2 of 8)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-3",
       "number": "A4/007",
-      "name": "Dosing terminal strip index (3 of 7)",
+      "name": "Dosing terminal strip index (3 of 8)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-4",
       "number": "A4/008",
-      "name": "Dosing terminal strip index (4 of 7)",
+      "name": "Dosing terminal strip index (4 of 8)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-5",
       "number": "A4/009",
-      "name": "Dosing terminal strip index (5 of 7)",
+      "name": "Dosing terminal strip index (5 of 8)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-6",
       "number": "A4/010",
-      "name": "Dosing terminal strip index (6 of 7)",
+      "name": "Dosing terminal strip index (6 of 8)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-7",
       "number": "A4/011",
-      "name": "Dosing terminal strip index (7 of 7)",
+      "name": "Dosing terminal strip index (7 of 8)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-8",
+      "number": "A4/012",
+      "name": "Dosing terminal strip index (8 of 8)",
       "projectSectionId": "A4"
     }
   ],
@@ -5983,6 +6013,140 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x113",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X113",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT54",
+        "position": "1",
+        "marking": "Field common test",
+        "comment": ""
+      },
+      "sheetId": "dosing-enable-interface-field-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x114",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X114",
+      "x": 560,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT54",
+        "position": "2",
+        "marking": "Field NO test",
+        "comment": ""
+      },
+      "sheetId": "dosing-enable-interface-field-test"
+    },
+    {
+      "id": "dosing-enable-interface-field-test-x113-cabinet",
+      "sheetId": "dosing-enable-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 300,
+      "x1": 785,
+      "y1": 300,
+      "x2": 965,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x89",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-test-x113-field",
+      "sheetId": "dosing-enable-interface-field-test",
+      "kind": "wire",
+      "potential": "Dosing contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x113",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-test-x114-cabinet",
+      "sheetId": "dosing-enable-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing contact enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 420,
+      "x1": 785,
+      "y1": 420,
+      "x2": 965,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x88",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-test-x114-field",
+      "sheetId": "dosing-enable-interface-field-test",
+      "kind": "wire",
+      "potential": "Dosing contact enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 420,
+      "x1": 525,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x114",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-interface-field-test-title",
+      "sheetId": "dosing-enable-interface-field-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING ENABLE DRY-CONTACT TEST TERMINALS · XT54"
+    },
+    {
+      "id": "dosing-enable-interface-field-test-note",
+      "sheetId": "dosing-enable-interface-field-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X114 follows the field side of X87. X113 follows the dry-contact common."
+    },
+    {
       "id": "dosing-enable-interface-field-disconnect-title",
       "sheetId": "dosing-enable-interface-field-disconnect",
       "kind": "text",
@@ -6157,6 +6321,140 @@
           "pinId": "level-1-left"
         }
       }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x115",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X115",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT55",
+        "position": "1",
+        "marking": "Field common test",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-interface-field-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x116",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X116",
+      "x": 560,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT55",
+        "position": "2",
+        "marking": "Field NO test",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-interface-field-test"
+    },
+    {
+      "id": "dosing-alarm-interface-field-test-x115-cabinet",
+      "sheetId": "dosing-alarm-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing alarm dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 300,
+      "x1": 785,
+      "y1": 300,
+      "x2": 965,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x92",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-test-x115-field",
+      "sheetId": "dosing-alarm-interface-field-test",
+      "kind": "wire",
+      "potential": "Dosing alarm dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x115",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-test-x116-cabinet",
+      "sheetId": "dosing-alarm-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Dosing alarm dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 420,
+      "x1": 785,
+      "y1": 420,
+      "x2": 965,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x91",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-test-x116-field",
+      "sheetId": "dosing-alarm-interface-field-test",
+      "kind": "wire",
+      "potential": "Dosing alarm dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 420,
+      "x1": 525,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x116",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-interface-field-test-title",
+      "sheetId": "dosing-alarm-interface-field-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING ALARM DRY-CONTACT TEST TERMINALS · XT55"
+    },
+    {
+      "id": "dosing-alarm-interface-field-test-note",
+      "sheetId": "dosing-alarm-interface-field-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X116 follows the field side of X90. X115 follows the dry-contact common."
     },
     {
       "id": "dosing-alarm-interface-field-disconnect-title",
@@ -6335,6 +6633,140 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x117",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X117",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT56",
+        "position": "1",
+        "marking": "Field common test",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-interface-field-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x118",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X118",
+      "x": 560,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT56",
+        "position": "2",
+        "marking": "Field NO test",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-interface-field-test"
+    },
+    {
+      "id": "dosing-filter-service-interface-field-test-x117-cabinet",
+      "sheetId": "dosing-filter-service-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Filter service request dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 300,
+      "x1": 785,
+      "y1": 300,
+      "x2": 965,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x95",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-test-x117-field",
+      "sheetId": "dosing-filter-service-interface-field-test",
+      "kind": "wire",
+      "potential": "Filter service request dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x117",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-test-x118-cabinet",
+      "sheetId": "dosing-filter-service-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Filter service request dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 420,
+      "x1": 785,
+      "y1": 420,
+      "x2": 965,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x94",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-test-x118-field",
+      "sheetId": "dosing-filter-service-interface-field-test",
+      "kind": "wire",
+      "potential": "Filter service request dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 420,
+      "x1": 525,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x118",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-interface-field-test-title",
+      "sheetId": "dosing-filter-service-interface-field-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER SERVICE REQUEST DRY-CONTACT TEST TERMINALS · XT56"
+    },
+    {
+      "id": "dosing-filter-service-interface-field-test-note",
+      "sheetId": "dosing-filter-service-interface-field-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X118 follows the field side of X93. X117 follows the dry-contact common."
+    },
+    {
       "id": "dosing-filter-service-interface-field-disconnect-title",
       "sheetId": "dosing-filter-service-interface-field-disconnect",
       "kind": "text",
@@ -6509,6 +6941,140 @@
           "pinId": "level-1-left"
         }
       }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x119",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X119",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT57",
+        "position": "1",
+        "marking": "Field common test",
+        "comment": ""
+      },
+      "sheetId": "dosing-remote-reset-interface-field-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x120",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X120",
+      "x": 560,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT57",
+        "position": "2",
+        "marking": "Field NO test",
+        "comment": ""
+      },
+      "sheetId": "dosing-remote-reset-interface-field-test"
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test-x119-cabinet",
+      "sheetId": "dosing-remote-reset-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Reset dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 300,
+      "x1": 785,
+      "y1": 300,
+      "x2": 965,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x98",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test-x119-field",
+      "sheetId": "dosing-remote-reset-interface-field-test",
+      "kind": "wire",
+      "potential": "Reset dry common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x119",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test-x120-cabinet",
+      "sheetId": "dosing-remote-reset-interface-field-disconnect",
+      "kind": "wire",
+      "potential": "Reset dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 420,
+      "x1": 785,
+      "y1": 420,
+      "x2": 965,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x97",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test-x120-field",
+      "sheetId": "dosing-remote-reset-interface-field-test",
+      "kind": "wire",
+      "potential": "Reset dry NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 420,
+      "x1": 525,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x120",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test-title",
+      "sheetId": "dosing-remote-reset-interface-field-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING RESET DRY-CONTACT TEST TERMINALS · XT57"
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test-note",
+      "sheetId": "dosing-remote-reset-interface-field-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X120 follows the field side of X96. X119 follows the dry-contact common."
     },
     {
       "id": "dosing-remote-reset-interface-field-disconnect-title",
@@ -8449,7 +9015,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.21 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -8657,7 +9223,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.21 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -8785,7 +9351,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.21 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -8849,7 +9415,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · Saved wiring"
+      "text": "Revision 1.21 · Saved wiring"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-01-1",
@@ -8985,7 +9551,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (1 OF 7)"
+      "text": "DOSING TERMINAL STRIP INDEX (1 OF 8)"
     },
     {
       "id": "dosing-terminal-schedule-1-revision",
@@ -8993,7 +9559,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · Saved wiring"
+      "text": "Revision 1.21 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-1-X1",
@@ -9129,7 +9695,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (2 OF 7)"
+      "text": "DOSING TERMINAL STRIP INDEX (2 OF 8)"
     },
     {
       "id": "dosing-terminal-schedule-2-revision",
@@ -9137,7 +9703,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · Saved wiring"
+      "text": "Revision 1.21 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-2-X17",
@@ -9273,7 +9839,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (3 OF 7)"
+      "text": "DOSING TERMINAL STRIP INDEX (3 OF 8)"
     },
     {
       "id": "dosing-terminal-schedule-3-revision",
@@ -9281,7 +9847,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · Saved wiring"
+      "text": "Revision 1.21 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-3-X33",
@@ -9417,7 +9983,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (4 OF 7)"
+      "text": "DOSING TERMINAL STRIP INDEX (4 OF 8)"
     },
     {
       "id": "dosing-terminal-schedule-4-revision",
@@ -9425,7 +9991,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · Saved wiring"
+      "text": "Revision 1.21 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-4-X49",
@@ -9561,7 +10127,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (5 OF 7)"
+      "text": "DOSING TERMINAL STRIP INDEX (5 OF 8)"
     },
     {
       "id": "dosing-terminal-schedule-5-revision",
@@ -9569,7 +10135,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · Saved wiring"
+      "text": "Revision 1.21 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-5-X65",
@@ -9705,7 +10271,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (6 OF 7)"
+      "text": "DOSING TERMINAL STRIP INDEX (6 OF 8)"
     },
     {
       "id": "dosing-terminal-schedule-6-revision",
@@ -9713,7 +10279,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · Saved wiring"
+      "text": "Revision 1.21 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-6-X81",
@@ -9849,7 +10415,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (7 OF 7)"
+      "text": "DOSING TERMINAL STRIP INDEX (7 OF 8)"
     },
     {
       "id": "dosing-terminal-schedule-7-revision",
@@ -9857,7 +10423,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.20 · Saved wiring"
+      "text": "Revision 1.21 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-7-X97",
@@ -9986,6 +10552,86 @@
       "x": 105,
       "y": 680,
       "text": "XT53:2 · A2/054 X112 · Control 0 V reference test · 1=global-net-4 · 2=global-net-4"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-title",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (8 OF 8)"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-revision",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.21 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X113",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT54:1 · A2/055 X113 · Field common test · 1=global-net-24 · 2=global-net-24"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X114",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT54:2 · A2/055 X114 · Field NO test · 1=global-net-25 · 2=global-net-25"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X115",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT55:1 · A2/056 X115 · Field common test · 1=global-net-2 · 2=global-net-2"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X116",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT55:2 · A2/056 X116 · Field NO test · 1=global-net-3 · 2=global-net-3"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X117",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT56:1 · A2/057 X117 · Field common test · 1=global-net-26 · 2=global-net-26"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X118",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT56:2 · A2/057 X118 · Field NO test · 1=global-net-27 · 2=global-net-27"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X119",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT57:1 · A2/058 X119 · Field common test · 1=global-net-28 · 2=global-net-28"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X120",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT57:2 · A2/058 X120 · Field NO test · 1=global-net-29 · 2=global-net-29"
     }
   ],
   "crossSheetConnections": [
@@ -11942,6 +12588,70 @@
       ]
     },
     {
+      "id": "dosing-enable-interface-field-test-x113",
+      "name": "Dosing contact common",
+      "endpoints": [
+        {
+          "sheetId": "dosing-enable-interface-field-disconnect",
+          "wireId": "dosing-enable-interface-field-test-x113-cabinet",
+          "point": {
+            "x": 965,
+            "y": 300
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-enable-interface-field-test",
+            "targetRef": "X113"
+          }
+        },
+        {
+          "sheetId": "dosing-enable-interface-field-test",
+          "wireId": "dosing-enable-interface-field-test-x113-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-enable-interface-field-disconnect",
+            "targetRef": "X89"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-enable-interface-field-test-x114",
+      "name": "Dosing contact enable",
+      "endpoints": [
+        {
+          "sheetId": "dosing-enable-interface-field-disconnect",
+          "wireId": "dosing-enable-interface-field-test-x114-cabinet",
+          "point": {
+            "x": 965,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-enable-interface-field-test",
+            "targetRef": "X114"
+          }
+        },
+        {
+          "sheetId": "dosing-enable-interface-field-test",
+          "wireId": "dosing-enable-interface-field-test-x114-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-enable-interface-field-disconnect",
+            "targetRef": "X88"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-alarm-interface-field-disconnect-common",
       "name": "Dosing alarm dry common",
       "endpoints": [
@@ -12001,6 +12711,70 @@
             "direction": "left",
             "targetSheetId": "dosing-alarm-interface",
             "targetRef": "X22"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-interface-field-test-x115",
+      "name": "Dosing alarm dry common",
+      "endpoints": [
+        {
+          "sheetId": "dosing-alarm-interface-field-disconnect",
+          "wireId": "dosing-alarm-interface-field-test-x115-cabinet",
+          "point": {
+            "x": 965,
+            "y": 300
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-alarm-interface-field-test",
+            "targetRef": "X115"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-interface-field-test",
+          "wireId": "dosing-alarm-interface-field-test-x115-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-alarm-interface-field-disconnect",
+            "targetRef": "X92"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-interface-field-test-x116",
+      "name": "Dosing alarm dry NO",
+      "endpoints": [
+        {
+          "sheetId": "dosing-alarm-interface-field-disconnect",
+          "wireId": "dosing-alarm-interface-field-test-x116-cabinet",
+          "point": {
+            "x": 965,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-alarm-interface-field-test",
+            "targetRef": "X116"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-interface-field-test",
+          "wireId": "dosing-alarm-interface-field-test-x116-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-alarm-interface-field-disconnect",
+            "targetRef": "X91"
           }
         }
       ]
@@ -12070,6 +12844,70 @@
       ]
     },
     {
+      "id": "dosing-filter-service-interface-field-test-x117",
+      "name": "Filter service request dry common",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-interface-field-disconnect",
+          "wireId": "dosing-filter-service-interface-field-test-x117-cabinet",
+          "point": {
+            "x": 965,
+            "y": 300
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-interface-field-test",
+            "targetRef": "X117"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-interface-field-test",
+          "wireId": "dosing-filter-service-interface-field-test-x117-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-filter-service-interface-field-disconnect",
+            "targetRef": "X95"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-interface-field-test-x118",
+      "name": "Filter service request dry NO",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-interface-field-disconnect",
+          "wireId": "dosing-filter-service-interface-field-test-x118-cabinet",
+          "point": {
+            "x": 965,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-interface-field-test",
+            "targetRef": "X118"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-interface-field-test",
+          "wireId": "dosing-filter-service-interface-field-test-x118-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-filter-service-interface-field-disconnect",
+            "targetRef": "X94"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-remote-reset-interface-field-disconnect-common",
       "name": "Reset dry common",
       "endpoints": [
@@ -12129,6 +12967,70 @@
             "direction": "left",
             "targetSheetId": "dosing-remote-reset-interface",
             "targetRef": "X48"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test-x119",
+      "name": "Reset dry common",
+      "endpoints": [
+        {
+          "sheetId": "dosing-remote-reset-interface-field-disconnect",
+          "wireId": "dosing-remote-reset-interface-field-test-x119-cabinet",
+          "point": {
+            "x": 965,
+            "y": 300
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-remote-reset-interface-field-test",
+            "targetRef": "X119"
+          }
+        },
+        {
+          "sheetId": "dosing-remote-reset-interface-field-test",
+          "wireId": "dosing-remote-reset-interface-field-test-x119-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-remote-reset-interface-field-disconnect",
+            "targetRef": "X98"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-remote-reset-interface-field-test-x120",
+      "name": "Reset dry NO",
+      "endpoints": [
+        {
+          "sheetId": "dosing-remote-reset-interface-field-disconnect",
+          "wireId": "dosing-remote-reset-interface-field-test-x120-cabinet",
+          "point": {
+            "x": 965,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-remote-reset-interface-field-test",
+            "targetRef": "X120"
+          }
+        },
+        {
+          "sheetId": "dosing-remote-reset-interface-field-test",
+          "wireId": "dosing-remote-reset-interface-field-test-x120-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-remote-reset-interface-field-disconnect",
+            "targetRef": "X97"
           }
         }
       ]

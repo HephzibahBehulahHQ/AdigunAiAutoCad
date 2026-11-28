@@ -3106,7 +3106,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [65, 84, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [70, 92, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X100:1,X100:2,X105:1,X105:2,X106:1,X106:2,X107:1,X107:2,X109:1,X109:2,X111:1,X111:2,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X55:1,X55:2,X56:1,X56:2,X57:1,X57:2,X58:1,X58:2,X59:1,X59:2,X5:1,X5:2,X60:1,X60:2,X61:1,X61:2,X62:1,X62:2,X63:1,X63:2,X64:1,X64:2,X65:1,X65:2,X66:1,X66:2,X67:1,X67:2,X68:1,X68:2,X69:1,X69:2,X70:1,X70:2,X7:1,X7:2,X99:1,X99:2,X9:1,X9:2',
@@ -3118,9 +3118,9 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
     'A1:X12:3,K1:A1,X33:1,X33:2,X34:1,X34:2', 'A1:X12:4,K2:A1,X35:1,X35:2,X36:1,X36:2',
     'A1:X12:5,K3:A1,X37:1,X37:2,X38:1,X38:2', 'A1:X12:6,H1:X1,X101:1,X101:2,X102:1,X102:2,X25:1,X25:2', 'A1:X12:7,H2:X1,X103:1,X103:2,X104:1,X104:2,X45:1,X45:2',
     'A1:X12:8,K4:A1,X49:1,X49:2,X50:1,X50:2',
-    'K1:11,X3:1,X3:2,X89:1,X89:2', 'K1:14,X4:1,X4:2,X87:1,X87:2,X88:1,X88:2',
-    'K2:11,X21:1,X21:2,X92:1,X92:2', 'K2:14,X22:1,X22:2,X90:1,X90:2,X91:1,X91:2', 'K3:11,X23:1,X23:2,X95:1,X95:2', 'K3:14,X24:1,X24:2,X93:1,X93:2,X94:1,X94:2',
-    'K4:11,X47:1,X47:2,X98:1,X98:2', 'K4:14,X48:1,X48:2,X96:1,X96:2,X97:1,X97:2',
+    'K1:11,X113:1,X113:2,X3:1,X3:2,X89:1,X89:2', 'K1:14,X114:1,X114:2,X4:1,X4:2,X87:1,X87:2,X88:1,X88:2',
+    'K2:11,X115:1,X115:2,X21:1,X21:2,X92:1,X92:2', 'K2:14,X116:1,X116:2,X22:1,X22:2,X90:1,X90:2,X91:1,X91:2', 'K3:11,X117:1,X117:2,X23:1,X23:2,X95:1,X95:2', 'K3:14,X118:1,X118:2,X24:1,X24:2,X93:1,X93:2,X94:1,X94:2',
+    'K4:11,X119:1,X119:2,X47:1,X47:2,X98:1,X98:2', 'K4:14,X120:1,X120:2,X48:1,X48:2,X96:1,X96:2,X97:1,X97:2',
     'PS1:L,X11:1,X11:2', 'PS1:N,X12:1,X12:2', 'PS1:PE,X13:1,X13:2,X14:1,X14:2,X15:1,X15:2,X16:1,X16:2'
   ]);
   const io = engine.plcIoList(project);
@@ -3269,6 +3269,8 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
     assert.equal(net(relay, '14'), net('X' + knife, '1'));
     assert.notEqual(field, net(relay, '14'));
     assert.equal(net(relay, '11'), net('X' + (knife + 2), '2'));
+    assert.equal(net(relay, '11'), net('X' + (113 + index * 2), '1'));
+    assert.equal(field, net('X' + (114 + index * 2), '1'));
     assert.equal(net(relay, 'A1'), net('A1', output));
     assert.equal(net(relay, 'A2'), net('PS1', '-'));
   }

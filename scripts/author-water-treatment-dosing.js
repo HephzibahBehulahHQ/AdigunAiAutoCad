@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.20',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.21',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -333,6 +333,20 @@ for (const [index, [sourceSheet, title, sourceCommon, sourceNo, commonPotential,
     port(sourceSheet, sourceNo.ref, pin(sourceNo, '2'), 1020, 420, 'right'),
     port(sheetId, disconnect.ref, pin(disconnect, '1'), 215, 420, 'left'));
   wire(sheetId, sheetId + '-field-no', noPotential, pin(disconnect, '2'), pin(fieldNo, '1'));
+  const testSheet = sourceSheet + '-field-test';
+  const testStrip = 'XT' + (54 + index);
+  const testName = title + ' dry-contact test terminals';
+  project.sheets.push({ id: testSheet, number: 'A2/0' + (55 + index), name: testName, projectSectionId: 'A2' });
+  const testCommon = terminal(testSheet, 'X' + (113 + index * 2), 560, 300, testStrip, '1', 'Field common test');
+  const testNo = terminal(testSheet, 'X' + (114 + index * 2), 560, 420, testStrip, '2', 'Field NO test');
+  for (const [field, test, potential, y] of [[fieldCommon, testCommon, commonPotential, 300], [fieldNo, testNo, noPotential, 420]]) {
+    connect(testSheet + '-' + test.id, potential,
+      port(sheetId, field.ref, pin(field, '2'), 965, y, 'right'),
+      port(testSheet, test.ref, pin(test, '1'), 215, y, 'left'));
+  }
+  drawingLabel(testSheet, 'title', testName.toUpperCase() + ' · ' + testStrip, 100);
+  drawingLabel(testSheet, 'note', testNo.ref + ' follows the field side of ' + disconnect.ref + '. '
+    + testCommon.ref + ' follows the dry-contact common.', 585);
   project.objects.push(
     { id: sheetId + '-title', sheetId, kind: 'text', x: 105, y: 100, text: name.toUpperCase() + ' · ' + strip },
     { id: sheetId + '-note', sheetId, kind: 'text', x: 105, y: 585,
@@ -408,7 +422,7 @@ for (const [sheetId, title, note] of [
   }));
 }
 
-function scheduleLabel(sheetId, id, text, y) {
+function drawingLabel(sheetId, id, text, y) {
   project.objects.push({ id: sheetId + '-' + id, sheetId, kind: 'text', x: 105, y, text });
 }
 
@@ -440,8 +454,8 @@ for (const [index, [sheetId, title, potential, upstream, downstream, note]] of s
   connect(sheetId + '-upstream', potential, upstream, port(sheetId, disconnect.ref, pin(disconnect, '1'), 215, 330, 'left'));
   wire(sheetId, sheetId + '-isolated-feed', potential, pin(disconnect, '2'), pin(load, '1'));
   connect(sheetId + '-downstream', potential, downstream, port(sheetId, load.ref, pin(load, '2'), 965, 330, 'right'));
-  scheduleLabel(sheetId, 'title', name.toUpperCase() + ' · ' + strip, 100);
-  scheduleLabel(sheetId, 'note', 'Opening ' + disconnect.ref + ' interrupts this feed. ' + note, 585);
+  drawingLabel(sheetId, 'title', name.toUpperCase() + ' · ' + strip, 100);
+  drawingLabel(sheetId, 'note', 'Opening ' + disconnect.ref + ' interrupts this feed. ' + note, 585);
 }
 const supplyTestPoints = [
   ['dosing-cpu-supply', 'CPU supply', 'dosing-cpu-supply-disconnect', 'X100', 'X99'],
@@ -463,10 +477,11 @@ for (const [index, [id, title, upstreamSheet, upstreamRef, knifeRef]] of supplyT
   connect(sheetId + '-reference', '0 V',
     port(power, ps1.ref, { x: returnX, y: 375 }, 960, returnY, 'right', [{ x: returnX, y: returnY }]),
     port(sheetId, reference.ref, pin(reference, '1'), 215, 390, 'left'));
-  scheduleLabel(sheetId, 'title', name.toUpperCase() + ' · ' + strip, 100);
-  scheduleLabel(sheetId, 'note', positive.ref + ' follows the load side of ' + knifeRef
+  drawingLabel(sheetId, 'title', name.toUpperCase() + ' · ' + strip, 100);
+  drawingLabel(sheetId, 'note', positive.ref + ' follows the load side of ' + knifeRef
     + '. ' + reference.ref + ' remains on the control 0 V reference.', 585);
 }
+project.sheets.sort((a, b) => a.number.localeCompare(b.number));
 project.sheets.push(...ioSchedules);
 const wiredProject = JSON.parse(engine.serializeProject(project));
 const ioReport = engine.plcIoList(wiredProject);
@@ -474,7 +489,7 @@ if (!ioReport.valid) throw new Error(ioReport.errors.join(' '));
 for (const [index, type] of ['DI', 'DQ', 'AI'].entries()) {
   const sheet = ioSchedules[index];
   function label(id, text, y) {
-    scheduleLabel(sheet.id, id, text, y);
+    drawingLabel(sheet.id, id, text, y);
   }
   label('title', sheet.name.toUpperCase(), 100);
   label('revision', 'Revision ' + project.revision + ' · PLC terminal assignments and connected pins', 145);
@@ -513,22 +528,22 @@ function addSchedule(id, title, rows, pageSize, renderRow) {
     const sheetId = id + '-' + (page + 1);
     const name = title + ' (' + (page + 1) + ' of ' + pages + ')';
     project.sheets.push({ id: sheetId, number: 'A4/' + String(scheduleNumber++).padStart(3, '0'), name, projectSectionId: 'A4' });
-    scheduleLabel(sheetId, 'title', name.toUpperCase(), 100);
-    scheduleLabel(sheetId, 'revision', 'Revision ' + project.revision + ' · Saved wiring', 145);
+    drawingLabel(sheetId, 'title', name.toUpperCase(), 100);
+    drawingLabel(sheetId, 'revision', 'Revision ' + project.revision + ' · Saved wiring', 145);
     rows.slice(page * pageSize, (page + 1) * pageSize).forEach((row, index) => renderRow(sheetId, row, 185 + index * 33));
   }
 }
 addSchedule('dosing-field-cable-schedule', 'Dosing field cable terminations', [...cableCores].sort(), 16, (sheetId, [core, segments], y) => {
   const terminations = segments.flatMap(row => [...row.startPinRefs, ...row.endPinRefs]
     .map(pinRef => sheetNumbers.get(row.sheetId) + ' ' + pinRef)).sort();
-  scheduleLabel(sheetId, core.replace('/', '-'), core + ' · ' + terminations.join(' ↔ ') + ' · ' + segments[0].netId, y);
+  drawingLabel(sheetId, core.replace('/', '-'), core + ' · ' + terminations.join(' ↔ ') + ' · ' + segments[0].netId, y);
 });
 const terminals = [...terminalsByRef.values()].sort((a, b) => a[0].strip.localeCompare(b[0].strip, 'en', { numeric: true })
   || a[0].position.localeCompare(b[0].position, 'en', { numeric: true }));
 addSchedule('dosing-terminal-schedule', 'Dosing terminal strip index', terminals, 16, (sheetId, rows, y) => {
   const [terminal] = rows;
   const pins = rows.map(row => row.pin + '=' + (row.netId || 'Unwired'));
-  scheduleLabel(sheetId, terminal.ref, [terminal.strip + ':' + terminal.position, terminal.sheet + ' ' + terminal.ref,
+  drawingLabel(sheetId, terminal.ref, [terminal.strip + ':' + terminal.position, terminal.sheet + ' ' + terminal.ref,
     terminal.marking, pins.join(' · ')].join(' · '), y);
 });
 
