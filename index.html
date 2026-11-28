@@ -1756,6 +1756,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     });
   }
   function openCrossSheetConnector(connector){
+    if(state.tool!=='select'||wireReconnection||wireReroute||regionExport)return;
     if(!setSheet(connector.targetSheetId))return;
     if(!connector.targetRef){
       notify('Opened '+connector.targetSheetNumber+' from '+connector.name+'.');
@@ -1765,6 +1766,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     if(!target)return;
     setSelection([target.id],true);
     openInspector('Properties');
+    focusObjectInView(target,false);
     notify('Opened '+connector.targetSheetNumber+' · '+connector.targetRef+' from '+connector.name+'.');
   }
   const componentPropertyLabels={terminalStrip:'Terminal strip',position:'Position',marking:'Marking',comment:'Comment',

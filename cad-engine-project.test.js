@@ -1843,6 +1843,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await offPageConnector.locator('path').first().click();
     assert.equal(await examplePage.locator('#sheetTabs [data-sheet="ref-007"][aria-selected="true"]').count(), 1,
       'an off-page connector does not navigate away during wiring');
+    await offPageConnector.focus();
+    await examplePage.keyboard.press('Enter');
+    assert.equal(await examplePage.locator('#sheetTabs [data-sheet="ref-007"][aria-selected="true"]').count(), 1,
+      'keyboard activation also keeps the current sheet during wiring');
     await examplePage.keyboard.press('Escape');
     await examplePage.getByRole('button', { name: 'Select and move', exact: true }).click();
     await offPageConnector.locator('path').first().click();
@@ -1853,6 +1857,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     let selectedTarget = examplePage.locator('#userDrawings [data-object].selected-object').first();
     await selectedTarget.waitFor({ timeout: 5000 });
     assert.equal(await selectedTarget.getAttribute('data-object'), 'distribution-x14', 'mouse activation selects the target component');
+    assert.equal(await selectedTarget.evaluate(node=>{
+      const target=node.getBoundingClientRect(),viewport=node.ownerSVGElement.getBoundingClientRect();
+      return target.left>=viewport.left&&target.right<=viewport.right&&target.top>=viewport.top&&target.bottom<=viewport.bottom;
+    }),true,'the destination device is in view');
     await examplePage.locator('#projectTree [data-sheet="ref-007"]').click();
     const keyboardConnector = examplePage.locator('#userDrawings .cross-sheet-connector').first();
     await keyboardConnector.focus();
