@@ -1560,7 +1560,7 @@
       "briefId": "12",
       "role": "standalone-example",
       "path": "examples/real-projects/water-treatment-dosing.adigun.json",
-      "revision": "1.8",
+      "revision": "1.9",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1577,43 +1577,43 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 81,
-        "additionalConnectedSheetsRequired": 51,
+        "additionalAuthoredSheetsRequired": 79,
+        "additionalConnectedSheetsRequired": 49,
         "sheetIdsWithoutElectricalConnectivity": []
       },
       "wirePreview": {
         "sheetId": "dosing-controller",
         "sheetName": "PLC supply, analog inputs and dosing output",
-        "segments": "24,11,48,11 24,18,31,18 31,18,31,13 31,13,48,13 34,11,34,0 34,0,94,0 94,0,94,26 94,26,80,26 31,18,31,48 31,48,91,48 91,48,91,28 91,28,80,28 37,13,37,4 37,4,86,4 86,4,86,11 86,11,80,11 40,13,40,22 40,22,48,22 15,11,0,11 15,18,0,18 80,13,100,13 80,16,89,16 89,16,89,19 89,19,100,19 80,30,100,30 91,41,100,41 80,32,100,32 91,43,100,43 80,34,100,34 91,46,100,46 94,3,100,3 48,24,41,24 41,24,41,27 41,27,0,27 94,6,100,6 48,27,43,27 43,27,43,33 43,33,0,33 94,9,100,9 48,29,46,29 46,29,46,39 46,39,0,39 94,13,100,13 48,31,48,31 48,31,48,43 48,43,0,43 94,16,100,16 48,33,51,33 51,33,51,47 51,47,0,47 80,36,100,36 91,48,100,48 11,11,11,14 11,14,0,14 11,18,11,22 11,22,0,22"
+        "segments": "24,11,48,11 24,18,31,18 31,18,31,13 31,13,48,13 34,11,34,0 34,0,94,0 94,0,94,26 94,26,80,26 31,18,31,48 31,48,91,48 91,48,91,28 91,28,80,28 37,13,37,4 37,4,86,4 86,4,86,11 86,11,80,11 40,13,40,22 40,22,48,22 15,11,0,11 15,18,0,18 80,13,100,13 80,16,89,16 89,16,89,19 89,19,100,19 80,30,100,30 91,41,100,41 80,32,100,32 91,43,100,43 80,34,100,34 91,46,100,46 94,3,100,3 48,24,41,24 41,24,41,27 41,27,0,27 94,6,100,6 48,27,43,27 43,27,43,33 43,33,0,33 94,9,100,9 48,29,46,29 46,29,46,39 46,39,0,39 94,13,100,13 48,31,48,31 48,31,48,43 48,43,0,43 94,16,100,16 48,33,51,33 51,33,51,47 51,47,0,47 94,19,100,19 48,36,53,36 53,36,53,51 53,51,0,51 94,22,100,22 48,38,55,38 55,38,55,56 55,56,0,56 80,36,100,36 91,48,100,48 11,11,11,14 11,14,0,14 11,18,11,22 11,22,0,22"
       },
-      "topologySha256": "1fb5563105a0046a4ddacb020ebb006c43462e825f69527f4b0e683c1ecbfe89",
-      "electricalStructureSha256": "4bad3e098480d3bd847b558eebb94002a47207bccac87731114fdcabc95e8256",
+      "topologySha256": "1782aadb8ccb8f4fd022c950ee3313c1259e996909adb92616fb44389f4b7a3a",
+      "electricalStructureSha256": "2b4112930d58acdc0408ceefbc65bc61a5a0d90b697187b2fd3164e08dbe8266",
       "csvSha256": {
-        "bom": "18cade35bf1316e07fc6a35b33e40e3e41bf98d68e8116a1fd5d48cea03a12e2",
-        "wires": "18ebe371e21977bd419459cfbfe7d9da1c2cf3f8801b41c46d451ed6363bc8d3",
-        "terminals": "9565c5e2ec16296eecd127ee1f3381e36808a9a92a5aefcedda080751f6976c9",
-        "plcIo": "495a04a60f0e32af00ed450e6d98f38fb6d4ee5dec624d52e78f58f7538c47f8",
-        "cables": "2c5f21b71bbffe7035c5f99a490b5ca92b6f3bcdff2ad8dc446ff1cb45d748f3",
-        "devices": "e5ab143b5f3df93df3ae4f60f3a6c13505f52a7094885a2231556c4f1cbc0df0",
-        "sheets": "527d66f7169820bfb0f1379e52bfc54b86432e2b4789ca9513617b27f2db36d7"
+        "bom": "9b64dee91751c06c4a7ea6f5aa07b845ac7e8fae0258dcce69f2d08eb4e64a5b",
+        "wires": "ac44bf56e78d06583951f8594a674a7bdcda85d0bf8769b6dd4a11657c82807c",
+        "terminals": "68e8c5e067c03cb004d11d655d8172b8337c1ac8eaea80e73b843b86ab21ef91",
+        "plcIo": "20770492265f455a2d7db5c4b81d660cc1ab4e27bce22e0f4e73238fc1a84dff",
+        "cables": "dcbeb00a97c4848dec90547519de7ee6d25fe5e3fdf775a582ec231b22959b08",
+        "devices": "e4db8e54edcf6051ae11317c7b93073ec634a7cf0b1d12957be1c7a316926ca7",
+        "sheets": "6bdedfc09594b3d14a52b8d71a405d845e78bc0c0a2adcfdde533ce592977a79"
       },
       "metrics": {
-        "sheetCount": 19,
-        "authoredSheetCount": 19,
-        "connectedSheetCount": 19,
-        "contentObjectCount": 176,
+        "sheetCount": 21,
+        "authoredSheetCount": 21,
+        "connectedSheetCount": 21,
+        "contentObjectCount": 192,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 46,
-        "wireCount": 92,
-        "netCount": 53,
-        "globalNetCount": 22,
-        "crossSheetConnectionCount": 31,
+        "componentCount": 50,
+        "wireCount": 100,
+        "netCount": 59,
+        "globalNetCount": 24,
+        "crossSheetConnectionCount": 35,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 8,
-        "wireListRowCount": 92,
-        "terminalListRowCount": 76
+        "wireListRowCount": 100,
+        "terminalListRowCount": 84
       },
       "errors": []
     },

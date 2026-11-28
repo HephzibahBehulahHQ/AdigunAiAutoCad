@@ -25,8 +25,10 @@ const sensorSupplyIsolation = 'dosing-transmitter-supply-isolation';
 const enableIsolation = 'dosing-enable-command-isolation';
 const alarmIsolation = 'dosing-alarm-command-isolation';
 const serviceIsolation = 'dosing-service-command-isolation';
+const tankHigh = 'dosing-tank-high-input';
+const serviceComplete = 'dosing-filter-service-complete';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.8',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.9',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -48,7 +50,9 @@ const project = {
     { id: sensorSupplyIsolation, number: 'A2/016', name: 'Pressure transmitter supply disconnect', projectSectionId: 'A2' },
     { id: enableIsolation, number: 'A2/017', name: 'Dosing-enable command disconnect', projectSectionId: 'A2' },
     { id: alarmIsolation, number: 'A2/018', name: 'Dosing alarm command disconnect', projectSectionId: 'A2' },
-    { id: serviceIsolation, number: 'A2/019', name: 'Filter-service command disconnect', projectSectionId: 'A2' }
+    { id: serviceIsolation, number: 'A2/019', name: 'Filter-service command disconnect', projectSectionId: 'A2' },
+    { id: tankHigh, number: 'A2/020', name: 'Dosing tank high-level status contact', projectSectionId: 'A2' },
+    { id: serviceComplete, number: 'A2/021', name: 'Filter service completion contact', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -193,7 +197,9 @@ for (const [sheet, stateLabel, inputPin, channel, strip, cableId, feedRef, retur
   [running, 'Running', 'X10:8', 'DI a.1', 'XT4', 'W-02', 'X7', 'X8', 194, 565, 410],
   [fault, 'Fault', 'X10:9', 'DI a.2', 'XT5', 'W-03', 'X9', 'X10', 220, 585, 455],
   [available, 'Chemical available', 'X10:10', 'DI a.3', 'XT8', 'W-04', 'X17', 'X18', 246, 605, 490],
-  [stop, 'Operational stop', 'X10:11', 'DI a.4', 'XT9', 'W-05', 'X19', 'X20', 272, 625, 520]
+  [stop, 'Operational stop', 'X10:11', 'DI a.4', 'XT9', 'W-05', 'X19', 'X20', 272, 625, 520],
+  [tankHigh, 'Tank high level', 'X10:12', 'DI a.5', 'XT19', 'W-06', 'X39', 'X40', 298, 645, 558],
+  [serviceComplete, 'Service complete', 'X10:13', 'DI a.6', 'XT20', 'W-07', 'X41', 'X42', 324, 655, 595]
 ]) {
   const feed = terminal(sheet, feedRef, 470, 265, strip, '1', stateLabel + ' contact feed');
   const feedback = terminal(sheet, returnRef, 470, 390, strip, '2', stateLabel + ' contact return');
@@ -270,7 +276,9 @@ for (const [sheetId, title, note] of [
   [sensorSupplyIsolation, 'PRESSURE TRANSMITTER SUPPLY DISCONNECT · XT15', 'Opening X31 separates the B1 and B2 +24 V feed. The PLC supply, both signal paths, and the shared reference stay wired.'],
   [enableIsolation, 'DOSING ENABLE COMMAND DISCONNECT · XT16', 'Opening X33 separates DQ a.0 from K1 A1. The K1 return and dry-contact wiring stay connected.'],
   [alarmIsolation, 'DOSING ALARM COMMAND DISCONNECT · XT17', 'Opening X35 separates DQ a.1 from K2 A1. The K2 return and dry-contact wiring stay connected.'],
-  [serviceIsolation, 'FILTER SERVICE COMMAND DISCONNECT · XT18', 'Opening X37 separates DQ a.2 from K3 A1. The K3 return and dry-contact wiring stay connected.']
+  [serviceIsolation, 'FILTER SERVICE COMMAND DISCONNECT · XT18', 'Opening X37 separates DQ a.2 from K3 A1. The K3 return and dry-contact wiring stay connected.'],
+  [tankHigh, 'DOSING TANK HIGH LEVEL CONTACT · XT19', 'DI a.5 reports an external contact that closes at high tank level. The level device and PLC response remain unassigned.'],
+  [serviceComplete, 'FILTER SERVICE COMPLETION CONTACT · XT20', 'DI a.6 reports an external completion contact independently of the K3 filter-service request.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text
