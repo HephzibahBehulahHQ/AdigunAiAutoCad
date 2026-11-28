@@ -78,11 +78,19 @@ const terminalSchedules = Array.from({ length: 15 }, (_, index) => {
     projectSectionId: 'A4', firstStrip: first, lastStrip: last
   };
 });
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor, ...ioSchedules, ...cableSchedules, ...terminalSchedules];
+const releaseSchedules = [
+  ['drawing-index-1', 'Drawing index · 1 of 3'], ['drawing-index-2', 'Drawing index · 2 of 3'],
+  ['drawing-index-3', 'Drawing index · 3 of 3'], ['bom', 'Modeled parts list'],
+  ['isolation-1', 'Disconnect verification · 1 of 3'], ['isolation-2', 'Disconnect verification · 2 of 3'],
+  ['isolation-3', 'Disconnect verification · 3 of 3']
+].map(([id, name], index) => ({
+  id: 'sitop-' + id, name, number: 'A4/' + String(index + 24).padStart(3, '0'), projectSectionId: 'A4'
+}));
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor, ...ioSchedules, ...cableSchedules, ...terminalSchedules, ...releaseSchedules];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.39';
+project.revision = '3.40';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets.map(({ channelType, cableId, firstStrip, lastStrip, ...sheet }) => sheet));
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -960,6 +968,55 @@ const errors = (analysis.findings || []).filter(finding => finding.severity === 
 if (!analysis.valid || analysis.openEndpointCount || analysis.geometryErrorCount || errors.length) {
   throw new Error(JSON.stringify({ errors: analysis.errors, findings: errors, open: analysis.openEndpointCount }));
 }
+const drawingIndex = project.sheets.slice().sort((a, b) => a.number.localeCompare(b.number, 'en', { numeric: true }));
+for (const [index, schedule] of releaseSchedules.slice(0, 3).entries()) {
+  const drawings = drawingIndex.slice(index * 34, (index + 1) * 34);
+  author(schedule, ({ notes }) => notes([
+    ['title', 108, schedule.name.toUpperCase()],
+    ['revision', 145, 'SITOP revision ' + project.revision + ' · ' + drawingIndex.length + ' authored drawings'],
+    ...drawings.map((sheet, row) => [sheet.id, 175 + row * 15, sheet.number + ' · ' + sheet.name])
+  ]));
+}
+
+const parts = engine.billOfMaterials(project.objects);
+if (!parts.valid) throw new Error(parts.errors.join(' '));
+author(releaseSchedules[3], ({ notes }) => notes([
+  ['title', 108, 'MODELED PARTS LIST'],
+  ['heading', 150, 'Quantity · Manufacturer and part number · Model'],
+  ...parts.rows.map((part, row) => [part.componentId, 185 + row * 28,
+    part.quantity + ' × ' + part.manufacturer + ' ' + part.partNumber + ' · ' + part.model])
+]));
+
+const disconnects = project.objects.filter(object => object.properties?.knifePosition === 'closed')
+  .sort((a, b) => a.ref.localeCompare(b.ref, 'en', { numeric: true }));
+function terminalNet(report, object, pinNumber) {
+  return report.globalNets.find(net => net.pins.some(pin => pin.sheetId === object.sheetId && pin.ref === object.ref && pin.number === pinNumber));
+}
+for (const [index, schedule] of releaseSchedules.slice(4).entries()) {
+  const rows = disconnects.slice(index * 12, (index + 1) * 12);
+  author(schedule, ({ notes }) => {
+    const table = [
+      ['title', 108, schedule.name.toUpperCase()],
+      ['scope', 150, 'One knife opened at a time. Pin counts include the disconnect terminal itself.']
+    ];
+    rows.forEach((device, row) => {
+      const openProject = { ...project, objects: project.objects.map(object => object !== device ? object :
+        { ...device, properties: { ...device.properties, knifePosition: 'open' } }) };
+      const opened = engine.analyzeProject(openProject);
+      const closed = terminalNet(analysis, device, '1');
+      const side1 = terminalNet(opened, device, '1'), side2 = terminalNet(opened, device, '2');
+      if (!opened.valid || !closed || closed !== terminalNet(analysis, device, '2') || !side1 || !side2 || side1 === side2) {
+        throw new Error('Disconnect verification failed for ' + device.ref);
+      }
+      const y = 192 + row * 36;
+      table.push([device.ref + '-route', y, numbersBySheet.get(device.sheetId) + ' · ' + device.ref + ' · ' + device.properties.marking]);
+      table.push([device.ref + '-result', y + 15, 'Closed: ' + closed.pins.length + ' pins · Open: terminal 1 has ' +
+        side1.pins.length + ' pins, terminal 2 has ' + side2.pins.length + ' pins']);
+    });
+    notes(table);
+  });
+}
+
 if (process.argv.includes('--write')) {
   fs.writeFileSync(file, JSON.stringify(project, null, 2) + '\n');
 } else if (!isDeepStrictEqual(project, source)) {

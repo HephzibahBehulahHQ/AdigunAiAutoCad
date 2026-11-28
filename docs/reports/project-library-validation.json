@@ -5,10 +5,10 @@
     "projectArtifactCount": 14,
     "validatedArtifactCount": 14,
     "distinctTopologyCount": 12,
-    "distinct100SheetTopologyCount": 3,
+    "distinct100SheetTopologyCount": 4,
     "firstScaleGate": {
       "requiredDistinct100SheetProjects": 5,
-      "completedDistinct100SheetProjects": 3,
+      "completedDistinct100SheetProjects": 4,
       "complete": false
     },
     "fullLibraryTarget": 50,
@@ -1203,7 +1203,7 @@
       "briefId": null,
       "role": "standalone-example",
       "path": "examples/real-projects/sitop-24v-dc-distribution.adigun.json",
-      "revision": "3.39",
+      "revision": "3.40",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1219,8 +1219,8 @@
         "zeroGeometryErrors": true
       },
       "releaseScale": {
-        "qualified": false,
-        "additionalAuthoredSheetsRequired": 7,
+        "qualified": true,
+        "additionalAuthoredSheetsRequired": 0,
         "additionalConnectedSheetsRequired": 0,
         "sheetIdsWithoutElectricalConnectivity": [
           "sitop-digital-input-schedule",
@@ -1245,7 +1245,14 @@
           "sitop-terminal-strips-45-48",
           "sitop-terminal-strips-49-52",
           "sitop-terminal-strips-53-56",
-          "sitop-terminal-strips-57-58"
+          "sitop-terminal-strips-57-58",
+          "sitop-drawing-index-1",
+          "sitop-drawing-index-2",
+          "sitop-drawing-index-3",
+          "sitop-bom",
+          "sitop-isolation-1",
+          "sitop-isolation-2",
+          "sitop-isolation-3"
         ]
       },
       "wirePreview": {
@@ -1262,13 +1269,13 @@
         "plcIo": "908e5d120d4af48cae0e6895477416d265526c4a7886a41d70c0276415578aba",
         "cables": "42f03ddb0b131f5243eeb10c22614a1b0417e98caf5bc1ec2ff00e7c022faaaa",
         "devices": "3c8b9e835af54d845975fadf5b738ef70b0afd32626ead08de51348fda9f6c81",
-        "sheets": "fb295d4035b230fd7d2c196254329197193207874af93c0172b11661b12fa2cc"
+        "sheets": "05256d1875b14a252d6d2541d6d890a3433e03b01f47433af13215d053632810"
       },
       "metrics": {
-        "sheetCount": 93,
-        "authoredSheetCount": 93,
+        "sheetCount": 100,
+        "authoredSheetCount": 100,
         "connectedSheetCount": 70,
-        "contentObjectCount": 1976,
+        "contentObjectCount": 2171,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 150,

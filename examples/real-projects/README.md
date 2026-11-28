@@ -333,7 +333,9 @@ A4/004–A4/008 show the five modeled cable schedules. Each assigned segment lis
 
 A4/009–A4/023 list the 256 modeled terminal pins in strips XT1–XT58. Each row includes strip position, drawing number, manufacturer part number, terminal marking and model net. Use **Export terminal list CSV** for the current values after edits.
 
-Reproduce A2/020–A2/070 and A4/001–A4/023 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A4/024–A4/026 index all 100 drawings. A4/027 lists the modeled parts and quantities. A4/028–A4/030 record the CAD connectivity checks for each of the 34 knife disconnects, with one knife opened at a time.
+
+Reproduce A2/020–A2/070 and A4/001–A4/030 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 

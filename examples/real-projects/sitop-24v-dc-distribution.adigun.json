@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.39",
+  "revision": "3.40",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -569,6 +569,48 @@
       "id": "sitop-terminal-strips-57-58",
       "number": "A4/023",
       "name": "Terminal strips XT57–XT58",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-drawing-index-1",
+      "name": "Drawing index · 1 of 3",
+      "number": "A4/024",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-drawing-index-2",
+      "name": "Drawing index · 2 of 3",
+      "number": "A4/025",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-drawing-index-3",
+      "name": "Drawing index · 3 of 3",
+      "number": "A4/026",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-bom",
+      "name": "Modeled parts list",
+      "number": "A4/027",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-isolation-1",
+      "name": "Disconnect verification · 1 of 3",
+      "number": "A4/028",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-isolation-2",
+      "name": "Disconnect verification · 2 of 3",
+      "number": "A4/029",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-isolation-3",
+      "name": "Disconnect verification · 3 of 3",
+      "number": "A4/030",
       "projectSectionId": "A4"
     }
   ],
@@ -11347,7 +11389,7 @@
       "sheetId": "sitop-digital-input-schedule",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Hardware terminals and modeled connections",
+      "text": "SITOP revision 3.40 · Hardware terminals and modeled connections",
       "stroke": "#13263b"
     },
     {
@@ -11554,7 +11596,7 @@
       "sheetId": "sitop-digital-output-schedule",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Hardware terminals and modeled connections",
+      "text": "SITOP revision 3.40 · Hardware terminals and modeled connections",
       "stroke": "#13263b"
     },
     {
@@ -11689,7 +11731,7 @@
       "sheetId": "sitop-analog-input-schedule",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Hardware terminals and modeled connections",
+      "text": "SITOP revision 3.40 · Hardware terminals and modeled connections",
       "stroke": "#13263b"
     },
     {
@@ -11770,7 +11812,7 @@
       "sheetId": "sitop-cable-w-b1",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Modeled cable assignments",
+      "text": "SITOP revision 3.40 · Modeled cable assignments",
       "stroke": "#13263b"
     },
     {
@@ -11878,7 +11920,7 @@
       "sheetId": "sitop-cable-w-b2",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Modeled cable assignments",
+      "text": "SITOP revision 3.40 · Modeled cable assignments",
       "stroke": "#13263b"
     },
     {
@@ -12013,7 +12055,7 @@
       "sheetId": "sitop-cable-w-b3",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Modeled cable assignments",
+      "text": "SITOP revision 3.40 · Modeled cable assignments",
       "stroke": "#13263b"
     },
     {
@@ -12256,7 +12298,7 @@
       "sheetId": "sitop-cable-w-h3",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Modeled cable assignments",
+      "text": "SITOP revision 3.40 · Modeled cable assignments",
       "stroke": "#13263b"
     },
     {
@@ -12445,7 +12487,7 @@
       "sheetId": "sitop-cable-w-h6",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Modeled cable assignments",
+      "text": "SITOP revision 3.40 · Modeled cable assignments",
       "stroke": "#13263b"
     },
     {
@@ -12580,7 +12622,7 @@
       "sheetId": "sitop-terminal-strips-1-4",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -13498,7 +13540,7 @@
       "sheetId": "sitop-terminal-strips-5-8",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -14200,7 +14242,7 @@
       "sheetId": "sitop-terminal-strips-9-12",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -14830,7 +14872,7 @@
       "sheetId": "sitop-terminal-strips-13-16",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -15748,7 +15790,7 @@
       "sheetId": "sitop-terminal-strips-17-20",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -16594,7 +16636,7 @@
       "sheetId": "sitop-terminal-strips-21-24",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -17224,7 +17266,7 @@
       "sheetId": "sitop-terminal-strips-25-28",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -17854,7 +17896,7 @@
       "sheetId": "sitop-terminal-strips-29-32",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -18484,7 +18526,7 @@
       "sheetId": "sitop-terminal-strips-33-36",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -19114,7 +19156,7 @@
       "sheetId": "sitop-terminal-strips-37-40",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -19744,7 +19786,7 @@
       "sheetId": "sitop-terminal-strips-41-44",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -20374,7 +20416,7 @@
       "sheetId": "sitop-terminal-strips-45-48",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -21004,7 +21046,7 @@
       "sheetId": "sitop-terminal-strips-49-52",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -21634,7 +21676,7 @@
       "sheetId": "sitop-terminal-strips-53-56",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -22264,7 +22306,7 @@
       "sheetId": "sitop-terminal-strips-57-58",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.39 · Terminal pins and modeled nets",
+      "text": "SITOP revision 3.40 · Terminal pins and modeled nets",
       "stroke": "#13263b"
     },
     {
@@ -22590,6 +22632,1761 @@
       "y": 349,
       "fontSize": 11,
       "text": "global-net-5"
+    },
+    {
+      "id": "sitop-drawing-index-1-title",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 108,
+      "text": "DRAWING INDEX · 1 OF 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-revision",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 145,
+      "text": "SITOP revision 3.40 · 100 authored drawings",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-supply",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 175,
+      "text": "A2/001 · PS1 AC input and DC output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-distribution",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 190,
+      "text": "A2/002 · Two-branch DC terminal distribution",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-branch-a",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 205,
+      "text": "A2/003 · ifm IFS204 inductive sensor power wiring",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-branch-b",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 220,
+      "text": "A2/004 · ifm PN2070 pressure sensor power wiring",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-plc-inputs",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 235,
+      "text": "A2/005 · CPU 1212C power and sensor input wiring",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-plc-relay-output",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 250,
+      "text": "A2/006 · CPU Q0.0 interface relay coil",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-contactor-feedback",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 265,
+      "text": "A2/007 · Contactor coil and auxiliary feedback",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-start-request",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 280,
+      "text": "A2/008 · Operator start request input",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-stop-request",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 295,
+      "text": "A2/009 · Operator stop request input",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-auxiliary-marshalling",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 310,
+      "text": "A2/010 · KM1 NC feedback terminal marshalling",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-ac-input-boundary",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 325,
+      "text": "A2/011 · PS1 AC input and protective-earth terminals",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-relay-status-marshalling",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 340,
+      "text": "A2/012 · K1 NC status terminal marshalling",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-pressure-signal-terminals",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 355,
+      "text": "A2/013 · PN2070 analog and switching signal terminals",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-ifs204-field-interface",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 370,
+      "text": "A2/014 · IFS204 field cable terminal interface",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-remote-status-relay",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 385,
+      "text": "A2/015 · Q0.1 remote status relay coil",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-remote-status-terminals",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 400,
+      "text": "A2/016 · XT6 dry changeover output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-external-permissive",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 415,
+      "text": "A2/017 · External operational permissive contact interface",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-protective-earth-entry",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 430,
+      "text": "A2/018 · Incoming protective conductor to PS1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-spare-analog-interface",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 445,
+      "text": "A2/019 · XT9 B3 analog voltage input interface",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-annunciator-interface",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 460,
+      "text": "A2/020 · XT10 isolated annunciator request",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-distribution-test-access",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 475,
+      "text": "A2/021 · XT11 downstream DC voltage test access",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-field-indicator",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 490,
+      "text": "A2/022 · Externally powered H1 annunciator",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-branch-a-indicator",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 505,
+      "text": "A2/023 · Branch A voltage indication",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-ai1-pressure-sensor",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 520,
+      "text": "A2/024 · B3 pressure sensor to AI1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-branch-b-monitor",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 535,
+      "text": "A2/025 · Branch B voltage-present relay and dry contacts",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-branch-b-loss-alert",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 550,
+      "text": "A2/026 · Branch B loss indication from independent supply",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-branch-b-remote-indicator",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 565,
+      "text": "A2/027 · XT15 remote Branch B status indicators",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-indicator-supply-test",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 580,
+      "text": "A2/028 · XT16 independent indicator supply test access",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-b3-field-terminations",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 595,
+      "text": "A2/029 · XT17 B3 field cable terminations",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-b3-switching-boundary",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 610,
+      "text": "A2/030 · XT18 B3 switching output boundary",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-b3-switching-relay",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 625,
+      "text": "A2/031 · K5 pressure status relay and dry output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-b3-pressure-status-lamp",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 640,
+      "text": "A2/032 · XT20 externally powered B3 pressure indication",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-b3-indicator-supply-monitor",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 655,
+      "text": "A2/033 · XT21 B3 indicator supply monitoring",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-1-b3-relay-idle-indicator",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-1",
+      "x": 110,
+      "y": 670,
+      "text": "A2/034 · XT22 B3 relay de-energized indication",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-title",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 108,
+      "text": "DRAWING INDEX · 2 OF 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-revision",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 145,
+      "text": "SITOP revision 3.40 · 100 authored drawings",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b3-analog-test-access",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 175,
+      "text": "A2/035 · XT23 B3 analog signal and reference access",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b3-supply-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 190,
+      "text": "A2/036 · XT24 B3 supply isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b2-supply-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 205,
+      "text": "A2/037 · XT25 B2 supply isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b1-supply-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 220,
+      "text": "A2/038 · XT26 B1 supply isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b1-signal-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 235,
+      "text": "A2/039 · XT27 B1 signal isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b2-analog-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 250,
+      "text": "A2/040 · XT28 B2 analog signal isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b2-switch-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 265,
+      "text": "A2/041 · XT29 B2 switching signal isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b3-switch-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 280,
+      "text": "A2/042 · XT30 B3 switching signal isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-b3-analog-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 295,
+      "text": "A2/043 · XT31 B3 analog signal isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-annunciator-command-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 310,
+      "text": "A2/044 · XT32 K3 annunciator command isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-starter-command-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 325,
+      "text": "A2/045 · XT33 K1 starter command isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-remote-status-command-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 340,
+      "text": "A2/046 · XT34 K2 remote status command isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-contactor-coil-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 355,
+      "text": "A2/047 · XT35 KM1 coil feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-contactor-no-feedback-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 370,
+      "text": "A2/048 · XT36 KM1 normally open feedback isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-contactor-nc-feedback-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 385,
+      "text": "A2/049 · XT37 KM1 normally closed feedback isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-k1-feedback-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 400,
+      "text": "A2/050 · XT38 K1 NC feedback isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-start-request-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 415,
+      "text": "A2/051 · XT39 S1 start request isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-stop-request-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 430,
+      "text": "A2/052 · XT40 S2 operational stop request isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h1-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 445,
+      "text": "A2/053 · XT41 H1 annunciator feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h7-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 460,
+      "text": "A2/054 · XT42 H7 monitor feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h8-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 475,
+      "text": "A2/055 · XT43 H8 switched feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h6-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 490,
+      "text": "A2/056 · XT44 H6 switched feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h3-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 505,
+      "text": "A2/057 · XT45 H3 switched feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h4-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 520,
+      "text": "A2/058 · XT46 H4 switched feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h1-external-supply-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 535,
+      "text": "A2/059 · XT47 H1 external supply isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-k4-external-supply-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 550,
+      "text": "A2/060 · XT48 K4 indicator supply isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-k5-external-supply-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 565,
+      "text": "A2/061 · XT49 K5 indicator supply isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h5-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 580,
+      "text": "A2/062 · XT50 H5 supply monitor isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-h2-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 595,
+      "text": "A2/063 · XT51 H2 Branch A monitor isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-k4-coil-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 610,
+      "text": "A2/064 · XT52 K4 Branch B monitor isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-cpu-logic-supply-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 625,
+      "text": "A2/065 · XT53 CPU logic supply isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-cpu-output-supply-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 640,
+      "text": "A2/066 · XT54 CPU digital-output supply isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-branch-a-field-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 655,
+      "text": "A2/067 · XT55 Branch A field feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-2-branch-b-field-feed-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-2",
+      "x": 110,
+      "y": 670,
+      "text": "A2/068 · XT56 Branch B field feed isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-title",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 108,
+      "text": "DRAWING INDEX · 3 OF 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-revision",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 145,
+      "text": "SITOP revision 3.40 · 100 authored drawings",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-distribution-bus-isolation",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 175,
+      "text": "A2/069 · XT57 distribution bus isolation",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-distribution-bus-monitor",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 190,
+      "text": "A2/070 · XT58 switched distribution bus indication",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-digital-input-schedule",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 205,
+      "text": "A4/001 · CPU digital input schedule",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-digital-output-schedule",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 220,
+      "text": "A4/002 · CPU digital output schedule",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-analog-input-schedule",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 235,
+      "text": "A4/003 · CPU analog input schedule",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-cable-w-b1",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 250,
+      "text": "A4/004 · W-B1 cable schedule",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-cable-w-b2",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 265,
+      "text": "A4/005 · W-B2 cable schedule",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-cable-w-b3",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 280,
+      "text": "A4/006 · W-B3 cable schedule",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-cable-w-h3",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 295,
+      "text": "A4/007 · W-H3 cable schedule",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-cable-w-h6",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 310,
+      "text": "A4/008 · W-H6 cable schedule",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-1-4",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 325,
+      "text": "A4/009 · Terminal strips XT1–XT4",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-5-8",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 340,
+      "text": "A4/010 · Terminal strips XT5–XT8",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-9-12",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 355,
+      "text": "A4/011 · Terminal strips XT9–XT12",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-13-16",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 370,
+      "text": "A4/012 · Terminal strips XT13–XT16",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-17-20",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 385,
+      "text": "A4/013 · Terminal strips XT17–XT20",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-21-24",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 400,
+      "text": "A4/014 · Terminal strips XT21–XT24",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-25-28",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 415,
+      "text": "A4/015 · Terminal strips XT25–XT28",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-29-32",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 430,
+      "text": "A4/016 · Terminal strips XT29–XT32",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-33-36",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 445,
+      "text": "A4/017 · Terminal strips XT33–XT36",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-37-40",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 460,
+      "text": "A4/018 · Terminal strips XT37–XT40",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-41-44",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 475,
+      "text": "A4/019 · Terminal strips XT41–XT44",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-45-48",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 490,
+      "text": "A4/020 · Terminal strips XT45–XT48",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-49-52",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 505,
+      "text": "A4/021 · Terminal strips XT49–XT52",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-53-56",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 520,
+      "text": "A4/022 · Terminal strips XT53–XT56",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-terminal-strips-57-58",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 535,
+      "text": "A4/023 · Terminal strips XT57–XT58",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-drawing-index-1",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 550,
+      "text": "A4/024 · Drawing index · 1 of 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-drawing-index-2",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 565,
+      "text": "A4/025 · Drawing index · 2 of 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-drawing-index-3",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 580,
+      "text": "A4/026 · Drawing index · 3 of 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-bom",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 595,
+      "text": "A4/027 · Modeled parts list",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-isolation-1",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 610,
+      "text": "A4/028 · Disconnect verification · 1 of 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-isolation-2",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 625,
+      "text": "A4/029 · Disconnect verification · 2 of 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-drawing-index-3-sitop-isolation-3",
+      "kind": "text",
+      "sheetId": "sitop-drawing-index-3",
+      "x": 110,
+      "y": 640,
+      "text": "A4/030 · Disconnect verification · 3 of 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-title",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 108,
+      "text": "MODELED PARTS LIST",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-heading",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 150,
+      "text": "Quantity · Manufacturer and part number · Model",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-ifm-ifs204",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 185,
+      "text": "1 × ifm IFB3004BBPKG/US-104 · IFS204",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-ifm-pn2070",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 213,
+      "text": "2 × ifm electronic PN-400-SER14-MFRKG/US/ /V · PN2070",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-phoenix-contact-2966171",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 241,
+      "text": "5 × Phoenix Contact 2966171 · PLC-RSC- 24DC/21",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-phoenix-contact-3209510",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 269,
+      "text": "90 × Phoenix Contact 3209510 · PT 2,5",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-phoenix-contact-3209536",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 297,
+      "text": "2 × Phoenix Contact 3209536 · PT 2,5-PE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-phoenix-contact-3210156",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 325,
+      "text": "34 × Phoenix Contact 3210156 · PT 2,5-MT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-phoenix-contact-3212144",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 353,
+      "text": "2 × Phoenix Contact 3212144 · PT 16 N OG",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-schneider-electric-lc1d09bd",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 381,
+      "text": "1 × Schneider Electric LC1D09BD · TeSys D LC1D09BD",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-schneider-electric-xb5aa31",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 409,
+      "text": "1 × Schneider Electric XB5AA31 · Harmony XB5 XB5AA31",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-schneider-electric-xb5aa42",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 437,
+      "text": "1 × Schneider Electric XB5AA42 · Harmony XB5 XB5AA42",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-schneider-electric-xb5avb3",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 465,
+      "text": "9 × Schneider Electric XB5AVB3 · Harmony XB5 XB5AVB3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-siemens-6es7212-1ae40-0xb0",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 493,
+      "text": "1 × Siemens 6ES7212-1AE40-0XB0 · SIMATIC S7-1200 CPU 1212C DC/DC/DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-bom-siemens-sitop-psu100c-6ep1332-5ba00",
+      "kind": "text",
+      "sheetId": "sitop-bom",
+      "x": 110,
+      "y": 521,
+      "text": "1 × Siemens 6EP1332-5BA00 · SITOP PSU100C · 24 V/2.5 A",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-title",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 108,
+      "text": "DISCONNECT VERIFICATION · 1 OF 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-scope",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 150,
+      "text": "One knife opened at a time. Pin counts include the disconnect terminal itself.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X59-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 192,
+      "text": "A2/036 · X59 · B3 +24 V disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X59-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 207,
+      "text": "Closed: 70 pins · Open: terminal 1 has 64 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X61-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 228,
+      "text": "A2/037 · X61 · B2 +24 V disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X61-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 243,
+      "text": "Closed: 70 pins · Open: terminal 1 has 66 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X63-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 264,
+      "text": "A2/038 · X63 · B1 +24 V disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X63-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 279,
+      "text": "Closed: 70 pins · Open: terminal 1 has 66 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X65-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 300,
+      "text": "A2/039 · X65 · B1 output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X65-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 315,
+      "text": "Closed: 8 pins · Open: terminal 1 has 2 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X67-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 336,
+      "text": "A2/040 · X67 · B2 output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X67-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 351,
+      "text": "Closed: 8 pins · Open: terminal 1 has 2 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X69-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 372,
+      "text": "A2/041 · X69 · B2 output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X69-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 387,
+      "text": "Closed: 8 pins · Open: terminal 1 has 2 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X71-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 408,
+      "text": "A2/042 · X71 · B3 output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X71-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 423,
+      "text": "Closed: 10 pins · Open: terminal 1 has 4 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X73-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 444,
+      "text": "A2/043 · X73 · B3 OUT2 output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X73-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 459,
+      "text": "Closed: 12 pins · Open: terminal 1 has 6 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X75-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 480,
+      "text": "A2/044 · X75 · PLC Q0.2 output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X75-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 495,
+      "text": "Closed: 6 pins · Open: terminal 1 has 2 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X77-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 516,
+      "text": "A2/045 · X77 · PLC Q0.0 output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X77-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 531,
+      "text": "Closed: 6 pins · Open: terminal 1 has 2 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X79-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 552,
+      "text": "A2/046 · X79 · PLC Q0.1 output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X79-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 567,
+      "text": "Closed: 6 pins · Open: terminal 1 has 2 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X81-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 588,
+      "text": "A2/047 · X81 · K1 normally open output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-1-X81-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-1",
+      "x": 110,
+      "y": 603,
+      "text": "Closed: 6 pins · Open: terminal 1 has 2 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-title",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 108,
+      "text": "DISCONNECT VERIFICATION · 2 OF 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-scope",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 150,
+      "text": "One knife opened at a time. Pin counts include the disconnect terminal itself.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X83-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 192,
+      "text": "A2/048 · X83 · KM1 NO feedback output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X83-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 207,
+      "text": "Closed: 6 pins · Open: terminal 1 has 2 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X85-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 228,
+      "text": "A2/049 · X85 · KM1 NC feedback output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X85-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 243,
+      "text": "Closed: 8 pins · Open: terminal 1 has 2 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X87-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 264,
+      "text": "A2/050 · X87 · K1 NC feedback output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X87-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 279,
+      "text": "Closed: 8 pins · Open: terminal 1 has 2 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X89-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 300,
+      "text": "A2/051 · X89 · S1 start request output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X89-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 315,
+      "text": "Closed: 6 pins · Open: terminal 1 has 2 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X91-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 336,
+      "text": "A2/052 · X91 · S2 stop request output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X91-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 351,
+      "text": "Closed: 6 pins · Open: terminal 1 has 2 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X93-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 372,
+      "text": "A2/053 · X93 · K3 switched feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X93-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 387,
+      "text": "Closed: 8 pins · Open: terminal 1 has 4 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X95-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 408,
+      "text": "A2/054 · X95 · H7 monitor feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X95-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 423,
+      "text": "Closed: 16 pins · Open: terminal 1 has 10 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X97-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 444,
+      "text": "A2/055 · X97 · H8 switched feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X97-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 459,
+      "text": "Closed: 10 pins · Open: terminal 1 has 4 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X99-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 480,
+      "text": "A2/056 · X99 · H6 switched feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X99-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 495,
+      "text": "Closed: 8 pins · Open: terminal 1 has 4 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X101-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 516,
+      "text": "A2/057 · X101 · H3 switched feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X101-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 531,
+      "text": "Closed: 12 pins · Open: terminal 1 has 6 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X103-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 552,
+      "text": "A2/058 · X103 · H4 switched feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X103-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 567,
+      "text": "Closed: 12 pins · Open: terminal 1 has 6 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X105-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 588,
+      "text": "A2/059 · X105 · H1 external supply output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-2-X105-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-2",
+      "x": 110,
+      "y": 603,
+      "text": "Closed: 9 pins · Open: terminal 1 has 4 pins, terminal 2 has 5 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-title",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 108,
+      "text": "DISCONNECT VERIFICATION · 3 OF 3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-scope",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 150,
+      "text": "One knife opened at a time. Pin counts include the disconnect terminal itself.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X107-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 192,
+      "text": "A2/060 · X107 · K4 indicator supply output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X107-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 207,
+      "text": "Closed: 16 pins · Open: terminal 1 has 4 pins, terminal 2 has 12 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X109-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 228,
+      "text": "A2/061 · X109 · K5 indicator supply output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X109-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 243,
+      "text": "Closed: 16 pins · Open: terminal 1 has 4 pins, terminal 2 has 12 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X111-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 264,
+      "text": "A2/062 · X111 · H5 monitor feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X111-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 279,
+      "text": "Closed: 16 pins · Open: terminal 1 has 10 pins, terminal 2 has 6 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X113-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 300,
+      "text": "A2/063 · X113 · H2 Branch A feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X113-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 315,
+      "text": "Closed: 70 pins · Open: terminal 1 has 66 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X115-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 336,
+      "text": "A2/064 · X115 · K4 Branch B feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X115-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 351,
+      "text": "Closed: 70 pins · Open: terminal 1 has 66 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X117-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 372,
+      "text": "A2/065 · X117 · CPU logic supply output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X117-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 387,
+      "text": "Closed: 70 pins · Open: terminal 1 has 66 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X119-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 408,
+      "text": "A2/066 · X119 · CPU output supply output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X119-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 423,
+      "text": "Closed: 70 pins · Open: terminal 1 has 66 pins, terminal 2 has 4 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X121-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 444,
+      "text": "A2/067 · X121 · Branch A field feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X121-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 459,
+      "text": "Closed: 70 pins · Open: terminal 1 has 60 pins, terminal 2 has 10 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X123-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 480,
+      "text": "A2/068 · X123 · Branch B field feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X123-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 495,
+      "text": "Closed: 70 pins · Open: terminal 1 has 57 pins, terminal 2 has 13 pins",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X125-route",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 516,
+      "text": "A2/069 · X125 · Distribution bus feed output disconnect",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-isolation-3-X125-result",
+      "kind": "text",
+      "sheetId": "sitop-isolation-3",
+      "x": 110,
+      "y": 531,
+      "text": "Closed: 70 pins · Open: terminal 1 has 14 pins, terminal 2 has 56 pins",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
