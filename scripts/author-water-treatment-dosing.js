@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.14',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.15',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -70,7 +70,6 @@ const project = {
     { id: resetIsolation, number: 'A2/025', name: 'Dosing reset command disconnect', projectSectionId: 'A2' },
     { id: inletTest, number: 'A2/026', name: 'Filter inlet analog voltage test terminals', projectSectionId: 'A2' },
     { id: outletTest, number: 'A2/027', name: 'Filter outlet analog voltage test terminals', projectSectionId: 'A2' },
-    ...ioSchedules
   ],
   objects: [], crossSheetConnections: []
 };
@@ -232,10 +231,22 @@ for (const [index, [sheet, stateLabel, inputPin, channel, strip, cableId, feedRe
   const feed = terminal(sheet, feedRef, 470, 265, strip, '1', stateLabel + ' contact feed');
   const feedback = terminal(sheet, returnRef, 470, 390, strip, '2', stateLabel + ' contact return');
   const input = pin(plc, inputPin);
+  const feedbackSheet = sheet + '-return-disconnect';
+  const feedbackStrip = 'XT' + (35 + index);
+  const feedbackName = stateLabel + ' PLC input disconnect';
+  const feedbackPotential = strip + ' ' + stateLabel.toLowerCase() + ' feedback to ' + channel;
+  project.sheets.push({
+    id: feedbackSheet, number: 'A2/' + String(36 + index).padStart(3, '0'),
+    name: feedbackName, projectSectionId: 'A2'
+  });
+  const feedbackDisconnect = device(feedbackSheet, 'X' + (71 + index * 2), 'phoenix-contact-3210156', 450, 330,
+    { terminalStrip: feedbackStrip, position: '1', marking: channel + ' input disconnect', knifePosition: 'closed' });
+  const fieldReturn = terminal(feedbackSheet, 'X' + (72 + index * 2), 750, 330, feedbackStrip, '2',
+    cableId + ' core 2 field return');
   const isolationSheet = sheet + '-feed-disconnect';
   const isolationStrip = 'XT' + (27 + index);
   const name = stateLabel + ' contact feed disconnect';
-  project.sheets.splice(project.sheets.length - ioSchedules.length, 0, {
+  project.sheets.splice(27 + index, 0, {
     id: isolationSheet, number: 'A2/' + String(28 + index).padStart(3, '0'), name, projectSectionId: 'A2'
   });
   const disconnect = device(isolationSheet, 'X' + (55 + index * 2), 'phoenix-contact-3210156', 450, 330,
@@ -247,14 +258,22 @@ for (const [index, [sheet, stateLabel, inputPin, channel, strip, cableId, feedRe
   wire(isolationSheet, isolationSheet + '-switched-feed', '+24 V DC', pin(disconnect, '2'), pin(downstream, '1'));
   connect(sheet + '-feed', '+24 V DC', port(isolationSheet, downstream.ref, pin(downstream, '2'), 965, 330, 'right'),
     port(sheet, feed.ref, pin(feed, '1'), 215, 265, 'left'), { cableId, coreId: '1' });
-  connect(sheet + '-input', strip + ' ' + stateLabel.toLowerCase() + ' feedback to ' + channel,
+  connect(sheet + '-input-isolation', feedbackPotential,
     port(cabinet, plc.ref, input, 215, signalY, 'left', [{ x: elbow, y: input.y }, { x: elbow, y: signalY }]),
+    port(feedbackSheet, feedbackDisconnect.ref, pin(feedbackDisconnect, '1'), 215, 330, 'left'));
+  wire(feedbackSheet, feedbackSheet + '-input-link', feedbackPotential, pin(feedbackDisconnect, '2'), pin(fieldReturn, '1'));
+  connect(sheet + '-input', feedbackPotential,
+    port(feedbackSheet, fieldReturn.ref, pin(fieldReturn, '2'), 965, 330, 'right'),
     port(sheet, feedback.ref, pin(feedback, '1'), 215, 390, 'left'), { cableId, coreId: '2' });
   project.objects.push(
     { id: isolationSheet + '-title', sheetId: isolationSheet, kind: 'text', x: 105, y: 100,
       text: name.toUpperCase() + ' · ' + isolationStrip },
     { id: isolationSheet + '-note', sheetId: isolationSheet, kind: 'text', x: 105, y: 585,
-      text: 'Opening ' + disconnect.ref + ' disconnects ' + cableId + ' core 1. Core 2 stays wired to ' + channel + '.' }
+      text: 'Opening ' + disconnect.ref + ' disconnects ' + cableId + ' core 1. The core 2 path is independent.' },
+    { id: feedbackSheet + '-title', sheetId: feedbackSheet, kind: 'text', x: 105, y: 100,
+      text: feedbackName.toUpperCase() + ' · ' + feedbackStrip },
+    { id: feedbackSheet + '-note', sheetId: feedbackSheet, kind: 'text', x: 105, y: 585,
+      text: 'Opening ' + feedbackDisconnect.ref + ' separates ' + channel + ' from ' + cableId + ' core 2. Core 1 may remain energized.' }
   );
 }
 
@@ -360,6 +379,7 @@ for (const [sheetId, title, note] of [
   }));
 }
 
+project.sheets.push(...ioSchedules);
 const ioReport = engine.plcIoList(JSON.parse(engine.serializeProject(project)));
 if (!ioReport.valid) throw new Error(ioReport.errors.join(' '));
 for (const [index, type] of ['DI', 'DQ', 'AI'].entries()) {
