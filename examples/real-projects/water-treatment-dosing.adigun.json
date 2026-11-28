@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.7",
+  "revision": "1.8",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -99,6 +99,24 @@
       "id": "dosing-transmitter-supply-isolation",
       "number": "A2/016",
       "name": "Pressure transmitter supply disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-enable-command-isolation",
+      "number": "A2/017",
+      "name": "Dosing-enable command disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-alarm-command-isolation",
+      "number": "A2/018",
+      "name": "Dosing alarm command disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-service-command-isolation",
+      "number": "A2/019",
+      "name": "Filter-service command disconnect",
       "projectSectionId": "A2"
     }
   ],
@@ -994,7 +1012,42 @@
       }
     },
     {
-      "id": "dosing-demand-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x33",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X33",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT16",
+        "position": "1",
+        "marking": "K1 coil command disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-enable-command-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x34",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X34",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT16",
+        "position": "2",
+        "marking": "K1 coil side",
+        "comment": ""
+      },
+      "sheetId": "dosing-enable-command-isolation"
+    },
+    {
+      "id": "dosing-enable-command-isolation-plc-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "DQ a.0 dosing enable",
@@ -1015,7 +1068,73 @@
       }
     },
     {
-      "id": "dosing-demand-field",
+      "id": "dosing-enable-command-isolation-plc-field",
+      "sheetId": "dosing-enable-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.0 dosing enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 205,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x33",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-command-isolation-switched-command",
+      "sheetId": "dosing-enable-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.0 dosing enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x33",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x34",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-cabinet",
+      "sheetId": "dosing-enable-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.0 dosing enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x34",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-field",
       "sheetId": "dosing-enable-interface",
       "kind": "wire",
       "potential": "DQ a.0 dosing enable",
@@ -1180,7 +1299,42 @@
       "sheetId": "dosing-alarm-interface"
     },
     {
-      "id": "dosing-alarm-interface-command-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x35",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X35",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "1",
+        "marking": "K2 coil command disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-alarm-command-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x36",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X36",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "2",
+        "marking": "K2 coil side",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-command-isolation"
+    },
+    {
+      "id": "dosing-alarm-command-isolation-plc-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "DQ a.1 Dosing alarm",
@@ -1201,7 +1355,73 @@
       }
     },
     {
-      "id": "dosing-alarm-interface-command-field",
+      "id": "dosing-alarm-command-isolation-plc-field",
+      "sheetId": "dosing-alarm-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.1 Dosing alarm",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 205,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x35",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-command-isolation-switched-command",
+      "sheetId": "dosing-alarm-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.1 Dosing alarm",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x35",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x36",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-cabinet",
+      "sheetId": "dosing-alarm-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.1 Dosing alarm",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x36",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-field",
       "sheetId": "dosing-alarm-interface",
       "kind": "wire",
       "potential": "DQ a.1 Dosing alarm",
@@ -1366,7 +1586,42 @@
       "sheetId": "dosing-filter-service-interface"
     },
     {
-      "id": "dosing-filter-service-interface-command-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x37",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X37",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT18",
+        "position": "1",
+        "marking": "K3 coil command disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-service-command-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x38",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X38",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT18",
+        "position": "2",
+        "marking": "K3 coil side",
+        "comment": ""
+      },
+      "sheetId": "dosing-service-command-isolation"
+    },
+    {
+      "id": "dosing-service-command-isolation-plc-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "DQ a.2 Filter service request",
@@ -1387,7 +1642,73 @@
       }
     },
     {
-      "id": "dosing-filter-service-interface-command-field",
+      "id": "dosing-service-command-isolation-plc-field",
+      "sheetId": "dosing-service-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.2 Filter service request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 205,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x37",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-service-command-isolation-switched-command",
+      "sheetId": "dosing-service-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.2 Filter service request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x37",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x38",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-cabinet",
+      "sheetId": "dosing-service-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.2 Filter service request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x38",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-field",
       "sheetId": "dosing-filter-service-interface",
       "kind": "wire",
       "potential": "DQ a.2 Filter service request",
@@ -2977,6 +3298,54 @@
       "x": 105,
       "y": 585,
       "text": "Opening X31 separates the B1 and B2 +24 V feed. The PLC supply, both signal paths, and the shared reference stay wired."
+    },
+    {
+      "id": "dosing-enable-command-isolation-note-0",
+      "sheetId": "dosing-enable-command-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING ENABLE COMMAND DISCONNECT · XT16"
+    },
+    {
+      "id": "dosing-enable-command-isolation-note-1",
+      "sheetId": "dosing-enable-command-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X33 separates DQ a.0 from K1 A1. The K1 return and dry-contact wiring stay connected."
+    },
+    {
+      "id": "dosing-alarm-command-isolation-note-0",
+      "sheetId": "dosing-alarm-command-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING ALARM COMMAND DISCONNECT · XT17"
+    },
+    {
+      "id": "dosing-alarm-command-isolation-note-1",
+      "sheetId": "dosing-alarm-command-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X35 separates DQ a.1 from K2 A1. The K2 return and dry-contact wiring stay connected."
+    },
+    {
+      "id": "dosing-service-command-isolation-note-0",
+      "sheetId": "dosing-service-command-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER SERVICE COMMAND DISCONNECT · XT18"
+    },
+    {
+      "id": "dosing-service-command-isolation-note-1",
+      "sheetId": "dosing-service-command-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X37 separates DQ a.2 from K3 A1. The K3 return and dry-contact wiring stay connected."
     }
   ],
   "crossSheetConnections": [
@@ -3205,15 +3574,47 @@
       ]
     },
     {
-      "id": "dosing-demand",
+      "id": "dosing-enable-command-isolation-plc",
       "name": "DQ a.0 dosing enable",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-demand-cabinet",
+          "wireId": "dosing-enable-command-isolation-plc-cabinet",
           "point": {
             "x": 1020,
             "y": 384
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-enable-command-isolation",
+            "targetRef": "X33"
+          }
+        },
+        {
+          "sheetId": "dosing-enable-command-isolation",
+          "wireId": "dosing-enable-command-isolation-plc-field",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil",
+      "name": "DQ a.0 dosing enable",
+      "endpoints": [
+        {
+          "sheetId": "dosing-enable-command-isolation",
+          "wireId": "dosing-enable-command-isolation-coil-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -3223,15 +3624,15 @@
         },
         {
           "sheetId": "dosing-enable-interface",
-          "wireId": "dosing-demand-field",
+          "wireId": "dosing-enable-command-isolation-coil-field",
           "point": {
             "x": 215,
             "y": 370
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-enable-command-isolation",
+            "targetRef": "X34"
           }
         }
       ]
@@ -3269,15 +3670,47 @@
       ]
     },
     {
-      "id": "dosing-alarm-interface-command",
+      "id": "dosing-alarm-command-isolation-plc",
       "name": "DQ a.1 Dosing alarm",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-alarm-interface-command-cabinet",
+          "wireId": "dosing-alarm-command-isolation-plc-cabinet",
           "point": {
             "x": 1020,
             "y": 400
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-alarm-command-isolation",
+            "targetRef": "X35"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-command-isolation",
+          "wireId": "dosing-alarm-command-isolation-plc-field",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil",
+      "name": "DQ a.1 Dosing alarm",
+      "endpoints": [
+        {
+          "sheetId": "dosing-alarm-command-isolation",
+          "wireId": "dosing-alarm-command-isolation-coil-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -3287,15 +3720,15 @@
         },
         {
           "sheetId": "dosing-alarm-interface",
-          "wireId": "dosing-alarm-interface-command-field",
+          "wireId": "dosing-alarm-command-isolation-coil-field",
           "point": {
             "x": 215,
             "y": 370
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-alarm-command-isolation",
+            "targetRef": "X36"
           }
         }
       ]
@@ -3333,15 +3766,47 @@
       ]
     },
     {
-      "id": "dosing-filter-service-interface-command",
+      "id": "dosing-service-command-isolation-plc",
       "name": "DQ a.2 Filter service request",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-filter-service-interface-command-cabinet",
+          "wireId": "dosing-service-command-isolation-plc-cabinet",
           "point": {
             "x": 1020,
             "y": 416
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-service-command-isolation",
+            "targetRef": "X37"
+          }
+        },
+        {
+          "sheetId": "dosing-service-command-isolation",
+          "wireId": "dosing-service-command-isolation-plc-field",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-service-command-isolation-coil",
+      "name": "DQ a.2 Filter service request",
+      "endpoints": [
+        {
+          "sheetId": "dosing-service-command-isolation",
+          "wireId": "dosing-service-command-isolation-coil-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -3351,15 +3816,15 @@
         },
         {
           "sheetId": "dosing-filter-service-interface",
-          "wireId": "dosing-filter-service-interface-command-field",
+          "wireId": "dosing-service-command-isolation-coil-field",
           "point": {
             "x": 215,
             "y": 370
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-service-command-isolation",
+            "targetRef": "X38"
           }
         }
       ]

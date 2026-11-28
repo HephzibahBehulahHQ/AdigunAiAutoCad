@@ -22,8 +22,11 @@ const indication = 'dosing-local-status-indication';
 const inletIsolation = 'dosing-inlet-pressure-isolation';
 const outletIsolation = 'dosing-outlet-pressure-isolation';
 const sensorSupplyIsolation = 'dosing-transmitter-supply-isolation';
+const enableIsolation = 'dosing-enable-command-isolation';
+const alarmIsolation = 'dosing-alarm-command-isolation';
+const serviceIsolation = 'dosing-service-command-isolation';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.7',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.8',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -42,7 +45,10 @@ const project = {
     { id: indication, number: 'A2/013', name: 'Local dosing status indication', projectSectionId: 'A2' },
     { id: inletIsolation, number: 'A2/014', name: 'Filter inlet analog signal disconnect', projectSectionId: 'A2' },
     { id: outletIsolation, number: 'A2/015', name: 'Filter outlet analog signal disconnect', projectSectionId: 'A2' },
-    { id: sensorSupplyIsolation, number: 'A2/016', name: 'Pressure transmitter supply disconnect', projectSectionId: 'A2' }
+    { id: sensorSupplyIsolation, number: 'A2/016', name: 'Pressure transmitter supply disconnect', projectSectionId: 'A2' },
+    { id: enableIsolation, number: 'A2/017', name: 'Dosing-enable command disconnect', projectSectionId: 'A2' },
+    { id: alarmIsolation, number: 'A2/018', name: 'Dosing alarm command disconnect', projectSectionId: 'A2' },
+    { id: serviceIsolation, number: 'A2/019', name: 'Filter-service command disconnect', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -148,24 +154,33 @@ for (const [sensor, sheet, disconnectRef, terminalRef, strip, channel, signal, e
     port(cabinet, plc.ref, pin(plc, channel), 1020, edgeY, 'right', bends));
 }
 
-connect('dosing-demand', 'DQ a.0 dosing enable', port(cabinet, plc.ref, pin(plc, 'X12:3'), 1020, 384, 'right'),
-  port(command, relay.ref, pin(relay, 'A1'), 215, 370, 'left'));
+function connectRelayCommand(sheet, strip, disconnectRef, terminalRef, outputPin, signal, outputRelay) {
+  const disconnect = device(sheet, disconnectRef, 'phoenix-contact-3210156', 450, 330,
+    { terminalStrip: strip, position: '1', marking: outputRelay.ref + ' coil command disconnect', knifePosition: 'closed' });
+  const downstream = terminal(sheet, terminalRef, 750, 330, strip, '2', outputRelay.ref + ' coil side');
+  const output = pin(plc, outputPin);
+  connect(sheet + '-plc', signal, port(cabinet, plc.ref, output, 1020, output.y, 'right'),
+    port(sheet, disconnect.ref, pin(disconnect, '1'), 205, 330, 'left'));
+  wire(sheet, sheet + '-switched-command', signal, pin(disconnect, '2'), pin(downstream, '1'));
+  connect(sheet + '-coil', signal, port(sheet, downstream.ref, pin(downstream, '2'), 965, 330, 'right'),
+    port(outputRelay.sheetId, outputRelay.ref, pin(outputRelay, 'A1'), 215, 370, 'left'));
+}
+
+connectRelayCommand(enableIsolation, 'XT16', 'X33', 'X34', 'X12:3', 'DQ a.0 dosing enable', relay);
 connect('dosing-return', '0 V', port(cabinet, plc.ref, { x: 950, y: 475 }, 1020, 475, 'right'),
   port(command, relay.ref, pin(relay, 'A2'), 215, 330, 'left'));
 wire(command, 'dosing-contact-common', 'Dosing contact common', pin(relay, '11'), pin(contactCommon, '1'));
 wire(command, 'dosing-contact-no', 'Dosing contact enable', pin(relay, '14'), pin(contactEnable, '1'),
   [{ x: 770, y: 375 }, { x: 770, y: 420 }]);
 
-for (const [sheet, ref, title, channel, pinNumber, strip, commonRef, outputRef, returnY] of [
-  [alarm, 'K2', 'Dosing alarm', 'DQ a.1', 'X12:4', 'XT10', 'X21', 'X22', 493],
-  [service, 'K3', 'Filter service request', 'DQ a.2', 'X12:5', 'XT11', 'X23', 'X24', 512]
+for (const [sheet, ref, title, channel, pinNumber, strip, commonRef, outputRef, returnY, isolationSheet, isolationStrip, disconnectRef, downstreamRef] of [
+  [alarm, 'K2', 'Dosing alarm', 'DQ a.1', 'X12:4', 'XT10', 'X21', 'X22', 493, alarmIsolation, 'XT17', 'X35', 'X36'],
+  [service, 'K3', 'Filter service request', 'DQ a.2', 'X12:5', 'XT11', 'X23', 'X24', 512, serviceIsolation, 'XT18', 'X37', 'X38']
 ]) {
   const outputRelay = device(sheet, ref, 'phoenix-contact-2966171', 605, 350, { marking: title });
   const commonTerminal = terminal(sheet, commonRef, 905, 350, strip, '1', title + ' common');
   const outputTerminal = terminal(sheet, outputRef, 905, 420, strip, '2', title + ' NO');
-  const output = pin(plc, pinNumber);
-  connect(sheet + '-command', channel + ' ' + title, port(cabinet, plc.ref, output, 1020, output.y, 'right'),
-    port(sheet, ref, pin(outputRelay, 'A1'), 215, 370, 'left'));
+  connectRelayCommand(isolationSheet, isolationStrip, disconnectRef, downstreamRef, pinNumber, channel + ' ' + title, outputRelay);
   connect(sheet + '-return', '0 V', port(cabinet, plc.ref, { x: 950, y: returnY }, 1020, returnY, 'right'),
     port(sheet, ref, pin(outputRelay, 'A2'), 215, 330, 'left'));
   wire(sheet, sheet + '-common', title + ' dry common', pin(outputRelay, '11'), pin(commonTerminal, '1'));
@@ -252,7 +267,10 @@ for (const [sheetId, title, note] of [
   [indication, 'LOCAL DOSING STATUS INDICATION · XT12', 'H1 indicates the DQ a.3 output state. The PLC condition that drives this output remains unassigned.'],
   [inletIsolation, 'FILTER INLET ANALOG DISCONNECT · XT13', 'Opening X27 separates B1 OUT2 from AI 0. Both transmitter supplies and references stay wired.'],
   [outletIsolation, 'FILTER OUTLET ANALOG DISCONNECT · XT14', 'Opening X29 separates B2 OUT2 from AI 1. Both transmitter supplies and references stay wired.'],
-  [sensorSupplyIsolation, 'PRESSURE TRANSMITTER SUPPLY DISCONNECT · XT15', 'Opening X31 separates the B1 and B2 +24 V feed. The PLC supply, both signal paths, and the shared reference stay wired.']
+  [sensorSupplyIsolation, 'PRESSURE TRANSMITTER SUPPLY DISCONNECT · XT15', 'Opening X31 separates the B1 and B2 +24 V feed. The PLC supply, both signal paths, and the shared reference stay wired.'],
+  [enableIsolation, 'DOSING ENABLE COMMAND DISCONNECT · XT16', 'Opening X33 separates DQ a.0 from K1 A1. The K1 return and dry-contact wiring stay connected.'],
+  [alarmIsolation, 'DOSING ALARM COMMAND DISCONNECT · XT17', 'Opening X35 separates DQ a.1 from K2 A1. The K2 return and dry-contact wiring stay connected.'],
+  [serviceIsolation, 'FILTER SERVICE COMMAND DISCONNECT · XT18', 'Opening X37 separates DQ a.2 from K3 A1. The K3 return and dry-contact wiring stay connected.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text

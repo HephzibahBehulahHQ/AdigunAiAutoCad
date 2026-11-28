@@ -3106,7 +3106,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [16, 28, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [19, 31, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X5:1,X5:2,X7:1,X7:2,X9:1,X9:2',
@@ -3114,7 +3114,8 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
     'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,K1:A2,K2:A2,K3:A2,PS1:-,X26:1,X26:2,X2:1,X2:2',
     'A1:X10:7,X6:1,X6:2', 'A1:X10:8,X8:1,X8:2', 'A1:X10:9,X10:1,X10:2',
     'A1:X11:2,B1:2,X27:1,X27:2,X28:1,X28:2', 'A1:X11:3,B2:2,X29:1,X29:2,X30:1,X30:2',
-    'A1:X12:3,K1:A1', 'A1:X12:4,K2:A1', 'A1:X12:5,K3:A1', 'A1:X12:6,H1:X1,X25:1,X25:2',
+    'A1:X12:3,K1:A1,X33:1,X33:2,X34:1,X34:2', 'A1:X12:4,K2:A1,X35:1,X35:2,X36:1,X36:2',
+    'A1:X12:5,K3:A1,X37:1,X37:2,X38:1,X38:2', 'A1:X12:6,H1:X1,X25:1,X25:2',
     'K1:11,X3:1,X3:2', 'K1:14,X4:1,X4:2',
     'K2:11,X21:1,X21:2', 'K2:14,X22:1,X22:2', 'K3:11,X23:1,X23:2', 'K3:14,X24:1,X24:2',
     'PS1:L,X11:1,X11:2', 'PS1:N,X12:1,X12:2', 'PS1:PE,X13:1,X13:2,X14:1,X14:2,X15:1,X15:2,X16:1,X16:2'
@@ -3123,8 +3124,28 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.equal(io.valid, true);
   assert.ok(io.rows.find(row=>row.terminal==='X10:10').connectedPins.includes('A2/009 X18:2'));
   assert.ok(io.rows.find(row=>row.terminal==='X10:11').connectedPins.includes('A2/010 X20:2'));
-  assert.deepEqual(io.rows.find(row=>row.terminal==='X12:4').connectedPins,['A2/011 K2:A1']);
-  assert.deepEqual(io.rows.find(row=>row.terminal==='X12:5').connectedPins,['A2/012 K3:A1']);
+  const commands = [
+    ['X33', 'X34', 'K1', 'X12:3', 'A2/003', 'A2/017', 'X4'],
+    ['X35', 'X36', 'K2', 'X12:4', 'A2/011', 'A2/018', 'X22'],
+    ['X37', 'X38', 'K3', 'X12:5', 'A2/012', 'A2/019', 'X24']
+  ];
+  for(const [disconnect, terminal, relay, output, relaySheet, switchSheet, dryOutput] of commands){
+    assert.deepEqual(io.rows.find(row=>row.terminal===output).connectedPins,
+      [relaySheet+' '+relay+':A1',...['1','2'].map(pin=>switchSheet+' '+disconnect+':'+pin),
+        ...['1','2'].map(pin=>switchSheet+' '+terminal+':'+pin)]);
+    const isolated=structuredClone(project);
+    isolated.objects.find(object=>object.ref===disconnect).properties.knifePosition='open';
+    const opened=engine.analyzeProject(isolated);
+    assert.equal(opened.valid,true,opened.errors.join(' '));
+    assert.equal(opened.openEndpointCount,0);
+    const net=(ref,number)=>opened.globalNets.find(item=>item.pins.some(pin=>pin.ref===ref&&pin.number===number));
+    assert.equal(net('A1',output),net(disconnect,'1'));
+    assert.equal(net(relay,'A1'),net(disconnect,'2'));
+    assert.notEqual(net(relay,'A1'),net('A1',output));
+    assert.equal(net(relay,'A2'),net('PS1','-'));
+    assert.equal(net(relay,'14'),net(dryOutput,'2'));
+    for(const [, , other, otherOutput] of commands)if(other!==relay)assert.equal(net(other,'A1'),net('A1',otherOutput));
+  }
   assert.deepEqual(io.rows.find(row=>row.terminal==='X12:6').connectedPins,['A2/013 H1:X1','A2/013 X25:1','A2/013 X25:2']);
   const supplyIsolated = structuredClone(project);
   supplyIsolated.objects.find(object=>object.ref==='X31').properties.knifePosition='open';
