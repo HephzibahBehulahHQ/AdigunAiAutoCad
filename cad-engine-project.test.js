@@ -504,6 +504,16 @@ async function verifyPlcLoopback(page,address){
   ]);
   assert.equal(new Set(rows.map(row=>row.netId)).size,1);
 
+  const stripFixture=[
+    ['X70','XT1','1',330],['X71','xt1','2',390],['X72','XT1-COPY-1','1',450]
+  ].map(([ref,terminalStrip,position,y])=>{
+    const terminal=engine.createInstance('phoenix-contact-3212144',1080,y,ref);
+    return {...terminal,sheetId:'plc-loopback',properties:{...terminal.properties,terminalStrip,position}};
+  });
+  parsed.project.objects.push(...stripFixture);
+  await page.locator('#openFile').setInputFiles({name:'Loopback-strips.adigun.json',mimeType:'application/json',
+    buffer:Buffer.from(engine.serializeProject(parsed.project))});
+  await page.locator('#userDrawings [data-object="'+stripFixture[0].id+'"]').waitFor();
   await page.locator('#projectTree [data-sheet="plc-loopback"]').click({button:'right'});
   await page.getByRole('menuitem',{name:'Duplicate sheet',exact:true}).click();
   await page.keyboard.press('Control+Shift+S');
@@ -523,6 +533,11 @@ async function verifyPlcLoopback(page,address){
   const analysis=engine.analyzeProject(withDuplicate.project);
   assert.equal(analysis.valid,true,analysis.errors.join(' '));
   assert.equal(analysis.openEndpointCount,0);
+  assert.equal(analysis.findings.some(item=>item.ruleId==='ERC-TERMINAL-POSITION-CONFLICT'),false);
+  const terminals=copy.filter(object=>object.componentId==='phoenix-contact-3212144');
+  assert.deepEqual(terminals.slice(0,2).map(object=>[object.properties.terminalStrip,object.properties.position]),
+    [['XT1-COPY-2','1'],['XT1-COPY-2','2']]);
+  assert.deepEqual(original.filter(object=>object.ref==='X70'||object.ref==='X71').map(object=>object.properties.terminalStrip),['XT1','xt1']);
   await page.close({runBeforeUnload:false});
 }
 

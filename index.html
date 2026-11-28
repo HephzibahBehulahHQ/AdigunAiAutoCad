@@ -640,8 +640,10 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const name=('Copy of '+label[1]).slice(0,80);
     const copyId=crypto.randomUUID();
     const engine=window.AdigunCADEngine;
-    const occupiedRefs=new Set(collectProjectObjects().filter(object=>object.kind==='component-instance')
-      .map(object=>object.ref.toUpperCase()));
+    const devices=collectProjectObjects().filter(object=>object.kind==='component-instance');
+    const occupiedRefs=new Set(devices.map(object=>object.ref.toUpperCase()));
+    const occupiedStrips=new Set(devices.map(object=>object.properties?.terminalStrip?.trim().toUpperCase()).filter(Boolean));
+    const strips=new Map();
     const sourceObjects=state.sheetObjects[id]||[];
     const groups=new Map();
     const objects=JSON.parse(JSON.stringify(sourceObjects)).map(object=>{
@@ -652,11 +654,27 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         object.groupId=groups.get(object.groupId);
       }
       if(object.kind==='component-instance'){
-        const prefix=engine.component(object.componentId,object.customSymbol)?.referencePrefix||'X';
+        const definition=engine.component(object.componentId,object.customSymbol);
+        const prefix=definition?.referencePrefix||'X';
         let number=1;
         while(occupiedRefs.has((prefix+number).toUpperCase()))number++;
         object.ref=prefix+number;
         occupiedRefs.add(object.ref.toUpperCase());
+        const strip=object.properties?.terminalStrip?.trim();
+        const stripKey=strip?.toUpperCase();
+        const maxLength=definition?.instanceProperties?.terminalStrip?.maximumLength;
+        if(stripKey&&maxLength){
+          if(!strips.has(stripKey)){
+            let index=1,candidate;
+            do{
+              const suffix='-COPY-'+index++;
+              candidate=strip.slice(0,maxLength-suffix.length)+suffix;
+            }while(occupiedStrips.has(candidate.toUpperCase()));
+            strips.set(stripKey,candidate);
+            occupiedStrips.add(candidate.toUpperCase());
+          }
+          object.properties.terminalStrip=strips.get(stripKey);
+        }
       }
       return object;
     });
