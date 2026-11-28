@@ -3849,6 +3849,17 @@ test('A1/007 preserves the source-backed IFM sensor and Siemens PLC example with
   assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.crossSheetConnectionCount, report.openEndpointCount], [100,43,360,79,32,0]);
   assert.deepEqual(report.sheets.slice(-90,-70).map(sheet => [sheet.analysis.componentCount,sheet.analysis.wireCount,sheet.analysis.netCount,sheet.analysis.openEndpointCount]), [[1,9,5,5],[2,10,3,4],[0,0,0,0],[1,2,1,2],[1,2,1,2],[1,2,1,2],[0,0,0,0],[1,2,1,2],[2,2,2,2],[2,4,2,4],[0,0,0,0],[1,5,3,3],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
   assert.equal(report.globalNetCount,44);
+  const cableRows=engine.cableScheduleCsv(project).split(/\r?\n/).filter(line=>line.startsWith('"W-B2",'));
+  assert.equal(cableRows.length,8);
+  for(const [core,terminal,count] of [['1','X49-1',2],['2','X49-3',2],['3','X49-2',4]]){
+    const conductors=cableRows.filter(line=>line.startsWith('"W-B2","'+core+'",'));
+    assert.equal(conductors.length,count);
+    assert.ok(conductors.every(line=>line.includes('B2:'+core)&&line.includes(terminal+':2')));
+  }
+  assert.equal(report.findings.some(item=>item.ruleId==='ERC-CABLE-CORE-DISCONNECTED'),false);
+  assert.deepEqual(project.objects.filter(object=>object.cableId==='W-B2'&&
+    object.pinAttachments?.start?.instanceId==='sensor-pressure-a1-022')
+    .map(object=>object.pinAttachments.start.pinId),['pin-1-lplus','pin-2-out2','pin-3-lminus']);
   assert.deepEqual(report.globalNets.filter(net=>net.sheetIds.includes('ref-007')&&net.sheetIds.includes('ref-008')).map(net=>net.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number).sort()).sort((a,b)=>a[0].localeCompare(b[0])),[
     ['ref-006:F1:97','ref-007:A1:X10:1','ref-007:A1:X12:1','ref-007:X7:1','ref-007:X7:2','ref-008:PS1:+','ref-008:X12:1','ref-008:X12:2','ref-009:X14:1','ref-009:X14:2','ref-010:K2:11','ref-011:KM4:13','ref-011:KM4:21','ref-012:S2:13','ref-012:S3:21','ref-022:B2:1','ref-049:X49-1:1','ref-049:X49-1:2'],
     ['ref-007:A1:X10:2','ref-007:A1:X10:6','ref-007:A1:X11:1','ref-007:A1:X12:2','ref-007:X8:1','ref-007:X8:2','ref-008:PS1:-','ref-008:X13:1','ref-008:X13:2','ref-009:X15:1','ref-009:X15:2','ref-010:K2:A2','ref-011:KM4:A2','ref-019:X23:1','ref-019:X23:2','ref-020:X21:1','ref-020:X21:2','ref-022:B2:3','ref-049:X49-2:1','ref-049:X49-2:2']
