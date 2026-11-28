@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.6",
+  "revision": "1.7",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -93,6 +93,12 @@
       "id": "dosing-outlet-pressure-isolation",
       "number": "A2/015",
       "name": "Filter outlet analog signal disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-transmitter-supply-isolation",
+      "number": "A2/016",
+      "name": "Pressure transmitter supply disconnect",
       "projectSectionId": "A2"
     }
   ],
@@ -425,6 +431,41 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x31",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X31",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "1",
+        "marking": "Pressure transmitter supply",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-transmitter-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x32",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X32",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "2",
+        "marking": "Switched B1 and B2 supply",
+        "comment": ""
+      },
+      "sheetId": "dosing-transmitter-supply-isolation"
+    },
+    {
       "id": "transmitter-feed-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
@@ -447,6 +488,72 @@
     },
     {
       "id": "transmitter-feed-field",
+      "sheetId": "dosing-transmitter-supply-isolation",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 205,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x31",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "transmitter-switched-supply",
+      "sheetId": "dosing-transmitter-supply-isolation",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x31",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x32",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "transmitter-field-feed-cabinet",
+      "sheetId": "dosing-transmitter-supply-isolation",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x32",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "transmitter-field-feed-field",
       "sheetId": "dosing-pressure-monitoring",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -2854,6 +2961,22 @@
       "x": 105,
       "y": 585,
       "text": "Opening X29 separates B2 OUT2 from AI 1. Both transmitter supplies and references stay wired."
+    },
+    {
+      "id": "dosing-transmitter-supply-isolation-note-0",
+      "sheetId": "dosing-transmitter-supply-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "PRESSURE TRANSMITTER SUPPLY DISCONNECT · XT15"
+    },
+    {
+      "id": "dosing-transmitter-supply-isolation-note-1",
+      "sheetId": "dosing-transmitter-supply-isolation",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X31 separates the B1 and B2 +24 V feed. The PLC supply, both signal paths, and the shared reference stay wired."
     }
   ],
   "crossSheetConnections": [
@@ -2870,21 +2993,53 @@
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-transmitter-supply-isolation",
+            "targetRef": "X31"
+          }
+        },
+        {
+          "sheetId": "dosing-transmitter-supply-isolation",
+          "wireId": "transmitter-feed-field",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transmitter-field-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-transmitter-supply-isolation",
+          "wireId": "transmitter-field-feed-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-pressure-monitoring",
             "targetRef": "B1"
           }
         },
         {
           "sheetId": "dosing-pressure-monitoring",
-          "wireId": "transmitter-feed-field",
+          "wireId": "transmitter-field-feed-field",
           "point": {
             "x": 215,
             "y": 265
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "X1"
+            "targetSheetId": "dosing-transmitter-supply-isolation",
+            "targetRef": "X32"
           }
         }
       ]

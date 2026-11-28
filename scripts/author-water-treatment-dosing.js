@@ -21,8 +21,9 @@ const service = 'dosing-filter-service-interface';
 const indication = 'dosing-local-status-indication';
 const inletIsolation = 'dosing-inlet-pressure-isolation';
 const outletIsolation = 'dosing-outlet-pressure-isolation';
+const sensorSupplyIsolation = 'dosing-transmitter-supply-isolation';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.6',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.7',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -40,7 +41,8 @@ const project = {
     { id: service, number: 'A2/012', name: 'Isolated filter service request contact', projectSectionId: 'A2' },
     { id: indication, number: 'A2/013', name: 'Local dosing status indication', projectSectionId: 'A2' },
     { id: inletIsolation, number: 'A2/014', name: 'Filter inlet analog signal disconnect', projectSectionId: 'A2' },
-    { id: outletIsolation, number: 'A2/015', name: 'Filter outlet analog signal disconnect', projectSectionId: 'A2' }
+    { id: outletIsolation, number: 'A2/015', name: 'Filter outlet analog signal disconnect', projectSectionId: 'A2' },
+    { id: sensorSupplyIsolation, number: 'A2/016', name: 'Pressure transmitter supply disconnect', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -115,7 +117,13 @@ wire(cabinet, 'plc-input-reference', '0 V', { x: 535, y: 252 }, pin(plc, 'X10:6'
 
 const fieldFeed = { x: 385, y: 265 };
 const fieldReturn = { x: 445, y: 480 };
+const supplyDisconnect = device(sensorSupplyIsolation, 'X31', 'phoenix-contact-3210156', 450, 330,
+  { terminalStrip: 'XT15', position: '1', marking: 'Pressure transmitter supply', knifePosition: 'closed' });
+const switchedSupply = terminal(sensorSupplyIsolation, 'X32', 750, 330, 'XT15', '2', 'Switched B1 and B2 supply');
 connect('transmitter-feed', '+24 V DC', port(cabinet, source.ref, pin(source, '1'), 215, 234, 'left'),
+  port(sensorSupplyIsolation, supplyDisconnect.ref, pin(supplyDisconnect, '1'), 205, 330, 'left'));
+wire(sensorSupplyIsolation, 'transmitter-switched-supply', '+24 V DC', pin(supplyDisconnect, '2'), pin(switchedSupply, '1'));
+connect('transmitter-field-feed', '+24 V DC', port(sensorSupplyIsolation, switchedSupply.ref, pin(switchedSupply, '2'), 965, 330, 'right'),
   port(sensing, inlet.ref, fieldFeed, 215, 265, 'left'));
 connect('transmitter-return', '0 V', port(cabinet, common.ref, pin(common, '1'), 215, 292, 'left'),
   port(sensing, outlet.ref, fieldReturn, 215, 480, 'left'));
@@ -243,7 +251,8 @@ for (const [sheetId, title, note] of [
   [service, 'FILTER SERVICE REQUEST CONTACT · XT11', 'DQ a.2 drives K3. The external circuit and PLC filter service logic remain unassigned.'],
   [indication, 'LOCAL DOSING STATUS INDICATION · XT12', 'H1 indicates the DQ a.3 output state. The PLC condition that drives this output remains unassigned.'],
   [inletIsolation, 'FILTER INLET ANALOG DISCONNECT · XT13', 'Opening X27 separates B1 OUT2 from AI 0. Both transmitter supplies and references stay wired.'],
-  [outletIsolation, 'FILTER OUTLET ANALOG DISCONNECT · XT14', 'Opening X29 separates B2 OUT2 from AI 1. Both transmitter supplies and references stay wired.']
+  [outletIsolation, 'FILTER OUTLET ANALOG DISCONNECT · XT14', 'Opening X29 separates B2 OUT2 from AI 1. Both transmitter supplies and references stay wired.'],
+  [sensorSupplyIsolation, 'PRESSURE TRANSMITTER SUPPLY DISCONNECT · XT15', 'Opening X31 separates the B1 and B2 +24 V feed. The PLC supply, both signal paths, and the shared reference stay wired.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text
