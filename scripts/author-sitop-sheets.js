@@ -65,13 +65,17 @@ const ioSchedules = [
   { id: 'sitop-digital-output-schedule', number: 'A4/002', name: 'CPU digital output schedule', projectSectionId: 'A4', channelType: 'DQ' },
   { id: 'sitop-analog-input-schedule', number: 'A4/003', name: 'CPU analog input schedule', projectSectionId: 'A4', channelType: 'AI' }
 ];
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor, ...ioSchedules];
+const cableSchedules = ['W-B1', 'W-B2', 'W-B3', 'W-H3', 'W-H6'].map((cableId, index) => ({
+  id: 'sitop-cable-' + cableId.toLowerCase(), number: 'A4/00' + (index + 4),
+  name: cableId + ' cable schedule', projectSectionId: 'A4', cableId
+}));
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor, ...ioSchedules, ...cableSchedules];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.37';
+project.revision = '3.38';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
-project.sheets.push(...authoredSheets.map(({ channelType, ...sheet }) => sheet));
+project.sheets.push(...authoredSheets.map(({ channelType, cableId, ...sheet }) => sheet));
 project.objects = project.objects.filter(object => !authoredObject(object));
 project.crossSheetConnections = project.crossSheetConnections.filter(link => !authoredObject(link));
 
@@ -885,6 +889,30 @@ for (const schedule of ioSchedules) {
         } else line = next;
       }
       table.push([channel.terminal + '-pins-' + lineNumber, y + 17 + 15 * lineNumber, line]);
+    });
+    notes(table);
+  });
+}
+
+const wireReport = engine.wireList(project);
+if (!wireReport.valid) throw new Error(wireReport.errors.join(' '));
+const numbersBySheet = new Map(project.sheets.map(sheet => [sheet.id, sheet.number]));
+for (const schedule of cableSchedules) {
+  const rows = wireReport.rows.filter(row => row.cableId === schedule.cableId)
+    .sort((a, b) => a.coreId.localeCompare(b.coreId) || a.sheetId.localeCompare(b.sheetId) || a.wireId.localeCompare(b.wireId));
+  if (!rows.length) throw new Error('Missing wires for ' + schedule.cableId);
+  author(schedule, ({ notes }) => {
+    const table = [
+      ['title', 108, schedule.name.toUpperCase()],
+      ['revision', 150, 'SITOP revision ' + project.revision + ' · Modeled cable assignments'],
+      ['heading', 201, 'Core | Drawing | Potential and wire segment']
+    ];
+    rows.forEach((row, index) => {
+      const y = 230 + 45 * index;
+      table.push([row.wireId + '-core', y, 'Core ' + row.coreId + ' · ' + numbersBySheet.get(row.sheetId) + ' · ' + row.potential]);
+      table.push([row.wireId + '-segment', y + 17, row.wireId]);
+      const pins = [...new Set([...row.startPinRefs, ...row.endPinRefs])];
+      if (pins.length) table.push([row.wireId + '-terminals', y + 32, 'Terminals · ' + pins.join(' · ')]);
     });
     notes(table);
   });

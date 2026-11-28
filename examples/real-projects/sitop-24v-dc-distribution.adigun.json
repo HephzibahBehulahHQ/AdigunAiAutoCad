@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.37",
+  "revision": "3.38",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -449,6 +449,36 @@
       "id": "sitop-analog-input-schedule",
       "number": "A4/003",
       "name": "CPU analog input schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-cable-w-b1",
+      "number": "A4/004",
+      "name": "W-B1 cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-cable-w-b2",
+      "number": "A4/005",
+      "name": "W-B2 cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-cable-w-b3",
+      "number": "A4/006",
+      "name": "W-B3 cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-cable-w-h3",
+      "number": "A4/007",
+      "name": "W-H3 cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-cable-w-h6",
+      "number": "A4/008",
+      "name": "W-H6 cable schedule",
       "projectSectionId": "A4"
     }
   ],
@@ -11227,7 +11257,7 @@
       "sheetId": "sitop-digital-input-schedule",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.37 · Hardware terminals and modeled connections",
+      "text": "SITOP revision 3.38 · Hardware terminals and modeled connections",
       "stroke": "#13263b"
     },
     {
@@ -11434,7 +11464,7 @@
       "sheetId": "sitop-digital-output-schedule",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.37 · Hardware terminals and modeled connections",
+      "text": "SITOP revision 3.38 · Hardware terminals and modeled connections",
       "stroke": "#13263b"
     },
     {
@@ -11569,7 +11599,7 @@
       "sheetId": "sitop-analog-input-schedule",
       "x": 110,
       "y": 150,
-      "text": "SITOP revision 3.37 · Hardware terminals and modeled connections",
+      "text": "SITOP revision 3.38 · Hardware terminals and modeled connections",
       "stroke": "#13263b"
     },
     {
@@ -11633,6 +11663,816 @@
       "x": 110,
       "y": 314,
       "text": "A2/035 X57:2 · A2/043 X73:1 · A2/043 X73:2 · A2/043 X74:1 · A2/043 X74:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-title",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 108,
+      "text": "W-B1 CABLE SCHEDULE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-revision",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 150,
+      "text": "SITOP revision 3.38 · Modeled cable assignments",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-heading",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 201,
+      "text": "Core | Drawing | Potential and wire segment",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-a-positive-receive-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 230,
+      "text": "Core 1 · A2/003 · +24 V DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-a-positive-receive-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 247,
+      "text": "a-positive-receive",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-a-positive-receive-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 262,
+      "text": "Terminals · B1:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-a-return-receive-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 275,
+      "text": "Core 3 · A2/003 · 0 V DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-a-return-receive-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 292,
+      "text": "a-return-receive",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-a-return-receive-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 307,
+      "text": "Terminals · B1:3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-b1-signal-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 320,
+      "text": "Core 4 · A2/003 · B1 switching output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-b1-signal-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 337,
+      "text": "b1-signal-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b1-b1-signal-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b1",
+      "x": 110,
+      "y": 352,
+      "text": "Terminals · B1:4",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-title",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 108,
+      "text": "W-B2 CABLE SCHEDULE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-revision",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 150,
+      "text": "SITOP revision 3.38 · Modeled cable assignments",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-heading",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 201,
+      "text": "Core | Drawing | Potential and wire segment",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b-positive-receive-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 230,
+      "text": "Core 1 · A2/004 · +24 V DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b-positive-receive-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 247,
+      "text": "b-positive-receive",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b-positive-receive-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 262,
+      "text": "Terminals · B2:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b2-signal-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 275,
+      "text": "Core 2 · A2/004 · B2 analog output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b2-signal-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 292,
+      "text": "b2-signal-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b2-signal-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 307,
+      "text": "Terminals · B2:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b-return-receive-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 320,
+      "text": "Core 3 · A2/004 · 0 V DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b-return-receive-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 337,
+      "text": "b-return-receive",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b-return-receive-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 352,
+      "text": "Terminals · B2:3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b2-switch-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 365,
+      "text": "Core 4 · A2/004 · B2 switching output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b2-switch-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 382,
+      "text": "b2-switch-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b2-b2-switch-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b2",
+      "x": 110,
+      "y": 397,
+      "text": "Terminals · B2:4",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-title",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 108,
+      "text": "W-B3 CABLE SCHEDULE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-revision",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 150,
+      "text": "SITOP revision 3.38 · Modeled cable assignments",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-heading",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 201,
+      "text": "Core | Drawing | Potential and wire segment",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-power-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 230,
+      "text": "Core 1 · A2/024 · +24 V DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-power-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 247,
+      "text": "ai1-pressure-sensor-power",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-power-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 262,
+      "text": "Terminals · B3:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-power-cable-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 275,
+      "text": "Core 1 · A2/029 · +24 V DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-power-cable-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 292,
+      "text": "ai1-pressure-sensor-power-cable-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-power-cable-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 307,
+      "text": "Terminals · X42:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-signal-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 320,
+      "text": "Core 2 · A2/024 · B3 analog output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-signal-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 337,
+      "text": "ai1-pressure-sensor-signal",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-signal-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 352,
+      "text": "Terminals · B3:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-signal-cable-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 365,
+      "text": "Core 2 · A2/029 · B3 analog output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-signal-cable-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 382,
+      "text": "ai1-pressure-sensor-signal-cable-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-signal-cable-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 397,
+      "text": "Terminals · X43:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-return-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 410,
+      "text": "Core 3 · A2/024 · 0 V DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-return-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 427,
+      "text": "ai1-pressure-sensor-return",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-return-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 442,
+      "text": "Terminals · B3:3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-return-cable-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 455,
+      "text": "Core 3 · A2/029 · 0 V DC",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-return-cable-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 472,
+      "text": "ai1-pressure-sensor-return-cable-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-return-cable-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 487,
+      "text": "Terminals · X44:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-switch-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 500,
+      "text": "Core 4 · A2/024 · B3 switching output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-switch-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 517,
+      "text": "ai1-pressure-sensor-switch",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-switch-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 532,
+      "text": "Terminals · B3:4",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-switch-cable-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 545,
+      "text": "Core 4 · A2/029 · B3 switching output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-switch-cable-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 562,
+      "text": "ai1-pressure-sensor-switch-cable-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-b3-ai1-pressure-sensor-switch-cable-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-b3",
+      "x": 110,
+      "y": 577,
+      "text": "Terminals · X45:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-title",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 108,
+      "text": "W-H3 CABLE SCHEDULE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-revision",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 150,
+      "text": "SITOP revision 3.38 · Modeled cable assignments",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-heading",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 201,
+      "text": "Core | Drawing | Potential and wire segment",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-1-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 230,
+      "text": "Core 1 · A2/026 · K4 Normally closed",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-1-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 247,
+      "text": "branch-b-remote-indicator-core-1-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-1-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 262,
+      "text": "Terminals · X35:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-h3-feed-isolation-incoming-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 275,
+      "text": "Core 1 · A2/057 · K4 Normally closed",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-h3-feed-isolation-incoming-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 292,
+      "text": "h3-feed-isolation-incoming",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-h3-feed-isolation-incoming-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 307,
+      "text": "Terminals · X101:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-2-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 320,
+      "text": "Core 2 · A2/026 · Independent indicator 0 V",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-2-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 337,
+      "text": "branch-b-remote-indicator-core-2-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-2-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 352,
+      "text": "Terminals · X34:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-2-receive-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 365,
+      "text": "Core 2 · A2/027 · Independent indicator 0 V",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-2-receive-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 382,
+      "text": "branch-b-remote-indicator-core-2-receive",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-2-receive-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 397,
+      "text": "Terminals · X37:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-3-send-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 410,
+      "text": "Core 3 · A2/026 · K4 Normally open",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-3-send-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 427,
+      "text": "branch-b-remote-indicator-core-3-send",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-branch-b-remote-indicator-core-3-send-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 442,
+      "text": "Terminals · X38:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-h4-feed-isolation-incoming-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 455,
+      "text": "Core 3 · A2/058 · K4 Normally open",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-h4-feed-isolation-incoming-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 472,
+      "text": "h4-feed-isolation-incoming",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h3-h4-feed-isolation-incoming-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h3",
+      "x": 110,
+      "y": 487,
+      "text": "Terminals · X103:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-title",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 108,
+      "text": "W-H6 CABLE SCHEDULE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-revision",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 150,
+      "text": "SITOP revision 3.38 · Modeled cable assignments",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-heading",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 201,
+      "text": "Core | Drawing | Potential and wire segment",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-b3-pressure-status-lamp-core-1-relay-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 230,
+      "text": "Core 1 · A2/031 · K5 dry contact common",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-b3-pressure-status-lamp-core-1-relay-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 247,
+      "text": "b3-pressure-status-lamp-core-1-relay",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-b3-pressure-status-lamp-core-1-relay-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 262,
+      "text": "Terminals · X48:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-k5-external-supply-isolation-incoming-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 275,
+      "text": "Core 1 · A2/061 · K5 dry contact common",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-k5-external-supply-isolation-incoming-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 292,
+      "text": "k5-external-supply-isolation-incoming",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-k5-external-supply-isolation-incoming-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 307,
+      "text": "Terminals · X109:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-b3-pressure-status-lamp-core-2-relay-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 320,
+      "text": "Core 2 · A2/031 · K5 dry normally open output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-b3-pressure-status-lamp-core-2-relay-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 337,
+      "text": "b3-pressure-status-lamp-core-2-relay",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-b3-pressure-status-lamp-core-2-relay-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 352,
+      "text": "Terminals · X49:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-h6-feed-isolation-incoming-core",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 365,
+      "text": "Core 2 · A2/056 · K5 dry normally open output",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-h6-feed-isolation-incoming-segment",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 382,
+      "text": "h6-feed-isolation-incoming",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-cable-w-h6-h6-feed-isolation-incoming-terminals",
+      "kind": "text",
+      "sheetId": "sitop-cable-w-h6",
+      "x": 110,
+      "y": 397,
+      "text": "Terminals · X99:1",
       "stroke": "#13263b"
     }
   ],
