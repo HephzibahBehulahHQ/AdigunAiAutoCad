@@ -69,13 +69,22 @@ const cableSchedules = ['W-B1', 'W-B2', 'W-B3', 'W-H3', 'W-H6'].map((cableId, in
   id: 'sitop-cable-' + cableId.toLowerCase(), number: 'A4/00' + (index + 4),
   name: cableId + ' cable schedule', projectSectionId: 'A4', cableId
 }));
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor, ...ioSchedules, ...cableSchedules];
+const terminalSchedules = Array.from({ length: 15 }, (_, index) => {
+  const first = 1 + index * 4, last = Math.min(58, first + 3);
+  return {
+    id: 'sitop-terminal-strips-' + first + '-' + last,
+    number: 'A4/' + String(index + 9).padStart(3, '0'),
+    name: 'Terminal strips XT' + first + '–XT' + last,
+    projectSectionId: 'A4', firstStrip: first, lastStrip: last
+  };
+});
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor, ...ioSchedules, ...cableSchedules, ...terminalSchedules];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.38';
+project.revision = '3.39';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
-project.sheets.push(...authoredSheets.map(({ channelType, cableId, ...sheet }) => sheet));
+project.sheets.push(...authoredSheets.map(({ channelType, cableId, firstStrip, lastStrip, ...sheet }) => sheet));
 project.objects = project.objects.filter(object => !authoredObject(object));
 project.crossSheetConnections = project.crossSheetConnections.filter(link => !authoredObject(link));
 
@@ -916,6 +925,34 @@ for (const schedule of cableSchedules) {
     });
     notes(table);
   });
+}
+
+const terminalReport = engine.terminalList(project);
+if (!terminalReport.valid) throw new Error(terminalReport.errors.join(' '));
+for (const schedule of terminalSchedules) {
+  const rows = terminalReport.rows.filter(row => {
+    const strip = /^XT(\d+)$/.exec(row.strip);
+    return strip && Number(strip[1]) >= schedule.firstStrip && Number(strip[1]) <= schedule.lastStrip;
+  }).sort((a, b) => Number(a.strip.slice(2)) - Number(b.strip.slice(2))
+    || Number(a.position) - Number(b.position) || a.ref.localeCompare(b.ref) || a.pin.localeCompare(b.pin));
+  if (!rows.length) throw new Error('Missing terminals for ' + schedule.name);
+  author(schedule, ({ notes }) => notes([
+    ['title', 108, schedule.name.toUpperCase()],
+    ['revision', 150, 'SITOP revision ' + project.revision + ' · Terminal pins and modeled nets']
+  ]));
+  const columns = [110, 310, 510, 860];
+  const heading = ['Strip / position / pin', 'Drawing and part number', 'Terminal marking', 'Model net'];
+  const table = [heading, ...rows.map(row => [
+    row.strip + ':' + row.position + ' · ' + row.ref + ':' + row.pin,
+    row.sheet + ' · ' + row.partNumber,
+    row.marking || '—',
+    row.netId || 'Unassigned'
+  ])];
+  table.forEach((cells, row) => cells.forEach((text, column) => {
+    const id = row ? rows[row - 1].ref + '-' + rows[row - 1].pin : 'heading';
+    project.objects.push({ id: schedule.id + '-' + id + '-' + column, sheetId: schedule.id,
+      kind: 'text', x: columns[column], y: 205 + row * 18, fontSize: 11, text });
+  }));
 }
 
 const analysis = engine.analyzeProject(project);

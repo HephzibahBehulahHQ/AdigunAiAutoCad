@@ -1203,7 +1203,7 @@
       "briefId": null,
       "role": "standalone-example",
       "path": "examples/real-projects/sitop-24v-dc-distribution.adigun.json",
-      "revision": "3.38",
+      "revision": "3.39",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1220,7 +1220,7 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 22,
+        "additionalAuthoredSheetsRequired": 7,
         "additionalConnectedSheetsRequired": 0,
         "sheetIdsWithoutElectricalConnectivity": [
           "sitop-digital-input-schedule",
@@ -1230,7 +1230,22 @@
           "sitop-cable-w-b2",
           "sitop-cable-w-b3",
           "sitop-cable-w-h3",
-          "sitop-cable-w-h6"
+          "sitop-cable-w-h6",
+          "sitop-terminal-strips-1-4",
+          "sitop-terminal-strips-5-8",
+          "sitop-terminal-strips-9-12",
+          "sitop-terminal-strips-13-16",
+          "sitop-terminal-strips-17-20",
+          "sitop-terminal-strips-21-24",
+          "sitop-terminal-strips-25-28",
+          "sitop-terminal-strips-29-32",
+          "sitop-terminal-strips-33-36",
+          "sitop-terminal-strips-37-40",
+          "sitop-terminal-strips-41-44",
+          "sitop-terminal-strips-45-48",
+          "sitop-terminal-strips-49-52",
+          "sitop-terminal-strips-53-56",
+          "sitop-terminal-strips-57-58"
         ]
       },
       "wirePreview": {
@@ -1247,13 +1262,13 @@
         "plcIo": "908e5d120d4af48cae0e6895477416d265526c4a7886a41d70c0276415578aba",
         "cables": "42f03ddb0b131f5243eeb10c22614a1b0417e98caf5bc1ec2ff00e7c022faaaa",
         "devices": "3c8b9e835af54d845975fadf5b738ef70b0afd32626ead08de51348fda9f6c81",
-        "sheets": "a395333b5ab46344f57880bb72e92ed63847153a670101fad8bc1b8e4073d356"
+        "sheets": "fb295d4035b230fd7d2c196254329197193207874af93c0172b11661b12fa2cc"
       },
       "metrics": {
-        "sheetCount": 78,
-        "authoredSheetCount": 78,
+        "sheetCount": 93,
+        "authoredSheetCount": 93,
         "connectedSheetCount": 70,
-        "contentObjectCount": 862,
+        "contentObjectCount": 1976,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 150,
