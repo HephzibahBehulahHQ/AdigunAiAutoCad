@@ -29,8 +29,10 @@ const tankHigh = 'dosing-tank-high-input';
 const serviceComplete = 'dosing-filter-service-complete';
 const leakInput = 'dosing-cabinet-leak-input';
 const localAlarm = 'dosing-local-alarm-indication';
+const remoteReset = 'dosing-remote-reset-interface';
+const resetIsolation = 'dosing-reset-command-isolation';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.10',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.11',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -56,7 +58,9 @@ const project = {
     { id: tankHigh, number: 'A2/020', name: 'Dosing tank high-level status contact', projectSectionId: 'A2' },
     { id: serviceComplete, number: 'A2/021', name: 'Filter service completion contact', projectSectionId: 'A2' },
     { id: leakInput, number: 'A2/022', name: 'Dosing cabinet leak status contact', projectSectionId: 'A2' },
-    { id: localAlarm, number: 'A2/023', name: 'Local dosing alarm indication', projectSectionId: 'A2' }
+    { id: localAlarm, number: 'A2/023', name: 'Local dosing alarm indication', projectSectionId: 'A2' },
+    { id: remoteReset, number: 'A2/024', name: 'Isolated dosing reset request contact', projectSectionId: 'A2' },
+    { id: resetIsolation, number: 'A2/025', name: 'Dosing reset command disconnect', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -240,6 +244,16 @@ connect('dosing-local-alarm-return', '0 V', port(cabinet, plc.ref, { x: 990, y: 
 wire(localAlarm, 'dosing-local-alarm-lamp-feed', alarmSignal, pin(alarmFeed, '2'), pin(alarmLamp, 'X1'));
 wire(localAlarm, 'dosing-local-alarm-lamp-return', '0 V', pin(alarmLamp, 'X2'), pin(alarmReturn, '1'));
 
+const resetRelay = device(remoteReset, 'K4', 'phoenix-contact-2966171', 605, 350, { marking: 'External reset request' });
+const resetCommon = terminal(remoteReset, 'X47', 905, 350, 'XT23', '1', 'External reset dry common');
+const resetContact = terminal(remoteReset, 'X48', 905, 420, 'XT23', '2', 'External reset dry NO');
+connectRelayCommand(resetIsolation, 'XT24', 'X49', 'X50', 'X12:8', 'DQ a.5 reset request', resetRelay);
+connect('dosing-reset-return', '0 V', port(cabinet, plc.ref, { x: 990, y: 550 }, 1020, 590, 'right',
+  [{ x: 1003, y: 550 }, { x: 1003, y: 590 }]), port(remoteReset, resetRelay.ref, pin(resetRelay, 'A2'), 215, 330, 'left'));
+wire(remoteReset, 'dosing-reset-contact-common', 'Reset dry common', pin(resetRelay, '11'), pin(resetCommon, '1'));
+wire(remoteReset, 'dosing-reset-contact-no', 'Reset dry NO', pin(resetRelay, '14'), pin(resetContact, '1'),
+  [{ x: 770, y: 375 }, { x: 770, y: 420 }]);
+
 const ps1 = device(power, 'PS1', 'siemens-sitop-psu100c-6ep1332-5ba00', 585, 345, { marking: 'Dosing cabinet control supply' });
 const earthInlet = device(power, 'X13', 'phoenix-contact-3209536', 300, 460,
   { terminalStrip: 'XT6', position: '3', marking: 'Incoming PE' });
@@ -297,7 +311,9 @@ for (const [sheetId, title, note] of [
   [tankHigh, 'DOSING TANK HIGH LEVEL CONTACT · XT19', 'DI a.5 reports an external contact that closes at high tank level. The level device and PLC response remain unassigned.'],
   [serviceComplete, 'FILTER SERVICE COMPLETION CONTACT · XT20', 'DI a.6 reports an external completion contact independently of the K3 filter-service request.'],
   [leakInput, 'DOSING CABINET LEAK STATUS · XT21', 'DI a.7 reports an external leak-status contact. The sensing device and PLC response remain unassigned.'],
-  [localAlarm, 'LOCAL DOSING ALARM INDICATION · XT22', 'H2 follows DQ a.4. The program condition for this output remains unassigned.']
+  [localAlarm, 'LOCAL DOSING ALARM INDICATION · XT22', 'H2 follows DQ a.4. The program condition for this output remains unassigned.'],
+  [remoteReset, 'EXTERNAL RESET REQUEST CONTACT · XT23', 'DQ a.5 drives K4. XT23 exposes a dry normally open contact. PLC timing and external reset handling remain unassigned.'],
+  [resetIsolation, 'DOSING RESET COMMAND DISCONNECT · XT24', 'Opening X49 separates DQ a.5 from K4 A1. The coil return and dry-contact wiring stay connected.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text
