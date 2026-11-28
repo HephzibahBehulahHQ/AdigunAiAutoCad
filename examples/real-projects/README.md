@@ -285,7 +285,9 @@ A2/036 adds X59, a knife-disconnect terminal for the B3 +24 V feed, and X60 for 
 
 A2/037 adds X61 on XT25 for independent B2 supply disconnection. K4 monitors the upstream Branch B feed. B3 remains connected through its own XT24 disconnect.
 
-Reproduce A2/020–A2/037 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A2/038 adds X63 on XT26 for independent B1 supply disconnection. H2 continues to indicate Branch A voltage upstream of X63, and the B1 signal and return stay connected.
+
+Reproduce A2/020–A2/038 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 

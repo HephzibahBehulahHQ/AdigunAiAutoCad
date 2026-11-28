@@ -27,11 +27,12 @@ const pressureIdleLamp = { id: 'b3-relay-idle-indicator', number: 'A2/034', name
 const pressureAnalogAccess = { id: 'b3-analog-test-access', number: 'A2/035', name: 'XT23 B3 analog signal and reference access', projectSectionId: 'A2' };
 const pressureIsolation = { id: 'b3-supply-isolation', number: 'A2/036', name: 'XT24 B3 supply isolation', projectSectionId: 'A2' };
 const pressureB2Isolation = { id: 'b2-supply-isolation', number: 'A2/037', name: 'XT25 B2 supply isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation];
+const proximityIsolation = { id: 'b1-supply-isolation', number: 'A2/038', name: 'XT26 B1 supply isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.15';
+project.revision = '3.16';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -387,31 +388,41 @@ author(pressureLamp, ({ device, pin, wire, link, notes }) => {
   ]);
 });
 
-author(pressureB2Isolation, ({ device, pin, wire, link, notes }) => {
-  const disconnect = device('X61', 'phoenix-contact-3210156', 450, 330,
-    { terminalStrip: 'XT25', position: '1', marking: 'B2 +24 V disconnect', knifePosition: 'closed' });
-  const terminal = device('X62', 'phoenix-contact-3209510', 750, 330,
-    { terminalStrip: 'XT25', position: '2', marking: 'B2 switched supply' });
-  const potential = '+24 V DC';
-  const incoming = pin(disconnect, '1'), outgoing = pin(terminal, '2');
-  const sourceWire = wire('incoming', pressureB2Isolation.id, { x: 205, y: incoming.y }, incoming, potential);
-  wire('switched-feed', pressureB2Isolation.id, pin(disconnect, '2'), pin(terminal, '1'), potential);
-  const send = wire('outgoing', pressureB2Isolation.id, outgoing, { x: 965, y: outgoing.y }, potential);
-  const oldLink = project.crossSheetConnections.find(item => item.id === 'b-positive');
-  oldLink.endpoints[0].connector = { direction: 'right', targetSheetId: pressureB2Isolation.id, targetRef: disconnect.ref };
-  oldLink.endpoints[1] = { sheetId: pressureB2Isolation.id, wireId: sourceWire.id,
-    point: { x: sourceWire.x1, y: sourceWire.y1 },
-    connector: { direction: 'left', targetSheetId: 'distribution', targetRef: 'X2' } };
-  const receive = project.objects.find(object => object.id === 'b-positive-receive');
-  const sensor = project.objects.find(object => object.id === 'b2');
-  receive.pinAttachments = { end: pin(sensor, '1').attachment };
-  link('outgoing', 'XT25 switched B2 feed', send, receive, terminal.ref, sensor.ref);
-  notes([
-    ['title', 108, 'XT25 · B2 SENSOR SUPPLY DISCONNECT'],
-    ['feed', 175, 'X61 opens the B2 +24 V feed. X62 provides downstream terminal access.'],
-    ['monitor', 465, 'K4 monitors Branch B upstream of X61. B3 remains on its separate XT24 feed.']
-  ]);
-});
+function authorSensorIsolation(sheet, { strip, sensorId, disconnectRef, terminalRef, linkId, sourceRef, receiveId, scope }) {
+  author(sheet, ({ device, pin, wire, link, notes }) => {
+    const sensor = project.objects.find(object => object.id === sensorId);
+    const disconnect = device(disconnectRef, 'phoenix-contact-3210156', 450, 330,
+      { terminalStrip: strip, position: '1', marking: sensor.ref + ' +24 V disconnect', knifePosition: 'closed' });
+    const terminal = device(terminalRef, 'phoenix-contact-3209510', 750, 330,
+      { terminalStrip: strip, position: '2', marking: sensor.ref + ' switched supply' });
+    const potential = '+24 V DC';
+    const incoming = pin(disconnect, '1'), outgoing = pin(terminal, '2');
+    const sourceWire = wire('incoming', sheet.id, { x: 205, y: incoming.y }, incoming, potential);
+    wire('switched-feed', sheet.id, pin(disconnect, '2'), pin(terminal, '1'), potential);
+    const send = wire('outgoing', sheet.id, outgoing, { x: 965, y: outgoing.y }, potential);
+    const oldLink = project.crossSheetConnections.find(item => item.id === linkId);
+    const upstream = oldLink.endpoints[0];
+    upstream.connector = { direction: 'right', targetSheetId: sheet.id, targetRef: disconnect.ref };
+    oldLink.endpoints[1] = { sheetId: sheet.id, wireId: sourceWire.id,
+      point: { x: sourceWire.x1, y: sourceWire.y1 },
+      connector: { direction: 'left', targetSheetId: upstream.sheetId, targetRef: sourceRef } };
+    const receive = project.objects.find(object => object.id === receiveId);
+    receive.pinAttachments = { end: pin(sensor, '1').attachment };
+    link('outgoing', strip + ' switched ' + sensor.ref + ' feed', send, receive, terminal.ref, sensor.ref);
+    notes([
+      ['title', 108, strip + ' · ' + sensor.ref + ' SENSOR SUPPLY DISCONNECT'],
+      ['feed', 175, disconnectRef + ' opens the ' + sensor.ref + ' +24 V feed. ' + terminalRef + ' provides downstream terminal access.'],
+      ['monitor', 465, scope]
+    ]);
+  });
+}
+
+authorSensorIsolation(pressureB2Isolation, { strip: 'XT25', sensorId: 'b2', disconnectRef: 'X61',
+  terminalRef: 'X62', linkId: 'b-positive', sourceRef: 'X2', receiveId: 'b-positive-receive',
+  scope: 'K4 monitors Branch B upstream of X61. B3 remains on its separate XT24 feed.' });
+authorSensorIsolation(proximityIsolation, { strip: 'XT26', sensorId: 'b1', disconnectRef: 'X63',
+  terminalRef: 'X64', linkId: 'a-positive-xt5', sourceRef: 'X13', receiveId: 'a-positive-receive',
+  scope: 'H2 monitors Branch A upstream of X63. B1 signal and return stay connected.' });
 
 author(branchBMonitor, ({ device, pin, wire, link, notes }) => {
   const relay = device('K4', 'phoenix-contact-2966171', 475, 330, { marking: 'Branch B voltage present' });
