@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.19",
+  "revision": "1.20",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -309,6 +309,24 @@
       "id": "dosing-output-group-disconnect",
       "number": "A2/051",
       "name": "PLC output-group supply disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-cpu-supply-test",
+      "number": "A2/052",
+      "name": "CPU supply voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-output-group-test",
+      "number": "A2/053",
+      "name": "PLC output-group supply voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-transmitter-supply-test",
+      "number": "A2/054",
+      "name": "Pressure transmitter supply voltage test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -8022,6 +8040,402 @@
       "text": "Opening X105 interrupts this feed. The CPU supply and field-contact feeds remain connected."
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x107",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X107",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT51",
+        "position": "1",
+        "marking": "Load-side +24 V DC test",
+        "comment": ""
+      },
+      "sheetId": "dosing-cpu-supply-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x108",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X108",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT51",
+        "position": "2",
+        "marking": "Control 0 V reference test",
+        "comment": ""
+      },
+      "sheetId": "dosing-cpu-supply-test"
+    },
+    {
+      "id": "dosing-cpu-supply-test-positive-cabinet",
+      "sheetId": "dosing-cpu-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "dosing-cpu-supply-test-positive-field",
+      "sheetId": "dosing-cpu-supply-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x107",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cpu-supply-test-reference-cabinet",
+      "sheetId": "dosing-control-supply",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 900,
+      "y": 375,
+      "x1": 900,
+      "y1": 375,
+      "x2": 960,
+      "y2": 450,
+      "bends": [
+        {
+          "x": 900,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "dosing-cpu-supply-test-reference-field",
+      "sheetId": "dosing-cpu-supply-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x108",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cpu-supply-test-title",
+      "sheetId": "dosing-cpu-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CPU SUPPLY VOLTAGE TEST TERMINALS · XT51"
+    },
+    {
+      "id": "dosing-cpu-supply-test-note",
+      "sheetId": "dosing-cpu-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X107 follows the load side of X99. X108 remains on the control 0 V reference."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x109",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X109",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT52",
+        "position": "1",
+        "marking": "Load-side +24 V DC test",
+        "comment": ""
+      },
+      "sheetId": "dosing-output-group-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x110",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X110",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT52",
+        "position": "2",
+        "marking": "Control 0 V reference test",
+        "comment": ""
+      },
+      "sheetId": "dosing-output-group-test"
+    },
+    {
+      "id": "dosing-output-group-test-positive-cabinet",
+      "sheetId": "dosing-output-group-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "dosing-output-group-test-positive-field",
+      "sheetId": "dosing-output-group-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x109",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-output-group-test-reference-cabinet",
+      "sheetId": "dosing-control-supply",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 375,
+      "x1": 860,
+      "y1": 375,
+      "x2": 960,
+      "y2": 480,
+      "bends": [
+        {
+          "x": 860,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "dosing-output-group-test-reference-field",
+      "sheetId": "dosing-output-group-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x110",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-output-group-test-title",
+      "sheetId": "dosing-output-group-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "PLC OUTPUT-GROUP SUPPLY VOLTAGE TEST TERMINALS · XT52"
+    },
+    {
+      "id": "dosing-output-group-test-note",
+      "sheetId": "dosing-output-group-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X109 follows the load side of X105. X110 remains on the control 0 V reference."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x111",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X111",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT53",
+        "position": "1",
+        "marking": "Load-side +24 V DC test",
+        "comment": ""
+      },
+      "sheetId": "dosing-transmitter-supply-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x112",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X112",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT53",
+        "position": "2",
+        "marking": "Control 0 V reference test",
+        "comment": ""
+      },
+      "sheetId": "dosing-transmitter-supply-test"
+    },
+    {
+      "id": "dosing-transmitter-supply-test-positive-cabinet",
+      "sheetId": "dosing-transmitter-supply-isolation",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "dosing-transmitter-supply-test-positive-field",
+      "sheetId": "dosing-transmitter-supply-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x111",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-transmitter-supply-test-reference-cabinet",
+      "sheetId": "dosing-control-supply",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 820,
+      "y": 375,
+      "x1": 820,
+      "y1": 375,
+      "x2": 960,
+      "y2": 510,
+      "bends": [
+        {
+          "x": 820,
+          "y": 510
+        }
+      ]
+    },
+    {
+      "id": "dosing-transmitter-supply-test-reference-field",
+      "sheetId": "dosing-transmitter-supply-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x112",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-transmitter-supply-test-title",
+      "sheetId": "dosing-transmitter-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "PRESSURE TRANSMITTER SUPPLY VOLTAGE TEST TERMINALS · XT53"
+    },
+    {
+      "id": "dosing-transmitter-supply-test-note",
+      "sheetId": "dosing-transmitter-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X111 follows the load side of X31. X112 remains on the control 0 V reference."
+    },
+    {
       "id": "dosing-digital-input-schedule-title",
       "sheetId": "dosing-digital-input-schedule",
       "kind": "text",
@@ -8035,7 +8449,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.20 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -8243,7 +8657,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.20 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -8371,7 +8785,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.20 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -8435,7 +8849,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · Saved wiring"
+      "text": "Revision 1.20 · Saved wiring"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-01-1",
@@ -8579,7 +8993,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · Saved wiring"
+      "text": "Revision 1.20 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-1-X1",
@@ -8723,7 +9137,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · Saved wiring"
+      "text": "Revision 1.20 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-2-X17",
@@ -8867,7 +9281,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · Saved wiring"
+      "text": "Revision 1.20 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-3-X33",
@@ -9011,7 +9425,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · Saved wiring"
+      "text": "Revision 1.20 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-4-X49",
@@ -9155,7 +9569,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · Saved wiring"
+      "text": "Revision 1.20 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-5-X65",
@@ -9299,7 +9713,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · Saved wiring"
+      "text": "Revision 1.20 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-6-X81",
@@ -9443,7 +9857,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.19 · Saved wiring"
+      "text": "Revision 1.20 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-7-X97",
@@ -9524,6 +9938,54 @@
       "x": 105,
       "y": 482,
       "text": "XT50:2 · A2/051 X106 · PLC output-group supply load · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X107",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT51:1 · A2/052 X107 · Load-side +24 V DC test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X108",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT51:2 · A2/052 X108 · Control 0 V reference test · 1=global-net-4 · 2=global-net-4"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X109",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT52:1 · A2/053 X109 · Load-side +24 V DC test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X110",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT52:2 · A2/053 X110 · Control 0 V reference test · 1=global-net-4 · 2=global-net-4"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X111",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT53:1 · A2/054 X111 · Load-side +24 V DC test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X112",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT53:2 · A2/054 X112 · Control 0 V reference test · 1=global-net-4 · 2=global-net-4"
     }
   ],
   "crossSheetConnections": [
@@ -12019,6 +12481,198 @@
             "direction": "right",
             "targetSheetId": "dosing-controller",
             "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cpu-supply-test-positive",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-cpu-supply-disconnect",
+          "wireId": "dosing-cpu-supply-test-positive-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-cpu-supply-test",
+            "targetRef": "X107"
+          }
+        },
+        {
+          "sheetId": "dosing-cpu-supply-test",
+          "wireId": "dosing-cpu-supply-test-positive-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-cpu-supply-disconnect",
+            "targetRef": "X100"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cpu-supply-test-reference",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-control-supply",
+          "wireId": "dosing-cpu-supply-test-reference-cabinet",
+          "point": {
+            "x": 960,
+            "y": 450
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-cpu-supply-test",
+            "targetRef": "X108"
+          }
+        },
+        {
+          "sheetId": "dosing-cpu-supply-test",
+          "wireId": "dosing-cpu-supply-test-reference-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-control-supply",
+            "targetRef": "PS1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-output-group-test-positive",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-output-group-disconnect",
+          "wireId": "dosing-output-group-test-positive-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-output-group-test",
+            "targetRef": "X109"
+          }
+        },
+        {
+          "sheetId": "dosing-output-group-test",
+          "wireId": "dosing-output-group-test-positive-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-output-group-disconnect",
+            "targetRef": "X106"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-output-group-test-reference",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-control-supply",
+          "wireId": "dosing-output-group-test-reference-cabinet",
+          "point": {
+            "x": 960,
+            "y": 480
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-output-group-test",
+            "targetRef": "X110"
+          }
+        },
+        {
+          "sheetId": "dosing-output-group-test",
+          "wireId": "dosing-output-group-test-reference-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-control-supply",
+            "targetRef": "PS1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-transmitter-supply-test-positive",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-transmitter-supply-isolation",
+          "wireId": "dosing-transmitter-supply-test-positive-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-transmitter-supply-test",
+            "targetRef": "X111"
+          }
+        },
+        {
+          "sheetId": "dosing-transmitter-supply-test",
+          "wireId": "dosing-transmitter-supply-test-positive-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-transmitter-supply-isolation",
+            "targetRef": "X32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-transmitter-supply-test-reference",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-control-supply",
+          "wireId": "dosing-transmitter-supply-test-reference-cabinet",
+          "point": {
+            "x": 960,
+            "y": 510
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-transmitter-supply-test",
+            "targetRef": "X112"
+          }
+        },
+        {
+          "sheetId": "dosing-transmitter-supply-test",
+          "wireId": "dosing-transmitter-supply-test-reference-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-control-supply",
+            "targetRef": "PS1"
           }
         }
       ]
