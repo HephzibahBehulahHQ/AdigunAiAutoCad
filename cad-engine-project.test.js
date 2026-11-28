@@ -512,11 +512,11 @@ async function verifyPlcLoopback(page,address){
   });
   parsed.project.objects.push(...stripFixture);
   const cableAssignments=[
-    ['loopback-di','CAB1','1'],['loopback-cpu','cab1','1'],
-    ['supply-dq','CAB1','2'],['return-dq','cab1-copy-1','1']
+    ['loopback-di','CAB1','1','W1'],['loopback-cpu','cab1','1','w1'],
+    ['supply-dq','CAB1','2','W1-COPY-1'],['return-dq','cab1-copy-1','1','W2']
   ];
-  for(const [id,cableId,coreId] of cableAssignments){
-    Object.assign(parsed.project.objects.find(object=>object.id===id),{cableId,coreId});
+  for(const [id,cableId,coreId,wireNumber] of cableAssignments){
+    Object.assign(parsed.project.objects.find(object=>object.id===id),{cableId,coreId,wireNumber});
   }
   await page.locator('#openFile').setInputFiles({name:'Loopback-wired.adigun.json',mimeType:'application/json',
     buffer:Buffer.from(engine.serializeProject(parsed.project))});
@@ -542,10 +542,13 @@ async function verifyPlcLoopback(page,address){
   assert.equal(analysis.openEndpointCount,0);
   assert.equal(analysis.findings.some(item=>item.ruleId==='ERC-TERMINAL-POSITION-CONFLICT'),false);
   assert.equal(analysis.findings.some(item=>item.ruleId==='ERC-CABLE-CORE-DISCONNECTED'),false);
-  for(const [id,cableId,coreId] of cableAssignments){
+  assert.equal(analysis.findings.some(item=>item.ruleId==='ERC-WIRE-NUMBER-DISCONNECTED'),false);
+  for(const [id,cableId,coreId,wireNumber] of cableAssignments){
     const wire=original.find(object=>object.id===id);
-    assert.deepEqual([wire.cableId,wire.coreId],[cableId,coreId]);
+    assert.deepEqual([wire.cableId,wire.coreId,wire.wireNumber],[cableId,coreId,wireNumber]);
   }
+  assert.deepEqual(copy.filter(object=>object.wireNumber).map(object=>object.wireNumber).sort(),
+    ['W1-COPY-1-COPY-1','W1-COPY-2','W1-COPY-2','W2-COPY-1']);
   assert.deepEqual(copy.filter(object=>object.cableId==='CAB1-COPY-2').map(object=>object.coreId).sort(),
     ['1','1','2']);
   assert.equal(copy.filter(object=>object.cableId?.toUpperCase()==='CAB1-COPY-1-COPY-1').length,1);
