@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.32",
+  "revision": "3.33",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -383,6 +383,18 @@
       "id": "h5-feed-isolation",
       "number": "A2/062",
       "name": "XT50 H5 supply monitor isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h2-feed-isolation",
+      "number": "A2/063",
+      "name": "XT51 H2 Branch A monitor isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "k4-coil-isolation",
+      "number": "A2/064",
+      "name": "XT52 K4 Branch B monitor isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -10088,6 +10100,254 @@
       "y": 465,
       "text": "Opening X111 separates the H5 supply monitor while K4 common and the shared return stay wired.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h2-feed-isolation-x113",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X113",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT51",
+        "position": "1",
+        "marking": "H2 Branch A feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h2-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h2-feed-isolation-x114",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X114",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT51",
+        "position": "2",
+        "marking": "H2 X1 side"
+      },
+      "sheetId": "h2-feed-isolation"
+    },
+    {
+      "id": "h2-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h2-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h2-feed-isolation-x113",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h2-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h2-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h2-feed-isolation-x114",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h2-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h2-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h2-feed-isolation-x113",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h2-feed-isolation-x114",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h2-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "h2-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT51 · H2 Branch A feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h2-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "h2-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X113 opens the H2 Branch A feed output path to H2 X1. X114 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h2-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "h2-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X113 separates H2 from the Branch A supply. B1 supply and the H2 return stay wired.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k4-coil-isolation-x115",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X115",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT52",
+        "position": "1",
+        "marking": "K4 Branch B feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "k4-coil-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k4-coil-isolation-x116",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X116",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT52",
+        "position": "2",
+        "marking": "K4 A1 side"
+      },
+      "sheetId": "k4-coil-isolation"
+    },
+    {
+      "id": "k4-coil-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "k4-coil-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "k4-coil-isolation-x115",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k4-coil-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "k4-coil-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k4-coil-isolation-x116",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "k4-coil-isolation-signal",
+      "kind": "wire",
+      "sheetId": "k4-coil-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k4-coil-isolation-x115",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "k4-coil-isolation-x116",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k4-coil-isolation-title",
+      "kind": "text",
+      "sheetId": "k4-coil-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT52 · K4 Branch B feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "k4-coil-isolation-signal",
+      "kind": "text",
+      "sheetId": "k4-coil-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X115 opens the K4 Branch B feed output path to K4 A1. X116 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "k4-coil-isolation-scope",
+      "kind": "text",
+      "sheetId": "k4-coil-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X115 separates the K4 monitor coil from Branch B. B2 and B3 supplies stay wired.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -11794,16 +12054,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "branch-a-indicator",
-            "targetRef": "H2"
+            "targetSheetId": "h2-feed-isolation",
+            "targetRef": "X113"
           }
         },
         {
-          "sheetId": "branch-a-indicator",
-          "wireId": "branch-a-indicator-feed-receive",
+          "sheetId": "h2-feed-isolation",
+          "wireId": "h2-feed-isolation-incoming",
           "point": {
-            "x": 230,
-            "y": 320
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -12914,16 +13174,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "branch-b-monitor",
-            "targetRef": "K4"
+            "targetSheetId": "k4-coil-isolation",
+            "targetRef": "X115"
           }
         },
         {
-          "sheetId": "branch-b-monitor",
-          "wireId": "branch-b-monitor-feed-receive",
+          "sheetId": "k4-coil-isolation",
+          "wireId": "k4-coil-isolation-incoming",
           "point": {
-            "x": 190,
-            "y": 350
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -13633,6 +13893,70 @@
             "direction": "left",
             "targetSheetId": "h5-feed-isolation",
             "targetRef": "X112"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-feed-isolation-plc-input",
+      "name": "XT51 switched path to H2 X1",
+      "endpoints": [
+        {
+          "sheetId": "h2-feed-isolation",
+          "wireId": "h2-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "branch-a-indicator",
+            "targetRef": "H2"
+          }
+        },
+        {
+          "sheetId": "branch-a-indicator",
+          "wireId": "branch-a-indicator-feed-receive",
+          "point": {
+            "x": 230,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h2-feed-isolation",
+            "targetRef": "X114"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k4-coil-isolation-plc-input",
+      "name": "XT52 switched path to K4 A1",
+      "endpoints": [
+        {
+          "sheetId": "k4-coil-isolation",
+          "wireId": "k4-coil-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "branch-b-monitor",
+            "targetRef": "K4"
+          }
+        },
+        {
+          "sheetId": "branch-b-monitor",
+          "wireId": "branch-b-monitor-feed-receive",
+          "point": {
+            "x": 190,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "k4-coil-isolation",
+            "targetRef": "X116"
           }
         }
       ]

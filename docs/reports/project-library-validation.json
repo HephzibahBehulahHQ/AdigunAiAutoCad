@@ -1203,7 +1203,7 @@
       "briefId": null,
       "role": "standalone-example",
       "path": "examples/real-projects/sitop-24v-dc-distribution.adigun.json",
-      "revision": "3.32",
+      "revision": "3.33",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1220,8 +1220,8 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 38,
-        "additionalConnectedSheetsRequired": 8,
+        "additionalAuthoredSheetsRequired": 36,
+        "additionalConnectedSheetsRequired": 6,
         "sheetIdsWithoutElectricalConnectivity": []
       },
       "wirePreview": {
@@ -1229,34 +1229,34 @@
         "sheetName": "PS1 AC input and DC output",
         "segments": "54,33,100,33 54,44,100,44 72,33,72,21 72,44,72,57 83,33,83,12 83,44,83,65 91,33,91,6 93,44,93,72 96,33,96,0 0,33,21,33 0,39,21,39 0,44,21,44 98,44,98,81 95,44,95,92"
       },
-      "topologySha256": "a3c706722bf944ec6629bf4d7a30eaf00a2e118d01f5cc1670cc1f7880f97358",
-      "electricalStructureSha256": "5e339287d2046a757856e06ea603733021fc2b0c9f358c1b1480e1f8b3f538e1",
+      "topologySha256": "ef92cc78a13a78a61e78d9928d72f2f87617b290a0025c02aad0ce021b634fe2",
+      "electricalStructureSha256": "07de493a17224a5db03ede3bfbe1dfbc1bf8c404ddea86e2646c4475e0b842cb",
       "csvSha256": {
-        "bom": "890d92f3c250dee5c19709ef0892755ce1ee32bcc9d12967d205c92847dce490",
-        "wires": "347a2f5357a53de0e16a767ffc75c55b634df2a4ed4d58d49cfe178410b4b26d",
-        "terminals": "8246c3abbfc6bacd6c6dd895f14b4d40bf15a1d448877aa26dc90427bd0beefb",
+        "bom": "9d94cef814704796b760257559cdb5f5f9708572da8df815e51d41f680e36764",
+        "wires": "18330c160247bb57dfcdc8446170bb1830ff9965c3462fe4ae4203b753074dab",
+        "terminals": "ef52e4110759a3fb33f03de39a95af4b1bb39444c24ace2962944c4dc26937d2",
         "plcIo": "908e5d120d4af48cae0e6895477416d265526c4a7886a41d70c0276415578aba",
-        "cables": "7ff0225e07a8dbb563b72e70053116108effe81539aafd868da3565a7765c8bf",
-        "devices": "23974932dd4060980205aefed0beac2c081766f89f049f6cfc9b91813a223cba",
-        "sheets": "0c14a43d5990b4d0a39a4d20ea3533234c6af7c70ad5db023509f72ae545a447"
+        "cables": "0574ac6c68abd8074900cee6036c6e7e7d96ab8953c0baa69225fd243519341b",
+        "devices": "f751c14a26601b3d8e0881a313a93212e8ddbe2bb12b40c9fdabb9d8079c1fa3",
+        "sheets": "223bbac31294a66d5619cd5c0026574dfee460fb44cfa611969f000a811812f1"
       },
       "metrics": {
-        "sheetCount": 62,
-        "authoredSheetCount": 62,
-        "connectedSheetCount": 62,
-        "contentObjectCount": 657,
+        "sheetCount": 64,
+        "authoredSheetCount": 64,
+        "connectedSheetCount": 64,
+        "contentObjectCount": 673,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 133,
-        "wireCount": 301,
-        "netCount": 145,
+        "componentCount": 137,
+        "wireCount": 307,
+        "netCount": 147,
         "globalNetCount": 34,
-        "crossSheetConnectionCount": 111,
+        "crossSheetConnectionCount": 113,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 13,
-        "wireListRowCount": 301,
-        "terminalListRowCount": 224
+        "wireListRowCount": 307,
+        "terminalListRowCount": 232
       },
       "errors": []
     },
