@@ -503,6 +503,26 @@ async function verifyPlcLoopback(page,address){
     ['A1','X10:7','DI'],['A2','X10:4','DI'],['A3','X10:4','DQ']
   ]);
   assert.equal(new Set(rows.map(row=>row.netId)).size,1);
+
+  await page.locator('#projectTree [data-sheet="plc-loopback"]').click({button:'right'});
+  await page.getByRole('menuitem',{name:'Duplicate sheet',exact:true}).click();
+  await page.keyboard.press('Control+Shift+S');
+  await page.waitForFunction(()=>window.__savedProjectWrites.length===2);
+  const withDuplicate=engine.parseProject(await page.evaluate(()=>window.__savedProjectWrites.at(-1)));
+  assert.equal(withDuplicate.valid,true,withDuplicate.errors.join(' '));
+  const duplicate=withDuplicate.project.sheets.find(sheet=>sheet.id!=='plc-loopback');
+  assert.deepEqual([duplicate.sectionId,duplicate.number,duplicate.paperSize],['A2','A2/0002','A0']);
+  const original=withDuplicate.project.objects.filter(object=>object.sheetId==='plc-loopback');
+  const copy=withDuplicate.project.objects.filter(object=>object.sheetId===duplicate.id);
+  assert.equal(copy.length,original.length);
+  assert.ok(copy.every(object=>!original.some(source=>source.id===object.id)));
+  const devices=new Map(copy.filter(object=>object.kind==='component-instance').map(object=>[object.id,object]));
+  const attachments=copy.flatMap(object=>Object.values(object.pinAttachments||{}).filter(Boolean));
+  assert.ok(attachments.length>0);
+  for(const pin of attachments)assert.ok(engine.worldPins(devices.get(pin.instanceId)).some(item=>item.id===pin.pinId));
+  const analysis=engine.analyzeProject(withDuplicate.project);
+  assert.equal(analysis.valid,true,analysis.errors.join(' '));
+  assert.equal(analysis.openEndpointCount,0);
   await page.close({runBeforeUnload:false});
 }
 
