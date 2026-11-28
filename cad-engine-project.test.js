@@ -3106,10 +3106,10 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [15, 27, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [16, 28, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
-    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X5:1,X5:2,X7:1,X7:2,X9:1,X9:2',
+    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X5:1,X5:2,X7:1,X7:2,X9:1,X9:2',
     'A1:X10:10,X18:1,X18:2', 'A1:X10:11,X20:1,X20:2',
     'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,K1:A2,K2:A2,K3:A2,PS1:-,X26:1,X26:2,X2:1,X2:2',
     'A1:X10:7,X6:1,X6:2', 'A1:X10:8,X8:1,X8:2', 'A1:X10:9,X10:1,X10:2',
@@ -3126,6 +3126,19 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.deepEqual(io.rows.find(row=>row.terminal==='X12:4').connectedPins,['A2/011 K2:A1']);
   assert.deepEqual(io.rows.find(row=>row.terminal==='X12:5').connectedPins,['A2/012 K3:A1']);
   assert.deepEqual(io.rows.find(row=>row.terminal==='X12:6').connectedPins,['A2/013 H1:X1','A2/013 X25:1','A2/013 X25:2']);
+  const supplyIsolated = structuredClone(project);
+  supplyIsolated.objects.find(object=>object.ref==='X31').properties.knifePosition='open';
+  const supplyReport = engine.analyzeProject(supplyIsolated);
+  assert.equal(supplyReport.valid,true,supplyReport.errors.join(' '));
+  assert.equal(supplyReport.openEndpointCount,0);
+  const supplyNet = (ref, number) => supplyReport.globalNets.find(item=>item.pins.some(pin=>pin.ref===ref&&pin.number===number));
+  assert.deepEqual(supplyNet('B1','1').pins.map(pin=>pin.ref+':'+pin.number).sort(),['B1:1','B2:1','X31:2','X32:1','X32:2']);
+  assert.equal(supplyNet('X31','1'),supplyNet('PS1','+'));
+  assert.equal(supplyNet('A1','X10:1'),supplyNet('PS1','+'));
+  assert.equal(supplyNet('B1','2'),supplyNet('A1','X11:2'));
+  assert.equal(supplyNet('B2','2'),supplyNet('A1','X11:3'));
+  assert.equal(supplyNet('B1','3'),supplyNet('PS1','-'));
+  assert.equal(supplyNet('B2','3'),supplyNet('PS1','-'));
   for (const [disconnect, sensor, channel, otherSensor, otherChannel] of [
     ['X27','B1','X11:2','B2','X11:3'], ['X29','B2','X11:3','B1','X11:2']
   ]) {
