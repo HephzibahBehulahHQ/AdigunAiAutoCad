@@ -545,10 +545,12 @@ async function verifyToolbar(toolbarPage, address) {
   await moduleAction('Automation', 'Browse PLC Components');
   const plcPart=engine.catalogItem('siemens-6es7212-1ae40-0xb0');
   assert.equal(await toolbarPage.getByLabel('Component type').inputValue(), '');
-  assert.equal(await toolbarPage.locator('#symbolList [data-insert]').count(), 9);
+  assert.equal(await toolbarPage.locator('#symbolList [data-insert]').count(), 12);
   assert.equal(await toolbarPage.locator('#symbolList [data-insert="' + plcPart.id + '"]').isVisible(), true);
   await toolbarPage.getByLabel('PLC manufacturer').selectOption('Siemens');
   await toolbarPage.getByLabel('PLC series').selectOption('S7-1200');
+  await toolbarPage.getByLabel('Component type').selectOption('CPU');
+  assert.equal(await toolbarPage.locator('#symbolList [data-insert]').count(), 6);
   await toolbarPage.getByLabel('Component type').selectOption('Digital input');
   assert.equal(await toolbarPage.locator('#symbolList [data-insert]').count(), 2);
   for (const [shortcut, part] of [

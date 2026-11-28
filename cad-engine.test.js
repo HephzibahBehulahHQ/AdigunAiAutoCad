@@ -234,7 +234,7 @@ test('catalog contains only source-backed engineering components', () => {
     ['siemens-sitop-psu100c-6ep1332-5ba00']);
   assert.ok(engine.catalog('phoenix PT 2.5').some(item => item.id === 'phoenix-contact-3209510'));
   assert.deepEqual(engine.catalog('unlisted manufacturer 987654321'), []);
-  assert.equal(items.length, 10011);
+  assert.equal(items.length, 10014);
   assert.deepEqual(items.filter(item => !/^(finder|eti)-/.test(item.id)).map(item => [item.componentId, item.family, item.tag]), [
     [componentId, 'feedthrough-terminal', 'X'],
     ['phoenix-contact-3209510', 'feedthrough-terminal', 'X'],
@@ -649,7 +649,10 @@ test('catalog contains only source-backed engineering components', () => {
     ['siemens-6es7222-1hf32-0xb0', 'plc-digital-output', 'A'],
     ['siemens-6es7222-1bh32-0xb0', 'plc-digital-output', 'A'],
     ['siemens-6es7231-5nd32-0xb0', 'plc-analog-input', 'A'],
-    ['siemens-6es7232-4hb32-0xb0', 'plc-analog-output', 'A']
+    ['siemens-6es7232-4hb32-0xb0', 'plc-analog-output', 'A'],
+    ['siemens-6es7211-1he40-0xb0', 'plc-cpu', 'A'],
+    ['siemens-6es7212-1he40-0xb0', 'plc-cpu', 'A'],
+    ['siemens-6es7214-1hg40-0xb0', 'plc-cpu', 'A']
   ]);
   assert.deepEqual(engine.catalog('phoenix blue ral5015').map(item => item.id), ['phoenix-contact-3209523', 'phoenix-contact-3211760', 'phoenix-contact-3211819', 'phoenix-contact-3212123', 'phoenix-contact-3208126', 'phoenix-contact-3212142', 'phoenix-contact-3211022', 'phoenix-contact-3209581', 'phoenix-contact-3211802', 'phoenix-contact-3209552', 'phoenix-contact-3211775', 'phoenix-contact-3211793', 'phoenix-contact-3210570', 'phoenix-contact-3208524', 'phoenix-contact-3210509', 'phoenix-contact-3002389', 'phoenix-contact-3038710', 'phoenix-contact-3044089', 'phoenix-contact-3044188', 'phoenix-contact-3044238', 'phoenix-contact-3031089', 'phoenix-contact-3031490', 'phoenix-contact-3036152', 'phoenix-contact-3031377', 'phoenix-contact-3036123', 'phoenix-contact-3031225', 'phoenix-contact-3044115', 'phoenix-contact-3044144', 'phoenix-contact-3044209', 'phoenix-contact-3001514', 'phoenix-contact-3006056', 'phoenix-contact-3005086', 'phoenix-contact-3003350', 'phoenix-contact-3004388', 'phoenix-contact-3004977', 'phoenix-contact-3031319', 'phoenix-contact-3044555', 'phoenix-contact-3044649', 'phoenix-contact-3044791', 'phoenix-contact-3031283']);
   for (const [id, height] of [
@@ -1664,7 +1667,7 @@ test('direct catalog lookup matches searchable entries and protects the index', 
 
 test('S7-1200 order codes preserve their exact connector schedules and distinct I/O families', () => {
   const parts = engine.catalog('Siemens S7-1200').filter(part => part.plcType);
-  assert.equal(parts.length, 9);
+  assert.equal(parts.length, 12);
   assert.deepEqual([...new Set(parts.map(part => part.plcType))].sort(),
     ['Analog input', 'Analog output', 'CPU', 'Digital input', 'Digital output']);
   for (const [code, terminal, channel, count] of [
@@ -1675,7 +1678,10 @@ test('S7-1200 order codes preserve their exact connector schedules and distinct 
     ['6ES7222-1HF32-0XB0', 'X11:3', 'DQ a.3', 13],
     ['6ES7222-1BH32-0XB0', 'X13:7', 'DQ b.7', 19],
     ['6ES7231-5ND32-0XB0', 'X11:7', 'AI 3-', 11],
-    ['6ES7232-4HB32-0XB0', 'X11:6', 'AQ 1M', 7]
+    ['6ES7232-4HB32-0XB0', 'X11:6', 'AQ 1M', 7],
+    ['6ES7211-1HE40-0XB0', 'X12:5', 'DQ a.3', 20],
+    ['6ES7212-1HE40-0XB0', 'X12:6', '2L', 25],
+    ['6ES7214-1HG40-0XB0', 'X12:7', '2L', 35]
   ]) {
     const part = engine.component('siemens-' + code.toLowerCase());
     assert.equal(part.symbol.pins.length, count, code);
@@ -1685,6 +1691,22 @@ test('S7-1200 order codes preserve their exact connector schedules and distinct 
     assert.equal(engine.worldPins(device).length, count);
     assert.ok(part.physicalRepresentations[0].width > 0);
   }
+});
+
+test('PLC I/O report lists relay output terminals while retaining separate supply commons', () => {
+  const cpu = engine.createInstance('siemens-6es7214-1hg40-0xb0', 140, 120, 'A1');
+  const model = engine.createProjectModel('relay-cpu-report', 'Relay CPU report');
+  const sheet = engine.addProjectSheet(model, 'A2', 'Relay outputs', 'relay-cpu-sheet');
+  const reopened = engine.parseProject(engine.serializeProject({
+    project: model.name, projectModel: model, sheets: [sheet], objects: [{ ...cpu, sheetId: sheet.id }]
+  }));
+  assert.equal(reopened.valid, true, reopened.errors.join(' '));
+  const report = engine.plcIoList(reopened.project);
+  assert.equal(report.valid, true);
+  assert.deepEqual(report.rows.filter(row => row.type === 'DQ').map(row => row.terminal),
+    ['X12:2', 'X12:3', 'X12:4', 'X12:5', 'X12:6', 'X12:8', 'X12:9', 'X12:10', 'X12:11', 'X12:12']);
+  const commons = engine.worldPins(cpu).filter(pin => ['1L', '2L'].includes(pin.name));
+  assert.deepEqual(commons.map(pin => pin.number), ['X12:1', 'X12:7']);
 });
 
 test('ETITRAFO transformer orders preserve primary taps and the secondary winding layout', () => {

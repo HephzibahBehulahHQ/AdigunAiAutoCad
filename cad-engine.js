@@ -3665,7 +3665,19 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     }, '4 differential AI'),
     createS7Part('6ES7232-4HB32-0XB0', 'SM 1232 · 2 AQ', 'Analog output', 'A-157', 45, {
       X10: dcSupply, X11: [null, null, null, 'AQ 0M', 'AQ 0', 'AQ 1M', 'AQ 1']
-    }, '2 AQ · voltage or current')
+    }, '2 AQ · voltage or current'),
+    createS7Part('6ES7211-1HE40-0XB0', 'CPU 1211C DC/DC/Relay', 'CPU', 'A-29', 90, {
+      X10: [...cpuDcInput, ...plcChannels('DI a.', 6)], X11: cpuAnalog,
+      X12: ['1L', ...plcChannels('DQ a.', 4)]
+    }, '6 DI · 4 relay DQ · 2 AI'),
+    createS7Part('6ES7212-1HE40-0XB0', 'CPU 1212C DC/DC/Relay', 'CPU', 'A-48', 90, {
+      X10: [...cpuDcInput, ...plcChannels('DI a.', 8)], X11: cpuAnalog,
+      X12: ['1L', ...plcChannels('DQ a.', 4), '2L', ...plcChannels('DQ a.', 2, 4)]
+    }, '8 DI · 6 relay DQ · 2 AI'),
+    createS7Part('6ES7214-1HG40-0XB0', 'CPU 1214C DC/DC/Relay', 'CPU', 'A-67', 110, {
+      X10: [...cpuDcInput, ...plcChannels('DI a.', 8), ...plcChannels('DI b.', 6)], X11: cpuAnalog,
+      X12: ['1L', ...plcChannels('DQ a.', 5), '2L', ...plcChannels('DQ a.', 3, 5), ...plcChannels('DQ b.', 2)]
+    }, '14 DI · 10 relay DQ · 2 AI')
   ];
 
   const breakerBody = { width: 45, height: 97, depth: 92 };
