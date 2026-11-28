@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.11",
+  "revision": "1.12",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -154,6 +154,24 @@
       "number": "A2/025",
       "name": "Dosing reset command disconnect",
       "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-digital-input-schedule",
+      "number": "A4/001",
+      "name": "Dosing digital input schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-digital-output-schedule",
+      "number": "A4/002",
+      "name": "Dosing digital output schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-analog-input-schedule",
+      "number": "A4/003",
+      "name": "Dosing analog input schedule",
+      "projectSectionId": "A4"
     }
   ],
   "objects": [
@@ -4342,6 +4360,310 @@
       "x": 105,
       "y": 585,
       "text": "Opening X49 separates DQ a.5 from K4 A1. The coil return and dry-contact wiring stay connected."
+    },
+    {
+      "id": "dosing-digital-input-schedule-title",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING DIGITAL INPUT SCHEDULE"
+    },
+    {
+      "id": "dosing-digital-input-schedule-revision",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.12 · PLC terminal assignments and connected pins"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:7-channel",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 195,
+      "text": "A1 X10:7 · DI a.0"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:7-pins-0",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 212,
+      "text": "A2/004 X6:1 · A2/004 X6:2"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:8-channel",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 247,
+      "text": "A1 X10:8 · DI a.1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:8-pins-0",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 264,
+      "text": "A2/005 X8:1 · A2/005 X8:2"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:9-channel",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 299,
+      "text": "A1 X10:9 · DI a.2"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:9-pins-0",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 316,
+      "text": "A2/006 X10:1 · A2/006 X10:2"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:10-channel",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 351,
+      "text": "A1 X10:10 · DI a.3"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:10-pins-0",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 368,
+      "text": "A2/009 X18:1 · A2/009 X18:2"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:11-channel",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 403,
+      "text": "A1 X10:11 · DI a.4"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:11-pins-0",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 420,
+      "text": "A2/010 X20:1 · A2/010 X20:2"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:12-channel",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 455,
+      "text": "A1 X10:12 · DI a.5"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:12-pins-0",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 472,
+      "text": "A2/020 X40:1 · A2/020 X40:2"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:13-channel",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 507,
+      "text": "A1 X10:13 · DI a.6"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:13-pins-0",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 524,
+      "text": "A2/021 X42:1 · A2/021 X42:2"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:14-channel",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 559,
+      "text": "A1 X10:14 · DI a.7"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:14-pins-0",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 576,
+      "text": "A2/022 X44:1 · A2/022 X44:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-title",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING DIGITAL OUTPUT SCHEDULE"
+    },
+    {
+      "id": "dosing-digital-output-schedule-revision",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.12 · PLC terminal assignments and connected pins"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:3-channel",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 195,
+      "text": "A1 X12:3 · DQ a.0"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:3-pins-0",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 212,
+      "text": "A2/003 K1:A1 · A2/017 X33:1 · A2/017 X33:2 · A2/017 X34:1 · A2/017 X34:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:4-channel",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 247,
+      "text": "A1 X12:4 · DQ a.1"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:4-pins-0",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 264,
+      "text": "A2/011 K2:A1 · A2/018 X35:1 · A2/018 X35:2 · A2/018 X36:1 · A2/018 X36:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:5-channel",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 299,
+      "text": "A1 X12:5 · DQ a.2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:5-pins-0",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 316,
+      "text": "A2/012 K3:A1 · A2/019 X37:1 · A2/019 X37:2 · A2/019 X38:1 · A2/019 X38:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:6-channel",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 351,
+      "text": "A1 X12:6 · DQ a.3"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:6-pins-0",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 368,
+      "text": "A2/013 H1:X1 · A2/013 X25:1 · A2/013 X25:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:7-channel",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 403,
+      "text": "A1 X12:7 · DQ a.4"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:7-pins-0",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 420,
+      "text": "A2/023 H2:X1 · A2/023 X45:1 · A2/023 X45:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:8-channel",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 455,
+      "text": "A1 X12:8 · DQ a.5"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:8-pins-0",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 472,
+      "text": "A2/024 K4:A1 · A2/025 X49:1 · A2/025 X49:2 · A2/025 X50:1 · A2/025 X50:2"
+    },
+    {
+      "id": "dosing-analog-input-schedule-title",
+      "sheetId": "dosing-analog-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING ANALOG INPUT SCHEDULE"
+    },
+    {
+      "id": "dosing-analog-input-schedule-revision",
+      "sheetId": "dosing-analog-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.12 · PLC terminal assignments and connected pins"
+    },
+    {
+      "id": "dosing-analog-input-schedule-X11:2-channel",
+      "sheetId": "dosing-analog-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 195,
+      "text": "A1 X11:2 · AI 0"
+    },
+    {
+      "id": "dosing-analog-input-schedule-X11:2-pins-0",
+      "sheetId": "dosing-analog-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 212,
+      "text": "A2/002 B1:2 · A2/014 X27:1 · A2/014 X27:2 · A2/014 X28:1 · A2/014 X28:2"
+    },
+    {
+      "id": "dosing-analog-input-schedule-X11:3-channel",
+      "sheetId": "dosing-analog-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 247,
+      "text": "A1 X11:3 · AI 1"
+    },
+    {
+      "id": "dosing-analog-input-schedule-X11:3-pins-0",
+      "sheetId": "dosing-analog-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 264,
+      "text": "A2/002 B2:2 · A2/015 X29:1 · A2/015 X29:2 · A2/015 X30:1 · A2/015 X30:2"
     }
   ],
   "crossSheetConnections": [

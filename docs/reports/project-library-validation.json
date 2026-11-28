@@ -1560,7 +1560,7 @@
       "briefId": "12",
       "role": "standalone-example",
       "path": "examples/real-projects/water-treatment-dosing.adigun.json",
-      "revision": "1.11",
+      "revision": "1.12",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1577,9 +1577,13 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 75,
+        "additionalAuthoredSheetsRequired": 72,
         "additionalConnectedSheetsRequired": 45,
-        "sheetIdsWithoutElectricalConnectivity": []
+        "sheetIdsWithoutElectricalConnectivity": [
+          "dosing-digital-input-schedule",
+          "dosing-digital-output-schedule",
+          "dosing-analog-input-schedule"
+        ]
       },
       "wirePreview": {
         "sheetId": "dosing-controller",
@@ -1595,13 +1599,13 @@
         "plcIo": "d8f34098c1287d350697de7e6dd2951ff341c779e6e210d509ab54456bef87b8",
         "cables": "ecd8a85293da49e11438bb9b885e021c92405ec14f64bb9811c165c547e15d44",
         "devices": "13fe0a0de96d41290ba9c3702785f7be2aaa7203c5c1490782d3ad5213fb546a",
-        "sheets": "c1b08e8b6a3e909b3facbe1c4d88903eba6ecca643cb2c3be12576a8e39ad9cc"
+        "sheets": "45827fb7fb1735115b8a39f2dcd9c17f3acc2bc1decba1578ec8bc4c66614da4"
       },
       "metrics": {
-        "sheetCount": 25,
-        "authoredSheetCount": 25,
+        "sheetCount": 28,
+        "authoredSheetCount": 28,
         "connectedSheetCount": 25,
-        "contentObjectCount": 229,
+        "contentObjectCount": 267,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 60,
