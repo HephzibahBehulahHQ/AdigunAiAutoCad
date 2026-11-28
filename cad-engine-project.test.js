@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [43, 92, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [44, 93, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2361,7 +2361,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['X6:1', 'X6:2', 'KM1:22', 'A1:X10:11'],
     ['K1:12', 'X10:1', 'X10:2', 'A1:X10:12'],
     ['A1:X12:4', 'K2:A1'],
-    ['A1:X12:5', 'K3:A1'],
+    ['A1:X12:5', 'K3:A1', 'X75:1', 'X75:2', 'X76:1', 'X76:2'],
     ['K3:11', 'X24:1', 'X24:2', 'X28:1', 'X28:2'],
     ['K3:14', 'X25:1', 'X25:2', 'H1:X1'],
     ['H1:X2', 'X29:1', 'X29:2'],
@@ -2462,6 +2462,15 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   assert.equal(ai1NetAt('B3', '4'), ai1NetAt('K5', 'A1'));
   assert.equal(ai1NetAt('B3', '1'), ai1NetAt('PS1', '+'));
   assert.equal(ai1NetAt('B3', '3'), ai1NetAt('A1', 'X11:1'));
+  const annunciatorIsolated = structuredClone(reopened.project);
+  annunciatorIsolated.objects.find(object => object.ref === 'X75').properties.knifePosition = 'open';
+  const annunciatorReport = engine.analyzeProject(annunciatorIsolated);
+  assert.equal(annunciatorReport.valid, true);
+  const annunciatorNetAt = (ref, number) => annunciatorReport.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+  assert.deepEqual(annunciatorNetAt('A1', 'X12:5').pins.map(pin => pin.ref + ':' + pin.number).sort(), ['A1:X12:5', 'X75:1']);
+  assert.deepEqual(annunciatorNetAt('K3', 'A1').pins.map(pin => pin.ref + ':' + pin.number).sort(), ['K3:A1', 'X75:2', 'X76:1', 'X76:2']);
+  assert.equal(annunciatorNetAt('K3', 'A2'), annunciatorNetAt('PS1', '-'));
+  assert.equal(annunciatorNetAt('K3', '14'), annunciatorNetAt('H1', 'X1'));
   const io = engine.plcIoList(reopened.project);
   assert.equal(io.valid, true);
   assert.equal(io.rows.length, 16);
