@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [38, 87, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [39, 88, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2344,7 +2344,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['X21:1', 'X21:2', 'X9:1', 'X9:2', 'PS1:PE'],
     ['B1:1', 'B2:1', 'KM1:13', 'KM1:21', 'X1:1', 'X1:2', 'X2:1', 'X2:2', 'X5:1', 'X5:2', 'X13:1', 'X13:2', 'X19:1', 'X19:2', 'A1:X10:1', 'A1:X12:1', 'K1:11', 'S1:13', 'S2:21', 'PS1:+', 'X26:1', 'X26:2', 'H2:X1', 'B3:1', 'K4:A1', 'X42:1', 'X42:2', 'X59:1', 'X59:2', 'X60:1', 'X60:2', 'X61:1', 'X61:2', 'X62:1', 'X62:2', 'X63:1', 'X63:2', 'X64:1', 'X64:2'],
     ['B1:3', 'B2:3', 'KM1:A2', 'X3:1', 'X3:2', 'X4:1', 'X4:2', 'X14:1', 'X14:2', 'A1:X10:2', 'A1:X10:6', 'A1:X11:1', 'A1:X12:2', 'K1:A2', 'K2:A2', 'K3:A2', 'PS1:-', 'X23:1', 'X23:2', 'X27:1', 'X27:2', 'H2:X2', 'B3:3', 'K4:A2', 'X44:1', 'X44:2', 'X47:1', 'X47:2', 'K5:A2', 'X58:1', 'X58:2'],
-    ['B1:4', 'X15:1', 'X15:2', 'A1:X10:7'],
+    ['B1:4', 'X15:1', 'X15:2', 'A1:X10:7', 'X65:1', 'X65:2', 'X66:1', 'X66:2'],
     ['B2:2', 'X11:1', 'X11:2', 'A1:X11:2'],
     ['X22:1', 'X22:2', 'A1:X11:3', 'B3:2', 'X43:1', 'X43:2', 'X57:1', 'X57:2'],
     ['B2:4', 'X12:1', 'X12:2', 'A1:X10:13'],
@@ -2406,6 +2406,16 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     assert.equal(b1NetAt('PS1', '+'), b1NetAt(ref, number));
   }
   assert.equal(b1NetAt('B1', '4'), b1NetAt('A1', 'X10:7'));
+  const signalIsolated = structuredClone(reopened.project);
+  signalIsolated.objects.find(object => object.ref === 'X65').properties.knifePosition = 'open';
+  const signalReport = engine.analyzeProject(signalIsolated);
+  assert.equal(signalReport.valid, true);
+  const signalNetAt = (ref, number) => signalReport.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+  assert.deepEqual(signalNetAt('B1', '4').pins.map(pin => pin.ref + ':' + pin.number).sort(), ['B1:4', 'X65:1']);
+  assert.deepEqual(signalNetAt('A1', 'X10:7').pins.map(pin => pin.ref + ':' + pin.number).sort(),
+    ['A1:X10:7', 'X15:1', 'X15:2', 'X65:2', 'X66:1', 'X66:2']);
+  assert.equal(signalNetAt('PS1', '+'), signalNetAt('B1', '1'));
+  assert.equal(signalNetAt('PS1', '-'), signalNetAt('B1', '3'));
   const io = engine.plcIoList(reopened.project);
   assert.equal(io.valid, true);
   assert.equal(io.rows.length, 16);
