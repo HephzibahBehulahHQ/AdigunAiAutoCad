@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.22',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.23',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -196,6 +196,22 @@ function connectRelayCommand(sheet, strip, disconnectRef, terminalRef, outputPin
   wire(sheet, sheet + '-switched-command', signal, pin(disconnect, '2'), pin(downstream, '1'));
   connect(sheet + '-coil', signal, port(sheet, downstream.ref, pin(downstream, '2'), 965, 330, 'right'),
     port(outputRelay.sheetId, outputRelay.ref, pin(outputRelay, 'A1'), 215, 370, 'left'));
+  const index = Number(outputRelay.ref.slice(1)) - 1;
+  const testSheet = sheet + '-coil-test';
+  const testStrip = 'XT' + (66 + index);
+  const name = outputRelay.ref + ' coil command voltage test terminals';
+  project.sheets.push({ id: testSheet, number: 'A2/0' + (67 + index), name, projectSectionId: 'A2' });
+  const commandTest = terminal(testSheet, 'X' + (137 + index * 2), 560, 300, testStrip, '1', outputRelay.ref + ' A1 command test');
+  const returnTest = terminal(testSheet, 'X' + (138 + index * 2), 560, 390, testStrip, '2', outputRelay.ref + ' A2 return test');
+  connect(testSheet + '-command', signal,
+    port(sheet, downstream.ref, { x: 850, y: 330 }, 965, 410, 'right', [{ x: 850, y: 410 }]),
+    port(testSheet, commandTest.ref, pin(commandTest, '1'), 215, 300, 'left'));
+  connect(testSheet + '-return', '0 V',
+    port(outputRelay.sheetId, outputRelay.ref, { x: 400, y: 330 }, 215, 255, 'left', [{ x: 400, y: 255 }]),
+    port(testSheet, returnTest.ref, pin(returnTest, '1'), 215, 390, 'left'));
+  drawingLabel(testSheet, 'title', name.toUpperCase() + ' · ' + testStrip, 100);
+  drawingLabel(testSheet, 'note', commandTest.ref + ' follows the coil side of ' + disconnect.ref
+    + '. ' + returnTest.ref + ' follows the coil 0 V return.', 585);
 }
 
 connectRelayCommand(enableIsolation, 'XT16', 'X33', 'X34', 'X12:3', 'DQ a.0 dosing enable', relay);

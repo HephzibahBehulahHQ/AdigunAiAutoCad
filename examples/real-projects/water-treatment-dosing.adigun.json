@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.22",
+  "revision": "1.23",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -399,6 +399,30 @@
       "id": "dosing-cabinet-leak-input-loop-test",
       "number": "A2/066",
       "name": "Cabinet leak field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-test",
+      "number": "A2/067",
+      "name": "K1 coil command voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-test",
+      "number": "A2/068",
+      "name": "K2 coil command voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test",
+      "number": "A2/069",
+      "name": "K3 coil command voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test",
+      "number": "A2/070",
+      "name": "K4 coil command voltage test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -1733,6 +1757,138 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x137",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X137",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT66",
+        "position": "1",
+        "marking": "K1 A1 command test",
+        "comment": ""
+      },
+      "sheetId": "dosing-enable-command-isolation-coil-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x138",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X138",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT66",
+        "position": "2",
+        "marking": "K1 A2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-enable-command-isolation-coil-test"
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-test-command-cabinet",
+      "sheetId": "dosing-enable-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.0 dosing enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-test-command-field",
+      "sheetId": "dosing-enable-command-isolation-coil-test",
+      "kind": "wire",
+      "potential": "DQ a.0 dosing enable",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x137",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-test-return-cabinet",
+      "sheetId": "dosing-enable-interface",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 400,
+      "y": 330,
+      "x1": 400,
+      "y1": 330,
+      "x2": 215,
+      "y2": 255,
+      "bends": [
+        {
+          "x": 400,
+          "y": 255
+        }
+      ]
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-test-return-field",
+      "sheetId": "dosing-enable-command-isolation-coil-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x138",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-test-title",
+      "sheetId": "dosing-enable-command-isolation-coil-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "K1 COIL COMMAND VOLTAGE TEST TERMINALS · XT66"
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-test-note",
+      "sheetId": "dosing-enable-command-isolation-coil-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X137 follows the coil side of X33. X138 follows the coil 0 V return."
+    },
+    {
       "id": "dosing-return-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
@@ -2020,6 +2176,138 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x139",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X139",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT67",
+        "position": "1",
+        "marking": "K2 A1 command test",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-command-isolation-coil-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x140",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X140",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT67",
+        "position": "2",
+        "marking": "K2 A2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-alarm-command-isolation-coil-test"
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-test-command-cabinet",
+      "sheetId": "dosing-alarm-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.1 Dosing alarm",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-test-command-field",
+      "sheetId": "dosing-alarm-command-isolation-coil-test",
+      "kind": "wire",
+      "potential": "DQ a.1 Dosing alarm",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x139",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-test-return-cabinet",
+      "sheetId": "dosing-alarm-interface",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 400,
+      "y": 330,
+      "x1": 400,
+      "y1": 330,
+      "x2": 215,
+      "y2": 255,
+      "bends": [
+        {
+          "x": 400,
+          "y": 255
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-test-return-field",
+      "sheetId": "dosing-alarm-command-isolation-coil-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x140",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-test-title",
+      "sheetId": "dosing-alarm-command-isolation-coil-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "K2 COIL COMMAND VOLTAGE TEST TERMINALS · XT67"
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-test-note",
+      "sheetId": "dosing-alarm-command-isolation-coil-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X139 follows the coil side of X35. X140 follows the coil 0 V return."
+    },
+    {
       "id": "dosing-alarm-interface-return-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
@@ -2305,6 +2593,138 @@
         },
         "end": null
       }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x141",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X141",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT68",
+        "position": "1",
+        "marking": "K3 A1 command test",
+        "comment": ""
+      },
+      "sheetId": "dosing-service-command-isolation-coil-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x142",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X142",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT68",
+        "position": "2",
+        "marking": "K3 A2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-service-command-isolation-coil-test"
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test-command-cabinet",
+      "sheetId": "dosing-service-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.2 Filter service request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test-command-field",
+      "sheetId": "dosing-service-command-isolation-coil-test",
+      "kind": "wire",
+      "potential": "DQ a.2 Filter service request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x141",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test-return-cabinet",
+      "sheetId": "dosing-filter-service-interface",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 400,
+      "y": 330,
+      "x1": 400,
+      "y1": 330,
+      "x2": 215,
+      "y2": 255,
+      "bends": [
+        {
+          "x": 400,
+          "y": 255
+        }
+      ]
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test-return-field",
+      "sheetId": "dosing-service-command-isolation-coil-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x142",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test-title",
+      "sheetId": "dosing-service-command-isolation-coil-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "K3 COIL COMMAND VOLTAGE TEST TERMINALS · XT68"
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test-note",
+      "sheetId": "dosing-service-command-isolation-coil-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X141 follows the coil side of X37. X142 follows the coil 0 V return."
     },
     {
       "id": "dosing-filter-service-interface-return-cabinet",
@@ -6876,6 +7296,138 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x143",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X143",
+      "x": 560,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT69",
+        "position": "1",
+        "marking": "K4 A1 command test",
+        "comment": ""
+      },
+      "sheetId": "dosing-reset-command-isolation-coil-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x144",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X144",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT69",
+        "position": "2",
+        "marking": "K4 A2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-reset-command-isolation-coil-test"
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test-command-cabinet",
+      "sheetId": "dosing-reset-command-isolation",
+      "kind": "wire",
+      "potential": "DQ a.5 reset request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 850,
+      "y": 330,
+      "x1": 850,
+      "y1": 330,
+      "x2": 965,
+      "y2": 410,
+      "bends": [
+        {
+          "x": 850,
+          "y": 410
+        }
+      ]
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test-command-field",
+      "sheetId": "dosing-reset-command-isolation-coil-test",
+      "kind": "wire",
+      "potential": "DQ a.5 reset request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 300,
+      "x1": 525,
+      "y1": 300,
+      "x2": 215,
+      "y2": 300,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x143",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test-return-cabinet",
+      "sheetId": "dosing-remote-reset-interface",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 400,
+      "y": 330,
+      "x1": 400,
+      "y1": 330,
+      "x2": 215,
+      "y2": 255,
+      "bends": [
+        {
+          "x": 400,
+          "y": 255
+        }
+      ]
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test-return-field",
+      "sheetId": "dosing-reset-command-isolation-coil-test",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x144",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test-title",
+      "sheetId": "dosing-reset-command-isolation-coil-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "K4 COIL COMMAND VOLTAGE TEST TERMINALS · XT69"
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test-note",
+      "sheetId": "dosing-reset-command-isolation-coil-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X143 follows the coil side of X49. X144 follows the coil 0 V return."
+    },
+    {
       "id": "dosing-reset-return-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
@@ -10141,7 +10693,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.23 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -10349,7 +10901,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.23 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -10368,6 +10920,14 @@
       "text": "A2/003 K1:A1 · A2/017 X33:1 · A2/017 X33:2 · A2/017 X34:1 · A2/017 X34:2"
     },
     {
+      "id": "dosing-digital-output-schedule-X12:3-pins-1",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 227,
+      "text": "A2/067 X137:1 · A2/067 X137:2"
+    },
+    {
       "id": "dosing-digital-output-schedule-X12:4-channel",
       "sheetId": "dosing-digital-output-schedule",
       "kind": "text",
@@ -10384,6 +10944,14 @@
       "text": "A2/011 K2:A1 · A2/018 X35:1 · A2/018 X35:2 · A2/018 X36:1 · A2/018 X36:2"
     },
     {
+      "id": "dosing-digital-output-schedule-X12:4-pins-1",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 279,
+      "text": "A2/068 X139:1 · A2/068 X139:2"
+    },
+    {
       "id": "dosing-digital-output-schedule-X12:5-channel",
       "sheetId": "dosing-digital-output-schedule",
       "kind": "text",
@@ -10398,6 +10966,14 @@
       "x": 105,
       "y": 316,
       "text": "A2/012 K3:A1 · A2/019 X37:1 · A2/019 X37:2 · A2/019 X38:1 · A2/019 X38:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:5-pins-1",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 331,
+      "text": "A2/069 X141:1 · A2/069 X141:2"
     },
     {
       "id": "dosing-digital-output-schedule-X12:6-channel",
@@ -10464,6 +11040,14 @@
       "text": "A2/024 K4:A1 · A2/025 X49:1 · A2/025 X49:2 · A2/025 X50:1 · A2/025 X50:2"
     },
     {
+      "id": "dosing-digital-output-schedule-X12:8-pins-1",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 487,
+      "text": "A2/070 X143:1 · A2/070 X143:2"
+    },
+    {
       "id": "dosing-analog-input-schedule-title",
       "sheetId": "dosing-analog-input-schedule",
       "kind": "text",
@@ -10477,7 +11061,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.23 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -10541,7 +11125,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-01-1",
@@ -10685,7 +11269,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-1-X1",
@@ -10701,7 +11285,7 @@
       "kind": "text",
       "x": 105,
       "y": 218,
-      "text": "XT1:2 · A2/001 X2 · PS1 control 0 V · 1=global-net-4 · 2=global-net-4"
+      "text": "XT1:2 · A2/001 X2 · PS1 control 0 V · 1=global-net-2 · 2=global-net-2"
     },
     {
       "id": "dosing-terminal-schedule-1-X3",
@@ -10829,7 +11413,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-2-X17",
@@ -10869,7 +11453,7 @@
       "kind": "text",
       "x": 105,
       "y": 317,
-      "text": "XT10:1 · A2/011 X21 · Dosing alarm common · 1=global-net-2 · 2=global-net-2"
+      "text": "XT10:1 · A2/011 X21 · Dosing alarm common · 1=global-net-3 · 2=global-net-3"
     },
     {
       "id": "dosing-terminal-schedule-2-X22",
@@ -10877,7 +11461,7 @@
       "kind": "text",
       "x": 105,
       "y": 350,
-      "text": "XT10:2 · A2/011 X22 · Dosing alarm NO · 1=global-net-3 · 2=global-net-3"
+      "text": "XT10:2 · A2/011 X22 · Dosing alarm NO · 1=global-net-4 · 2=global-net-4"
     },
     {
       "id": "dosing-terminal-schedule-2-X23",
@@ -10909,7 +11493,7 @@
       "kind": "text",
       "x": 105,
       "y": 482,
-      "text": "XT12:2 · A2/013 X26 · Dosing status 0 V return · 1=global-net-4 · 2=global-net-4"
+      "text": "XT12:2 · A2/013 X26 · Dosing status 0 V return · 1=global-net-2 · 2=global-net-2"
     },
     {
       "id": "dosing-terminal-schedule-2-X27",
@@ -10973,7 +11557,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-3-X33",
@@ -11085,7 +11669,7 @@
       "kind": "text",
       "x": 105,
       "y": 614,
-      "text": "XT22:2 · A2/023 X46 · Local alarm 0 V return · 1=global-net-4 · 2=global-net-4"
+      "text": "XT22:2 · A2/023 X46 · Local alarm 0 V return · 1=global-net-2 · 2=global-net-2"
     },
     {
       "id": "dosing-terminal-schedule-3-X47",
@@ -11117,7 +11701,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-4-X49",
@@ -11149,7 +11733,7 @@
       "kind": "text",
       "x": 105,
       "y": 284,
-      "text": "XT25:2 · A2/026 X52 · Analog reference test · 1=global-net-4 · 2=global-net-4"
+      "text": "XT25:2 · A2/026 X52 · Analog reference test · 1=global-net-2 · 2=global-net-2"
     },
     {
       "id": "dosing-terminal-schedule-4-X53",
@@ -11165,7 +11749,7 @@
       "kind": "text",
       "x": 105,
       "y": 350,
-      "text": "XT26:2 · A2/027 X54 · Analog reference test · 1=global-net-4 · 2=global-net-4"
+      "text": "XT26:2 · A2/027 X54 · Analog reference test · 1=global-net-2 · 2=global-net-2"
     },
     {
       "id": "dosing-terminal-schedule-4-X55",
@@ -11261,7 +11845,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-5-X65",
@@ -11405,7 +11989,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-6-X81",
@@ -11485,7 +12069,7 @@
       "kind": "text",
       "x": 105,
       "y": 482,
-      "text": "XT44:1 · A2/045 X90 · Dosing alarm NO disconnect · 1=global-net-3 · 2=global-net-3"
+      "text": "XT44:1 · A2/045 X90 · Dosing alarm NO disconnect · 1=global-net-4 · 2=global-net-4"
     },
     {
       "id": "dosing-terminal-schedule-6-X91",
@@ -11493,7 +12077,7 @@
       "kind": "text",
       "x": 105,
       "y": 515,
-      "text": "XT44:2 · A2/045 X91 · Dosing alarm field NO · 1=global-net-3 · 2=global-net-3"
+      "text": "XT44:2 · A2/045 X91 · Dosing alarm field NO · 1=global-net-4 · 2=global-net-4"
     },
     {
       "id": "dosing-terminal-schedule-6-X92",
@@ -11501,7 +12085,7 @@
       "kind": "text",
       "x": 105,
       "y": 548,
-      "text": "XT44:3 · A2/045 X92 · Dosing alarm field common · 1=global-net-2 · 2=global-net-2"
+      "text": "XT44:3 · A2/045 X92 · Dosing alarm field common · 1=global-net-3 · 2=global-net-3"
     },
     {
       "id": "dosing-terminal-schedule-6-X93",
@@ -11549,7 +12133,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-7-X97",
@@ -11645,7 +12229,7 @@
       "kind": "text",
       "x": 105,
       "y": 548,
-      "text": "XT51:2 · A2/052 X108 · Control 0 V reference test · 1=global-net-4 · 2=global-net-4"
+      "text": "XT51:2 · A2/052 X108 · Control 0 V reference test · 1=global-net-2 · 2=global-net-2"
     },
     {
       "id": "dosing-terminal-schedule-7-X109",
@@ -11661,7 +12245,7 @@
       "kind": "text",
       "x": 105,
       "y": 614,
-      "text": "XT52:2 · A2/053 X110 · Control 0 V reference test · 1=global-net-4 · 2=global-net-4"
+      "text": "XT52:2 · A2/053 X110 · Control 0 V reference test · 1=global-net-2 · 2=global-net-2"
     },
     {
       "id": "dosing-terminal-schedule-7-X111",
@@ -11677,7 +12261,7 @@
       "kind": "text",
       "x": 105,
       "y": 680,
-      "text": "XT53:2 · A2/054 X112 · Control 0 V reference test · 1=global-net-4 · 2=global-net-4"
+      "text": "XT53:2 · A2/054 X112 · Control 0 V reference test · 1=global-net-2 · 2=global-net-2"
     },
     {
       "id": "dosing-terminal-schedule-8-title",
@@ -11693,7 +12277,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-8-X113",
@@ -11717,7 +12301,7 @@
       "kind": "text",
       "x": 105,
       "y": 251,
-      "text": "XT55:1 · A2/056 X115 · Field common test · 1=global-net-2 · 2=global-net-2"
+      "text": "XT55:1 · A2/056 X115 · Field common test · 1=global-net-3 · 2=global-net-3"
     },
     {
       "id": "dosing-terminal-schedule-8-X116",
@@ -11725,7 +12309,7 @@
       "kind": "text",
       "x": 105,
       "y": 284,
-      "text": "XT55:2 · A2/056 X116 · Field NO test · 1=global-net-3 · 2=global-net-3"
+      "text": "XT55:2 · A2/056 X116 · Field NO test · 1=global-net-4 · 2=global-net-4"
     },
     {
       "id": "dosing-terminal-schedule-8-X117",
@@ -11837,7 +12421,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.22 · Saved wiring"
+      "text": "Revision 1.23 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-9-X129",
@@ -11902,6 +12486,70 @@
       "x": 105,
       "y": 416,
       "text": "XT65:2 · A2/066 X136 · W-08 core 2 return test · 1=global-net-6 · 2=global-net-6"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X137",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT66:1 · A2/067 X137 · K1 A1 command test · 1=global-net-21 · 2=global-net-21"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X138",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT66:2 · A2/067 X138 · K1 A2 return test · 1=global-net-2 · 2=global-net-2"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X139",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT67:1 · A2/068 X139 · K2 A1 command test · 1=global-net-1 · 2=global-net-1"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X140",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT67:2 · A2/068 X140 · K2 A2 return test · 1=global-net-2 · 2=global-net-2"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X141",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT68:1 · A2/069 X141 · K3 A1 command test · 1=global-net-17 · 2=global-net-17"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X142",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT68:2 · A2/069 X142 · K3 A2 return test · 1=global-net-2 · 2=global-net-2"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X143",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT69:1 · A2/070 X143 · K4 A1 command test · 1=global-net-15 · 2=global-net-15"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X144",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT69:2 · A2/070 X144 · K4 A2 return test · 1=global-net-2 · 2=global-net-2"
     }
   ],
   "crossSheetConnections": [
@@ -12322,6 +12970,70 @@
       ]
     },
     {
+      "id": "dosing-enable-command-isolation-coil-test-command",
+      "name": "DQ a.0 dosing enable",
+      "endpoints": [
+        {
+          "sheetId": "dosing-enable-command-isolation",
+          "wireId": "dosing-enable-command-isolation-coil-test-command-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-enable-command-isolation-coil-test",
+            "targetRef": "X137"
+          }
+        },
+        {
+          "sheetId": "dosing-enable-command-isolation-coil-test",
+          "wireId": "dosing-enable-command-isolation-coil-test-command-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-enable-command-isolation",
+            "targetRef": "X34"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-enable-command-isolation-coil-test-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-enable-interface",
+          "wireId": "dosing-enable-command-isolation-coil-test-return-cabinet",
+          "point": {
+            "x": 215,
+            "y": 255
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-enable-command-isolation-coil-test",
+            "targetRef": "X138"
+          }
+        },
+        {
+          "sheetId": "dosing-enable-command-isolation-coil-test",
+          "wireId": "dosing-enable-command-isolation-coil-test-return-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-enable-interface",
+            "targetRef": "K1"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-return",
       "name": "0 V",
       "endpoints": [
@@ -12418,6 +13130,70 @@
       ]
     },
     {
+      "id": "dosing-alarm-command-isolation-coil-test-command",
+      "name": "DQ a.1 Dosing alarm",
+      "endpoints": [
+        {
+          "sheetId": "dosing-alarm-command-isolation",
+          "wireId": "dosing-alarm-command-isolation-coil-test-command-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-alarm-command-isolation-coil-test",
+            "targetRef": "X139"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-command-isolation-coil-test",
+          "wireId": "dosing-alarm-command-isolation-coil-test-command-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-alarm-command-isolation",
+            "targetRef": "X36"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-alarm-command-isolation-coil-test-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-alarm-interface",
+          "wireId": "dosing-alarm-command-isolation-coil-test-return-cabinet",
+          "point": {
+            "x": 215,
+            "y": 255
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-alarm-command-isolation-coil-test",
+            "targetRef": "X140"
+          }
+        },
+        {
+          "sheetId": "dosing-alarm-command-isolation-coil-test",
+          "wireId": "dosing-alarm-command-isolation-coil-test-return-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-alarm-interface",
+            "targetRef": "K2"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-alarm-interface-return",
       "name": "0 V",
       "endpoints": [
@@ -12509,6 +13285,70 @@
             "direction": "left",
             "targetSheetId": "dosing-service-command-isolation",
             "targetRef": "X38"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test-command",
+      "name": "DQ a.2 Filter service request",
+      "endpoints": [
+        {
+          "sheetId": "dosing-service-command-isolation",
+          "wireId": "dosing-service-command-isolation-coil-test-command-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-service-command-isolation-coil-test",
+            "targetRef": "X141"
+          }
+        },
+        {
+          "sheetId": "dosing-service-command-isolation-coil-test",
+          "wireId": "dosing-service-command-isolation-coil-test-command-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-service-command-isolation",
+            "targetRef": "X38"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-service-command-isolation-coil-test-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-interface",
+          "wireId": "dosing-service-command-isolation-coil-test-return-cabinet",
+          "point": {
+            "x": 215,
+            "y": 255
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-service-command-isolation-coil-test",
+            "targetRef": "X142"
+          }
+        },
+        {
+          "sheetId": "dosing-service-command-isolation-coil-test",
+          "wireId": "dosing-service-command-isolation-coil-test-return-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-filter-service-interface",
+            "targetRef": "K3"
           }
         }
       ]
@@ -14269,6 +15109,70 @@
             "direction": "left",
             "targetSheetId": "dosing-reset-command-isolation",
             "targetRef": "X50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test-command",
+      "name": "DQ a.5 reset request",
+      "endpoints": [
+        {
+          "sheetId": "dosing-reset-command-isolation",
+          "wireId": "dosing-reset-command-isolation-coil-test-command-cabinet",
+          "point": {
+            "x": 965,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-reset-command-isolation-coil-test",
+            "targetRef": "X143"
+          }
+        },
+        {
+          "sheetId": "dosing-reset-command-isolation-coil-test",
+          "wireId": "dosing-reset-command-isolation-coil-test-command-field",
+          "point": {
+            "x": 215,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-reset-command-isolation",
+            "targetRef": "X50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-reset-command-isolation-coil-test-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-remote-reset-interface",
+          "wireId": "dosing-reset-command-isolation-coil-test-return-cabinet",
+          "point": {
+            "x": 215,
+            "y": 255
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-reset-command-isolation-coil-test",
+            "targetRef": "X144"
+          }
+        },
+        {
+          "sheetId": "dosing-reset-command-isolation-coil-test",
+          "wireId": "dosing-reset-command-isolation-coil-test-return-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-remote-reset-interface",
+            "targetRef": "K4"
           }
         }
       ]
