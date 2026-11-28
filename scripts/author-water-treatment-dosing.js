@@ -19,8 +19,10 @@ const stop = 'dosing-operational-stop';
 const alarm = 'dosing-alarm-interface';
 const service = 'dosing-filter-service-interface';
 const indication = 'dosing-local-status-indication';
+const inletIsolation = 'dosing-inlet-pressure-isolation';
+const outletIsolation = 'dosing-outlet-pressure-isolation';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.5',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.6',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -36,7 +38,9 @@ const project = {
     { id: stop, number: 'A2/010', name: 'Dosing operational stop request', projectSectionId: 'A2' },
     { id: alarm, number: 'A2/011', name: 'Isolated dosing alarm contact', projectSectionId: 'A2' },
     { id: service, number: 'A2/012', name: 'Isolated filter service request contact', projectSectionId: 'A2' },
-    { id: indication, number: 'A2/013', name: 'Local dosing status indication', projectSectionId: 'A2' }
+    { id: indication, number: 'A2/013', name: 'Local dosing status indication', projectSectionId: 'A2' },
+    { id: inletIsolation, number: 'A2/014', name: 'Filter inlet analog signal disconnect', projectSectionId: 'A2' },
+    { id: outletIsolation, number: 'A2/015', name: 'Filter outlet analog signal disconnect', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -120,13 +124,20 @@ wire(sensing, 'outlet-feed', '+24 V DC', fieldFeed, pin(outlet, '1'), [{ x: 385,
 wire(sensing, 'inlet-return', '0 V', fieldReturn, pin(inlet, '3'), [{ x: 445, y: 315 }]);
 wire(sensing, 'outlet-return', '0 V', fieldReturn, pin(outlet, '3'));
 
-for (const [device, channel, signal, edgeY, bends] of [
-  [inlet, 'X11:2', 'B1 inlet pressure to AI 0', 252, undefined],
-  [outlet, 'X11:3', 'B2 outlet pressure to AI 1', 296, [{ x: 935, y: 270 }, { x: 935, y: 296 }]]
+for (const [sensor, sheet, disconnectRef, terminalRef, strip, channel, signal, edgeY, bends] of [
+  [inlet, inletIsolation, 'X27', 'X28', 'XT13', 'X11:2', 'B1 inlet pressure to AI 0', 252, undefined],
+  [outlet, outletIsolation, 'X29', 'X30', 'XT14', 'X11:3', 'B2 outlet pressure to AI 1', 296,
+    [{ x: 935, y: 270 }, { x: 935, y: 296 }]]
 ]) {
-  const output = pin(device, '2');
-  connect(device.id + '-voltage', signal, port(cabinet, plc.ref, pin(plc, channel), 1020, edgeY, 'right', bends),
-    port(sensing, device.ref, output, 960, output.y, 'right'));
+  const disconnect = device(sheet, disconnectRef, 'phoenix-contact-3210156', 450, 330,
+    { terminalStrip: strip, position: '1', marking: sensor.ref + ' analog disconnect', knifePosition: 'closed' });
+  const downstream = terminal(sheet, terminalRef, 750, 330, strip, '2', 'PLC analog input side');
+  const output = pin(sensor, '2');
+  connect(sensor.id + '-voltage', signal, port(sensing, sensor.ref, output, 960, output.y, 'right'),
+    port(sheet, disconnect.ref, pin(disconnect, '1'), 205, 330, 'left'));
+  wire(sheet, sensor.id + '-disconnect-link', signal, pin(disconnect, '2'), pin(downstream, '1'));
+  connect(sensor.id + '-plc-analog', signal, port(sheet, downstream.ref, pin(downstream, '2'), 965, 330, 'right'),
+    port(cabinet, plc.ref, pin(plc, channel), 1020, edgeY, 'right', bends));
 }
 
 connect('dosing-demand', 'DQ a.0 dosing enable', port(cabinet, plc.ref, pin(plc, 'X12:3'), 1020, 384, 'right'),
@@ -230,7 +241,9 @@ for (const [sheetId, title, note] of [
   [stop, 'DOSING OPERATIONAL STOP REQUEST · XT9', 'An external normally closed contact opens on stop request. DI a.4 reports the contact state.'],
   [alarm, 'DOSING ALARM CONTACT · XT10', 'DQ a.1 drives K2. XT10 exposes an isolated normally open contact for external annunciation.'],
   [service, 'FILTER SERVICE REQUEST CONTACT · XT11', 'DQ a.2 drives K3. The external circuit and PLC filter service logic remain unassigned.'],
-  [indication, 'LOCAL DOSING STATUS INDICATION · XT12', 'H1 indicates the DQ a.3 output state. The PLC condition that drives this output remains unassigned.']
+  [indication, 'LOCAL DOSING STATUS INDICATION · XT12', 'H1 indicates the DQ a.3 output state. The PLC condition that drives this output remains unassigned.'],
+  [inletIsolation, 'FILTER INLET ANALOG DISCONNECT · XT13', 'Opening X27 separates B1 OUT2 from AI 0. Both transmitter supplies and references stay wired.'],
+  [outletIsolation, 'FILTER OUTLET ANALOG DISCONNECT · XT14', 'Opening X29 separates B2 OUT2 from AI 1. Both transmitter supplies and references stay wired.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text
