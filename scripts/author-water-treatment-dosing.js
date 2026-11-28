@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.17',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.18',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -133,7 +133,7 @@ const dryContactOutputs = [
   [command, 'Dosing enable', contactCommon, contactEnable, 'Dosing contact common', 'Dosing contact enable']
 ];
 
-wire(cabinet, 'plc-power', '+24 V DC', pin(source, '2'), pin(plc, 'X10:1'));
+wire(cabinet, 'plc-power', '+24 V DC', pin(source, '2'), { x: 490, y: 234 });
 wire(cabinet, 'plc-return', '0 V', pin(common, '2'), pin(plc, 'X10:2'), [{ x: 465, y: 292 }, { x: 465, y: 252 }]);
 wire(cabinet, 'plc-output-feed', '+24 V DC', { x: 490, y: 234 }, pin(plc, 'X12:1'),
   [{ x: 490, y: 145 }, { x: 975, y: 145 }, { x: 975, y: 352 }]);
@@ -290,7 +290,6 @@ connect('dosing-status-command', statusSignal, port(cabinet, plc.ref, indicatorO
   port(indication, indicatorFeed.ref, pin(indicatorFeed, '1'), 215, 330, 'left'));
 connect('dosing-status-return', '0 V', port(cabinet, plc.ref, { x: 950, y: 529 }, 1020, 529, 'right'),
   port(indication, indicatorReturn.ref, pin(indicatorReturn, '2'), 1020, 330, 'right'));
-wire(indication, 'dosing-status-lamp-feed', statusSignal, pin(indicatorFeed, '2'), pin(indicator, 'X1'));
 wire(indication, 'dosing-status-lamp-return', '0 V', pin(indicator, 'X2'), pin(indicatorReturn, '1'));
 
 const alarmLamp = device(localAlarm, 'H2', 'schneider-electric-xb5avb3', 620, 330, { marking: 'Local alarm indication' });
@@ -302,7 +301,6 @@ connect('dosing-local-alarm-command', alarmSignal, port(cabinet, plc.ref, alarmO
   port(localAlarm, alarmFeed.ref, pin(alarmFeed, '1'), 215, 330, 'left'));
 connect('dosing-local-alarm-return', '0 V', port(cabinet, plc.ref, { x: 990, y: 529 }, 1020, 560, 'right',
   [{ x: 990, y: 560 }]), port(localAlarm, alarmReturn.ref, pin(alarmReturn, '2'), 1020, 330, 'right'));
-wire(localAlarm, 'dosing-local-alarm-lamp-feed', alarmSignal, pin(alarmFeed, '2'), pin(alarmLamp, 'X1'));
 wire(localAlarm, 'dosing-local-alarm-lamp-return', '0 V', pin(alarmLamp, 'X2'), pin(alarmReturn, '1'));
 
 const resetRelay = device(remoteReset, 'K4', 'phoenix-contact-2966171', 605, 350, { marking: 'External reset request' });
@@ -414,6 +412,33 @@ function scheduleLabel(sheetId, id, text, y) {
   project.objects.push({ id: sheetId + '-' + id, sheetId, kind: 'text', x: 105, y, text });
 }
 
+const serviceDisconnects = [
+  ['dosing-cpu-supply-disconnect', 'CPU supply', '+24 V DC',
+    port(cabinet, source.ref, { x: 650, y: 145 }, 1020, 118, 'right', [{ x: 650, y: 118 }]),
+    port(cabinet, plc.ref, pin(plc, 'X10:1'), 215, 119, 'left', [{ x: 555, y: 234 }, { x: 555, y: 119 }]),
+    'The PLC output-group supply and field feeds remain connected.'],
+  ...[[indication, indicatorFeed, indicator, statusSignal], [localAlarm, alarmFeed, alarmLamp, alarmSignal]]
+    .map(([sheet, feed, lamp, signal]) => [
+      sheet + '-disconnect', lamp.ref + ' lamp feed', signal,
+      port(sheet, feed.ref, pin(feed, '2'), 1020, 445, 'right', [{ x: 470, y: 330 }, { x: 470, y: 445 }]),
+      port(sheet, lamp.ref, pin(lamp, 'X1'), 215, 225, 'left', [{ x: 525, y: 330 }, { x: 525, y: 225 }]),
+      'The lamp return remains connected.'
+    ])
+];
+for (const [index, [sheetId, title, potential, upstream, downstream, note]] of serviceDisconnects.entries()) {
+  const strip = 'XT' + (47 + index);
+  const name = title + ' disconnect';
+  project.sheets.push({ id: sheetId, number: 'A2/0' + (48 + index), name, projectSectionId: 'A2' });
+  const ref = 99 + index * 2;
+  const disconnect = device(sheetId, 'X' + ref, 'phoenix-contact-3210156', 450, 330,
+    { terminalStrip: strip, position: '1', marking: name, knifePosition: 'closed' });
+  const load = terminal(sheetId, 'X' + (ref + 1), 750, 330, strip, '2', title + ' load');
+  connect(sheetId + '-upstream', potential, upstream, port(sheetId, disconnect.ref, pin(disconnect, '1'), 215, 330, 'left'));
+  wire(sheetId, sheetId + '-isolated-feed', potential, pin(disconnect, '2'), pin(load, '1'));
+  connect(sheetId + '-downstream', potential, downstream, port(sheetId, load.ref, pin(load, '2'), 965, 330, 'right'));
+  scheduleLabel(sheetId, 'title', name.toUpperCase() + ' · ' + strip, 100);
+  scheduleLabel(sheetId, 'note', 'Opening ' + disconnect.ref + ' interrupts this feed. ' + note, 585);
+}
 project.sheets.push(...ioSchedules);
 const wiredProject = JSON.parse(engine.serializeProject(project));
 const ioReport = engine.plcIoList(wiredProject);

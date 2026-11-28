@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.17",
+  "revision": "1.18",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -288,6 +288,24 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "dosing-cpu-supply-disconnect",
+      "number": "A2/048",
+      "name": "CPU supply disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect",
+      "number": "A2/049",
+      "name": "H1 lamp feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect",
+      "number": "A2/050",
+      "name": "H2 lamp feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "dosing-digital-input-schedule",
       "number": "A4/001",
       "name": "Dosing digital input schedule",
@@ -503,17 +521,14 @@
       "y": 234,
       "x1": 405,
       "y1": 234,
-      "x2": 600,
+      "x2": 490,
       "y2": 234,
       "pinAttachments": {
         "start": {
           "instanceId": "x1",
           "pinId": "level-1-right"
         },
-        "end": {
-          "instanceId": "a1",
-          "pinId": "x10-1"
-        }
+        "end": null
       }
     },
     {
@@ -5318,30 +5333,6 @@
       }
     },
     {
-      "id": "dosing-status-lamp-feed",
-      "sheetId": "dosing-local-status-indication",
-      "kind": "wire",
-      "potential": "DQ a.3 dosing status indication",
-      "stroke": "#38734b",
-      "strokeWidth": 1.5,
-      "x": 420,
-      "y": 330,
-      "x1": 420,
-      "y1": 330,
-      "x2": 593,
-      "y2": 330,
-      "pinAttachments": {
-        "start": {
-          "instanceId": "x25",
-          "pinId": "level-1-right"
-        },
-        "end": {
-          "instanceId": "h1",
-          "pinId": "x1"
-        }
-      }
-    },
-    {
       "id": "dosing-status-lamp-return",
       "sheetId": "dosing-local-status-indication",
       "kind": "wire",
@@ -5495,30 +5486,6 @@
           "pinId": "level-1-right"
         },
         "end": null
-      }
-    },
-    {
-      "id": "dosing-local-alarm-lamp-feed",
-      "sheetId": "dosing-local-alarm-indication",
-      "kind": "wire",
-      "potential": "DQ a.4 local alarm indication",
-      "stroke": "#38734b",
-      "strokeWidth": 1.5,
-      "x": 420,
-      "y": 330,
-      "x1": 420,
-      "y1": 330,
-      "x2": 593,
-      "y2": 330,
-      "pinAttachments": {
-        "start": {
-          "instanceId": "x45",
-          "pinId": "level-1-right"
-        },
-        "end": {
-          "instanceId": "h2",
-          "pinId": "x1"
-        }
       }
     },
     {
@@ -7382,6 +7349,532 @@
       "text": "X53 follows AI 1 on the PLC side of X29. X54 provides the analog reference."
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x99",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X99",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT47",
+        "position": "1",
+        "marking": "CPU supply disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-cpu-supply-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x100",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X100",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT47",
+        "position": "2",
+        "marking": "CPU supply load",
+        "comment": ""
+      },
+      "sheetId": "dosing-cpu-supply-disconnect"
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-upstream-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 650,
+      "y": 145,
+      "x1": 650,
+      "y1": 145,
+      "x2": 1020,
+      "y2": 118,
+      "bends": [
+        {
+          "x": 650,
+          "y": 118
+        }
+      ]
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-upstream-field",
+      "sheetId": "dosing-cpu-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x99",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-isolated-feed",
+      "sheetId": "dosing-cpu-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x99",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x100",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-downstream-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 600,
+      "y": 234,
+      "x1": 600,
+      "y1": 234,
+      "x2": 215,
+      "y2": 119,
+      "bends": [
+        {
+          "x": 555,
+          "y": 234
+        },
+        {
+          "x": 555,
+          "y": 119
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-downstream-field",
+      "sheetId": "dosing-cpu-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x100",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-title",
+      "sheetId": "dosing-cpu-supply-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CPU SUPPLY DISCONNECT · XT47"
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-note",
+      "sheetId": "dosing-cpu-supply-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X99 interrupts this feed. The PLC output-group supply and field feeds remain connected."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x101",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X101",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT48",
+        "position": "1",
+        "marking": "H1 lamp feed disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-local-status-indication-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x102",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X102",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT48",
+        "position": "2",
+        "marking": "H1 lamp feed load",
+        "comment": ""
+      },
+      "sheetId": "dosing-local-status-indication-disconnect"
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-upstream-cabinet",
+      "sheetId": "dosing-local-status-indication",
+      "kind": "wire",
+      "potential": "DQ a.3 dosing status indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 420,
+      "y": 330,
+      "x1": 420,
+      "y1": 330,
+      "x2": 1020,
+      "y2": 445,
+      "bends": [
+        {
+          "x": 470,
+          "y": 330
+        },
+        {
+          "x": 470,
+          "y": 445
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x25",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-upstream-field",
+      "sheetId": "dosing-local-status-indication-disconnect",
+      "kind": "wire",
+      "potential": "DQ a.3 dosing status indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x101",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-isolated-feed",
+      "sheetId": "dosing-local-status-indication-disconnect",
+      "kind": "wire",
+      "potential": "DQ a.3 dosing status indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x101",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x102",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-downstream-cabinet",
+      "sheetId": "dosing-local-status-indication",
+      "kind": "wire",
+      "potential": "DQ a.3 dosing status indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 593,
+      "y": 330,
+      "x1": 593,
+      "y1": 330,
+      "x2": 215,
+      "y2": 225,
+      "bends": [
+        {
+          "x": 525,
+          "y": 330
+        },
+        {
+          "x": 525,
+          "y": 225
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1",
+          "pinId": "x1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-downstream-field",
+      "sheetId": "dosing-local-status-indication-disconnect",
+      "kind": "wire",
+      "potential": "DQ a.3 dosing status indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x102",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-title",
+      "sheetId": "dosing-local-status-indication-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "H1 LAMP FEED DISCONNECT · XT48"
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-note",
+      "sheetId": "dosing-local-status-indication-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X101 interrupts this feed. The lamp return remains connected."
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x103",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X103",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT49",
+        "position": "1",
+        "marking": "H2 lamp feed disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-local-alarm-indication-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x104",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X104",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT49",
+        "position": "2",
+        "marking": "H2 lamp feed load",
+        "comment": ""
+      },
+      "sheetId": "dosing-local-alarm-indication-disconnect"
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-upstream-cabinet",
+      "sheetId": "dosing-local-alarm-indication",
+      "kind": "wire",
+      "potential": "DQ a.4 local alarm indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 420,
+      "y": 330,
+      "x1": 420,
+      "y1": 330,
+      "x2": 1020,
+      "y2": 445,
+      "bends": [
+        {
+          "x": 470,
+          "y": 330
+        },
+        {
+          "x": 470,
+          "y": 445
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x45",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-upstream-field",
+      "sheetId": "dosing-local-alarm-indication-disconnect",
+      "kind": "wire",
+      "potential": "DQ a.4 local alarm indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x103",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-isolated-feed",
+      "sheetId": "dosing-local-alarm-indication-disconnect",
+      "kind": "wire",
+      "potential": "DQ a.4 local alarm indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x103",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x104",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-downstream-cabinet",
+      "sheetId": "dosing-local-alarm-indication",
+      "kind": "wire",
+      "potential": "DQ a.4 local alarm indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 593,
+      "y": 330,
+      "x1": 593,
+      "y1": 330,
+      "x2": 215,
+      "y2": 225,
+      "bends": [
+        {
+          "x": 525,
+          "y": 330
+        },
+        {
+          "x": 525,
+          "y": 225
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h2",
+          "pinId": "x1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-downstream-field",
+      "sheetId": "dosing-local-alarm-indication-disconnect",
+      "kind": "wire",
+      "potential": "DQ a.4 local alarm indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x104",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-title",
+      "sheetId": "dosing-local-alarm-indication-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "H2 LAMP FEED DISCONNECT · XT49"
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-note",
+      "sheetId": "dosing-local-alarm-indication-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X103 interrupts this feed. The lamp return remains connected."
+    },
+    {
       "id": "dosing-digital-input-schedule-title",
       "sheetId": "dosing-digital-input-schedule",
       "kind": "text",
@@ -7395,7 +7888,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.18 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -7603,7 +8096,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.18 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -7667,7 +8160,15 @@
       "kind": "text",
       "x": 105,
       "y": 368,
-      "text": "A2/013 H1:X1 · A2/013 X25:1 · A2/013 X25:2"
+      "text": "A2/013 H1:X1 · A2/013 X25:1 · A2/013 X25:2 · A2/049 X101:1 · A2/049 X101:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:6-pins-1",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "A2/049 X102:1 · A2/049 X102:2"
     },
     {
       "id": "dosing-digital-output-schedule-X12:7-channel",
@@ -7683,7 +8184,15 @@
       "kind": "text",
       "x": 105,
       "y": 420,
-      "text": "A2/023 H2:X1 · A2/023 X45:1 · A2/023 X45:2"
+      "text": "A2/023 H2:X1 · A2/023 X45:1 · A2/023 X45:2 · A2/050 X103:1 · A2/050 X103:2"
+    },
+    {
+      "id": "dosing-digital-output-schedule-X12:7-pins-1",
+      "sheetId": "dosing-digital-output-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 435,
+      "text": "A2/050 X104:1 · A2/050 X104:2"
     },
     {
       "id": "dosing-digital-output-schedule-X12:8-channel",
@@ -7715,7 +8224,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.18 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -7779,7 +8288,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · Saved wiring"
+      "text": "Revision 1.18 · Saved wiring"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-01-1",
@@ -7795,7 +8304,7 @@
       "kind": "text",
       "x": 105,
       "y": 218,
-      "text": "W-01/2 · A2/004 X6:1 ↔ A2/036 X72:2 · global-net-13"
+      "text": "W-01/2 · A2/004 X6:1 ↔ A2/036 X72:2 · global-net-14"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-02-1",
@@ -7811,7 +8320,7 @@
       "kind": "text",
       "x": 105,
       "y": 284,
-      "text": "W-02/2 · A2/005 X8:1 ↔ A2/037 X74:2 · global-net-15"
+      "text": "W-02/2 · A2/005 X8:1 ↔ A2/037 X74:2 · global-net-16"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-03-1",
@@ -7827,7 +8336,7 @@
       "kind": "text",
       "x": 105,
       "y": 350,
-      "text": "W-03/2 · A2/006 X10:1 ↔ A2/038 X76:2 · global-net-21"
+      "text": "W-03/2 · A2/006 X10:1 ↔ A2/038 X76:2 · global-net-22"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-04-1",
@@ -7859,7 +8368,7 @@
       "kind": "text",
       "x": 105,
       "y": 482,
-      "text": "W-05/2 · A2/010 X20:1 ↔ A2/040 X80:2 · global-net-12"
+      "text": "W-05/2 · A2/010 X20:1 ↔ A2/040 X80:2 · global-net-13"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-06-1",
@@ -7875,7 +8384,7 @@
       "kind": "text",
       "x": 105,
       "y": 548,
-      "text": "W-06/2 · A2/020 X40:1 ↔ A2/041 X82:2 · global-net-18"
+      "text": "W-06/2 · A2/020 X40:1 ↔ A2/041 X82:2 · global-net-19"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-07-1",
@@ -7891,7 +8400,7 @@
       "kind": "text",
       "x": 105,
       "y": 614,
-      "text": "W-07/2 · A2/021 X42:1 ↔ A2/042 X84:2 · global-net-22"
+      "text": "W-07/2 · A2/021 X42:1 ↔ A2/042 X84:2 · global-net-23"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-08-1",
@@ -7923,7 +8432,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · Saved wiring"
+      "text": "Revision 1.18 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-1-X1",
@@ -7971,7 +8480,7 @@
       "kind": "text",
       "x": 105,
       "y": 350,
-      "text": "XT3:2 · A2/004 X6 · Ready contact return · 1=global-net-13 · 2=global-net-13"
+      "text": "XT3:2 · A2/004 X6 · Ready contact return · 1=global-net-14 · 2=global-net-14"
     },
     {
       "id": "dosing-terminal-schedule-1-X7",
@@ -7987,7 +8496,7 @@
       "kind": "text",
       "x": 105,
       "y": 416,
-      "text": "XT4:2 · A2/005 X8 · Running contact return · 1=global-net-15 · 2=global-net-15"
+      "text": "XT4:2 · A2/005 X8 · Running contact return · 1=global-net-16 · 2=global-net-16"
     },
     {
       "id": "dosing-terminal-schedule-1-X9",
@@ -8003,7 +8512,7 @@
       "kind": "text",
       "x": 105,
       "y": 482,
-      "text": "XT5:2 · A2/006 X10 · Fault contact return · 1=global-net-21 · 2=global-net-21"
+      "text": "XT5:2 · A2/006 X10 · Fault contact return · 1=global-net-22 · 2=global-net-22"
     },
     {
       "id": "dosing-terminal-schedule-1-X11",
@@ -8067,7 +8576,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · Saved wiring"
+      "text": "Revision 1.18 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-2-X17",
@@ -8099,7 +8608,7 @@
       "kind": "text",
       "x": 105,
       "y": 284,
-      "text": "XT9:2 · A2/010 X20 · Operational stop contact return · 1=global-net-12 · 2=global-net-12"
+      "text": "XT9:2 · A2/010 X20 · Operational stop contact return · 1=global-net-13 · 2=global-net-13"
     },
     {
       "id": "dosing-terminal-schedule-2-X21",
@@ -8139,7 +8648,7 @@
       "kind": "text",
       "x": 105,
       "y": 449,
-      "text": "XT12:1 · A2/013 X25 · Dosing status switched feed · 1=global-net-17 · 2=global-net-17"
+      "text": "XT12:1 · A2/013 X25 · Dosing status switched feed · 1=global-net-18 · 2=global-net-18"
     },
     {
       "id": "dosing-terminal-schedule-2-X26",
@@ -8171,7 +8680,7 @@
       "kind": "text",
       "x": 105,
       "y": 581,
-      "text": "XT14:1 · A2/015 X29 · B2 analog disconnect · 1=global-net-19 · 2=global-net-19"
+      "text": "XT14:1 · A2/015 X29 · B2 analog disconnect · 1=global-net-20 · 2=global-net-20"
     },
     {
       "id": "dosing-terminal-schedule-2-X30",
@@ -8179,7 +8688,7 @@
       "kind": "text",
       "x": 105,
       "y": 614,
-      "text": "XT14:2 · A2/015 X30 · PLC analog input side · 1=global-net-19 · 2=global-net-19"
+      "text": "XT14:2 · A2/015 X30 · PLC analog input side · 1=global-net-20 · 2=global-net-20"
     },
     {
       "id": "dosing-terminal-schedule-2-X31",
@@ -8211,7 +8720,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · Saved wiring"
+      "text": "Revision 1.18 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-3-X33",
@@ -8219,7 +8728,7 @@
       "kind": "text",
       "x": 105,
       "y": 185,
-      "text": "XT16:1 · A2/017 X33 · K1 coil command disconnect · 1=global-net-20 · 2=global-net-20"
+      "text": "XT16:1 · A2/017 X33 · K1 coil command disconnect · 1=global-net-21 · 2=global-net-21"
     },
     {
       "id": "dosing-terminal-schedule-3-X34",
@@ -8227,7 +8736,7 @@
       "kind": "text",
       "x": 105,
       "y": 218,
-      "text": "XT16:2 · A2/017 X34 · K1 coil side · 1=global-net-20 · 2=global-net-20"
+      "text": "XT16:2 · A2/017 X34 · K1 coil side · 1=global-net-21 · 2=global-net-21"
     },
     {
       "id": "dosing-terminal-schedule-3-X35",
@@ -8251,7 +8760,7 @@
       "kind": "text",
       "x": 105,
       "y": 317,
-      "text": "XT18:1 · A2/019 X37 · K3 coil command disconnect · 1=global-net-16 · 2=global-net-16"
+      "text": "XT18:1 · A2/019 X37 · K3 coil command disconnect · 1=global-net-17 · 2=global-net-17"
     },
     {
       "id": "dosing-terminal-schedule-3-X38",
@@ -8259,7 +8768,7 @@
       "kind": "text",
       "x": 105,
       "y": 350,
-      "text": "XT18:2 · A2/019 X38 · K3 coil side · 1=global-net-16 · 2=global-net-16"
+      "text": "XT18:2 · A2/019 X38 · K3 coil side · 1=global-net-17 · 2=global-net-17"
     },
     {
       "id": "dosing-terminal-schedule-3-X39",
@@ -8275,7 +8784,7 @@
       "kind": "text",
       "x": 105,
       "y": 416,
-      "text": "XT19:2 · A2/020 X40 · Tank high level contact return · 1=global-net-18 · 2=global-net-18"
+      "text": "XT19:2 · A2/020 X40 · Tank high level contact return · 1=global-net-19 · 2=global-net-19"
     },
     {
       "id": "dosing-terminal-schedule-3-X41",
@@ -8291,7 +8800,7 @@
       "kind": "text",
       "x": 105,
       "y": 482,
-      "text": "XT20:2 · A2/021 X42 · Service complete contact return · 1=global-net-22 · 2=global-net-22"
+      "text": "XT20:2 · A2/021 X42 · Service complete contact return · 1=global-net-23 · 2=global-net-23"
     },
     {
       "id": "dosing-terminal-schedule-3-X43",
@@ -8315,7 +8824,7 @@
       "kind": "text",
       "x": 105,
       "y": 581,
-      "text": "XT22:1 · A2/023 X45 · Local alarm switched feed · 1=global-net-23 · 2=global-net-23"
+      "text": "XT22:1 · A2/023 X45 · Local alarm switched feed · 1=global-net-12 · 2=global-net-12"
     },
     {
       "id": "dosing-terminal-schedule-3-X46",
@@ -8355,7 +8864,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · Saved wiring"
+      "text": "Revision 1.18 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-4-X49",
@@ -8363,7 +8872,7 @@
       "kind": "text",
       "x": 105,
       "y": 185,
-      "text": "XT24:1 · A2/025 X49 · K4 coil command disconnect · 1=global-net-14 · 2=global-net-14"
+      "text": "XT24:1 · A2/025 X49 · K4 coil command disconnect · 1=global-net-15 · 2=global-net-15"
     },
     {
       "id": "dosing-terminal-schedule-4-X50",
@@ -8371,7 +8880,7 @@
       "kind": "text",
       "x": 105,
       "y": 218,
-      "text": "XT24:2 · A2/025 X50 · K4 coil side · 1=global-net-14 · 2=global-net-14"
+      "text": "XT24:2 · A2/025 X50 · K4 coil side · 1=global-net-15 · 2=global-net-15"
     },
     {
       "id": "dosing-terminal-schedule-4-X51",
@@ -8395,7 +8904,7 @@
       "kind": "text",
       "x": 105,
       "y": 317,
-      "text": "XT26:1 · A2/027 X53 · B2 PLC-side voltage test · 1=global-net-19 · 2=global-net-19"
+      "text": "XT26:1 · A2/027 X53 · B2 PLC-side voltage test · 1=global-net-20 · 2=global-net-20"
     },
     {
       "id": "dosing-terminal-schedule-4-X54",
@@ -8499,7 +9008,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · Saved wiring"
+      "text": "Revision 1.18 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-5-X65",
@@ -8555,7 +9064,7 @@
       "kind": "text",
       "x": 105,
       "y": 383,
-      "text": "XT35:1 · A2/036 X71 · DI a.0 input disconnect · 1=global-net-13 · 2=global-net-13"
+      "text": "XT35:1 · A2/036 X71 · DI a.0 input disconnect · 1=global-net-14 · 2=global-net-14"
     },
     {
       "id": "dosing-terminal-schedule-5-X72",
@@ -8563,7 +9072,7 @@
       "kind": "text",
       "x": 105,
       "y": 416,
-      "text": "XT35:2 · A2/036 X72 · W-01 core 2 field return · 1=global-net-13 · 2=global-net-13"
+      "text": "XT35:2 · A2/036 X72 · W-01 core 2 field return · 1=global-net-14 · 2=global-net-14"
     },
     {
       "id": "dosing-terminal-schedule-5-X73",
@@ -8571,7 +9080,7 @@
       "kind": "text",
       "x": 105,
       "y": 449,
-      "text": "XT36:1 · A2/037 X73 · DI a.1 input disconnect · 1=global-net-15 · 2=global-net-15"
+      "text": "XT36:1 · A2/037 X73 · DI a.1 input disconnect · 1=global-net-16 · 2=global-net-16"
     },
     {
       "id": "dosing-terminal-schedule-5-X74",
@@ -8579,7 +9088,7 @@
       "kind": "text",
       "x": 105,
       "y": 482,
-      "text": "XT36:2 · A2/037 X74 · W-02 core 2 field return · 1=global-net-15 · 2=global-net-15"
+      "text": "XT36:2 · A2/037 X74 · W-02 core 2 field return · 1=global-net-16 · 2=global-net-16"
     },
     {
       "id": "dosing-terminal-schedule-5-X75",
@@ -8587,7 +9096,7 @@
       "kind": "text",
       "x": 105,
       "y": 515,
-      "text": "XT37:1 · A2/038 X75 · DI a.2 input disconnect · 1=global-net-21 · 2=global-net-21"
+      "text": "XT37:1 · A2/038 X75 · DI a.2 input disconnect · 1=global-net-22 · 2=global-net-22"
     },
     {
       "id": "dosing-terminal-schedule-5-X76",
@@ -8595,7 +9104,7 @@
       "kind": "text",
       "x": 105,
       "y": 548,
-      "text": "XT37:2 · A2/038 X76 · W-03 core 2 field return · 1=global-net-21 · 2=global-net-21"
+      "text": "XT37:2 · A2/038 X76 · W-03 core 2 field return · 1=global-net-22 · 2=global-net-22"
     },
     {
       "id": "dosing-terminal-schedule-5-X77",
@@ -8619,7 +9128,7 @@
       "kind": "text",
       "x": 105,
       "y": 647,
-      "text": "XT39:1 · A2/040 X79 · DI a.4 input disconnect · 1=global-net-12 · 2=global-net-12"
+      "text": "XT39:1 · A2/040 X79 · DI a.4 input disconnect · 1=global-net-13 · 2=global-net-13"
     },
     {
       "id": "dosing-terminal-schedule-5-X80",
@@ -8627,7 +9136,7 @@
       "kind": "text",
       "x": 105,
       "y": 680,
-      "text": "XT39:2 · A2/040 X80 · W-05 core 2 field return · 1=global-net-12 · 2=global-net-12"
+      "text": "XT39:2 · A2/040 X80 · W-05 core 2 field return · 1=global-net-13 · 2=global-net-13"
     },
     {
       "id": "dosing-terminal-schedule-6-title",
@@ -8643,7 +9152,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · Saved wiring"
+      "text": "Revision 1.18 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-6-X81",
@@ -8651,7 +9160,7 @@
       "kind": "text",
       "x": 105,
       "y": 185,
-      "text": "XT40:1 · A2/041 X81 · DI a.5 input disconnect · 1=global-net-18 · 2=global-net-18"
+      "text": "XT40:1 · A2/041 X81 · DI a.5 input disconnect · 1=global-net-19 · 2=global-net-19"
     },
     {
       "id": "dosing-terminal-schedule-6-X82",
@@ -8659,7 +9168,7 @@
       "kind": "text",
       "x": 105,
       "y": 218,
-      "text": "XT40:2 · A2/041 X82 · W-06 core 2 field return · 1=global-net-18 · 2=global-net-18"
+      "text": "XT40:2 · A2/041 X82 · W-06 core 2 field return · 1=global-net-19 · 2=global-net-19"
     },
     {
       "id": "dosing-terminal-schedule-6-X83",
@@ -8667,7 +9176,7 @@
       "kind": "text",
       "x": 105,
       "y": 251,
-      "text": "XT41:1 · A2/042 X83 · DI a.6 input disconnect · 1=global-net-22 · 2=global-net-22"
+      "text": "XT41:1 · A2/042 X83 · DI a.6 input disconnect · 1=global-net-23 · 2=global-net-23"
     },
     {
       "id": "dosing-terminal-schedule-6-X84",
@@ -8675,7 +9184,7 @@
       "kind": "text",
       "x": 105,
       "y": 284,
-      "text": "XT41:2 · A2/042 X84 · W-07 core 2 field return · 1=global-net-22 · 2=global-net-22"
+      "text": "XT41:2 · A2/042 X84 · W-07 core 2 field return · 1=global-net-23 · 2=global-net-23"
     },
     {
       "id": "dosing-terminal-schedule-6-X85",
@@ -8787,7 +9296,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.17 · Saved wiring"
+      "text": "Revision 1.18 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-7-X97",
@@ -8804,6 +9313,54 @@
       "x": 105,
       "y": 218,
       "text": "XT46:3 · A2/047 X98 · Dosing reset field common · 1=global-net-28 · 2=global-net-28"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X99",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT47:1 · A2/048 X99 · CPU supply disconnect · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X100",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT47:2 · A2/048 X100 · CPU supply load · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X101",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT48:1 · A2/049 X101 · H1 lamp feed disconnect · 1=global-net-18 · 2=global-net-18"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X102",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT48:2 · A2/049 X102 · H1 lamp feed load · 1=global-net-18 · 2=global-net-18"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X103",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT49:1 · A2/050 X103 · H2 lamp feed disconnect · 1=global-net-12 · 2=global-net-12"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X104",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT49:2 · A2/050 X104 · H2 lamp feed load · 1=global-net-12 · 2=global-net-12"
     }
   ],
   "crossSheetConnections": [
@@ -11043,6 +11600,198 @@
             "direction": "left",
             "targetSheetId": "dosing-control-supply",
             "targetRef": "X13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-upstream",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-cpu-supply-disconnect-upstream-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 118
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-cpu-supply-disconnect",
+            "targetRef": "X99"
+          }
+        },
+        {
+          "sheetId": "dosing-cpu-supply-disconnect",
+          "wireId": "dosing-cpu-supply-disconnect-upstream-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cpu-supply-disconnect-downstream",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-cpu-supply-disconnect-downstream-cabinet",
+          "point": {
+            "x": 215,
+            "y": 119
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-cpu-supply-disconnect",
+            "targetRef": "X100"
+          }
+        },
+        {
+          "sheetId": "dosing-cpu-supply-disconnect",
+          "wireId": "dosing-cpu-supply-disconnect-downstream-field",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-upstream",
+      "name": "DQ a.3 dosing status indication",
+      "endpoints": [
+        {
+          "sheetId": "dosing-local-status-indication",
+          "wireId": "dosing-local-status-indication-disconnect-upstream-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 445
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-local-status-indication-disconnect",
+            "targetRef": "X101"
+          }
+        },
+        {
+          "sheetId": "dosing-local-status-indication-disconnect",
+          "wireId": "dosing-local-status-indication-disconnect-upstream-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-local-status-indication",
+            "targetRef": "X25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-local-status-indication-disconnect-downstream",
+      "name": "DQ a.3 dosing status indication",
+      "endpoints": [
+        {
+          "sheetId": "dosing-local-status-indication",
+          "wireId": "dosing-local-status-indication-disconnect-downstream-cabinet",
+          "point": {
+            "x": 215,
+            "y": 225
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-local-status-indication-disconnect",
+            "targetRef": "X102"
+          }
+        },
+        {
+          "sheetId": "dosing-local-status-indication-disconnect",
+          "wireId": "dosing-local-status-indication-disconnect-downstream-field",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-local-status-indication",
+            "targetRef": "H1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-upstream",
+      "name": "DQ a.4 local alarm indication",
+      "endpoints": [
+        {
+          "sheetId": "dosing-local-alarm-indication",
+          "wireId": "dosing-local-alarm-indication-disconnect-upstream-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 445
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-local-alarm-indication-disconnect",
+            "targetRef": "X103"
+          }
+        },
+        {
+          "sheetId": "dosing-local-alarm-indication-disconnect",
+          "wireId": "dosing-local-alarm-indication-disconnect-upstream-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-local-alarm-indication",
+            "targetRef": "X45"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-local-alarm-indication-disconnect-downstream",
+      "name": "DQ a.4 local alarm indication",
+      "endpoints": [
+        {
+          "sheetId": "dosing-local-alarm-indication",
+          "wireId": "dosing-local-alarm-indication-disconnect-downstream-cabinet",
+          "point": {
+            "x": 215,
+            "y": 225
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-local-alarm-indication-disconnect",
+            "targetRef": "X104"
+          }
+        },
+        {
+          "sheetId": "dosing-local-alarm-indication-disconnect",
+          "wireId": "dosing-local-alarm-indication-disconnect-downstream-field",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-local-alarm-indication",
+            "targetRef": "H2"
           }
         }
       ]
