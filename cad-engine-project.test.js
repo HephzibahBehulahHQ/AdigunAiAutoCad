@@ -3106,14 +3106,14 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [12, 23, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [13, 25, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X5:1,X5:2,X7:1,X7:2,X9:1,X9:2',
     'A1:X10:10,X18:1,X18:2', 'A1:X10:11,X20:1,X20:2',
-    'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,K1:A2,K2:A2,K3:A2,PS1:-,X2:1,X2:2',
+    'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,K1:A2,K2:A2,K3:A2,PS1:-,X26:1,X26:2,X2:1,X2:2',
     'A1:X10:7,X6:1,X6:2', 'A1:X10:8,X8:1,X8:2', 'A1:X10:9,X10:1,X10:2',
-    'A1:X11:2,B1:2', 'A1:X11:3,B2:2', 'A1:X12:3,K1:A1', 'A1:X12:4,K2:A1', 'A1:X12:5,K3:A1',
+    'A1:X11:2,B1:2', 'A1:X11:3,B2:2', 'A1:X12:3,K1:A1', 'A1:X12:4,K2:A1', 'A1:X12:5,K3:A1', 'A1:X12:6,H1:X1,X25:1,X25:2',
     'K1:11,X3:1,X3:2', 'K1:14,X4:1,X4:2',
     'K2:11,X21:1,X21:2', 'K2:14,X22:1,X22:2', 'K3:11,X23:1,X23:2', 'K3:14,X24:1,X24:2',
     'PS1:L,X11:1,X11:2', 'PS1:N,X12:1,X12:2', 'PS1:PE,X13:1,X13:2,X14:1,X14:2,X15:1,X15:2,X16:1,X16:2'
@@ -3124,6 +3124,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.ok(io.rows.find(row=>row.terminal==='X10:11').connectedPins.includes('A2/010 X20:2'));
   assert.deepEqual(io.rows.find(row=>row.terminal==='X12:4').connectedPins,['A2/011 K2:A1']);
   assert.deepEqual(io.rows.find(row=>row.terminal==='X12:5').connectedPins,['A2/012 K3:A1']);
+  assert.deepEqual(io.rows.find(row=>row.terminal==='X12:6').connectedPins,['A2/013 H1:X1','A2/013 X25:1','A2/013 X25:2']);
   const cables = engine.cableScheduleCsv(project);
   for (const [id, sheet] of [['W-04','dosing-chemical-available'],['W-05','dosing-operational-stop']]) {
     assert.ok(cables.includes(`"${id}","1","${sheet}","${sheet}-feed-field"`));

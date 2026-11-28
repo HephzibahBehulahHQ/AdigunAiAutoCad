@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.4",
+  "revision": "1.5",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -75,6 +75,12 @@
       "id": "dosing-filter-service-interface",
       "number": "A2/012",
       "name": "Isolated filter service request contact",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-local-status-indication",
+      "number": "A2/013",
+      "name": "Local dosing status indication",
       "projectSectionId": "A2"
     }
   ],
@@ -1821,6 +1827,180 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "h1",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H1",
+      "x": 620,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "marking": "Dosing status indication",
+        "comment": ""
+      },
+      "sheetId": "dosing-local-status-indication"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x25",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X25",
+      "x": 385,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT12",
+        "position": "1",
+        "marking": "Dosing status switched feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-local-status-indication"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x26",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X26",
+      "x": 850,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT12",
+        "position": "2",
+        "marking": "Dosing status 0 V return",
+        "comment": ""
+      },
+      "sheetId": "dosing-local-status-indication"
+    },
+    {
+      "id": "dosing-status-command-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "DQ a.3 dosing status indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 432,
+      "x1": 860,
+      "y1": 432,
+      "x2": 1020,
+      "y2": 432,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-6"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-status-command-field",
+      "sheetId": "dosing-local-status-indication",
+      "kind": "wire",
+      "potential": "DQ a.3 dosing status indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 350,
+      "y": 330,
+      "x1": 350,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x25",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-status-return-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 950,
+      "y": 529,
+      "x1": 950,
+      "y1": 529,
+      "x2": 1020,
+      "y2": 529
+    },
+    {
+      "id": "dosing-status-return-field",
+      "sheetId": "dosing-local-status-indication",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 885,
+      "y": 330,
+      "x1": 885,
+      "y1": 330,
+      "x2": 1020,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x26",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-status-lamp-feed",
+      "sheetId": "dosing-local-status-indication",
+      "kind": "wire",
+      "potential": "DQ a.3 dosing status indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 420,
+      "y": 330,
+      "x1": 420,
+      "y1": 330,
+      "x2": 593,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x25",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h1",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "id": "dosing-status-lamp-return",
+      "sheetId": "dosing-local-status-indication",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 647,
+      "y": 330,
+      "x1": 647,
+      "y1": 330,
+      "x2": 815,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1",
+          "pinId": "x2"
+        },
+        "end": {
+          "instanceId": "x26",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "ps1",
       "componentId": "siemens-sitop-psu100c-6ep1332-5ba00",
       "ref": "PS1",
@@ -2412,6 +2592,22 @@
       "x": 105,
       "y": 585,
       "text": "DQ a.2 drives K3. The external circuit and PLC filter service logic remain unassigned."
+    },
+    {
+      "id": "dosing-local-status-indication-note-0",
+      "sheetId": "dosing-local-status-indication",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "LOCAL DOSING STATUS INDICATION · XT12"
+    },
+    {
+      "id": "dosing-local-status-indication-note-1",
+      "sheetId": "dosing-local-status-indication",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "H1 indicates the DQ a.3 output state. The PLC condition that drives this output remains unassigned."
     }
   ],
   "crossSheetConnections": [
@@ -3049,6 +3245,70 @@
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-status-command",
+      "name": "DQ a.3 dosing status indication",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-status-command-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 432
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-local-status-indication",
+            "targetRef": "X25"
+          }
+        },
+        {
+          "sheetId": "dosing-local-status-indication",
+          "wireId": "dosing-status-command-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-status-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-status-return-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 529
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-local-status-indication",
+            "targetRef": "X26"
+          }
+        },
+        {
+          "sheetId": "dosing-local-status-indication",
+          "wireId": "dosing-status-return-field",
+          "point": {
+            "x": 1020,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-controller",
             "targetRef": "A1"
           }
