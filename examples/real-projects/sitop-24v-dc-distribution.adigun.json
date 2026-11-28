@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.28",
+  "revision": "3.29",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -341,6 +341,12 @@
       "id": "h8-feed-isolation",
       "number": "A2/055",
       "name": "XT43 H8 switched feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h6-feed-isolation",
+      "number": "A2/056",
+      "name": "XT44 H6 switched feed isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -5260,9 +5266,7 @@
           "instanceId": "b3-pressure-status-lamp-h6",
           "pinId": "x1"
         }
-      },
-      "cableId": "W-H6",
-      "coreId": "2"
+      }
     },
     {
       "id": "b3-pressure-status-lamp-lamp-return",
@@ -9178,6 +9182,132 @@
       "y": 465,
       "text": "Opening X97 separates H8. The independent H7 monitor and the H6 switched feed stay wired.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h6-feed-isolation-x99",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X99",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT44",
+        "position": "1",
+        "marking": "H6 switched feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h6-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h6-feed-isolation-x100",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X100",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT44",
+        "position": "2",
+        "marking": "H6 X1 side"
+      },
+      "sheetId": "h6-feed-isolation"
+    },
+    {
+      "id": "h6-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h6-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K5 dry normally open output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h6-feed-isolation-x99",
+          "pinId": "level-1-left"
+        }
+      },
+      "cableId": "W-H6",
+      "coreId": "2"
+    },
+    {
+      "id": "h6-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h6-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K5 dry normally open output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h6-feed-isolation-x100",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h6-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h6-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K5 dry normally open output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h6-feed-isolation-x99",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h6-feed-isolation-x100",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h6-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "h6-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT44 · H6 switched feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h6-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "h6-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X99 opens the H6 switched feed output path to H6 X1. X100 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h6-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "h6-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "W-H6 core 2 terminates at X99. Opening X99 separates H6 while H7, H8 and the shared return stay wired.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -11428,16 +11558,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "b3-pressure-status-lamp",
-            "targetRef": "H6"
+            "targetSheetId": "h6-feed-isolation",
+            "targetRef": "X99"
           }
         },
         {
-          "sheetId": "b3-pressure-status-lamp",
-          "wireId": "b3-pressure-status-lamp-core-2-indicator",
+          "sheetId": "h6-feed-isolation",
+          "wireId": "h6-feed-isolation-incoming",
           "point": {
-            "x": 210,
-            "y": 370
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -12499,6 +12629,38 @@
             "direction": "left",
             "targetSheetId": "h8-feed-isolation",
             "targetRef": "X98"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h6-feed-isolation-plc-input",
+      "name": "XT44 switched path to H6 X1",
+      "endpoints": [
+        {
+          "sheetId": "h6-feed-isolation",
+          "wireId": "h6-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-pressure-status-lamp",
+            "targetRef": "H6"
+          }
+        },
+        {
+          "sheetId": "b3-pressure-status-lamp",
+          "wireId": "b3-pressure-status-lamp-core-2-indicator",
+          "point": {
+            "x": 210,
+            "y": 370
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h6-feed-isolation",
+            "targetRef": "X100"
           }
         }
       ]
