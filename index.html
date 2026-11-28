@@ -640,10 +640,26 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const name=('Copy of '+label[1]).slice(0,80);
     const copyId=crypto.randomUUID();
     const engine=window.AdigunCADEngine;
-    const devices=collectProjectObjects().filter(object=>object.kind==='component-instance');
+    const projectObjects=collectProjectObjects();
+    const devices=projectObjects.filter(object=>object.kind==='component-instance');
     const occupiedRefs=new Set(devices.map(object=>object.ref.toUpperCase()));
     const occupiedStrips=new Set(devices.map(object=>object.properties?.terminalStrip?.trim().toUpperCase()).filter(Boolean));
     const strips=new Map();
+    const occupiedCables=new Set(projectObjects.filter(object=>object.kind==='wire')
+      .map(object=>object.cableId?.trim().toUpperCase()).filter(Boolean));
+    const cables=new Map();
+    function copiedIdentifier(identifier,maxLength,occupied,copies){
+      const key=identifier.toUpperCase();
+      if(copies.has(key))return copies.get(key);
+      let index=1,candidate;
+      do{
+        const suffix='-COPY-'+index++;
+        candidate=identifier.slice(0,maxLength-suffix.length)+suffix;
+      }while(occupied.has(candidate.toUpperCase()));
+      occupied.add(candidate.toUpperCase());
+      copies.set(key,candidate);
+      return candidate;
+    }
     const sourceObjects=state.sheetObjects[id]||[];
     const groups=new Map();
     const objects=JSON.parse(JSON.stringify(sourceObjects)).map(object=>{
@@ -661,20 +677,12 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         object.ref=prefix+number;
         occupiedRefs.add(object.ref.toUpperCase());
         const strip=object.properties?.terminalStrip?.trim();
-        const stripKey=strip?.toUpperCase();
         const maxLength=definition?.instanceProperties?.terminalStrip?.maximumLength;
-        if(stripKey&&maxLength){
-          if(!strips.has(stripKey)){
-            let index=1,candidate;
-            do{
-              const suffix='-COPY-'+index++;
-              candidate=strip.slice(0,maxLength-suffix.length)+suffix;
-            }while(occupiedStrips.has(candidate.toUpperCase()));
-            strips.set(stripKey,candidate);
-            occupiedStrips.add(candidate.toUpperCase());
-          }
-          object.properties.terminalStrip=strips.get(stripKey);
+        if(strip&&maxLength){
+          object.properties.terminalStrip=copiedIdentifier(strip,maxLength,occupiedStrips,strips);
         }
+      }else if(object.kind==='wire'&&object.cableId?.trim()){
+        object.cableId=copiedIdentifier(object.cableId.trim(),80,occupiedCables,cables);
       }
       return object;
     });
