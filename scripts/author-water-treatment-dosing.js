@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.19',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.20',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -442,6 +442,30 @@ for (const [index, [sheetId, title, potential, upstream, downstream, note]] of s
   connect(sheetId + '-downstream', potential, downstream, port(sheetId, load.ref, pin(load, '2'), 965, 330, 'right'));
   scheduleLabel(sheetId, 'title', name.toUpperCase() + ' · ' + strip, 100);
   scheduleLabel(sheetId, 'note', 'Opening ' + disconnect.ref + ' interrupts this feed. ' + note, 585);
+}
+const supplyTestPoints = [
+  ['dosing-cpu-supply', 'CPU supply', 'dosing-cpu-supply-disconnect', 'X100', 'X99'],
+  ['dosing-output-group', 'PLC output-group supply', 'dosing-output-group-disconnect', 'X106', 'X105'],
+  ['dosing-transmitter-supply', 'Pressure transmitter supply', sensorSupplyIsolation, switchedSupply.ref, supplyDisconnect.ref]
+];
+for (const [index, [id, title, upstreamSheet, upstreamRef, knifeRef]] of supplyTestPoints.entries()) {
+  const sheetId = id + '-test';
+  const strip = 'XT' + (51 + index);
+  const name = title + ' voltage test terminals';
+  project.sheets.push({ id: sheetId, number: 'A2/0' + (52 + index), name, projectSectionId: 'A2' });
+  const positive = terminal(sheetId, 'X' + (107 + index * 2), 560, 300, strip, '1', 'Load-side +24 V DC test');
+  const reference = terminal(sheetId, 'X' + (108 + index * 2), 560, 390, strip, '2', 'Control 0 V reference test');
+  connect(sheetId + '-positive', '+24 V DC',
+    port(upstreamSheet, upstreamRef, { x: 850, y: 330 }, 965, 410, 'right', [{ x: 850, y: 410 }]),
+    port(sheetId, positive.ref, pin(positive, '1'), 215, 300, 'left'));
+  const returnX = 900 - index * 40;
+  const returnY = 450 + index * 30;
+  connect(sheetId + '-reference', '0 V',
+    port(power, ps1.ref, { x: returnX, y: 375 }, 960, returnY, 'right', [{ x: returnX, y: returnY }]),
+    port(sheetId, reference.ref, pin(reference, '1'), 215, 390, 'left'));
+  scheduleLabel(sheetId, 'title', name.toUpperCase() + ' · ' + strip, 100);
+  scheduleLabel(sheetId, 'note', positive.ref + ' follows the load side of ' + knifeRef
+    + '. ' + reference.ref + ' remains on the control 0 V reference.', 585);
 }
 project.sheets.push(...ioSchedules);
 const wiredProject = JSON.parse(engine.serializeProject(project));
