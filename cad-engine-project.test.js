@@ -3106,7 +3106,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [25, 42, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [28, 42, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X5:1,X5:2,X7:1,X7:2,X9:1,X9:2',
@@ -3131,6 +3131,19 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.deepEqual(io.rows.find(row=>row.terminal==='X10:13').connectedPins,['A2/021 X42:1','A2/021 X42:2']);
   assert.deepEqual(io.rows.find(row=>row.terminal==='X10:14').connectedPins,['A2/022 X44:1','A2/022 X44:2']);
   assert.deepEqual(io.rows.find(row=>row.terminal==='X12:7').connectedPins,['A2/023 H2:X1','A2/023 X45:1','A2/023 X45:2']);
+  for (const [type, sheet] of [
+    ['DI','dosing-digital-input-schedule'], ['DQ','dosing-digital-output-schedule'], ['AI','dosing-analog-input-schedule']
+  ]) {
+    const cells=project.objects.filter(object=>object.sheetId===sheet&&object.kind==='text');
+    const channels=io.rows.filter(row=>row.type===type);
+    assert.equal(cells.filter(cell=>cell.id.endsWith('-channel')).length,channels.length);
+    for(const row of channels){
+      const prefix=sheet+'-'+row.terminal;
+      assert.equal(cells.find(cell=>cell.id===prefix+'-channel').text,row.ref+' '+row.terminal+' · '+row.channel);
+      const pins=cells.filter(cell=>cell.id.startsWith(prefix+'-pins-')).flatMap(cell=>cell.text.split(' · '));
+      assert.deepEqual(pins,row.connectedPins.length?row.connectedPins:['Unassigned']);
+    }
+  }
   const commands = [
     ['X33', 'X34', 'K1', 'X12:3', 'A2/003', 'A2/017', 'X4'],
     ['X35', 'X36', 'K2', 'X12:4', 'A2/011', 'A2/018', 'X22'],

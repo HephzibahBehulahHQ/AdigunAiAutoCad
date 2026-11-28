@@ -31,8 +31,13 @@ const leakInput = 'dosing-cabinet-leak-input';
 const localAlarm = 'dosing-local-alarm-indication';
 const remoteReset = 'dosing-remote-reset-interface';
 const resetIsolation = 'dosing-reset-command-isolation';
+const ioSchedules = [
+  { id: 'dosing-digital-input-schedule', number: 'A4/001', name: 'Dosing digital input schedule', projectSectionId: 'A4' },
+  { id: 'dosing-digital-output-schedule', number: 'A4/002', name: 'Dosing digital output schedule', projectSectionId: 'A4' },
+  { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
+];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.11',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.12',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -60,7 +65,8 @@ const project = {
     { id: leakInput, number: 'A2/022', name: 'Dosing cabinet leak status contact', projectSectionId: 'A2' },
     { id: localAlarm, number: 'A2/023', name: 'Local dosing alarm indication', projectSectionId: 'A2' },
     { id: remoteReset, number: 'A2/024', name: 'Isolated dosing reset request contact', projectSectionId: 'A2' },
-    { id: resetIsolation, number: 'A2/025', name: 'Dosing reset command disconnect', projectSectionId: 'A2' }
+    { id: resetIsolation, number: 'A2/025', name: 'Dosing reset command disconnect', projectSectionId: 'A2' },
+    ...ioSchedules
   ],
   objects: [], crossSheetConnections: []
 };
@@ -318,6 +324,26 @@ for (const [sheetId, title, note] of [
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text
   }));
+}
+
+const ioReport = engine.plcIoList(JSON.parse(engine.serializeProject(project)));
+if (!ioReport.valid) throw new Error(ioReport.errors.join(' '));
+for (const [index, type] of ['DI', 'DQ', 'AI'].entries()) {
+  const sheet = ioSchedules[index];
+  function label(id, text, y) {
+    project.objects.push({ id: sheet.id + '-' + id, sheetId: sheet.id, kind: 'text', x: 105, y, text });
+  }
+  label('title', sheet.name.toUpperCase(), 100);
+  label('revision', 'Revision ' + project.revision + ' · PLC terminal assignments and connected pins', 145);
+  const channels = ioReport.rows.filter(row => row.type === type);
+  channels.forEach((row, index) => {
+    const y = 195 + 52 * index;
+    label(row.terminal + '-channel', row.ref + ' ' + row.terminal + ' · ' + row.channel, y);
+    const pins = row.connectedPins.length ? row.connectedPins : ['Unassigned'];
+    const lines = [];
+    for (let offset = 0; offset < pins.length; offset += 5) lines.push(pins.slice(offset, offset + 5).join(' · '));
+    lines.forEach((line, lineIndex) => label(row.terminal + '-pins-' + lineIndex, line, y + 17 + 15 * lineIndex));
+  });
 }
 
 const serialized = engine.serializeProject(project);
