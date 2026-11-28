@@ -18,8 +18,9 @@ const available = 'dosing-chemical-available';
 const stop = 'dosing-operational-stop';
 const alarm = 'dosing-alarm-interface';
 const service = 'dosing-filter-service-interface';
+const indication = 'dosing-local-status-indication';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.4',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.5',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -34,7 +35,8 @@ const project = {
     { id: available, number: 'A2/009', name: 'Chemical supply available contact', projectSectionId: 'A2' },
     { id: stop, number: 'A2/010', name: 'Dosing operational stop request', projectSectionId: 'A2' },
     { id: alarm, number: 'A2/011', name: 'Isolated dosing alarm contact', projectSectionId: 'A2' },
-    { id: service, number: 'A2/012', name: 'Isolated filter service request contact', projectSectionId: 'A2' }
+    { id: service, number: 'A2/012', name: 'Isolated filter service request contact', projectSectionId: 'A2' },
+    { id: indication, number: 'A2/013', name: 'Local dosing status indication', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -169,6 +171,18 @@ for (const [sheet, stateLabel, inputPin, channel, strip, cableId, feedRef, retur
     port(sheet, feedback.ref, pin(feedback, '1'), 215, 390, 'left'), { cableId, coreId: '2' });
 }
 
+const indicator = device(indication, 'H1', 'schneider-electric-xb5avb3', 620, 330, { marking: 'Dosing status indication' });
+const indicatorFeed = terminal(indication, 'X25', 385, 330, 'XT12', '1', 'Dosing status switched feed');
+const indicatorReturn = terminal(indication, 'X26', 850, 330, 'XT12', '2', 'Dosing status 0 V return');
+const indicatorOutput = pin(plc, 'X12:6');
+const statusSignal = 'DQ a.3 dosing status indication';
+connect('dosing-status-command', statusSignal, port(cabinet, plc.ref, indicatorOutput, 1020, indicatorOutput.y, 'right'),
+  port(indication, indicatorFeed.ref, pin(indicatorFeed, '1'), 215, 330, 'left'));
+connect('dosing-status-return', '0 V', port(cabinet, plc.ref, { x: 950, y: 529 }, 1020, 529, 'right'),
+  port(indication, indicatorReturn.ref, pin(indicatorReturn, '2'), 1020, 330, 'right'));
+wire(indication, 'dosing-status-lamp-feed', statusSignal, pin(indicatorFeed, '2'), pin(indicator, 'X1'));
+wire(indication, 'dosing-status-lamp-return', '0 V', pin(indicator, 'X2'), pin(indicatorReturn, '1'));
+
 const ps1 = device(power, 'PS1', 'siemens-sitop-psu100c-6ep1332-5ba00', 585, 345, { marking: 'Dosing cabinet control supply' });
 const earthInlet = device(power, 'X13', 'phoenix-contact-3209536', 300, 460,
   { terminalStrip: 'XT6', position: '3', marking: 'Incoming PE' });
@@ -215,7 +229,8 @@ for (const [sheetId, title, note] of [
   [available, 'CHEMICAL SUPPLY AVAILABLE · XT8', 'An external contact closes when chemical supply is available. DI a.3 reports that contact.'],
   [stop, 'DOSING OPERATIONAL STOP REQUEST · XT9', 'An external normally closed contact opens on stop request. DI a.4 reports the contact state.'],
   [alarm, 'DOSING ALARM CONTACT · XT10', 'DQ a.1 drives K2. XT10 exposes an isolated normally open contact for external annunciation.'],
-  [service, 'FILTER SERVICE REQUEST CONTACT · XT11', 'DQ a.2 drives K3. The external circuit and PLC filter service logic remain unassigned.']
+  [service, 'FILTER SERVICE REQUEST CONTACT · XT11', 'DQ a.2 drives K3. The external circuit and PLC filter service logic remain unassigned.'],
+  [indication, 'LOCAL DOSING STATUS INDICATION · XT12', 'H1 indicates the DQ a.3 output state. The PLC condition that drives this output remains unassigned.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text
