@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.26",
+  "revision": "3.27",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -323,6 +323,12 @@
       "id": "stop-request-isolation",
       "number": "A2/052",
       "name": "XT40 S2 operational stop request isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h1-feed-isolation",
+      "number": "A2/053",
+      "name": "XT41 H1 annunciator feed isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -7293,6 +7299,130 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "h1-feed-isolation-x93",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X93",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT41",
+        "position": "1",
+        "marking": "K3 switched feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h1-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h1-feed-isolation-x94",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X94",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT41",
+        "position": "2",
+        "marking": "H1 X1 side"
+      },
+      "sheetId": "h1-feed-isolation"
+    },
+    {
+      "id": "h1-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h1-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "Annunciator switched +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h1-feed-isolation-x93",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h1-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h1-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "Annunciator switched +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1-feed-isolation-x94",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h1-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h1-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "Annunciator switched +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1-feed-isolation-x93",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h1-feed-isolation-x94",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h1-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "h1-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT41 · K3 switched feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h1-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "h1-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X93 opens the K3 switched feed output path to H1 X1. X94 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h1-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "h1-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X93 separates the H1 switched feed. K3 command, coil return, and H1 return stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -10462,16 +10592,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "field-indicator",
-            "targetRef": "H1"
+            "targetSheetId": "h1-feed-isolation",
+            "targetRef": "X93"
           }
         },
         {
-          "sheetId": "field-indicator",
-          "wireId": "field-indicator-request-receive",
+          "sheetId": "h1-feed-isolation",
+          "wireId": "h1-feed-isolation-incoming",
           "point": {
-            "x": 225,
-            "y": 410
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -11565,6 +11695,38 @@
             "direction": "left",
             "targetSheetId": "stop-request-isolation",
             "targetRef": "X92"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h1-feed-isolation-plc-input",
+      "name": "XT41 switched path to H1 X1",
+      "endpoints": [
+        {
+          "sheetId": "h1-feed-isolation",
+          "wireId": "h1-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "field-indicator",
+            "targetRef": "H1"
+          }
+        },
+        {
+          "sheetId": "field-indicator",
+          "wireId": "field-indicator-request-receive",
+          "point": {
+            "x": 225,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h1-feed-isolation",
+            "targetRef": "X94"
           }
         }
       ]

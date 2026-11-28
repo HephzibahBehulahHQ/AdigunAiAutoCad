@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [52, 101, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [53, 102, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2363,7 +2363,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['A1:X12:4', 'K2:A1', 'X79:1', 'X79:2', 'X80:1', 'X80:2'],
     ['A1:X12:5', 'K3:A1', 'X75:1', 'X75:2', 'X76:1', 'X76:2'],
     ['K3:11', 'X24:1', 'X24:2', 'X28:1', 'X28:2'],
-    ['K3:14', 'X25:1', 'X25:2', 'H1:X1'],
+    ['K3:14', 'X25:1', 'X25:2', 'H1:X1', 'X93:1', 'X93:2', 'X94:1', 'X94:2'],
     ['H1:X2', 'X29:1', 'X29:2'],
     ['K2:11', 'X16:1', 'X16:2'],
     ['K2:12', 'X17:1', 'X17:2'],
@@ -2533,6 +2533,16 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     assert.equal(inputNet('S1', '13'), inputNet('PS1', '+'));
     assert.equal(inputNet('S2', '21'), inputNet('PS1', '+'));
   }
+  const isolatedLamp = structuredClone(reopened.project);
+  isolatedLamp.objects.find(object => object.ref === 'X93').properties.knifePosition = 'open';
+  const lampReport = engine.analyzeProject(isolatedLamp);
+  assert.equal(lampReport.valid, true, lampReport.errors.join(' '));
+  const lampNet = (ref, number) => lampReport.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+  assert.deepEqual(lampNet('H1', 'X1').pins.map(pin => pin.ref + ':' + pin.number).sort(), ['H1:X1', 'X93:2', 'X94:1', 'X94:2']);
+  assert.deepEqual(lampNet('K3', '14').pins.map(pin => pin.ref + ':' + pin.number).sort(), ['K3:14', 'X25:1', 'X25:2', 'X93:1']);
+  assert.equal(lampNet('K3', 'A1'), lampNet('A1', 'X12:5'));
+  assert.equal(lampNet('K3', 'A2'), lampNet('PS1', '-'));
+  assert.equal(lampNet('H1', 'X2'), lampNet('X29', '2'));
   const io = engine.plcIoList(reopened.project);
   assert.equal(io.valid, true);
   assert.equal(io.rows.length, 16);
