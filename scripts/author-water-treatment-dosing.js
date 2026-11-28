@@ -16,8 +16,10 @@ const power = 'dosing-control-supply';
 const earth = 'dosing-protective-earth';
 const available = 'dosing-chemical-available';
 const stop = 'dosing-operational-stop';
+const alarm = 'dosing-alarm-interface';
+const service = 'dosing-filter-service-interface';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.3',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.4',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -30,7 +32,9 @@ const project = {
     { id: power, number: 'A2/007', name: 'PS1 control supply and AC inlet', projectSectionId: 'A2' },
     { id: earth, number: 'A2/008', name: 'Cabinet and dosing enclosure PE terminals', projectSectionId: 'A2' },
     { id: available, number: 'A2/009', name: 'Chemical supply available contact', projectSectionId: 'A2' },
-    { id: stop, number: 'A2/010', name: 'Dosing operational stop request', projectSectionId: 'A2' }
+    { id: stop, number: 'A2/010', name: 'Dosing operational stop request', projectSectionId: 'A2' },
+    { id: alarm, number: 'A2/011', name: 'Isolated dosing alarm contact', projectSectionId: 'A2' },
+    { id: service, number: 'A2/012', name: 'Isolated filter service request contact', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -131,6 +135,23 @@ wire(command, 'dosing-contact-common', 'Dosing contact common', pin(relay, '11')
 wire(command, 'dosing-contact-no', 'Dosing contact enable', pin(relay, '14'), pin(contactEnable, '1'),
   [{ x: 770, y: 375 }, { x: 770, y: 420 }]);
 
+for (const [sheet, ref, title, channel, pinNumber, strip, commonRef, outputRef, returnY] of [
+  [alarm, 'K2', 'Dosing alarm', 'DQ a.1', 'X12:4', 'XT10', 'X21', 'X22', 493],
+  [service, 'K3', 'Filter service request', 'DQ a.2', 'X12:5', 'XT11', 'X23', 'X24', 512]
+]) {
+  const outputRelay = device(sheet, ref, 'phoenix-contact-2966171', 605, 350, { marking: title });
+  const commonTerminal = terminal(sheet, commonRef, 905, 350, strip, '1', title + ' common');
+  const outputTerminal = terminal(sheet, outputRef, 905, 420, strip, '2', title + ' NO');
+  const output = pin(plc, pinNumber);
+  connect(sheet + '-command', channel + ' ' + title, port(cabinet, plc.ref, output, 1020, output.y, 'right'),
+    port(sheet, ref, pin(outputRelay, 'A1'), 215, 370, 'left'));
+  connect(sheet + '-return', '0 V', port(cabinet, plc.ref, { x: 950, y: returnY }, 1020, returnY, 'right'),
+    port(sheet, ref, pin(outputRelay, 'A2'), 215, 330, 'left'));
+  wire(sheet, sheet + '-common', title + ' dry common', pin(outputRelay, '11'), pin(commonTerminal, '1'));
+  wire(sheet, sheet + '-no', title + ' dry NO', pin(outputRelay, '14'), pin(outputTerminal, '1'),
+    [{ x: 770, y: 375 }, { x: 770, y: 420 }]);
+}
+
 for (const [sheet, stateLabel, inputPin, channel, strip, cableId, feedRef, returnRef, feedY, elbow, signalY] of [
   [ready, 'Ready', 'X10:7', 'DI a.0', 'XT3', 'W-01', 'X5', 'X6', 168, 545, 365],
   [running, 'Running', 'X10:8', 'DI a.1', 'XT4', 'W-02', 'X7', 'X8', 194, 565, 410],
@@ -192,7 +213,9 @@ for (const [sheetId, title, note] of [
   [power, 'DOSING CABINET CONTROL SUPPLY · PS1', 'XT6 marks the incoming L, N and PE boundary. PS1 feeds XT1. Incoming protection and conductor sizing remain unassigned.'],
   [earth, 'CABINET AND DOSING ENCLOSURE PROTECTIVE EARTH · XT7', 'XT7 carries PE to the cabinet and dosing equipment enclosure terminal boundaries. Physical bonding and conductor sizing remain unassigned.'],
   [available, 'CHEMICAL SUPPLY AVAILABLE · XT8', 'An external contact closes when chemical supply is available. DI a.3 reports that contact.'],
-  [stop, 'DOSING OPERATIONAL STOP REQUEST · XT9', 'An external normally closed contact opens on stop request. DI a.4 reports the contact state.']
+  [stop, 'DOSING OPERATIONAL STOP REQUEST · XT9', 'An external normally closed contact opens on stop request. DI a.4 reports the contact state.'],
+  [alarm, 'DOSING ALARM CONTACT · XT10', 'DQ a.1 drives K2. XT10 exposes an isolated normally open contact for external annunciation.'],
+  [service, 'FILTER SERVICE REQUEST CONTACT · XT11', 'DQ a.2 drives K3. The external circuit and PLC filter service logic remain unassigned.']
 ]) {
   [title, note].forEach((text, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 585 : 100, text
