@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [60, 109, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [62, 111, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2349,7 +2349,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['X22:1', 'X22:2', 'A1:X11:3', 'B3:2', 'X43:1', 'X43:2', 'X57:1', 'X57:2', 'X73:1', 'X73:2', 'X74:1', 'X74:2'],
     ['B2:4', 'X12:1', 'X12:2', 'A1:X10:13', 'X69:1', 'X69:2', 'X70:1', 'X70:2'],
     ['B3:4', 'X45:1', 'X45:2', 'X46:1', 'X46:2', 'K5:A1', 'X71:1', 'X71:2', 'X72:1', 'X72:2'],
-    ['K5:11', 'X48:1', 'X48:2', 'X50:1', 'X50:2', 'X52:1', 'X52:2', 'H7:X1', 'X95:1', 'X95:2', 'X96:1', 'X96:2'],
+    ['K5:11', 'X48:1', 'X48:2', 'X50:1', 'X50:2', 'X52:1', 'X52:2', 'H7:X1', 'X95:1', 'X95:2', 'X96:1', 'X96:2', 'X109:1', 'X109:2', 'X110:1', 'X110:2'],
     ['K5:14', 'X49:1', 'X49:2', 'H6:X1', 'X99:1', 'X99:2', 'X100:1', 'X100:2'],
     ['H6:X2', 'X51:1', 'X51:2', 'X53:1', 'X53:2', 'H7:X2', 'X56:1', 'X56:2', 'H8:X2'],
     ['K5:12', 'X54:1', 'X54:2', 'X55:1', 'X55:2', 'H8:X1', 'X97:1', 'X97:2', 'X98:1', 'X98:2'],
@@ -2368,7 +2368,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['K2:11', 'X16:1', 'X16:2'],
     ['K2:12', 'X17:1', 'X17:2'],
     ['K2:14', 'X18:1', 'X18:2'],
-    ['K4:11', 'X30:1', 'X30:2', 'X33:1', 'X33:2', 'X40:1', 'X40:2', 'H5:X1', 'X107:1', 'X107:2', 'X108:1', 'X108:2'],
+    ['K4:11', 'X30:1', 'X30:2', 'X33:1', 'X33:2', 'X40:1', 'X40:2', 'H5:X1', 'X107:1', 'X107:2', 'X108:1', 'X108:2', 'X111:1', 'X111:2', 'X112:1', 'X112:2'],
     ['K4:12', 'X31:1', 'X31:2', 'X35:1', 'X35:2', 'X36:1', 'X36:2', 'H3:X1', 'X101:1', 'X101:2', 'X102:1', 'X102:2'],
     ['K4:14', 'X32:1', 'X32:2', 'X38:1', 'X38:2', 'X39:1', 'X39:2', 'H4:X1', 'X103:1', 'X103:2', 'X104:1', 'X104:2'],
     ['H3:X2', 'H4:X2', 'X34:1', 'X34:2', 'X37:1', 'X37:2', 'X41:1', 'X41:2', 'H5:X2'],
@@ -2586,7 +2586,24 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const cables = engine.cableScheduleCsv(reopened.project);
   assert.equal(cables.trim().split('\r\n').length, 26);
   assert.ok(cables.includes('"W-H6","1","b3-switching-relay","b3-pressure-status-lamp-core-1-relay"'));
-  assert.ok(cables.includes('"W-H6","1","b3-pressure-status-lamp","b3-pressure-status-lamp-core-1-indicator"'));
+  assert.ok(cables.includes('"W-H6","1","k5-external-supply-isolation","k5-external-supply-isolation-incoming"'));
+  for (const [disconnect, upstream, upstreamPin, downstream, downstreamPin, retained, retainedPin, source] of [
+    ['X109', 'K5', '11', 'X50', '1', 'H7', 'X1', 'X50'],
+    ['X111', 'X33', '1', 'H5', 'X1', 'K4', '11', 'X33']
+  ]) {
+    const isolated = structuredClone(reopened.project);
+    isolated.objects.find(object => object.ref === disconnect).properties.knifePosition = 'open';
+    const isolatedReport = engine.analyzeProject(isolated);
+    assert.equal(isolatedReport.valid, true, isolatedReport.errors.join(' '));
+    assert.equal(isolatedReport.findings.some(finding=>finding.ruleId==='ERC-CABLE-CORE-DISCONNECTED'),false);
+    const netAt = (ref, number) => isolatedReport.globalNets.find(net=>net.pins.some(pin=>pin.ref===ref&&pin.number===number));
+    assert.notEqual(netAt(upstream, upstreamPin), netAt(downstream, downstreamPin));
+    assert.equal(netAt(disconnect, '1'), netAt(upstream, upstreamPin));
+    assert.equal(netAt(disconnect, '2'), netAt(downstream, downstreamPin));
+    assert.equal(netAt(retained, retainedPin), netAt(source, '1'));
+    assert.equal(netAt('H5', 'X2'), netAt('H3', 'X2'));
+    assert.equal(netAt('H7', 'X2'), netAt('H6', 'X2'));
+  }
   assert.ok(cables.includes('"W-H6","2","b3-switching-relay","b3-pressure-status-lamp-core-2-relay"'));
   assert.ok(cables.includes('"W-H6","2","h6-feed-isolation","h6-feed-isolation-incoming"'));
   const h6Isolated = structuredClone(reopened.project);

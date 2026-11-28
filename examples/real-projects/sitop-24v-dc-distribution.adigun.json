@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.31",
+  "revision": "3.32",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -371,6 +371,18 @@
       "id": "k4-external-supply-isolation",
       "number": "A2/060",
       "name": "XT48 K4 indicator supply isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "k5-external-supply-isolation",
+      "number": "A2/061",
+      "name": "XT49 K5 indicator supply isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h5-feed-isolation",
+      "number": "A2/062",
+      "name": "XT50 H5 supply monitor isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -5246,9 +5258,7 @@
           "instanceId": "b3-pressure-status-lamp-x50",
           "pinId": "level-1-right"
         }
-      },
-      "cableId": "W-H6",
-      "coreId": "1"
+      }
     },
     {
       "id": "b3-pressure-status-lamp-core-2-relay",
@@ -9828,6 +9838,256 @@
       "y": 465,
       "text": "Opening X107 separates K4 common from the independent indicator supply. H5 still monitors that supply upstream.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k5-external-supply-isolation-x109",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X109",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT49",
+        "position": "1",
+        "marking": "K5 indicator supply output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "k5-external-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k5-external-supply-isolation-x110",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X110",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT49",
+        "position": "2",
+        "marking": "XT20 side"
+      },
+      "sheetId": "k5-external-supply-isolation"
+    },
+    {
+      "id": "k5-external-supply-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "k5-external-supply-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "k5-external-supply-isolation-x109",
+          "pinId": "level-1-left"
+        }
+      },
+      "cableId": "W-H6",
+      "coreId": "1"
+    },
+    {
+      "id": "k5-external-supply-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "k5-external-supply-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k5-external-supply-isolation-x110",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "k5-external-supply-isolation-signal",
+      "kind": "wire",
+      "sheetId": "k5-external-supply-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k5-external-supply-isolation-x109",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "k5-external-supply-isolation-x110",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k5-external-supply-isolation-title",
+      "kind": "text",
+      "sheetId": "k5-external-supply-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT49 · K5 indicator supply SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "k5-external-supply-isolation-signal",
+      "kind": "text",
+      "sheetId": "k5-external-supply-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X109 opens the K5 indicator supply output path to XT20. X110 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "k5-external-supply-isolation-scope",
+      "kind": "text",
+      "sheetId": "k5-external-supply-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "W-H6 core 1 terminates at X109. H7 stays on the external supply side when X109 opens.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h5-feed-isolation-x111",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X111",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT50",
+        "position": "1",
+        "marking": "H5 monitor feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h5-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h5-feed-isolation-x112",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X112",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT50",
+        "position": "2",
+        "marking": "H5 X1 side"
+      },
+      "sheetId": "h5-feed-isolation"
+    },
+    {
+      "id": "h5-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h5-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K4 Dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h5-feed-isolation-x111",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h5-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h5-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K4 Dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h5-feed-isolation-x112",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h5-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h5-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K4 Dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h5-feed-isolation-x111",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h5-feed-isolation-x112",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h5-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "h5-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT50 · H5 monitor feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h5-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "h5-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X111 opens the H5 monitor feed output path to H5 X1. X112 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h5-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "h5-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X111 separates the H5 supply monitor while K4 common and the shared return stay wired.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -12046,19 +12306,19 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "b3-pressure-status-lamp",
-            "targetRef": "X50"
+            "targetSheetId": "k5-external-supply-isolation",
+            "targetRef": "X109"
           }
         },
         {
-          "sheetId": "b3-pressure-status-lamp",
-          "wireId": "b3-pressure-status-lamp-core-1-indicator",
+          "sheetId": "k5-external-supply-isolation",
+          "wireId": "k5-external-supply-isolation-incoming",
           "point": {
-            "x": 900,
-            "y": 245
+            "x": 205,
+            "y": 330
           },
           "connector": {
-            "direction": "right",
+            "direction": "left",
             "targetSheetId": "b3-switching-relay",
             "targetRef": "X48"
           }
@@ -12910,15 +13170,15 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "indicator-supply-test",
-            "targetRef": "X40"
+            "targetSheetId": "h5-feed-isolation",
+            "targetRef": "X111"
           }
         },
         {
-          "sheetId": "indicator-supply-test",
-          "wireId": "indicator-supply-test-feed-receive",
+          "sheetId": "h5-feed-isolation",
+          "wireId": "h5-feed-isolation-incoming",
           "point": {
-            "x": 200,
+            "x": 205,
             "y": 330
           },
           "connector": {
@@ -13309,6 +13569,70 @@
             "direction": "left",
             "targetSheetId": "k4-external-supply-isolation",
             "targetRef": "X108"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k5-external-supply-isolation-plc-input",
+      "name": "XT49 switched path to XT20",
+      "endpoints": [
+        {
+          "sheetId": "k5-external-supply-isolation",
+          "wireId": "k5-external-supply-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-pressure-status-lamp",
+            "targetRef": "X50"
+          }
+        },
+        {
+          "sheetId": "b3-pressure-status-lamp",
+          "wireId": "b3-pressure-status-lamp-core-1-indicator",
+          "point": {
+            "x": 900,
+            "y": 245
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "k5-external-supply-isolation",
+            "targetRef": "X110"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h5-feed-isolation-plc-input",
+      "name": "XT50 switched path to H5 X1",
+      "endpoints": [
+        {
+          "sheetId": "h5-feed-isolation",
+          "wireId": "h5-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "indicator-supply-test",
+            "targetRef": "X40"
+          }
+        },
+        {
+          "sheetId": "indicator-supply-test",
+          "wireId": "indicator-supply-test-feed-receive",
+          "point": {
+            "x": 200,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h5-feed-isolation",
+            "targetRef": "X112"
           }
         }
       ]
