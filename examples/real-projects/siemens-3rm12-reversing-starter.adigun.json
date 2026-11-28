@@ -855,7 +855,13 @@
       "x2": 300,
       "y2": 150,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x1",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "id": "W-X1-L1-2",
@@ -903,7 +909,13 @@
       "x2": 550,
       "y2": 270,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "example-q1",
+          "pinId": "power-l1"
+        }
+      }
     },
     {
       "id": "W-X2-L2-1",
@@ -915,7 +927,13 @@
       "x2": 350,
       "y2": 180,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x2",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "id": "W-X2-L2-2",
@@ -963,7 +981,13 @@
       "x2": 600,
       "y2": 270,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "example-q1",
+          "pinId": "power-l2"
+        }
+      }
     },
     {
       "id": "W-X3-L3-1",
@@ -975,7 +999,13 @@
       "x2": 400,
       "y2": 210,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x3",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "id": "W-X3-L3-2",
@@ -1023,7 +1053,13 @@
       "x2": 650,
       "y2": 270,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "example-q1",
+          "pinId": "power-l3"
+        }
+      }
     },
     {
       "id": "W-X7-A1-1",
@@ -1035,7 +1071,17 @@
       "x2": 480,
       "y2": 305,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x7",
+          "pinId": "connection-2"
+        },
+        "end": {
+          "instanceId": "example-q1",
+          "pinId": "control-a1"
+        }
+      }
     },
     {
       "id": "W-X8-IN1-1",
@@ -1047,7 +1093,17 @@
       "x2": 480,
       "y2": 335,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x8",
+          "pinId": "connection-2"
+        },
+        "end": {
+          "instanceId": "example-q1",
+          "pinId": "control-in1"
+        }
+      }
     },
     {
       "id": "W-X9-IN2-1",
@@ -1059,7 +1115,17 @@
       "x2": 480,
       "y2": 365,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x9",
+          "pinId": "connection-2"
+        },
+        "end": {
+          "instanceId": "example-q1",
+          "pinId": "control-in2"
+        }
+      }
     },
     {
       "id": "W-X10-IN3-1",
@@ -1071,7 +1137,17 @@
       "x2": 480,
       "y2": 395,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x10",
+          "pinId": "connection-2"
+        },
+        "end": {
+          "instanceId": "example-q1",
+          "pinId": "control-in3"
+        }
+      }
     },
     {
       "id": "W-X11-A2-1",
@@ -1083,7 +1159,17 @@
       "x2": 480,
       "y2": 425,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x11",
+          "pinId": "connection-2"
+        },
+        "end": {
+          "instanceId": "example-q1",
+          "pinId": "control-a2"
+        }
+      }
     },
     {
       "id": "W-OUT-X12-1",
@@ -1095,7 +1181,17 @@
       "x2": 1025,
       "y2": 320,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-q1",
+          "pinId": "signal-out"
+        },
+        "end": {
+          "instanceId": "example-x12",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "id": "W-95-X13-1",
@@ -1107,7 +1203,17 @@
       "x2": 1025,
       "y2": 360,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-q1",
+          "pinId": "signal-95"
+        },
+        "end": {
+          "instanceId": "example-x13",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "id": "W-96-X14-1",
@@ -1119,7 +1225,17 @@
       "x2": 1025,
       "y2": 400,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-q1",
+          "pinId": "signal-96"
+        },
+        "end": {
+          "instanceId": "example-x14",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "id": "W-98-X15-1",
@@ -1131,7 +1247,17 @@
       "x2": 1025,
       "y2": 440,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-q1",
+          "pinId": "signal-98"
+        },
+        "end": {
+          "instanceId": "example-x15",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "id": "note-title",
@@ -1204,7 +1330,17 @@
       "x2": 550,
       "y2": 540,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-q1",
+          "pinId": "power-t1"
+        },
+        "end": {
+          "instanceId": "example-m1",
+          "pinId": "winding-u1"
+        }
+      }
     },
     {
       "id": "W-T2-M1-winding-v1",
@@ -1216,7 +1352,17 @@
       "x2": 600,
       "y2": 540,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-q1",
+          "pinId": "power-t2"
+        },
+        "end": {
+          "instanceId": "example-m1",
+          "pinId": "winding-v1"
+        }
+      }
     },
     {
       "id": "W-T3-M1-winding-w1",
@@ -1228,7 +1374,17 @@
       "x2": 650,
       "y2": 540,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-q1",
+          "pinId": "power-t3"
+        },
+        "end": {
+          "instanceId": "example-m1",
+          "pinId": "winding-w1"
+        }
+      }
     },
     {
       "id": "W-M1-U2-star-1",
@@ -1240,7 +1396,13 @@
       "x2": 550,
       "y2": 700,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-m1",
+          "pinId": "winding-u2"
+        }
+      }
     },
     {
       "id": "W-M1-U2-star-2",
@@ -1264,7 +1426,13 @@
       "x2": 600,
       "y2": 700,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-m1",
+          "pinId": "winding-v2"
+        }
+      }
     },
     {
       "id": "W-M1-W2-star-1",
@@ -1276,7 +1444,13 @@
       "x2": 650,
       "y2": 700,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-m1",
+          "pinId": "winding-w2"
+        }
+      }
     },
     {
       "id": "W-M1-W2-star-2",
@@ -1300,7 +1474,17 @@
       "x2": 725,
       "y2": 600,
       "stroke": "#b42318",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-m1",
+          "pinId": "protective-earth"
+        },
+        "end": {
+          "instanceId": "example-x16",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "id": "star-junction-m1",

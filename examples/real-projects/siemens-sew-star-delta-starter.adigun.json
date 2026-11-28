@@ -307,7 +307,13 @@
       "x2": 70,
       "y2": 260,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ddae81d8-771b-401e-b727-3829547e769e",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -346,7 +352,13 @@
       "x2": 130,
       "y2": 260,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ddae81d8-771b-401e-b727-3829547e769e",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -385,7 +397,13 @@
       "x2": 310,
       "y2": 295,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "line-l1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -437,7 +455,13 @@
       "x2": 280,
       "y2": 490,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "load-t1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -476,7 +500,13 @@
       "x2": 570,
       "y2": 320,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-l1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -528,7 +558,13 @@
       "x2": 70,
       "y2": 400,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b922fbcd-e96a-4db7-bd26-524cbf6aeb2c",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -567,7 +603,13 @@
       "x2": 130,
       "y2": 400,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b922fbcd-e96a-4db7-bd26-524cbf6aeb2c",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -606,7 +648,13 @@
       "x2": 360,
       "y2": 295,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "line-l2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -658,7 +706,13 @@
       "x2": 360,
       "y2": 520,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "load-t2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -697,7 +751,13 @@
       "x2": 620,
       "y2": 320,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-l2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -749,7 +809,13 @@
       "x2": 70,
       "y2": 540,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-451419e7-f26e-4d59-b007-d6e056efb7fc",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -788,7 +854,13 @@
       "x2": 130,
       "y2": 540,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-451419e7-f26e-4d59-b007-d6e056efb7fc",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -827,7 +899,13 @@
       "x2": 410,
       "y2": 295,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "line-l3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -879,7 +957,13 @@
       "x2": 440,
       "y2": 490,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "load-t3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -918,7 +1002,13 @@
       "x2": 670,
       "y2": 320,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-l3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -970,7 +1060,13 @@
       "x2": 570,
       "y2": 480,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-t1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1009,7 +1105,13 @@
       "x2": 830,
       "y2": 295,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "line-l1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1061,7 +1163,13 @@
       "x2": 620,
       "y2": 480,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-t2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1100,7 +1208,13 @@
       "x2": 880,
       "y2": 295,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "line-l2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1152,7 +1266,13 @@
       "x2": 670,
       "y2": 480,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-t3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1191,7 +1311,13 @@
       "x2": 930,
       "y2": 295,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "line-l3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1243,7 +1369,13 @@
       "x2": 800,
       "y2": 490,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "load-t1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1282,7 +1414,13 @@
       "x2": 1100,
       "y2": 445,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-u1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1321,7 +1459,13 @@
       "x2": 1500,
       "y2": 480,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-t3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1373,7 +1517,13 @@
       "x2": 880,
       "y2": 520,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "load-t2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1412,7 +1562,13 @@
       "x2": 1150,
       "y2": 445,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-v1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1451,7 +1607,13 @@
       "x2": 1400,
       "y2": 480,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-t1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1503,7 +1665,13 @@
       "x2": 960,
       "y2": 490,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "load-t3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1542,7 +1710,13 @@
       "x2": 1200,
       "y2": 445,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-w1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1581,7 +1755,13 @@
       "x2": 1450,
       "y2": 480,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-t2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1633,7 +1813,13 @@
       "x2": 1100,
       "y2": 595,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-u2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1672,7 +1858,13 @@
       "x2": 1400,
       "y2": 320,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-l1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1711,7 +1903,13 @@
       "x2": 1650,
       "y2": 320,
       "stroke": "#8b4513",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-l1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1763,7 +1961,13 @@
       "x2": 1150,
       "y2": 595,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-v2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1802,7 +2006,13 @@
       "x2": 1450,
       "y2": 320,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-l2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1841,7 +2051,13 @@
       "x2": 1700,
       "y2": 320,
       "stroke": "#20242a",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-l2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1893,7 +2109,13 @@
       "x2": 1200,
       "y2": 595,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-w2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1932,7 +2154,13 @@
       "x2": 1500,
       "y2": 320,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-l3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -1971,7 +2199,13 @@
       "x2": 1750,
       "y2": 320,
       "stroke": "#737373",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-l3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2023,7 +2257,13 @@
       "x2": 1650,
       "y2": 480,
       "stroke": "#4f46e5",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-t1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2062,7 +2302,13 @@
       "x2": 1700,
       "y2": 480,
       "stroke": "#4f46e5",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-t2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2101,7 +2347,13 @@
       "x2": 1750,
       "y2": 480,
       "stroke": "#4f46e5",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-t3"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2153,7 +2405,13 @@
       "x2": 1225,
       "y2": 520,
       "stroke": "#15803d",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "protective-earth"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2192,7 +2450,13 @@
       "x2": 1120,
       "y2": 820,
       "stroke": "#15803d",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-7ca12a53-015f-42b0-9c52-0012b810dd21",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2231,7 +2495,13 @@
       "x2": 1180,
       "y2": 820,
       "stroke": "#15803d",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-7ca12a53-015f-42b0-9c52-0012b810dd21",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2283,7 +2553,13 @@
       "x2": 1620,
       "y2": 820,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b09e116c-d526-4f42-85df-d33874799caa",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2322,7 +2598,13 @@
       "x2": 1680,
       "y2": 820,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b09e116c-d526-4f42-85df-d33874799caa",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2361,7 +2643,13 @@
       "x2": 380,
       "y2": 960,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-3dfa6aa3-3690-44c7-8f63-08d98c0d8e21",
+          "pinId": "contact-21"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2400,7 +2688,13 @@
       "x2": 1515,
       "y2": 705,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "contact-common-17"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2452,7 +2746,13 @@
       "x2": 520,
       "y2": 960,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-3dfa6aa3-3690-44c7-8f63-08d98c0d8e21",
+          "pinId": "contact-22"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2491,7 +2791,13 @@
       "x2": 630,
       "y2": 960,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-c126138c-1c2e-475c-adc9-eca5a402cc73",
+          "pinId": "contact-13"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2530,7 +2836,13 @@
       "x2": 720,
       "y2": 320,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "aux-13"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2582,7 +2894,13 @@
       "x2": 770,
       "y2": 960,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-c126138c-1c2e-475c-adc9-eca5a402cc73",
+          "pinId": "contact-14"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2621,7 +2939,13 @@
       "x2": 720,
       "y2": 480,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "aux-14"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2660,7 +2984,13 @@
       "x2": 960,
       "y2": 380,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "aux-95"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2712,7 +3042,13 @@
       "x2": 960,
       "y2": 395,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "aux-96"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2751,7 +3087,13 @@
       "x2": 485,
       "y2": 375,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "coil-a1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2790,7 +3132,13 @@
       "x2": 1330,
       "y2": 705,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "supply-a1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2842,7 +3190,13 @@
       "x2": 1820,
       "y2": 820,
       "stroke": "#1d4ed8",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ea552722-3ec8-452e-ae17-6fc92f647c46",
+          "pinId": "connection-1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2881,7 +3235,13 @@
       "x2": 1880,
       "y2": 820,
       "stroke": "#1d4ed8",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ea552722-3ec8-452e-ae17-6fc92f647c46",
+          "pinId": "connection-2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2920,7 +3280,13 @@
       "x2": 485,
       "y2": 425,
       "stroke": "#1d4ed8",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "coil-a2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2959,7 +3325,13 @@
       "x2": 1330,
       "y2": 755,
       "stroke": "#1d4ed8",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "supply-a2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -2998,7 +3370,13 @@
       "x2": 1315,
       "y2": 425,
       "stroke": "#1d4ed8",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "coil-a2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3037,7 +3415,13 @@
       "x2": 1565,
       "y2": 425,
       "stroke": "#1d4ed8",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "coil-a2"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3089,7 +3473,13 @@
       "x2": 1515,
       "y2": 730,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "star-output-18"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3128,7 +3518,13 @@
       "x2": 1610,
       "y2": 345,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "aux-21"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3180,7 +3576,13 @@
       "x2": 1610,
       "y2": 455,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "aux-22"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3219,7 +3621,13 @@
       "x2": 1565,
       "y2": 375,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "coil-a1"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3271,7 +3679,13 @@
       "x2": 1515,
       "y2": 755,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "delta-output-28"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3310,7 +3724,13 @@
       "x2": 1860,
       "y2": 345,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "aux-21"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3362,7 +3782,13 @@
       "x2": 1860,
       "y2": 455,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "aux-22"
+        }
+      }
     },
     {
       "schemaVersion": 1,
@@ -3401,7 +3827,13 @@
       "x2": 1315,
       "y2": 375,
       "stroke": "#d31313",
-      "strokeWidth": 1.6
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "coil-a1"
+        }
+      }
     },
     {
       "schemaVersion": 1,

@@ -545,7 +545,13 @@
       "y2": 340,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "PLC Q0.0"
+      "potential": "PLC Q0.0",
+      "pinAttachments": {
+        "end": {
+          "instanceId": "example-k1",
+          "pinId": "coil-a1"
+        }
+      }
     },
     {
       "id": "W-0V-K1-1",
@@ -558,7 +564,13 @@
       "y2": 300,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "0 V DC"
+      "potential": "0 V DC",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-k1",
+          "pinId": "coil-a2"
+        }
+      }
     },
     {
       "id": "W-0V-K1-2",
@@ -597,7 +609,13 @@
       "y2": 345,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "0 V DC"
+      "potential": "0 V DC",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-km1",
+          "pinId": "coil-a2"
+        }
+      }
     },
     {
       "id": "W-0V-KM1-2",
@@ -636,7 +654,13 @@
       "y2": 320,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "+24 V DC"
+      "potential": "+24 V DC",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-k1",
+          "pinId": "contact-11"
+        }
+      }
     },
     {
       "id": "W-24-K1-2",
@@ -649,7 +673,13 @@
       "y2": 370,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "+24 V DC"
+      "potential": "+24 V DC",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x1",
+          "pinId": "level-1-right"
+        }
+      }
     },
     {
       "id": "W-K1-KM1-1",
@@ -662,7 +692,13 @@
       "y2": 295,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "K1 switched feed"
+      "potential": "K1 switched feed",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-km1",
+          "pinId": "coil-a1"
+        }
+      }
     },
     {
       "id": "W-K1-KM1-2",
@@ -688,7 +724,13 @@
       "y2": 345,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "K1 switched feed"
+      "potential": "K1 switched feed",
+      "pinAttachments": {
+        "end": {
+          "instanceId": "example-k1",
+          "pinId": "contact-14"
+        }
+      }
     },
     {
       "id": "note-title",
@@ -6348,7 +6390,13 @@
       "y2": 800,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "0 V DC"
+      "potential": "0 V DC",
+      "pinAttachments": {
+        "end": {
+          "instanceId": "example-x3",
+          "pinId": "level-1-left"
+        }
+      }
     },
     {
       "id": "W-Q0-3",
@@ -6361,7 +6409,13 @@
       "y2": 400,
       "stroke": "#b42318",
       "strokeWidth": 1.5,
-      "potential": "PLC Q0.0"
+      "potential": "PLC Q0.0",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "example-x1",
+          "pinId": "level-2-right"
+        }
+      }
     },
     {
       "kind": "text",
