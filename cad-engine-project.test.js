@@ -371,6 +371,24 @@ async function verifyDraftShortcuts(page,address){
     assert.equal(parsed.valid,true,parsed.errors.join(' '));
     return parsed.project;
   };
+  const boundaryAction=async name=>{
+    await page.mouse.click(...await screen(230,60),{button:'right'});
+    await page.getByRole('menuitem',{name,exact:true}).click();
+  };
+  await boundaryAction('Lock object');
+  await boundaryAction('Move to point…');
+  assert.match(await page.locator('#toast').textContent(),/Unlock the object before moving/);
+  await boundaryAction('Flip horizontal');
+  assert.match(await page.locator('#toast').textContent(),/Unlock the object before flipping/);
+  assert.equal(await object('boundary').getAttribute('transform'),null);
+  assert.equal(await object('boundary').getAttribute('d'),'M230 50L230 150');
+  await boundaryAction('Unlock object');
+  await boundaryAction('Move to point…');
+  await click(260,55);
+  assert.equal(await object('boundary').getAttribute('d'),'M260 55L260 155');
+  await button('Undo').click();
+  assert.equal(await object('boundary').getAttribute('d'),'M230 50L230 150');
+
   await button('Horizontal line').click();
   await drag(100,50,150,65);
   await button('Vertical line').click();
