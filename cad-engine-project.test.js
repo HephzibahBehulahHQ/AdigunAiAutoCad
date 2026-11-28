@@ -2336,7 +2336,28 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [93, 120, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [100, 120, 0]);
+  const releaseText = new Map(reopened.project.objects.filter(object=>object.kind==='text').map(object=>[object.id,object.text]));
+  const sortedDrawings = reopened.project.sheets.slice().sort((a,b)=>a.number.localeCompare(b.number,'en',{numeric:true}));
+  sortedDrawings.forEach((sheet,index)=>{
+    assert.equal(releaseText.get('sitop-drawing-index-'+(1+Math.floor(index/34))+'-'+sheet.id),sheet.number+' · '+sheet.name);
+  });
+  const bom = engine.billOfMaterials(reopened.project.objects);
+  assert.equal(bom.valid,true);
+  for(const part of bom.rows)assert.equal(releaseText.get('sitop-bom-'+part.componentId),
+    part.quantity+' × '+part.manufacturer+' '+part.partNumber+' · '+part.model);
+  const disconnects = reopened.project.objects.filter(object=>object.properties?.knifePosition==='closed')
+    .sort((a,b)=>a.ref.localeCompare(b.ref,'en',{numeric:true}));
+  assert.equal(disconnects.length,34);
+  for(const [index,device] of disconnects.entries()){
+    const prefix='sitop-isolation-'+(1+Math.floor(index/12))+'-'+device.ref;
+    const opened={...reopened.project,objects:reopened.project.objects.map(object=>object!==device?object:
+      {...device,properties:{...device.properties,knifePosition:'open'}})};
+    const outcome=engine.analyzeProject(opened);
+    const pins=(analysis,number)=>analysis.globalNets.find(net=>net.pins.some(pin=>pin.ref===device.ref&&pin.number===number)).pins.length;
+    assert.equal(releaseText.get(prefix+'-result'),
+      'Closed: '+pins(report,'1')+' pins · Open: terminal 1 has '+pins(outcome,'1')+' pins, terminal 2 has '+pins(outcome,'2')+' pins');
+  }
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
