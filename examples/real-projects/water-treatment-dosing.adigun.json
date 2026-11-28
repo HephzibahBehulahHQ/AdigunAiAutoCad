@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.21",
+  "revision": "1.22",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -354,6 +354,54 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "dosing-ready-feedback-loop-test",
+      "number": "A2/059",
+      "name": "Ready field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-running-feedback-loop-test",
+      "number": "A2/060",
+      "name": "Running field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-fault-feedback-loop-test",
+      "number": "A2/061",
+      "name": "Fault field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-chemical-available-loop-test",
+      "number": "A2/062",
+      "name": "Chemical available field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-operational-stop-loop-test",
+      "number": "A2/063",
+      "name": "Operational stop field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test",
+      "number": "A2/064",
+      "name": "Tank high level field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-filter-service-complete-loop-test",
+      "number": "A2/065",
+      "name": "Service complete field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test",
+      "number": "A2/066",
+      "name": "Cabinet leak field loop test terminals",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "dosing-digital-input-schedule",
       "number": "A4/001",
       "name": "Dosing digital input schedule",
@@ -380,49 +428,55 @@
     {
       "id": "dosing-terminal-schedule-1",
       "number": "A4/005",
-      "name": "Dosing terminal strip index (1 of 8)",
+      "name": "Dosing terminal strip index (1 of 9)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-2",
       "number": "A4/006",
-      "name": "Dosing terminal strip index (2 of 8)",
+      "name": "Dosing terminal strip index (2 of 9)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-3",
       "number": "A4/007",
-      "name": "Dosing terminal strip index (3 of 8)",
+      "name": "Dosing terminal strip index (3 of 9)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-4",
       "number": "A4/008",
-      "name": "Dosing terminal strip index (4 of 8)",
+      "name": "Dosing terminal strip index (4 of 9)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-5",
       "number": "A4/009",
-      "name": "Dosing terminal strip index (5 of 8)",
+      "name": "Dosing terminal strip index (5 of 9)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-6",
       "number": "A4/010",
-      "name": "Dosing terminal strip index (6 of 8)",
+      "name": "Dosing terminal strip index (6 of 9)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-7",
       "number": "A4/011",
-      "name": "Dosing terminal strip index (7 of 8)",
+      "name": "Dosing terminal strip index (7 of 9)",
       "projectSectionId": "A4"
     },
     {
       "id": "dosing-terminal-schedule-8",
       "number": "A4/012",
-      "name": "Dosing terminal strip index (8 of 8)",
+      "name": "Dosing terminal strip index (8 of 9)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-9",
+      "number": "A4/013",
+      "name": "Dosing terminal strip index (9 of 9)",
       "projectSectionId": "A4"
     }
   ],
@@ -2677,6 +2731,140 @@
       "coreId": "2"
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x121",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X121",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT58",
+        "position": "1",
+        "marking": "W-01 core 1 feed test",
+        "comment": ""
+      },
+      "sheetId": "dosing-ready-feedback-loop-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x122",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X122",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT58",
+        "position": "2",
+        "marking": "W-01 core 2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-ready-feedback-loop-test"
+    },
+    {
+      "id": "dosing-ready-feedback-loop-test-x121-cabinet",
+      "sheetId": "dosing-ready-feedback",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 265,
+      "x1": 505,
+      "y1": 265,
+      "x2": 965,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x5",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-loop-test-x121-field",
+      "sheetId": "dosing-ready-feedback-loop-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 265,
+      "x1": 525,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x121",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-loop-test-x122-cabinet",
+      "sheetId": "dosing-ready-feedback",
+      "kind": "wire",
+      "potential": "XT3 ready feedback to DI a.0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 390,
+      "x1": 505,
+      "y1": 390,
+      "x2": 965,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x6",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-loop-test-x122-field",
+      "sheetId": "dosing-ready-feedback-loop-test",
+      "kind": "wire",
+      "potential": "XT3 ready feedback to DI a.0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x122",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-loop-test-title",
+      "sheetId": "dosing-ready-feedback-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "READY FIELD LOOP TEST TERMINALS · XT58"
+    },
+    {
+      "id": "dosing-ready-feedback-loop-test-note",
+      "sheetId": "dosing-ready-feedback-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X121 follows W-01 core 1 downstream of X55. X122 follows core 2 on the field side of X71."
+    },
+    {
       "id": "dosing-ready-feedback-feed-disconnect-title",
       "sheetId": "dosing-ready-feedback-feed-disconnect",
       "kind": "text",
@@ -3038,6 +3226,140 @@
       },
       "cableId": "W-02",
       "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x123",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X123",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT59",
+        "position": "1",
+        "marking": "W-02 core 1 feed test",
+        "comment": ""
+      },
+      "sheetId": "dosing-running-feedback-loop-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x124",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X124",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT59",
+        "position": "2",
+        "marking": "W-02 core 2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-running-feedback-loop-test"
+    },
+    {
+      "id": "dosing-running-feedback-loop-test-x123-cabinet",
+      "sheetId": "dosing-running-feedback",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 265,
+      "x1": 505,
+      "y1": 265,
+      "x2": 965,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x7",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-running-feedback-loop-test-x123-field",
+      "sheetId": "dosing-running-feedback-loop-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 265,
+      "x1": 525,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x123",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-running-feedback-loop-test-x124-cabinet",
+      "sheetId": "dosing-running-feedback",
+      "kind": "wire",
+      "potential": "XT4 running feedback to DI a.1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 390,
+      "x1": 505,
+      "y1": 390,
+      "x2": 965,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x8",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-running-feedback-loop-test-x124-field",
+      "sheetId": "dosing-running-feedback-loop-test",
+      "kind": "wire",
+      "potential": "XT4 running feedback to DI a.1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x124",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-running-feedback-loop-test-title",
+      "sheetId": "dosing-running-feedback-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "RUNNING FIELD LOOP TEST TERMINALS · XT59"
+    },
+    {
+      "id": "dosing-running-feedback-loop-test-note",
+      "sheetId": "dosing-running-feedback-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X123 follows W-02 core 1 downstream of X57. X124 follows core 2 on the field side of X73."
     },
     {
       "id": "dosing-running-feedback-feed-disconnect-title",
@@ -3403,6 +3725,140 @@
       "coreId": "2"
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x125",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X125",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT60",
+        "position": "1",
+        "marking": "W-03 core 1 feed test",
+        "comment": ""
+      },
+      "sheetId": "dosing-fault-feedback-loop-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x126",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X126",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT60",
+        "position": "2",
+        "marking": "W-03 core 2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-fault-feedback-loop-test"
+    },
+    {
+      "id": "dosing-fault-feedback-loop-test-x125-cabinet",
+      "sheetId": "dosing-fault-feedback",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 265,
+      "x1": 505,
+      "y1": 265,
+      "x2": 965,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x9",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-loop-test-x125-field",
+      "sheetId": "dosing-fault-feedback-loop-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 265,
+      "x1": 525,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x125",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-loop-test-x126-cabinet",
+      "sheetId": "dosing-fault-feedback",
+      "kind": "wire",
+      "potential": "XT5 fault feedback to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 390,
+      "x1": 505,
+      "y1": 390,
+      "x2": 965,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x10",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-loop-test-x126-field",
+      "sheetId": "dosing-fault-feedback-loop-test",
+      "kind": "wire",
+      "potential": "XT5 fault feedback to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x126",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-loop-test-title",
+      "sheetId": "dosing-fault-feedback-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FAULT FIELD LOOP TEST TERMINALS · XT60"
+    },
+    {
+      "id": "dosing-fault-feedback-loop-test-note",
+      "sheetId": "dosing-fault-feedback-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X125 follows W-03 core 1 downstream of X59. X126 follows core 2 on the field side of X75."
+    },
+    {
       "id": "dosing-fault-feedback-feed-disconnect-title",
       "sheetId": "dosing-fault-feedback-feed-disconnect",
       "kind": "text",
@@ -3764,6 +4220,140 @@
       },
       "cableId": "W-04",
       "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x127",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X127",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT61",
+        "position": "1",
+        "marking": "W-04 core 1 feed test",
+        "comment": ""
+      },
+      "sheetId": "dosing-chemical-available-loop-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x128",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X128",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT61",
+        "position": "2",
+        "marking": "W-04 core 2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-chemical-available-loop-test"
+    },
+    {
+      "id": "dosing-chemical-available-loop-test-x127-cabinet",
+      "sheetId": "dosing-chemical-available",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 265,
+      "x1": 505,
+      "y1": 265,
+      "x2": 965,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x17",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-chemical-available-loop-test-x127-field",
+      "sheetId": "dosing-chemical-available-loop-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 265,
+      "x1": 525,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x127",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-chemical-available-loop-test-x128-cabinet",
+      "sheetId": "dosing-chemical-available",
+      "kind": "wire",
+      "potential": "XT8 chemical available feedback to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 390,
+      "x1": 505,
+      "y1": 390,
+      "x2": 965,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x18",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-chemical-available-loop-test-x128-field",
+      "sheetId": "dosing-chemical-available-loop-test",
+      "kind": "wire",
+      "potential": "XT8 chemical available feedback to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x128",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-chemical-available-loop-test-title",
+      "sheetId": "dosing-chemical-available-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CHEMICAL AVAILABLE FIELD LOOP TEST TERMINALS · XT61"
+    },
+    {
+      "id": "dosing-chemical-available-loop-test-note",
+      "sheetId": "dosing-chemical-available-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X127 follows W-04 core 1 downstream of X61. X128 follows core 2 on the field side of X77."
     },
     {
       "id": "dosing-chemical-available-feed-disconnect-title",
@@ -4129,6 +4719,140 @@
       "coreId": "2"
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x129",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X129",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT62",
+        "position": "1",
+        "marking": "W-05 core 1 feed test",
+        "comment": ""
+      },
+      "sheetId": "dosing-operational-stop-loop-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x130",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X130",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT62",
+        "position": "2",
+        "marking": "W-05 core 2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-operational-stop-loop-test"
+    },
+    {
+      "id": "dosing-operational-stop-loop-test-x129-cabinet",
+      "sheetId": "dosing-operational-stop",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 265,
+      "x1": 505,
+      "y1": 265,
+      "x2": 965,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x19",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-operational-stop-loop-test-x129-field",
+      "sheetId": "dosing-operational-stop-loop-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 265,
+      "x1": 525,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x129",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-operational-stop-loop-test-x130-cabinet",
+      "sheetId": "dosing-operational-stop",
+      "kind": "wire",
+      "potential": "XT9 operational stop feedback to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 390,
+      "x1": 505,
+      "y1": 390,
+      "x2": 965,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x20",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-operational-stop-loop-test-x130-field",
+      "sheetId": "dosing-operational-stop-loop-test",
+      "kind": "wire",
+      "potential": "XT9 operational stop feedback to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x130",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-operational-stop-loop-test-title",
+      "sheetId": "dosing-operational-stop-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "OPERATIONAL STOP FIELD LOOP TEST TERMINALS · XT62"
+    },
+    {
+      "id": "dosing-operational-stop-loop-test-note",
+      "sheetId": "dosing-operational-stop-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X129 follows W-05 core 1 downstream of X63. X130 follows core 2 on the field side of X79."
+    },
+    {
       "id": "dosing-operational-stop-feed-disconnect-title",
       "sheetId": "dosing-operational-stop-feed-disconnect",
       "kind": "text",
@@ -4490,6 +5214,140 @@
       },
       "cableId": "W-06",
       "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x131",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X131",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT63",
+        "position": "1",
+        "marking": "W-06 core 1 feed test",
+        "comment": ""
+      },
+      "sheetId": "dosing-tank-high-input-loop-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x132",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X132",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT63",
+        "position": "2",
+        "marking": "W-06 core 2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-tank-high-input-loop-test"
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test-x131-cabinet",
+      "sheetId": "dosing-tank-high-input",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 265,
+      "x1": 505,
+      "y1": 265,
+      "x2": 965,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x39",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test-x131-field",
+      "sheetId": "dosing-tank-high-input-loop-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 265,
+      "x1": 525,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x131",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test-x132-cabinet",
+      "sheetId": "dosing-tank-high-input",
+      "kind": "wire",
+      "potential": "XT19 tank high level feedback to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 390,
+      "x1": 505,
+      "y1": 390,
+      "x2": 965,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x40",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test-x132-field",
+      "sheetId": "dosing-tank-high-input-loop-test",
+      "kind": "wire",
+      "potential": "XT19 tank high level feedback to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x132",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test-title",
+      "sheetId": "dosing-tank-high-input-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "TANK HIGH LEVEL FIELD LOOP TEST TERMINALS · XT63"
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test-note",
+      "sheetId": "dosing-tank-high-input-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X131 follows W-06 core 1 downstream of X65. X132 follows core 2 on the field side of X81."
     },
     {
       "id": "dosing-tank-high-input-feed-disconnect-title",
@@ -4855,6 +5713,140 @@
       "coreId": "2"
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x133",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X133",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT64",
+        "position": "1",
+        "marking": "W-07 core 1 feed test",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-complete-loop-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x134",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X134",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT64",
+        "position": "2",
+        "marking": "W-07 core 2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-complete-loop-test"
+    },
+    {
+      "id": "dosing-filter-service-complete-loop-test-x133-cabinet",
+      "sheetId": "dosing-filter-service-complete",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 265,
+      "x1": 505,
+      "y1": 265,
+      "x2": 965,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x41",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-loop-test-x133-field",
+      "sheetId": "dosing-filter-service-complete-loop-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 265,
+      "x1": 525,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x133",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-loop-test-x134-cabinet",
+      "sheetId": "dosing-filter-service-complete",
+      "kind": "wire",
+      "potential": "XT20 service complete feedback to DI a.6",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 390,
+      "x1": 505,
+      "y1": 390,
+      "x2": 965,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x42",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-loop-test-x134-field",
+      "sheetId": "dosing-filter-service-complete-loop-test",
+      "kind": "wire",
+      "potential": "XT20 service complete feedback to DI a.6",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x134",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-loop-test-title",
+      "sheetId": "dosing-filter-service-complete-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "SERVICE COMPLETE FIELD LOOP TEST TERMINALS · XT64"
+    },
+    {
+      "id": "dosing-filter-service-complete-loop-test-note",
+      "sheetId": "dosing-filter-service-complete-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X133 follows W-07 core 1 downstream of X67. X134 follows core 2 on the field side of X83."
+    },
+    {
       "id": "dosing-filter-service-complete-feed-disconnect-title",
       "sheetId": "dosing-filter-service-complete-feed-disconnect",
       "kind": "text",
@@ -5216,6 +6208,140 @@
       },
       "cableId": "W-08",
       "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x135",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X135",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT65",
+        "position": "1",
+        "marking": "W-08 core 1 feed test",
+        "comment": ""
+      },
+      "sheetId": "dosing-cabinet-leak-input-loop-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x136",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X136",
+      "x": 560,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT65",
+        "position": "2",
+        "marking": "W-08 core 2 return test",
+        "comment": ""
+      },
+      "sheetId": "dosing-cabinet-leak-input-loop-test"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test-x135-cabinet",
+      "sheetId": "dosing-cabinet-leak-input",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 265,
+      "x1": 505,
+      "y1": 265,
+      "x2": 965,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x43",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test-x135-field",
+      "sheetId": "dosing-cabinet-leak-input-loop-test",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 265,
+      "x1": 525,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x135",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test-x136-cabinet",
+      "sheetId": "dosing-cabinet-leak-input",
+      "kind": "wire",
+      "potential": "XT21 cabinet leak feedback to DI a.7",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 505,
+      "y": 390,
+      "x1": 505,
+      "y1": 390,
+      "x2": 965,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x44",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test-x136-field",
+      "sheetId": "dosing-cabinet-leak-input-loop-test",
+      "kind": "wire",
+      "potential": "XT21 cabinet leak feedback to DI a.7",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 525,
+      "y": 390,
+      "x1": 525,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x136",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test-title",
+      "sheetId": "dosing-cabinet-leak-input-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CABINET LEAK FIELD LOOP TEST TERMINALS · XT65"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test-note",
+      "sheetId": "dosing-cabinet-leak-input-loop-test",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "X135 follows W-08 core 1 downstream of X69. X136 follows core 2 on the field side of X85."
     },
     {
       "id": "dosing-cabinet-leak-input-feed-disconnect-title",
@@ -9015,7 +10141,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.22 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -9039,7 +10165,7 @@
       "kind": "text",
       "x": 105,
       "y": 227,
-      "text": "A2/036 X72:2"
+      "text": "A2/036 X72:2 · A2/059 X122:1 · A2/059 X122:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:8-channel",
@@ -9063,7 +10189,7 @@
       "kind": "text",
       "x": 105,
       "y": 279,
-      "text": "A2/037 X74:2"
+      "text": "A2/037 X74:2 · A2/060 X124:1 · A2/060 X124:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:9-channel",
@@ -9087,7 +10213,7 @@
       "kind": "text",
       "x": 105,
       "y": 331,
-      "text": "A2/038 X76:2"
+      "text": "A2/038 X76:2 · A2/061 X126:1 · A2/061 X126:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:10-channel",
@@ -9111,7 +10237,7 @@
       "kind": "text",
       "x": 105,
       "y": 383,
-      "text": "A2/039 X78:2"
+      "text": "A2/039 X78:2 · A2/062 X128:1 · A2/062 X128:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:11-channel",
@@ -9135,7 +10261,7 @@
       "kind": "text",
       "x": 105,
       "y": 435,
-      "text": "A2/040 X80:2"
+      "text": "A2/040 X80:2 · A2/063 X130:1 · A2/063 X130:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:12-channel",
@@ -9159,7 +10285,7 @@
       "kind": "text",
       "x": 105,
       "y": 487,
-      "text": "A2/041 X82:2"
+      "text": "A2/041 X82:2 · A2/064 X132:1 · A2/064 X132:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:13-channel",
@@ -9183,7 +10309,7 @@
       "kind": "text",
       "x": 105,
       "y": 539,
-      "text": "A2/042 X84:2"
+      "text": "A2/042 X84:2 · A2/065 X134:1 · A2/065 X134:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:14-channel",
@@ -9207,7 +10333,7 @@
       "kind": "text",
       "x": 105,
       "y": 591,
-      "text": "A2/043 X86:2"
+      "text": "A2/043 X86:2 · A2/066 X136:1 · A2/066 X136:2"
     },
     {
       "id": "dosing-digital-output-schedule-title",
@@ -9223,7 +10349,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.22 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -9351,7 +10477,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.22 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -9415,7 +10541,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-field-cable-schedule-1-W-01-1",
@@ -9551,7 +10677,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (1 OF 8)"
+      "text": "DOSING TERMINAL STRIP INDEX (1 OF 9)"
     },
     {
       "id": "dosing-terminal-schedule-1-revision",
@@ -9559,7 +10685,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-1-X1",
@@ -9695,7 +10821,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (2 OF 8)"
+      "text": "DOSING TERMINAL STRIP INDEX (2 OF 9)"
     },
     {
       "id": "dosing-terminal-schedule-2-revision",
@@ -9703,7 +10829,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-2-X17",
@@ -9839,7 +10965,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (3 OF 8)"
+      "text": "DOSING TERMINAL STRIP INDEX (3 OF 9)"
     },
     {
       "id": "dosing-terminal-schedule-3-revision",
@@ -9847,7 +10973,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-3-X33",
@@ -9983,7 +11109,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (4 OF 8)"
+      "text": "DOSING TERMINAL STRIP INDEX (4 OF 9)"
     },
     {
       "id": "dosing-terminal-schedule-4-revision",
@@ -9991,7 +11117,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-4-X49",
@@ -10127,7 +11253,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (5 OF 8)"
+      "text": "DOSING TERMINAL STRIP INDEX (5 OF 9)"
     },
     {
       "id": "dosing-terminal-schedule-5-revision",
@@ -10135,7 +11261,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-5-X65",
@@ -10271,7 +11397,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (6 OF 8)"
+      "text": "DOSING TERMINAL STRIP INDEX (6 OF 9)"
     },
     {
       "id": "dosing-terminal-schedule-6-revision",
@@ -10279,7 +11405,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-6-X81",
@@ -10415,7 +11541,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (7 OF 8)"
+      "text": "DOSING TERMINAL STRIP INDEX (7 OF 9)"
     },
     {
       "id": "dosing-terminal-schedule-7-revision",
@@ -10423,7 +11549,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-7-X97",
@@ -10559,7 +11685,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "DOSING TERMINAL STRIP INDEX (8 OF 8)"
+      "text": "DOSING TERMINAL STRIP INDEX (8 OF 9)"
     },
     {
       "id": "dosing-terminal-schedule-8-revision",
@@ -10567,7 +11693,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.21 · Saved wiring"
+      "text": "Revision 1.22 · Saved wiring"
     },
     {
       "id": "dosing-terminal-schedule-8-X113",
@@ -10632,6 +11758,150 @@
       "x": 105,
       "y": 416,
       "text": "XT57:2 · A2/058 X120 · Field NO test · 1=global-net-29 · 2=global-net-29"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X121",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT58:1 · A2/059 X121 · W-01 core 1 feed test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X122",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT58:2 · A2/059 X122 · W-01 core 2 return test · 1=global-net-14 · 2=global-net-14"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X123",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT59:1 · A2/060 X123 · W-02 core 1 feed test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X124",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT59:2 · A2/060 X124 · W-02 core 2 return test · 1=global-net-16 · 2=global-net-16"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X125",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT60:1 · A2/061 X125 · W-03 core 1 feed test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X126",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT60:2 · A2/061 X126 · W-03 core 2 return test · 1=global-net-22 · 2=global-net-22"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X127",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT61:1 · A2/062 X127 · W-04 core 1 feed test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-8-X128",
+      "sheetId": "dosing-terminal-schedule-8",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT61:2 · A2/062 X128 · W-04 core 2 return test · 1=global-net-7 · 2=global-net-7"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-title",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (9 OF 9)"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-revision",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.22 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X129",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT62:1 · A2/063 X129 · W-05 core 1 feed test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X130",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT62:2 · A2/063 X130 · W-05 core 2 return test · 1=global-net-13 · 2=global-net-13"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X131",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT63:1 · A2/064 X131 · W-06 core 1 feed test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X132",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT63:2 · A2/064 X132 · W-06 core 2 return test · 1=global-net-19 · 2=global-net-19"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X133",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT64:1 · A2/065 X133 · W-07 core 1 feed test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X134",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT64:2 · A2/065 X134 · W-07 core 2 return test · 1=global-net-23 · 2=global-net-23"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X135",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT65:1 · A2/066 X135 · W-08 core 1 feed test · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-9-X136",
+      "sheetId": "dosing-terminal-schedule-9",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT65:2 · A2/066 X136 · W-08 core 2 return test · 1=global-net-6 · 2=global-net-6"
     }
   ],
   "crossSheetConnections": [
@@ -11404,6 +12674,70 @@
       ]
     },
     {
+      "id": "dosing-ready-feedback-loop-test-x121",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-ready-feedback",
+          "wireId": "dosing-ready-feedback-loop-test-x121-cabinet",
+          "point": {
+            "x": 965,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-ready-feedback-loop-test",
+            "targetRef": "X121"
+          }
+        },
+        {
+          "sheetId": "dosing-ready-feedback-loop-test",
+          "wireId": "dosing-ready-feedback-loop-test-x121-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-ready-feedback",
+            "targetRef": "X5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-ready-feedback-loop-test-x122",
+      "name": "XT3 ready feedback to DI a.0",
+      "endpoints": [
+        {
+          "sheetId": "dosing-ready-feedback",
+          "wireId": "dosing-ready-feedback-loop-test-x122-cabinet",
+          "point": {
+            "x": 965,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-ready-feedback-loop-test",
+            "targetRef": "X122"
+          }
+        },
+        {
+          "sheetId": "dosing-ready-feedback-loop-test",
+          "wireId": "dosing-ready-feedback-loop-test-x122-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-ready-feedback",
+            "targetRef": "X6"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-running-feedback-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
@@ -11527,6 +12861,70 @@
             "direction": "left",
             "targetSheetId": "dosing-running-feedback-return-disconnect",
             "targetRef": "X74"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-running-feedback-loop-test-x123",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-running-feedback",
+          "wireId": "dosing-running-feedback-loop-test-x123-cabinet",
+          "point": {
+            "x": 965,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-running-feedback-loop-test",
+            "targetRef": "X123"
+          }
+        },
+        {
+          "sheetId": "dosing-running-feedback-loop-test",
+          "wireId": "dosing-running-feedback-loop-test-x123-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-running-feedback",
+            "targetRef": "X7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-running-feedback-loop-test-x124",
+      "name": "XT4 running feedback to DI a.1",
+      "endpoints": [
+        {
+          "sheetId": "dosing-running-feedback",
+          "wireId": "dosing-running-feedback-loop-test-x124-cabinet",
+          "point": {
+            "x": 965,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-running-feedback-loop-test",
+            "targetRef": "X124"
+          }
+        },
+        {
+          "sheetId": "dosing-running-feedback-loop-test",
+          "wireId": "dosing-running-feedback-loop-test-x124-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-running-feedback",
+            "targetRef": "X8"
           }
         }
       ]
@@ -11660,6 +13058,70 @@
       ]
     },
     {
+      "id": "dosing-fault-feedback-loop-test-x125",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-fault-feedback",
+          "wireId": "dosing-fault-feedback-loop-test-x125-cabinet",
+          "point": {
+            "x": 965,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-fault-feedback-loop-test",
+            "targetRef": "X125"
+          }
+        },
+        {
+          "sheetId": "dosing-fault-feedback-loop-test",
+          "wireId": "dosing-fault-feedback-loop-test-x125-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-fault-feedback",
+            "targetRef": "X9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-fault-feedback-loop-test-x126",
+      "name": "XT5 fault feedback to DI a.2",
+      "endpoints": [
+        {
+          "sheetId": "dosing-fault-feedback",
+          "wireId": "dosing-fault-feedback-loop-test-x126-cabinet",
+          "point": {
+            "x": 965,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-fault-feedback-loop-test",
+            "targetRef": "X126"
+          }
+        },
+        {
+          "sheetId": "dosing-fault-feedback-loop-test",
+          "wireId": "dosing-fault-feedback-loop-test-x126-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-fault-feedback",
+            "targetRef": "X10"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-chemical-available-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
@@ -11783,6 +13245,70 @@
             "direction": "left",
             "targetSheetId": "dosing-chemical-available-return-disconnect",
             "targetRef": "X78"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-chemical-available-loop-test-x127",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-chemical-available",
+          "wireId": "dosing-chemical-available-loop-test-x127-cabinet",
+          "point": {
+            "x": 965,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-chemical-available-loop-test",
+            "targetRef": "X127"
+          }
+        },
+        {
+          "sheetId": "dosing-chemical-available-loop-test",
+          "wireId": "dosing-chemical-available-loop-test-x127-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-chemical-available",
+            "targetRef": "X17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-chemical-available-loop-test-x128",
+      "name": "XT8 chemical available feedback to DI a.3",
+      "endpoints": [
+        {
+          "sheetId": "dosing-chemical-available",
+          "wireId": "dosing-chemical-available-loop-test-x128-cabinet",
+          "point": {
+            "x": 965,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-chemical-available-loop-test",
+            "targetRef": "X128"
+          }
+        },
+        {
+          "sheetId": "dosing-chemical-available-loop-test",
+          "wireId": "dosing-chemical-available-loop-test-x128-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-chemical-available",
+            "targetRef": "X18"
           }
         }
       ]
@@ -11916,6 +13442,70 @@
       ]
     },
     {
+      "id": "dosing-operational-stop-loop-test-x129",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-operational-stop",
+          "wireId": "dosing-operational-stop-loop-test-x129-cabinet",
+          "point": {
+            "x": 965,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-operational-stop-loop-test",
+            "targetRef": "X129"
+          }
+        },
+        {
+          "sheetId": "dosing-operational-stop-loop-test",
+          "wireId": "dosing-operational-stop-loop-test-x129-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-operational-stop",
+            "targetRef": "X19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-operational-stop-loop-test-x130",
+      "name": "XT9 operational stop feedback to DI a.4",
+      "endpoints": [
+        {
+          "sheetId": "dosing-operational-stop",
+          "wireId": "dosing-operational-stop-loop-test-x130-cabinet",
+          "point": {
+            "x": 965,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-operational-stop-loop-test",
+            "targetRef": "X130"
+          }
+        },
+        {
+          "sheetId": "dosing-operational-stop-loop-test",
+          "wireId": "dosing-operational-stop-loop-test-x130-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-operational-stop",
+            "targetRef": "X20"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-tank-high-input-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
@@ -12039,6 +13629,70 @@
             "direction": "left",
             "targetSheetId": "dosing-tank-high-input-return-disconnect",
             "targetRef": "X82"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test-x131",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-tank-high-input",
+          "wireId": "dosing-tank-high-input-loop-test-x131-cabinet",
+          "point": {
+            "x": 965,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-tank-high-input-loop-test",
+            "targetRef": "X131"
+          }
+        },
+        {
+          "sheetId": "dosing-tank-high-input-loop-test",
+          "wireId": "dosing-tank-high-input-loop-test-x131-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-tank-high-input",
+            "targetRef": "X39"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-tank-high-input-loop-test-x132",
+      "name": "XT19 tank high level feedback to DI a.5",
+      "endpoints": [
+        {
+          "sheetId": "dosing-tank-high-input",
+          "wireId": "dosing-tank-high-input-loop-test-x132-cabinet",
+          "point": {
+            "x": 965,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-tank-high-input-loop-test",
+            "targetRef": "X132"
+          }
+        },
+        {
+          "sheetId": "dosing-tank-high-input-loop-test",
+          "wireId": "dosing-tank-high-input-loop-test-x132-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-tank-high-input",
+            "targetRef": "X40"
           }
         }
       ]
@@ -12172,6 +13826,70 @@
       ]
     },
     {
+      "id": "dosing-filter-service-complete-loop-test-x133",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-complete",
+          "wireId": "dosing-filter-service-complete-loop-test-x133-cabinet",
+          "point": {
+            "x": 965,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-complete-loop-test",
+            "targetRef": "X133"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-complete-loop-test",
+          "wireId": "dosing-filter-service-complete-loop-test-x133-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-filter-service-complete",
+            "targetRef": "X41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-complete-loop-test-x134",
+      "name": "XT20 service complete feedback to DI a.6",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-complete",
+          "wireId": "dosing-filter-service-complete-loop-test-x134-cabinet",
+          "point": {
+            "x": 965,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-complete-loop-test",
+            "targetRef": "X134"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-complete-loop-test",
+          "wireId": "dosing-filter-service-complete-loop-test-x134-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-filter-service-complete",
+            "targetRef": "X42"
+          }
+        }
+      ]
+    },
+    {
       "id": "dosing-cabinet-leak-input-isolation-feed",
       "name": "+24 V DC",
       "endpoints": [
@@ -12295,6 +14013,70 @@
             "direction": "left",
             "targetSheetId": "dosing-cabinet-leak-input-return-disconnect",
             "targetRef": "X86"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test-x135",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-cabinet-leak-input",
+          "wireId": "dosing-cabinet-leak-input-loop-test-x135-cabinet",
+          "point": {
+            "x": 965,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-cabinet-leak-input-loop-test",
+            "targetRef": "X135"
+          }
+        },
+        {
+          "sheetId": "dosing-cabinet-leak-input-loop-test",
+          "wireId": "dosing-cabinet-leak-input-loop-test-x135-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-cabinet-leak-input",
+            "targetRef": "X43"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cabinet-leak-input-loop-test-x136",
+      "name": "XT21 cabinet leak feedback to DI a.7",
+      "endpoints": [
+        {
+          "sheetId": "dosing-cabinet-leak-input",
+          "wireId": "dosing-cabinet-leak-input-loop-test-x136-cabinet",
+          "point": {
+            "x": 965,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-cabinet-leak-input-loop-test",
+            "targetRef": "X136"
+          }
+        },
+        {
+          "sheetId": "dosing-cabinet-leak-input-loop-test",
+          "wireId": "dosing-cabinet-leak-input-loop-test-x136-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-cabinet-leak-input",
+            "targetRef": "X44"
           }
         }
       ]
