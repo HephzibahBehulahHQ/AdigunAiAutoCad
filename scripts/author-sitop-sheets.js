@@ -45,11 +45,12 @@ const stopIsolation = { id: 'stop-request-isolation', number: 'A2/052', name: 'X
 const fieldIndicatorIsolation = { id: 'h1-feed-isolation', number: 'A2/053', name: 'XT41 H1 annunciator feed isolation', projectSectionId: 'A2' };
 const indicatorSupplyIsolation = { id: 'h7-feed-isolation', number: 'A2/054', name: 'XT42 H7 monitor feed isolation', projectSectionId: 'A2' };
 const indicatorIdleIsolation = { id: 'h8-feed-isolation', number: 'A2/055', name: 'XT43 H8 switched feed isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation];
+const pressureLampIsolation = { id: 'h6-feed-isolation', number: 'A2/056', name: 'XT44 H6 switched feed isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.28';
+project.revision = '3.29';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -441,7 +442,7 @@ authorSensorIsolation(proximityIsolation, { strip: 'XT26', sensorId: 'b1', disco
   terminalRef: 'X64', linkId: 'a-positive-xt5', sourceRef: 'X13', receiveId: 'a-positive-receive',
   scope: 'H2 monitors Branch A upstream of X63. B1 signal and return stay connected.' });
 
-function authorSignalIsolation(definition, { strip, disconnectRef, terminalRef, sensorId, sensorPin, sourceId, destinationId, destinationRef, connectionId, input, scope, signalRef = sensorId.toUpperCase() }) {
+function authorSignalIsolation(definition, { strip, disconnectRef, terminalRef, sensorId, sensorPin, sourceId, destinationId, destinationRef, connectionId, input, scope, signalRef = sensorId.toUpperCase(), terminateCable = false }) {
   author(definition, ({ device, pin, wire, link, notes }) => {
     const sheet = definition.id;
     const disconnect = device(disconnectRef, 'phoenix-contact-3210156', 450, 330,
@@ -455,6 +456,12 @@ function authorSignalIsolation(definition, { strip, disconnectRef, terminalRef, 
     const incoming = pin(disconnect, '1'), outgoing = pin(terminal, '2');
     const receive = wire('incoming', sheet, { x: 205, y: incoming.y }, incoming, potential);
     const send = wire('outgoing', sheet, outgoing, { x: 965, y: outgoing.y }, potential);
+    if (terminateCable) {
+      receive.cableId = destination.cableId;
+      receive.coreId = destination.coreId;
+      delete destination.cableId;
+      delete destination.coreId;
+    }
     wire('signal', sheet, pin(disconnect, '2'), pin(terminal, '1'), potential);
     if (sensorPin) (source.pinAttachments ??= {}).start = pin(sensor, sensorPin).attachment;
     const existing = project.crossSheetConnections.find(item => item.id === connectionId);
@@ -736,6 +743,12 @@ authorSignalIsolation(indicatorIdleIsolation, { strip: 'XT43', disconnectRef: 'X
   sourceId: pressureIdleLamp.id + '-feed-send', destinationId: pressureIdleLamp.id + '-feed-receive',
   destinationRef: 'X55', connectionId: pressureIdleLamp.id + '-feed', input: 'H8 X1',
   scope: 'Opening X97 separates H8. The independent H7 monitor and the H6 switched feed stay wired.' });
+
+authorSignalIsolation(pressureLampIsolation, { strip: 'XT44', disconnectRef: 'X99', terminalRef: 'X100',
+  sensorId: pressureRelay.id + '-x49', sensorPin: '2', signalRef: 'H6 switched feed',
+  sourceId: pressureLamp.id + '-core-2-relay', destinationId: pressureLamp.id + '-core-2-indicator',
+  destinationRef: 'H6', connectionId: pressureLamp.id + '-core-2', input: 'H6 X1', terminateCable: true,
+  scope: 'W-H6 core 2 terminates at X99. Opening X99 separates H6 while H7, H8 and the shared return stay wired.' });
 
 const analysis = engine.analyzeProject(project);
 const errors = (analysis.findings || []).filter(finding => finding.severity === 'error');
