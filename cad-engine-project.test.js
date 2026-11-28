@@ -275,7 +275,7 @@ test('canvas audit reflects the current local Save As and reopen limits', () => 
 });
 
 async function verifySidebarLayout(page, address) {
-  await page.goto(address);
+  await page.goto(address+'#studio');
   await page.locator('#editableExampleProjects [data-example-project]').first().waitFor();
   for (const [width, height] of [[1440, 900], [850, 620], [641, 560], [430, 730]]) {
     await page.setViewportSize({ width, height });
@@ -316,7 +316,7 @@ async function verifySidebarLayout(page, address) {
 
 async function verifyDraftShortcuts(page,address){
   await page.setViewportSize({width:1920,height:950});
-  await page.goto(address);
+  await page.goto(address+'#studio');
   page.setDefaultTimeout(8000);
   const model=engine.createProjectModel('shortcut-project','Drafting shortcuts');
   const sheet=engine.addProjectSheet(model,'A2','Drafting checks','shortcut-sheet');
@@ -490,7 +490,7 @@ async function verifyPlcLoopback(page,address){
 
 async function verifyToolbar(toolbarPage, address) {
   toolbarPage.setDefaultTimeout(8000);
-  await toolbarPage.goto(address);
+  await toolbarPage.goto(address+'#studio');
   const top = toolbarPage.getByRole('toolbar', { name: 'Drawing commands' });
   const tool = name => top.getByRole('button', { name, exact: true });
   const moduleAction = async (module, action) => {
@@ -694,6 +694,15 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     const address = 'http://127.0.0.1:' + server.address().port + '/';
     const page = await context.newPage();
     await page.goto(address);
+    await page.getByRole('heading', { name: /Draw the circuit/ }).waitFor();
+    assert.equal(await page.locator('#app').isVisible(), false);
+    await page.getByRole('link', { name: 'Launch Studio' }).click();
+    await page.waitForURL(address+'#studio');
+    assert.equal(context.pages().length, 1);
+    await page.getByRole('link', { name: 'Back to Overview' }).click();
+    await page.waitForURL(address);
+    await page.goBack();
+    await page.waitForURL(address+'#studio');
     assert.equal(await page.locator('#projectTree').isVisible(), false, 'the clean workspace shows the project catalogue view');
     assert.equal(await page.locator('#sheetTabs .document-tab[data-sheet]').count(), 0);
     await page.locator('#editableExampleProjects [data-example-project]').first().waitFor();
@@ -751,6 +760,9 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.match(await page.locator('#blankProjectTemplate').innerText(), /A1[\s\S]*A2[\s\S]*A3[\s\S]*A4/);
     await page.locator('#newProjectName').fill('Browser local save test');
     await page.locator('#createProject').click();
+    await page.getByRole('link', { name: 'Back to Overview' }).click();
+    await page.getByRole('link', { name: 'Launch Studio' }).click();
+    assert.match(await page.locator('#projectTree').innerText(), /Browser local save test/);
     assert.equal(await page.locator('#customSheetFrame').isVisible(), false, 'creating a project shows model space without a paper rectangle');
     assert.match(await page.locator('#draftingContext').innerText(), /Browser local save test · Add a sheet/);
     assert.equal(await page.locator('#draftingMode').textContent(), 'Model · mm');
@@ -878,7 +890,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await page.close();
 
     const reopenedPage = await context.newPage();
-    await reopenedPage.goto(address);
+    await reopenedPage.goto(address+'#studio');
     assert.match(await reopenedPage.locator('#projectTree').innerText(), /No project open/);
     await reopenedPage.locator('#openFile').setInputFiles({
       name: 'Browser-local-save-test.adigun.json',
@@ -895,7 +907,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await reopenedPage.close({ runBeforeUnload: false });
 
     const wiringPage = await context.newPage();
-    await wiringPage.goto(address);
+    await wiringPage.goto(address+'#studio');
     await wiringPage.getByRole('button', { name: 'New project' }).click();
     await wiringPage.locator('#newProjectName').fill('Component wiring workflow');
     await wiringPage.locator('#createProject').click();
@@ -1110,7 +1122,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
-    await panelPage.goto(address);
+    await panelPage.goto(address+'#studio');
     await panelPage.getByRole('button', { name: 'New project' }).click();
     await panelPage.locator('#createProject').click();
     await panelPage.getByRole('button', { name: 'Add sheet to A2' }).click();
@@ -1145,7 +1157,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
 
     const touchContext = await browser.newContext({ hasTouch: true, viewport: { width: 1024, height: 768 } });
     const touchPage = await touchContext.newPage();
-    await touchPage.goto(address);
+    await touchPage.goto(address+'#studio');
     await touchPage.getByRole('button', { name: 'New project' }).tap();
     await touchPage.locator('#createProject').tap();
     await touchPage.getByRole('button', { name: 'Add sheet to A2' }).tap();
@@ -1182,7 +1194,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await touchContext.close();
 
     const freeDraftingPage = await context.newPage();
-    await freeDraftingPage.goto(address);
+    await freeDraftingPage.goto(address+'#studio');
     await freeDraftingPage.getByRole('button', { name: 'New project' }).click();
     await freeDraftingPage.locator('#createProject').click();
     await freeDraftingPage.getByRole('button', { name: 'Add sheet to A2' }).click();
@@ -1374,7 +1386,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await freeDraftingPage.close({ runBeforeUnload: false });
 
     const symbolPage = await context.newPage();
-    await symbolPage.goto(address);
+    await symbolPage.goto(address+'#studio');
     await symbolPage.getByRole('button', { name: 'New project' }).click();
     await symbolPage.locator('#createProject').click();
     await symbolPage.getByRole('button', { name: 'Add sheet to A2' }).click();
@@ -1417,7 +1429,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await symbolPage.close({ runBeforeUnload: false });
 
     const dxfPage = await context.newPage();
-    await dxfPage.goto(address);
+    await dxfPage.goto(address+'#studio');
     await dxfPage.locator('#openFile').setInputFiles({
       name: 'Drawing-outline.dxf', mimeType: 'application/dxf', buffer: Buffer.from(sampleDxf)
     });
@@ -1443,7 +1455,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.deepEqual([beforeLargeEdit.sheetCount, beforeLargeEdit.componentCount, beforeLargeEdit.wireCount,
       beforeLargeEdit.crossSheetConnectionCount, beforeLargeEdit.openEndpointCount], [10, 250, 1290, 45, 0]);
     const largePage = await context.newPage();
-    await largePage.goto(address);
+    await largePage.goto(address+'#studio');
     const openLargeDrawing = text => largePage.locator('#openFile').setInputFiles({
       name: 'Large-drawing-regression.adigun.json', mimeType: 'application/json', buffer: Buffer.from(text)
     });
@@ -1486,7 +1498,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
 
     const denseDrawing = makeLargeDrawingFixture(1, 50);
     const densePage = await context.newPage();
-    await densePage.goto(address);
+    await densePage.goto(address+'#studio');
     const importStarted = performance.now();
     await densePage.locator('#openFile').setInputFiles({
       name: 'Dense-sheet.adigun.json', mimeType: 'application/json', buffer: Buffer.from(engine.serializeProject(denseDrawing))
@@ -1618,7 +1630,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await disconnectPage.close({ runBeforeUnload: false });
 
     const examplePage = await context.newPage();
-    await examplePage.goto(address);
+    await examplePage.goto(address+'#studio');
     const originalExample = await examplePage.evaluate(async () => fetch('examples/real-projects/siemens-sew-star-delta-reference.adigun.json').then(response => response.text()));
     await examplePage.locator('#editableExampleProjects [data-example-project]').first().waitFor({ timeout: 5000 }).catch(async () => {
       throw new Error('Project Explorer example catalog did not load: ' + await examplePage.locator('#editableExampleProjects').innerText());
@@ -1652,7 +1664,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
         : source.objects.find(object => object.kind === 'component-instance');
       const sheetId = component.sheetId || source.sheets[0].id;
       const copyPage = await context.newPage();
-      await copyPage.goto(address);
+      await copyPage.goto(address+'#studio');
       await copyPage.locator('[data-example-project="' + entry.id + '"]').click();
       await copyPage.locator('#projectTree [data-section-row]').first().waitFor({ timeout: 5000 });
       assert.equal(await copyPage.locator('#projectTree [data-section-row]').count(), 4, entry.title + ' opens with the A1–A4 project sections');
@@ -1840,7 +1852,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
 
     const breakerId = sourceProject.objects.find(object => object.ref === 'Q1').id;
     const offlineLibraryPage = await context.newPage();
-    await offlineLibraryPage.goto(address);
+    await offlineLibraryPage.goto(address+'#studio');
     await offlineLibraryPage.waitForFunction(() => !!navigator.serviceWorker.controller);
     shellOutage = true;
     try {
@@ -1864,7 +1876,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     }
 
     const reopenedExample = await context.newPage();
-    await reopenedExample.goto(address);
+    await reopenedExample.goto(address+'#studio');
     await reopenedExample.locator('#openFile').setInputFiles({
       name: 'Editable-star-delta-browser-copy.adigun.json',
       mimeType: 'application/json',
