@@ -275,7 +275,9 @@ A2/031 wires the K5 relay input to OUT1 at XT18, assuming PNP sourcing mode. XT1
 
 A2/032 wires H6 through the K5 normally open contact. W-H6 carries the external +24 V feed to K5 common and the switched feed back to H6. XT20 provides the external supply and return, separate from the SITOP 0 V net.
 
-Reproduce A2/020–A2/032 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A2/033 adds H7 on XT21 to indicate whether the external 24 V supply is available at XT20. H7 takes its feed ahead of K5, so it can indicate supply voltage independently of the H6 pressure-status lamp.
+
+Reproduce A2/020–A2/033 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 
