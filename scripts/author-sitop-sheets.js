@@ -26,11 +26,12 @@ const pressureLampSupply = { id: 'b3-indicator-supply-monitor', number: 'A2/033'
 const pressureIdleLamp = { id: 'b3-relay-idle-indicator', number: 'A2/034', name: 'XT22 B3 relay de-energized indication', projectSectionId: 'A2' };
 const pressureAnalogAccess = { id: 'b3-analog-test-access', number: 'A2/035', name: 'XT23 B3 analog signal and reference access', projectSectionId: 'A2' };
 const pressureIsolation = { id: 'b3-supply-isolation', number: 'A2/036', name: 'XT24 B3 supply isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation];
+const pressureB2Isolation = { id: 'b2-supply-isolation', number: 'A2/037', name: 'XT25 B2 supply isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.14';
+project.revision = '3.15';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -386,12 +387,38 @@ author(pressureLamp, ({ device, pin, wire, link, notes }) => {
   ]);
 });
 
+author(pressureB2Isolation, ({ device, pin, wire, link, notes }) => {
+  const disconnect = device('X61', 'phoenix-contact-3210156', 450, 330,
+    { terminalStrip: 'XT25', position: '1', marking: 'B2 +24 V disconnect', knifePosition: 'closed' });
+  const terminal = device('X62', 'phoenix-contact-3209510', 750, 330,
+    { terminalStrip: 'XT25', position: '2', marking: 'B2 switched supply' });
+  const potential = '+24 V DC';
+  const incoming = pin(disconnect, '1'), outgoing = pin(terminal, '2');
+  const sourceWire = wire('incoming', pressureB2Isolation.id, { x: 205, y: incoming.y }, incoming, potential);
+  wire('switched-feed', pressureB2Isolation.id, pin(disconnect, '2'), pin(terminal, '1'), potential);
+  const send = wire('outgoing', pressureB2Isolation.id, outgoing, { x: 965, y: outgoing.y }, potential);
+  const oldLink = project.crossSheetConnections.find(item => item.id === 'b-positive');
+  oldLink.endpoints[0].connector = { direction: 'right', targetSheetId: pressureB2Isolation.id, targetRef: disconnect.ref };
+  oldLink.endpoints[1] = { sheetId: pressureB2Isolation.id, wireId: sourceWire.id,
+    point: { x: sourceWire.x1, y: sourceWire.y1 },
+    connector: { direction: 'left', targetSheetId: 'distribution', targetRef: 'X2' } };
+  const receive = project.objects.find(object => object.id === 'b-positive-receive');
+  const sensor = project.objects.find(object => object.id === 'b2');
+  receive.pinAttachments = { end: pin(sensor, '1').attachment };
+  link('outgoing', 'XT25 switched B2 feed', send, receive, terminal.ref, sensor.ref);
+  notes([
+    ['title', 108, 'XT25 · B2 SENSOR SUPPLY DISCONNECT'],
+    ['feed', 175, 'X61 opens the B2 +24 V feed. X62 provides downstream terminal access.'],
+    ['monitor', 465, 'K4 monitors Branch B upstream of X61. B3 remains on its separate XT24 feed.']
+  ]);
+});
+
 author(branchBMonitor, ({ device, pin, wire, link, notes }) => {
   const relay = device('K4', 'phoenix-contact-2966171', 475, 330, { marking: 'Branch B voltage present' });
   const tapX = 315;
-  for (const [key, trunkId, potential, pinNumber, boundaryY] of [
-    ['feed', 'b-positive-receive', '+24 V DC', 'A1', 205],
-    ['return', 'b-return-receive', '0 V DC', 'A2', 430]
+  for (const [key, trunkId, potential, pinNumber, boundaryY, sourceRef] of [
+    ['feed', pressureB2Isolation.id + '-incoming', '+24 V DC', 'A1', 235, 'X61'],
+    ['return', 'b-return-receive', '0 V DC', 'A2', 430, 'B2']
   ]) {
     const trunk = project.objects.find(object => object.id === trunkId);
     if (!trunk || trunk.y1 !== trunk.y2 || tapX <= trunk.x1 || tapX >= trunk.x2 || trunk.potential !== potential) {
@@ -400,7 +427,7 @@ author(branchBMonitor, ({ device, pin, wire, link, notes }) => {
     const send = wire(key + '-send', trunk.sheetId, { x: tapX, y: trunk.y1 }, { x: tapX, y: boundaryY }, potential);
     const end = pin(relay, pinNumber);
     const receive = wire(key + '-receive', branchBMonitor.id, { x: 190, y: end.y }, end, potential);
-    link(key, 'Branch B K4 ' + potential, send, receive, 'B2', relay.ref);
+    link(key, 'Branch B K4 ' + potential, send, receive, sourceRef, relay.ref);
   }
   for (const [ref, position, pinNumber, y, marking] of [
     ['X30', '1', '11', 330, 'Dry contact common'],
@@ -424,7 +451,7 @@ author(branchBMonitor, ({ device, pin, wire, link, notes }) => {
   }
   notes([
     ['title', 108, 'XT13 · BRANCH B VOLTAGE-PRESENT CONTACTS'],
-    ['coil', 175, 'K4 is wired in parallel with B2 on the downstream Branch B supply.'],
+    ['coil', 175, 'K4 monitors the Branch B supply upstream of the B2 disconnect.'],
     ['contacts', 485, 'XT13 presents dry COM, NC and NO terminals for external indication.'],
     ['scope', 525, 'K4 reports coil energization. See A2/026 for the independent supply and loss indicator.']
   ]);

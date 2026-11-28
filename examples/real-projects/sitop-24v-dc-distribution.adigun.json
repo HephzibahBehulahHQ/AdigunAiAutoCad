@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.14",
+  "revision": "3.15",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -227,6 +227,12 @@
       "id": "b3-supply-isolation",
       "number": "A2/036",
       "name": "XT24 B3 supply isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b2-supply-isolation",
+      "number": "A2/037",
+      "name": "XT25 B2 supply isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -677,7 +683,13 @@
       "stroke": "#b42318",
       "strokeWidth": 1.5,
       "cableId": "W-B2",
-      "coreId": "1"
+      "coreId": "1",
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b2",
+          "pinId": "pin-1-lplus"
+        }
+      }
     },
     {
       "id": "b-return-send",
@@ -5153,6 +5165,130 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "b2-supply-isolation-x61",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X61",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT25",
+        "position": "1",
+        "marking": "B2 +24 V disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "b2-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b2-supply-isolation-x62",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X62",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT25",
+        "position": "2",
+        "marking": "B2 switched supply"
+      },
+      "sheetId": "b2-supply-isolation"
+    },
+    {
+      "id": "b2-supply-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "b2-supply-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b2-supply-isolation-x61",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b2-supply-isolation-switched-feed",
+      "kind": "wire",
+      "sheetId": "b2-supply-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2-supply-isolation-x61",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b2-supply-isolation-x62",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b2-supply-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "b2-supply-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2-supply-isolation-x62",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b2-supply-isolation-title",
+      "kind": "text",
+      "sheetId": "b2-supply-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT25 · B2 SENSOR SUPPLY DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b2-supply-isolation-feed",
+      "kind": "text",
+      "sheetId": "b2-supply-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X61 opens the B2 +24 V feed. X62 provides downstream terminal access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b2-supply-isolation-monitor",
+      "kind": "text",
+      "sheetId": "b2-supply-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "K4 monitors Branch B upstream of X61. B3 remains on its separate XT24 feed.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -5167,13 +5303,13 @@
     {
       "id": "branch-b-monitor-feed-send",
       "kind": "wire",
-      "sheetId": "branch-b",
+      "sheetId": "b2-supply-isolation",
       "x": 315,
-      "y": 290,
+      "y": 330,
       "x1": 315,
-      "y1": 290,
+      "y1": 330,
       "x2": 315,
-      "y2": 205,
+      "y2": 235,
       "potential": "+24 V DC",
       "stroke": "#38734b",
       "strokeWidth": 1.5
@@ -5427,7 +5563,7 @@
       "sheetId": "branch-b-monitor",
       "x": 110,
       "y": 175,
-      "text": "K4 is wired in parallel with B2 on the downstream Branch B supply.",
+      "text": "K4 monitors the Branch B supply upstream of the B2 disconnect.",
       "stroke": "#13263b"
     },
     {
@@ -6790,16 +6926,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "branch-b",
-            "targetRef": "B2"
+            "targetSheetId": "b2-supply-isolation",
+            "targetRef": "X61"
           }
         },
         {
-          "sheetId": "branch-b",
-          "wireId": "b-positive-receive",
+          "sheetId": "b2-supply-isolation",
+          "wireId": "b2-supply-isolation-incoming",
           "point": {
-            "x": 190,
-            "y": 290
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -8918,15 +9054,47 @@
       ]
     },
     {
+      "id": "b2-supply-isolation-outgoing",
+      "name": "XT25 switched B2 feed",
+      "endpoints": [
+        {
+          "sheetId": "b2-supply-isolation",
+          "wireId": "b2-supply-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "branch-b",
+            "targetRef": "B2"
+          }
+        },
+        {
+          "sheetId": "branch-b",
+          "wireId": "b-positive-receive",
+          "point": {
+            "x": 190,
+            "y": 290
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b2-supply-isolation",
+            "targetRef": "X62"
+          }
+        }
+      ]
+    },
+    {
       "id": "branch-b-monitor-feed",
       "name": "Branch B K4 +24 V DC",
       "endpoints": [
         {
-          "sheetId": "branch-b",
+          "sheetId": "b2-supply-isolation",
           "wireId": "branch-b-monitor-feed-send",
           "point": {
             "x": 315,
-            "y": 205
+            "y": 235
           },
           "connector": {
             "direction": "right",
@@ -8943,8 +9111,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "branch-b",
-            "targetRef": "B2"
+            "targetSheetId": "b2-supply-isolation",
+            "targetRef": "X61"
           }
         }
       ]
