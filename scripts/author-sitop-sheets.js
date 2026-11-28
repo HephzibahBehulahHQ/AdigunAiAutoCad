@@ -42,11 +42,12 @@ const contactorNcIsolation = { id: 'contactor-nc-feedback-isolation', number: 'A
 const k1FeedbackIsolation = { id: 'k1-feedback-isolation', number: 'A2/050', name: 'XT38 K1 NC feedback isolation', projectSectionId: 'A2' };
 const startIsolation = { id: 'start-request-isolation', number: 'A2/051', name: 'XT39 S1 start request isolation', projectSectionId: 'A2' };
 const stopIsolation = { id: 'stop-request-isolation', number: 'A2/052', name: 'XT40 S2 operational stop request isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation];
+const fieldIndicatorIsolation = { id: 'h1-feed-isolation', number: 'A2/053', name: 'XT41 H1 annunciator feed isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.26';
+project.revision = '3.27';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -523,6 +524,12 @@ authorSignalIsolation(stopIsolation, { strip: 'XT40', disconnectRef: 'X91', term
   sensorId: 's2', sensorPin: '22', signalRef: 'S2 stop request', sourceId: 'stop-request-send-signal',
   destinationId: 'stop-request-receive-signal', destinationRef: 'A1', connectionId: 'stop-request-signal', input: 'PLC DI a.3',
   scope: 'S2 supply and the S1 start request stay connected.' });
+
+authorSignalIsolation(fieldIndicatorIsolation, { strip: 'XT41', disconnectRef: 'X93', terminalRef: 'X94',
+  sensorId: annunciator.id + '-x25', sensorPin: '2', signalRef: 'K3 switched feed',
+  sourceId: fieldIndicator.id + '-request-send', destinationId: fieldIndicator.id + '-request-receive',
+  destinationRef: 'H1', connectionId: fieldIndicator.id + '-request', input: 'H1 X1',
+  scope: 'Opening X93 separates the H1 switched feed. K3 command, coil return, and H1 return stay connected.' });
 
 author(branchBMonitor, ({ device, pin, wire, link, notes }) => {
   const relay = device('K4', 'phoenix-contact-2966171', 475, 330, { marking: 'Branch B voltage present' });
