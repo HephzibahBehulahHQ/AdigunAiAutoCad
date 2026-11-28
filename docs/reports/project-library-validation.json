@@ -1560,7 +1560,7 @@
       "briefId": "12",
       "role": "standalone-example",
       "path": "examples/real-projects/water-treatment-dosing.adigun.json",
-      "revision": "1.15",
+      "revision": "1.16",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1577,8 +1577,8 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 54,
-        "additionalConnectedSheetsRequired": 27,
+        "additionalAuthoredSheetsRequired": 50,
+        "additionalConnectedSheetsRequired": 23,
         "sheetIdsWithoutElectricalConnectivity": [
           "dosing-digital-input-schedule",
           "dosing-digital-output-schedule",
@@ -1590,34 +1590,34 @@
         "sheetName": "PLC supply, analog inputs and dosing output",
         "segments": "24,11,48,11 24,18,31,18 31,18,31,13 31,13,48,13 34,11,34,0 34,0,94,0 94,0,94,26 94,26,80,26 31,18,31,48 31,48,91,48 91,48,91,28 91,28,80,28 37,13,37,4 37,4,86,4 86,4,86,11 86,11,80,11 40,13,40,22 40,22,48,22 15,11,0,11 15,18,0,18 80,13,100,13 80,16,89,16 89,16,89,19 89,19,100,19 80,30,100,30 91,41,100,41 80,32,100,32 91,43,100,43 80,34,100,34 91,46,100,46 94,3,100,3 48,24,41,24 41,24,41,27 41,27,0,27 94,6,100,6 48,27,43,27 43,27,43,33 43,33,0,33 94,9,100,9 48,29,46,29 46,29,46,39 46,39,0,39 94,13,100,13 48,31,48,31 48,31,48,43 48,43,0,43 94,16,100,16 48,33,51,33 51,33,51,47 51,47,0,47 94,19,100,19 48,36,53,36 53,36,53,51 53,51,0,51 94,22,100,22 48,38,55,38 55,38,55,56 55,56,0,56 94,24,100,24 48,40,37,40 37,40,37,60 37,60,0,60 80,36,100,36 91,48,100,48 80,38,100,38 96,48,96,52 96,52,100,52 80,40,100,40 96,50,98,50 98,50,98,55 98,55,100,55 11,11,11,14 11,14,0,14 11,18,11,22 11,22,0,22"
       },
-      "topologySha256": "b7b4b0e53981d1cd4ae75013b9663301fa66961abf7d4656dbae89819f1414b2",
-      "electricalStructureSha256": "48603107b50ad6a277cd6ca875a1b632862963807e80170dc0dcac5a46b85738",
+      "topologySha256": "3bab6aa2288aa1e1035867269e6040f7f6e4272e9707f8c0e5740eb4fc497ee9",
+      "electricalStructureSha256": "af0ad9d2cd1b8873c7a02b1177574373d8c3a7497347eb699ed45fe7297cfb44",
       "csvSha256": {
-        "bom": "8c8e09ac922c22352c7c73079c083ab8fdb09ad1be3942d44c07c4be751dc0b1",
-        "wires": "e8996e9540b181ac09f02c0382f47ce6e3e56748aae759dc752648878a80704f",
-        "terminals": "2484270385d628fbeb22b47c0841d2cb94d7e31ea62e121314f6de52e6097ff9",
+        "bom": "92327f4e2afa6320791f4c29ae9e1c66bf7ff5c3082ea17ebcdc7c8129b6df08",
+        "wires": "e172c3fbddb0306a557e246281f9b62fed2fa821b564001f7645ae31e0a710da",
+        "terminals": "65877cf3a0bb114361b866e1b3b8a6ca9f8fda4474180fc24e8d1d4b7933f5a9",
         "plcIo": "860bbb01bc0d7a968682343de2cb96f5f4e4eb70f11a0a4c594da1ff9ff644a7",
         "cables": "c3cfd2f845b5a73f3041e9d53f0d3b8764ce0d5ed91d3db599bdbf13c19dd2d9",
-        "devices": "b8596b3904402cc9c6eab2eebb4a21a4a8055e12139193721c1bb70085ff00cb",
-        "sheets": "997511ba0ea5c9a435239047460bd4454a2149bd3a9dac2da2b9e668d74ba089"
+        "devices": "94b7aca6fd2bfe63e323f2238c7c2cdc491ac573c33976a80bbd9f40af3d9097",
+        "sheets": "be3ad438af136a1da40fd2fc7ab44593d77e1f3e9a72b6a8789e18a841f987fa"
       },
       "metrics": {
-        "sheetCount": 46,
-        "authoredSheetCount": 46,
-        "connectedSheetCount": 43,
-        "contentObjectCount": 405,
+        "sheetCount": 50,
+        "authoredSheetCount": 50,
+        "connectedSheetCount": 47,
+        "contentObjectCount": 445,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 96,
-        "wireCount": 175,
-        "netCount": 91,
+        "componentCount": 108,
+        "wireCount": 195,
+        "netCount": 99,
         "globalNetCount": 29,
-        "crossSheetConnectionCount": 62,
+        "crossSheetConnectionCount": 70,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 8,
-        "wireListRowCount": 175,
-        "terminalListRowCount": 172
+        "wireListRowCount": 195,
+        "terminalListRowCount": 196
       },
       "errors": []
     },

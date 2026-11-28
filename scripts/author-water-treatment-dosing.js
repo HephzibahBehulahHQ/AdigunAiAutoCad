@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.15',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.16',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -129,6 +129,9 @@ const outlet = device(sensing, 'B2', 'ifm-pn2070', 610, 455, { marking: 'Filter 
 const relay = device(command, 'K1', 'phoenix-contact-2966171', 605, 350, { marking: 'Dosing-enable relay' });
 const contactCommon = terminal(command, 'X3', 905, 350, 'XT2', '1', 'External dosing controller common');
 const contactEnable = terminal(command, 'X4', 905, 420, 'XT2', '2', 'External dosing enable request');
+const dryContactOutputs = [
+  [command, 'Dosing enable', contactCommon, contactEnable, 'Dosing contact common', 'Dosing contact enable']
+];
 
 wire(cabinet, 'plc-power', '+24 V DC', pin(source, '2'), pin(plc, 'X10:1'));
 wire(cabinet, 'plc-return', '0 V', pin(common, '2'), pin(plc, 'X10:2'), [{ x: 465, y: 292 }, { x: 465, y: 252 }]);
@@ -209,6 +212,7 @@ for (const [sheet, ref, title, channel, pinNumber, strip, commonRef, outputRef, 
   const outputRelay = device(sheet, ref, 'phoenix-contact-2966171', 605, 350, { marking: title });
   const commonTerminal = terminal(sheet, commonRef, 905, 350, strip, '1', title + ' common');
   const outputTerminal = terminal(sheet, outputRef, 905, 420, strip, '2', title + ' NO');
+  dryContactOutputs.push([sheet, title, commonTerminal, outputTerminal, title + ' dry common', title + ' dry NO']);
   connectRelayCommand(isolationSheet, isolationStrip, disconnectRef, downstreamRef, pinNumber, channel + ' ' + title, outputRelay);
   connect(sheet + '-return', '0 V', port(cabinet, plc.ref, { x: 950, y: returnY }, 1020, returnY, 'right'),
     port(sheet, ref, pin(outputRelay, 'A2'), 215, 330, 'left'));
@@ -310,6 +314,33 @@ connect('dosing-reset-return', '0 V', port(cabinet, plc.ref, { x: 990, y: 550 },
 wire(remoteReset, 'dosing-reset-contact-common', 'Reset dry common', pin(resetRelay, '11'), pin(resetCommon, '1'));
 wire(remoteReset, 'dosing-reset-contact-no', 'Reset dry NO', pin(resetRelay, '14'), pin(resetContact, '1'),
   [{ x: 770, y: 375 }, { x: 770, y: 420 }]);
+dryContactOutputs.push([remoteReset, 'Dosing reset', resetCommon, resetContact, 'Reset dry common', 'Reset dry NO']);
+
+for (const [index, [sourceSheet, title, sourceCommon, sourceNo, commonPotential, noPotential]] of dryContactOutputs.entries()) {
+  const sheetId = sourceSheet + '-field-disconnect';
+  const strip = 'XT' + (43 + index);
+  const name = title + ' field contact disconnect';
+  project.sheets.push({
+    id: sheetId, number: 'A2/' + String(44 + index).padStart(3, '0'), name, projectSectionId: 'A2'
+  });
+  const refBase = 87 + index * 3;
+  const disconnect = device(sheetId, 'X' + refBase, 'phoenix-contact-3210156', 450, 420,
+    { terminalStrip: strip, position: '1', marking: title + ' NO disconnect', knifePosition: 'closed' });
+  const fieldNo = terminal(sheetId, 'X' + (refBase + 1), 750, 420, strip, '2', title + ' field NO');
+  const fieldCommon = terminal(sheetId, 'X' + (refBase + 2), 750, 300, strip, '3', title + ' field common');
+  connect(sheetId + '-common', commonPotential,
+    port(sourceSheet, sourceCommon.ref, pin(sourceCommon, '2'), 1020, 350, 'right'),
+    port(sheetId, fieldCommon.ref, pin(fieldCommon, '1'), 215, 300, 'left'));
+  connect(sheetId + '-no', noPotential,
+    port(sourceSheet, sourceNo.ref, pin(sourceNo, '2'), 1020, 420, 'right'),
+    port(sheetId, disconnect.ref, pin(disconnect, '1'), 215, 420, 'left'));
+  wire(sheetId, sheetId + '-field-no', noPotential, pin(disconnect, '2'), pin(fieldNo, '1'));
+  project.objects.push(
+    { id: sheetId + '-title', sheetId, kind: 'text', x: 105, y: 100, text: name.toUpperCase() + ' · ' + strip },
+    { id: sheetId + '-note', sheetId, kind: 'text', x: 105, y: 585,
+      text: 'Opening ' + disconnect.ref + ' interrupts the NO path. The field common remains connected.' }
+  );
+}
 
 const ps1 = device(power, 'PS1', 'siemens-sitop-psu100c-6ep1332-5ba00', 585, 345, { marking: 'Dosing cabinet control supply' });
 const earthInlet = device(power, 'X13', 'phoenix-contact-3209536', 300, 460,
