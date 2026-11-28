@@ -60,13 +60,18 @@ const branchAFieldIsolation = { id: 'branch-a-field-feed-isolation', number: 'A2
 const branchBFieldIsolation = { id: 'branch-b-field-feed-isolation', number: 'A2/068', name: 'XT56 Branch B field feed isolation', projectSectionId: 'A2' };
 const distributionIsolation = { id: 'distribution-bus-isolation', number: 'A2/069', name: 'XT57 distribution bus isolation', projectSectionId: 'A2' };
 const distributionMonitor = { id: 'distribution-bus-monitor', number: 'A2/070', name: 'XT58 switched distribution bus indication', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor];
+const ioSchedules = [
+  { id: 'sitop-digital-input-schedule', number: 'A4/001', name: 'CPU digital input schedule', projectSectionId: 'A4', channelType: 'DI' },
+  { id: 'sitop-digital-output-schedule', number: 'A4/002', name: 'CPU digital output schedule', projectSectionId: 'A4', channelType: 'DQ' },
+  { id: 'sitop-analog-input-schedule', number: 'A4/003', name: 'CPU analog input schedule', projectSectionId: 'A4', channelType: 'AI' }
+];
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor, ...ioSchedules];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.36';
+project.revision = '3.37';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
-project.sheets.push(...authoredSheets);
+project.sheets.push(...authoredSheets.map(({ channelType, ...sheet }) => sheet));
 project.objects = project.objects.filter(object => !authoredObject(object));
 project.crossSheetConnections = project.crossSheetConnections.filter(link => !authoredObject(link));
 
@@ -855,6 +860,35 @@ author(distributionMonitor, ({ device, pin, wire, link, notes }) => {
     ['return', 460, 'X128 connects H9 to the distribution 0 V return.']
   ]);
 });
+
+const ioReport = engine.plcIoList(project);
+if (!ioReport.valid) throw new Error(ioReport.errors.join(' '));
+for (const schedule of ioSchedules) {
+  const channels = ioReport.rows.filter(row => row.type === schedule.channelType);
+  author(schedule, ({ notes }) => {
+    const table = [
+      ['title', 108, schedule.name.toUpperCase()],
+      ['revision', 150, 'SITOP revision ' + project.revision + ' · Hardware terminals and modeled connections'],
+      ['heading', 201, 'Terminal and channel | Connected pin references']
+    ];
+    channels.forEach((channel, index) => {
+      const y = 230 + 52 * index;
+      table.push([channel.terminal + '-channel', y, channel.ref + ' ' + channel.terminal + ' · ' + channel.channel]);
+      const refs = channel.connectedPins.length ? channel.connectedPins : ['Unassigned'];
+      let line = '', lineNumber = 0;
+      for (const ref of refs) {
+        const next = line ? line + ' · ' + ref : ref;
+        if (next.length > 95 && line) {
+          table.push([channel.terminal + '-pins-' + lineNumber, y + 17 + 15 * lineNumber, line]);
+          lineNumber++;
+          line = ref;
+        } else line = next;
+      }
+      table.push([channel.terminal + '-pins-' + lineNumber, y + 17 + 15 * lineNumber, line]);
+    });
+    notes(table);
+  });
+}
 
 const analysis = engine.analyzeProject(project);
 const errors = (analysis.findings || []).filter(finding => finding.severity === 'error');

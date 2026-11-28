@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.36",
+  "revision": "3.37",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -432,6 +432,24 @@
       "number": "A2/070",
       "name": "XT58 switched distribution bus indication",
       "projectSectionId": "A2"
+    },
+    {
+      "id": "sitop-digital-input-schedule",
+      "number": "A4/001",
+      "name": "CPU digital input schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-digital-output-schedule",
+      "number": "A4/002",
+      "name": "CPU digital output schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "sitop-analog-input-schedule",
+      "number": "A4/003",
+      "name": "CPU analog input schedule",
+      "projectSectionId": "A4"
     }
   ],
   "objects": [
@@ -11192,6 +11210,429 @@
       "x": 110,
       "y": 460,
       "text": "X128 connects H9 to the distribution 0 V return.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-title",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 108,
+      "text": "CPU DIGITAL INPUT SCHEDULE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-revision",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 150,
+      "text": "SITOP revision 3.37 · Hardware terminals and modeled connections",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-heading",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 201,
+      "text": "Terminal and channel | Connected pin references",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:7-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 230,
+      "text": "A1 X10:7 · DI a.0",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:7-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 247,
+      "text": "A2/003 B1:4 · A2/014 X15:1 · A2/014 X15:2 · A2/039 X65:1 · A2/039 X65:2 · A2/039 X66:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:7-pins-1",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 262,
+      "text": "A2/039 X66:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:8-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 282,
+      "text": "A1 X10:8 · DI a.1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:8-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 299,
+      "text": "A2/007 KM1:14 · A2/048 X83:1 · A2/048 X83:2 · A2/048 X84:1 · A2/048 X84:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:9-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 334,
+      "text": "A1 X10:9 · DI a.2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:9-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 351,
+      "text": "A2/008 S1:14 · A2/051 X89:1 · A2/051 X89:2 · A2/051 X90:1 · A2/051 X90:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:10-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 386,
+      "text": "A1 X10:10 · DI a.3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:10-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 403,
+      "text": "A2/009 S2:22 · A2/052 X91:1 · A2/052 X91:2 · A2/052 X92:1 · A2/052 X92:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:11-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 438,
+      "text": "A1 X10:11 · DI a.4",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:11-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 455,
+      "text": "A2/007 KM1:22 · A2/010 X6:1 · A2/010 X6:2 · A2/049 X85:1 · A2/049 X85:2 · A2/049 X86:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:11-pins-1",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 470,
+      "text": "A2/049 X86:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:12-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 490,
+      "text": "A1 X10:12 · DI a.5",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:12-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 507,
+      "text": "A2/006 K1:12 · A2/012 X10:1 · A2/012 X10:2 · A2/050 X87:1 · A2/050 X87:2 · A2/050 X88:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:12-pins-1",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 522,
+      "text": "A2/050 X88:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:13-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 542,
+      "text": "A1 X10:13 · DI a.6",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:13-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 559,
+      "text": "A2/004 B2:4 · A2/013 X12:1 · A2/013 X12:2 · A2/041 X69:1 · A2/041 X69:2 · A2/041 X70:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:13-pins-1",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 574,
+      "text": "A2/041 X70:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:14-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 594,
+      "text": "A1 X10:14 · DI a.7",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-input-schedule-X10:14-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-input-schedule",
+      "x": 110,
+      "y": 611,
+      "text": "A2/017 X20:1 · A2/017 X20:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-title",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 108,
+      "text": "CPU DIGITAL OUTPUT SCHEDULE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-revision",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 150,
+      "text": "SITOP revision 3.37 · Hardware terminals and modeled connections",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-heading",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 201,
+      "text": "Terminal and channel | Connected pin references",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:3-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 230,
+      "text": "A1 X12:3 · DQ a.0",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:3-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 247,
+      "text": "A2/006 K1:A1 · A2/045 X77:1 · A2/045 X77:2 · A2/045 X78:1 · A2/045 X78:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:4-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 282,
+      "text": "A1 X12:4 · DQ a.1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:4-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 299,
+      "text": "A2/015 K2:A1 · A2/046 X79:1 · A2/046 X79:2 · A2/046 X80:1 · A2/046 X80:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:5-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 334,
+      "text": "A1 X12:5 · DQ a.2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:5-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 351,
+      "text": "A2/020 K3:A1 · A2/044 X75:1 · A2/044 X75:2 · A2/044 X76:1 · A2/044 X76:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:6-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 386,
+      "text": "A1 X12:6 · DQ a.3",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:6-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 403,
+      "text": "Unassigned",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:7-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 438,
+      "text": "A1 X12:7 · DQ a.4",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:7-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 455,
+      "text": "Unassigned",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:8-channel",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 490,
+      "text": "A1 X12:8 · DQ a.5",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-digital-output-schedule-X12:8-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-digital-output-schedule",
+      "x": 110,
+      "y": 507,
+      "text": "Unassigned",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-title",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 108,
+      "text": "CPU ANALOG INPUT SCHEDULE",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-revision",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 150,
+      "text": "SITOP revision 3.37 · Hardware terminals and modeled connections",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-heading",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 201,
+      "text": "Terminal and channel | Connected pin references",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-X11:2-channel",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 230,
+      "text": "A1 X11:2 · AI 0",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-X11:2-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 247,
+      "text": "A2/004 B2:2 · A2/013 X11:1 · A2/013 X11:2 · A2/040 X67:1 · A2/040 X67:2 · A2/040 X68:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-X11:2-pins-1",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 262,
+      "text": "A2/040 X68:2",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-X11:3-channel",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 282,
+      "text": "A1 X11:3 · AI 1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-X11:3-pins-0",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 299,
+      "text": "A2/019 X22:1 · A2/019 X22:2 · A2/024 B3:2 · A2/029 X43:1 · A2/029 X43:2 · A2/035 X57:1",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "sitop-analog-input-schedule-X11:3-pins-1",
+      "kind": "text",
+      "sheetId": "sitop-analog-input-schedule",
+      "x": 110,
+      "y": 314,
+      "text": "A2/035 X57:2 · A2/043 X73:1 · A2/043 X73:2 · A2/043 X74:1 · A2/043 X74:2",
       "stroke": "#13263b"
     }
   ],

@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [70, 120, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [73, 120, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2638,6 +2638,19 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const io = engine.plcIoList(reopened.project);
   assert.equal(io.valid, true);
   assert.equal(io.rows.length, 16);
+  for (const [type, sheet] of [
+    ['DI','sitop-digital-input-schedule'], ['DQ','sitop-digital-output-schedule'], ['AI','sitop-analog-input-schedule']
+  ]) {
+    const cells = reopened.project.objects.filter(object => object.sheetId === sheet && object.kind === 'text');
+    const channels = io.rows.filter(row => row.type === type);
+    assert.equal(cells.filter(cell => cell.id.endsWith('-channel')).length, channels.length);
+    for (const row of channels) {
+      const prefix = sheet + '-' + row.terminal;
+      assert.equal(cells.find(cell => cell.id === prefix + '-channel').text, row.ref + ' ' + row.terminal + ' · ' + row.channel);
+      const listed = cells.filter(cell => cell.id.startsWith(prefix + '-pins-')).flatMap(cell => cell.text.split(' · '));
+      assert.deepEqual(listed, row.connectedPins.length ? row.connectedPins : ['Unassigned']);
+    }
+  }
   assert.deepEqual(io.rows.filter(row => row.netId).map(row => row.terminal),
     ['X10:7', 'X10:8', 'X10:9', 'X10:10', 'X10:11', 'X10:12', 'X10:13', 'X10:14', 'X11:2', 'X11:3', 'X12:3', 'X12:4', 'X12:5']);
   assert.match(io.rows.find(row => row.terminal === 'X11:2').connectedPins[0], / B2:2$/);
