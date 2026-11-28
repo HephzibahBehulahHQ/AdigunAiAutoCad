@@ -1730,16 +1730,17 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.deepEqual(catalogRows.map(row => row.id), catalogProjects.map(project => project.id), 'Project Explorer lists every catalog example in order');
     assert.deepEqual(catalogRows.map(row => row.number), catalogProjects.map((project, index) => String(index + 1).padStart(2, '0')));
     const validation = JSON.parse(fs.readFileSync(path.join(root, 'docs/reports/project-library-validation.json'), 'utf8'));
-    const { sheetCount, connectedSheetCount, componentCount, wireCount } =
-      validation.projects.find(project => project.id === 'sitop-24v-dc-distribution').metrics;
-    await examplePage.locator('#projectSearch').fill(`DC distribution IEC-style ${sheetCount} sheets below project sheet targets`);
+    const sitopValidation = validation.projects.find(project => project.id === 'sitop-24v-dc-distribution');
+    const { sheetCount, connectedSheetCount, componentCount, wireCount } = sitopValidation.metrics;
+    assert.equal(sitopValidation.releaseScale.qualified, true);
+    await examplePage.locator('#projectSearch').fill(`DC distribution IEC-style ${sheetCount} sheets meets project sheet targets`);
     const distributionRow = examplePage.locator('#editableExampleProjects [data-example-project="sitop-24v-dc-distribution"]');
     await distributionRow.waitFor();
     assert.equal(await examplePage.locator('#editableExampleProjects [data-example-project]').count(), 1);
     assert.match(await distributionRow.getAttribute('aria-description'), new RegExp(
-      `${connectedSheetCount} electrically connected sheets.*${componentCount} components.*${wireCount} wire segments.*Model checks passed.*Below project sheet targets`
+      `${connectedSheetCount} electrically connected sheets.*${componentCount} components.*${wireCount} wire segments.*Model checks passed.*Meets project sheet targets`
     ));
-    assert.match(await distributionRow.locator('small').textContent(), /Below project sheet targets/);
+    assert.match(await distributionRow.locator('small').textContent(), /Meets project sheet targets/);
     assert.equal(await distributionRow.locator('canvas').evaluate(canvas => {
       const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
       return pixels.some((value, index) => index % 4 === 3 && value > 0);
