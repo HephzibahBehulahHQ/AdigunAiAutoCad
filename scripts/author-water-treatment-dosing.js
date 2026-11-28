@@ -39,7 +39,7 @@ const ioSchedules = [
   { id: 'dosing-analog-input-schedule', number: 'A4/003', name: 'Dosing analog input schedule', projectSectionId: 'A4' }
 ];
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.23',
+  product: 'AdigunAiAutoCad', project: 'Water-treatment dosing and pressure monitoring', revision: '1.24',
   description: 'Two independent filter pressure inputs and an isolated dosing-enable contact interface.',
   activeSheet: cabinet,
   sheets: [
@@ -576,6 +576,69 @@ addSchedule('dosing-terminal-schedule', 'Dosing terminal strip index', terminals
   drawingLabel(sheetId, terminal.ref, [terminal.strip + ':' + terminal.position, terminal.sheet + ' ' + terminal.ref,
     terminal.marking, pins.join(' · ')].join(' · '), y);
 });
+
+const pinRefs = (ref, pin) => ref + ':' + pin;
+const commissioningCases = [
+  ...fieldContacts.map(([, title, inputPin], index) => ({
+    id: 'field-loop-' + (index + 1), name: title + ' loop continuity',
+    knives: ['X' + (55 + index * 2), 'X' + (71 + index * 2)],
+    pairs: [
+      ['Field feed test to supply', pinRefs('X' + (121 + index * 2), '1'), 'PS1:+'],
+      ['Field return test to PLC input', pinRefs('X' + (122 + index * 2), '1'), 'A1:' + inputPin]
+    ]
+  })),
+  ...['X33', 'X35', 'X37', 'X49'].map((knife, index) => ({
+    id: 'relay-k' + (index + 1), name: 'K' + (index + 1) + ' coil continuity',
+    knives: [knife],
+    pairs: [
+      ['Coil command test to PLC output', pinRefs('X' + (137 + index * 2), '1'), 'A1:X12:' + [3, 4, 5, 8][index]],
+      ['Coil return test to control reference', pinRefs('X' + (138 + index * 2), '1'), 'PS1:-']
+    ]
+  })),
+  ...supplyTestPoints.map(([id, title, , , knife], index) => ({
+    id: id.replace(/^dosing-/, '') + '-voltage', name: title + ' voltage continuity', knives: [knife],
+    pairs: [
+      ['Positive test terminal to supply', pinRefs('X' + (107 + index * 2), '1'), 'PS1:+'],
+      ['Reference test terminal to 0 V', pinRefs('X' + (108 + index * 2), '1'), 'PS1:-']
+    ]
+  })),
+  ...[['B1', 'X27', 'X51', 'X52', 'X11:2'], ['B2', 'X29', 'X53', 'X54', 'X11:3']].map(([sensor, knife, signal, reference, channel]) => ({
+    id: sensor.toLowerCase() + '-analog', name: sensor + ' pressure signal continuity', knives: [knife],
+    pairs: [
+      ['Transmitter output to PLC-side test', sensor + ':2', signal + ':1'],
+      ['PLC-side test to analog input', signal + ':1', 'A1:' + channel],
+      ['Reference test to PLC analog common', reference + ':1', 'A1:X11:1']
+    ]
+  }))
+];
+function analyzedPinNets(model) {
+  const analysis = engine.analyzeProject(model);
+  if (!analysis.valid || analysis.openEndpointCount) throw new Error(analysis.errors.join(' ') || 'Open endpoint in commissioning model');
+  return new Map(analysis.globalNets.flatMap(net => net.pins.map(pin => [pinRefs(pin.ref, pin.number), net.id])));
+}
+const closedPinNets = analyzedPinNets(wiredProject);
+for (const check of commissioningCases) {
+  const sheetId = 'dosing-commissioning-' + check.id;
+  project.sheets.push({ id: sheetId, number: 'A4/' + String(scheduleNumber++).padStart(3, '0'),
+    name: check.name, projectSectionId: 'A4' });
+  drawingLabel(sheetId, 'title', check.name.toUpperCase(), 100);
+  drawingLabel(sheetId, 'revision', 'Revision ' + project.revision + ' · Expected continuity from the wiring model', 145);
+  const states = [[null, closedPinNets]];
+  for (const knife of check.knives) {
+    const modified = structuredClone(wiredProject);
+    modified.objects.find(object => object.ref === knife).properties.knifePosition = 'open';
+    states.push([knife, analyzedPinNets(modified)]);
+  }
+  for (const [index, [knife, nets]] of states.entries()) {
+    const y = 205 + index * 115;
+    drawingLabel(sheetId, 'state-' + index, knife ? knife + ' open, all other disconnects closed' : 'All disconnects closed', y);
+    check.pairs.forEach(([label, from, to], row) => {
+      if (!nets.has(from) || !nets.has(to)) throw new Error('Missing commissioning pin: ' + from + ' or ' + to);
+      const status = nets.get(from) === nets.get(to) ? 'Connected' : 'Separated';
+      drawingLabel(sheetId, 'state-' + index + '-pair-' + row, label + ' · ' + from + ' ↔ ' + to + ' · ' + status, y + 25 * (row + 1));
+    });
+  }
+}
 
 const serialized = engine.serializeProject(project);
 const report = engine.analyzeProject(JSON.parse(serialized));

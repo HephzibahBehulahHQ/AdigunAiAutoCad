@@ -3106,7 +3106,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [83, 116, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [100, 116, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X100:1,X100:2,X105:1,X105:2,X106:1,X106:2,X107:1,X107:2,X109:1,X109:2,X111:1,X111:2,X121:1,X121:2,X123:1,X123:2,X125:1,X125:2,X127:1,X127:2,X129:1,X129:2,X131:1,X131:2,X133:1,X133:2,X135:1,X135:2,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X55:1,X55:2,X56:1,X56:2,X57:1,X57:2,X58:1,X58:2,X59:1,X59:2,X5:1,X5:2,X60:1,X60:2,X61:1,X61:2,X62:1,X62:2,X63:1,X63:2,X64:1,X64:2,X65:1,X65:2,X66:1,X66:2,X67:1,X67:2,X68:1,X68:2,X69:1,X69:2,X70:1,X70:2,X7:1,X7:2,X99:1,X99:2,X9:1,X9:2',
@@ -3208,6 +3208,17 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
     }
   }
   const cableCells = project.objects.filter(object => object.sheetId === 'dosing-field-cable-schedule-1' && /-W-\d+-\d+$/.test(object.id));
+  const commissioning = project.sheets.filter(sheet => sheet.id.startsWith('dosing-commissioning-'));
+  assert.equal(commissioning.length, 17);
+  for (const sheet of commissioning) {
+    const cases = project.objects.filter(object => object.sheetId === sheet.id && /-pair-\d+$/.test(object.id));
+    const expected = sheet.id.includes('field-loop')
+      ? ['Connected', 'Connected', 'Separated', 'Connected', 'Connected', 'Separated']
+      : sheet.id.endsWith('-analog')
+        ? ['Connected', 'Connected', 'Connected', 'Separated', 'Connected', 'Connected']
+        : ['Connected', 'Connected', 'Separated', 'Connected'];
+    assert.deepEqual(cases.map(object => object.text.split(' · ').at(-1)), expected, sheet.id);
+  }
   assert.equal(cableCells.length, 16);
   const sheetNumbers = new Map(project.sheets.map(sheet => [sheet.id, sheet.number]));
   for (const row of engine.wireList(project).rows.filter(row => row.cableId)) {
