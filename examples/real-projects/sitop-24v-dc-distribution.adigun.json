@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.15",
+  "revision": "3.16",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -233,6 +233,12 @@
       "id": "b2-supply-isolation",
       "number": "A2/037",
       "name": "XT25 B2 supply isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b1-supply-isolation",
+      "number": "A2/038",
+      "name": "XT26 B1 supply isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -578,7 +584,13 @@
       "stroke": "#b42318",
       "strokeWidth": 1.5,
       "cableId": "W-B1",
-      "coreId": "1"
+      "coreId": "1",
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b1",
+          "pinId": "pin-1-lplus"
+        }
+      }
     },
     {
       "id": "a-return-send",
@@ -5289,6 +5301,130 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "b1-supply-isolation-x63",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X63",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT26",
+        "position": "1",
+        "marking": "B1 +24 V disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "b1-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b1-supply-isolation-x64",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X64",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT26",
+        "position": "2",
+        "marking": "B1 switched supply"
+      },
+      "sheetId": "b1-supply-isolation"
+    },
+    {
+      "id": "b1-supply-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "b1-supply-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b1-supply-isolation-x63",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b1-supply-isolation-switched-feed",
+      "kind": "wire",
+      "sheetId": "b1-supply-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b1-supply-isolation-x63",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b1-supply-isolation-x64",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b1-supply-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "b1-supply-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b1-supply-isolation-x64",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b1-supply-isolation-title",
+      "kind": "text",
+      "sheetId": "b1-supply-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT26 · B1 SENSOR SUPPLY DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b1-supply-isolation-feed",
+      "kind": "text",
+      "sheetId": "b1-supply-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X63 opens the B1 +24 V feed. X64 provides downstream terminal access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b1-supply-isolation-monitor",
+      "kind": "text",
+      "sheetId": "b1-supply-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "H2 monitors Branch A upstream of X63. B1 signal and return stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -7883,16 +8019,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "branch-a",
-            "targetRef": "B1"
+            "targetSheetId": "b1-supply-isolation",
+            "targetRef": "X63"
           }
         },
         {
-          "sheetId": "branch-a",
-          "wireId": "a-positive-receive",
+          "sheetId": "b1-supply-isolation",
+          "wireId": "b1-supply-isolation-incoming",
           "point": {
-            "x": 190,
-            "y": 295
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -9081,6 +9217,38 @@
             "direction": "left",
             "targetSheetId": "b2-supply-isolation",
             "targetRef": "X62"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-supply-isolation-outgoing",
+      "name": "XT26 switched B1 feed",
+      "endpoints": [
+        {
+          "sheetId": "b1-supply-isolation",
+          "wireId": "b1-supply-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "branch-a",
+            "targetRef": "B1"
+          }
+        },
+        {
+          "sheetId": "branch-a",
+          "wireId": "a-positive-receive",
+          "point": {
+            "x": 190,
+            "y": 295
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b1-supply-isolation",
+            "targetRef": "X64"
           }
         }
       ]
