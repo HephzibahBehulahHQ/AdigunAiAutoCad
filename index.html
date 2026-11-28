@@ -87,9 +87,10 @@
   .overview-hero h1 em{font-style:normal;color:#91eff3}
   .overview-hero p{max-width:46ch;margin:25px 0;color:#bbcadd}
   .studio-preview{margin:0;padding:20px;border:1px solid #4a527b;border-radius:20px;background-color:#10192bcf;background-image:linear-gradient(#8cb3ff15 1px,transparent 1px),linear-gradient(90deg,#8cb3ff15 1px,transparent 1px);background-size:24px 24px}
-  .studio-preview svg{width:100%;display:block}
-  .studio-preview rect{fill:#101b30;stroke:#7888d5;stroke-width:2}
-  .studio-preview text{fill:#d6efff;font:14px ui-monospace,monospace}
+  .studio-preview svg{width:100%;display:block;background:#0d1626;border-radius:8px}
+  .studio-preview svg[hidden]{display:none}
+  #overviewNet{padding:0;list-style:none;margin:12px 0;display:grid;gap:5px;font:12px/1.5 ui-monospace,monospace;color:#d6efff}
+  .overview-hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
   .studio-preview figcaption{margin-top:10px;font-size:13px;color:#b9c9de}
   .preview-wire{fill:none;stroke:#63e9f1;stroke-width:3;stroke-dasharray:10 5;animation:studio-signal 1.4s linear infinite}
   @keyframes studio-signal{to{stroke-dashoffset:-30}}
@@ -124,15 +125,10 @@
       <p>Adigun Electrical Studio is a browser-based electrical CAD editor for drafting schematics, wiring real components, and documenting PLC connections.</p>
       <a class="studio-pill primary" href="#studio">Launch Studio <span aria-hidden="true">→</span></a></div>
       <figure class="studio-preview">
-        <svg viewBox="0 0 500 245" role="img" aria-label="A PLC output connected to two digital inputs">
-          <path class="preview-wire" d="M152 122H235V62H344M235 122v64h109"/>
-          <circle cx="235" cy="122" r="5" fill="#63e9f1"/>
-          <rect x="28" y="87" width="124" height="70" rx="6"/><rect x="344" y="28" width="128" height="70" rx="6"/><rect x="344" y="152" width="128" height="70" rx="6"/>
-          <text x="44" y="117">SM 1222</text><text x="44" y="139">DQ a.0</text>
-          <text x="359" y="58">CPU 1214C</text><text x="359" y="80">DI a.0</text>
-          <text x="359" y="182">SM 1221</text><text x="359" y="204">DI a.0</text>
-        </svg>
-        <figcaption>Signal path from the editable S7-1200 loopback</figcaption>
+        <svg id="overviewSchematic" role="img" aria-label="Published S7-1200 loopback schematic" hidden></svg>
+        <figcaption id="overviewSchematicStatus" role="status">Loading drawing A2/0001</figcaption>
+        <ul id="overviewNet" aria-label="Connected loopback terminals"></ul>
+        <a href="?example=s7-1200-io-loopback&amp;sheet=plc-loopback#studio">Open editable drawing →</a>
       </figure>
     </section>
     <section class="overview-guide" aria-labelledby="guide-title"><h2 id="guide-title">From schematic to signal list</h2>
@@ -3255,12 +3251,63 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function isEditableExample(entry){
     return typeof entry.path==='string' && /^examples\/real-projects\/[a-z0-9-]+\.adigun\.json$/.test(entry.path);
   }
-  async function openEditableExample(entry,{sheetId=null,atStartup=false}={}){
-    const source=await loadExampleResource(entry.path,async response=>{
+  function readExampleProject(entry){
+    return loadExampleResource(entry.path,async response=>{
       const parsed=window.AdigunCADEngine.parseProject(await response.text());
       if(!parsed.valid)throw new Error(parsed.errors.join(' '));
       return parsed.project;
     });
+  }
+  async function renderOverviewSchematic(){
+    const svg=$('#overviewSchematic'),status=$('#overviewSchematicStatus');
+    const engine=window.AdigunCADEngine;
+    try{
+      const library=await loadExampleCatalog();
+      const entry=library.projects.find(item=>item.id==='s7-1200-io-loopback');
+      if(!entry||!isEditableExample(entry))throw new Error('The loopback drawing is unavailable.');
+      const project=await readExampleProject(entry);
+      const sheet=project.sheets.find(item=>item.id==='plc-loopback');
+      const analysis=engine.analyzeProject(project);
+      const report=engine.plcIoList(project);
+      const output=report.rows.find(row=>row.ref==='A3'&&row.type==='DQ'&&row.channel==='DQ a.0');
+      const net=analysis.globalNets?.find(item=>item.id===output?.netId);
+      const view=project.sheetViews?.[sheet?.id]||project.view;
+      if(!analysis.valid||!report.valid||!net||!view||!sheet)throw new Error('The signal net could not be resolved.');
+      const objects=project.objects.filter(object=>object.sheetId===sheet.id&&!object.hidden);
+      const namespace='http://www.w3.org/2000/svg';
+      const paths=objects.filter(object=>object.kind==='wire').map(wire=>{
+        const path=document.createElementNS(namespace,'path');
+        path.setAttribute('d',wirePath(wire));
+        path.setAttribute('fill','none');
+        path.setAttribute('stroke',wire.stroke==='#b91c1c'?'#fa807e':wire.stroke==='#1d4ed8'?'#82aaff':'#63e9f1');
+        path.setAttribute('stroke-width','3');
+        path.dataset.previewWire=wire.id;
+        if(net.wireIds.includes(sheet.id+':'+wire.id))path.classList.add('preview-wire');
+        return path;
+      });
+      const devices=objects.filter(object=>object.kind==='component-instance').map(object=>{
+        const glyph=buildCatalogGlyph(object,catalogItemForObject(object),'#b6d7ff',2);
+        glyph.removeAttribute('data-object');
+        glyph.dataset.previewDevice=object.ref;
+        return glyph;
+      });
+      const pins=report.rows.filter(row=>row.netId===net.id).sort((a,b)=>Number(b.type==='DQ')-Number(a.type==='DQ'));
+      const rows=pins.map(pin=>{
+        const item=document.createElement('li');
+        item.textContent=pin.ref+' · '+pin.terminal+' · '+pin.channel+' · '+pin.partNumber;
+        return item;
+      });
+      svg.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
+      svg.replaceChildren(...paths,...devices);
+      $('#overviewNet').replaceChildren(...rows);
+      status.textContent=sheet.number+' · '+sheet.name+' · '+devices.length+' devices · '+paths.length+' wires';
+      svg.removeAttribute('hidden');
+    }catch{
+      status.textContent='The drawing preview is unavailable. Open the editable example to inspect its wiring.';
+    }
+  }
+  async function openEditableExample(entry,{sheetId=null,atStartup=false}={}){
+    const source=await readExampleProject(entry);
     const copyName=('Copy of '+String(source.project||entry.title)).slice(0,80);
     const uniqueId='example-copy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
     const copy=window.AdigunCADEngine.copyExampleProject(source,uniqueId,copyName);
@@ -3485,6 +3532,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   renderSymbolSidebar();
   setProjectExplorerView('list');
   renderEditableExampleProjects();
+  void renderOverviewSchematic();
   workspace.classList.toggle('mobile-tools',compactSidebarMedia.matches);
   compactSidebarMedia.addEventListener('change',event=>{
     workspace.classList.toggle('mobile-tools',event.matches);
@@ -3500,7 +3548,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     void navigator.serviceWorker.register(new URL('service-worker.js',document.baseURI)).catch(()=>{});
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flushBrowserDraft();});
-  document.addEventListener('keydown',event=>{if(event.code==='Space'&&!event.defaultPrevented&&!event.target.closest?.('input,textarea,select,button,[contenteditable],dialog')){spacePan=true;event.preventDefault();}});
+  document.addEventListener('keydown',event=>{if(!app.hidden&&event.code==='Space'&&!event.defaultPrevented&&!event.target.closest?.('input,textarea,select,button,[contenteditable],dialog')){spacePan=true;event.preventDefault();}});
   document.addEventListener('keyup',event=>{if(event.code==='Space')spacePan=false;});
   window.addEventListener('blur',()=>{spacePan=false;});
   window.addEventListener('beforeunload',e=>{flushBrowserDraft();if(!dirty)return;e.preventDefault();e.returnValue='';});

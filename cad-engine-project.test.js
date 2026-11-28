@@ -697,6 +697,13 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     const page = await context.newPage();
     await page.goto(address);
     await page.getByRole('heading', { name: /Draw the circuit/ }).waitFor();
+    const overviewDrawing = page.locator('#overviewSchematic');
+    await overviewDrawing.waitFor();
+    assert.deepEqual(await overviewDrawing.locator('[data-preview-device]').evaluateAll(nodes =>
+      nodes.map(node => node.dataset.previewDevice)), ['A1', 'A2', 'A3', 'PS1']);
+    assert.deepEqual(await overviewDrawing.locator('.preview-wire').evaluateAll(nodes =>
+      nodes.map(node => node.dataset.previewWire)), ['loopback-di', 'loopback-cpu']);
+    assert.match(await page.locator('#overviewNet').innerText(), /A3 · X10:4 · DQ a\.0 · 6ES7222-1BH32-0XB0/);
     assert.equal(await page.locator('#app').isVisible(), false);
     await page.getByRole('link', { name: 'Launch Studio' }).click();
     await page.waitForURL(address+'#studio');
