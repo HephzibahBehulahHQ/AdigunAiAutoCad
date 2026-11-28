@@ -24,11 +24,12 @@ const pressureRelay = { id: 'b3-switching-relay', number: 'A2/031', name: 'K5 pr
 const pressureLamp = { id: 'b3-pressure-status-lamp', number: 'A2/032', name: 'XT20 externally powered B3 pressure indication', projectSectionId: 'A2' };
 const pressureLampSupply = { id: 'b3-indicator-supply-monitor', number: 'A2/033', name: 'XT21 B3 indicator supply monitoring', projectSectionId: 'A2' };
 const pressureIdleLamp = { id: 'b3-relay-idle-indicator', number: 'A2/034', name: 'XT22 B3 relay de-energized indication', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp];
+const pressureAnalogAccess = { id: 'b3-analog-test-access', number: 'A2/035', name: 'XT23 B3 analog signal and reference access', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.12';
+project.revision = '3.13';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -205,7 +206,7 @@ author(pressureTerminations, ({ device, notes }) => {
   }
   notes([
     ['title', 108, 'XT17 · B3 FIELD CABLE TERMINATIONS'],
-    ['feed', 205, 'XT17 picks up Branch B power and the AI1 signal and reference from XT9.'],
+    ['feed', 205, 'XT17 receives Branch B power and routes the AI1 signal and reference through XT23.'],
     ['cable', 545, 'W-B3 carries L+, OUT2, L− and OUT1 to B3. OUT1 terminates at XT18 on A2/030.'],
     ['scope', 580, 'The schedule identifies the connected cores. Cable construction and routing remain unassigned.']
   ]);
@@ -221,13 +222,13 @@ author(secondPressureSensor, ({ device, pin, wire, link, notes }) => {
   const output = project.objects.find(object => object.id === 'x22');
   const reference = project.objects.find(object => object.id === 'x23');
   output.properties.marking = 'B3 OUT2 to AI1';
-  output.properties.comment = 'B3 OUT2 through XT17 on A2/029.';
-  reference.properties.comment = 'B3 L− through XT17 on A2/029 and CPU 2M on A2/005.';
+  output.properties.comment = 'B3 OUT2 through XT23 on A2/035 and XT17 on A2/029.';
+  reference.properties.comment = 'B3 L− through XT23 and XT17 to the CPU 2M reference.';
   for (const id of ['xt9-ai1', 'ai1-to-xt9']) project.objects.find(object => object.id === id).potential = analogSignal;
   project.crossSheetConnections.find(item => item.id === 'xt9-ai1-link').name = analogSignal;
   for (const [suffix, text] of [
     ['title', 'XT9 · B3 ANALOG VOLTAGE INPUT'],
-    ['scope', 'B3 uses XT9:1 for OUT2 and XT9:2 for L− via XT17. Scaling is unassigned.'],
+    ['scope', 'B3 uses XT9:1 for OUT2 and XT9:2 for L− via XT23 and XT17. Scaling is unassigned.'],
     ['mode', 'The modeled connection assumes voltage mode on B3 OUT2.']
   ]) project.objects.find(object => object.id === analogSheet + '-' + suffix).text = text;
 
@@ -238,12 +239,10 @@ author(secondPressureSensor, ({ device, pin, wire, link, notes }) => {
   for (const { id, coreId, ref, pinNumber, potential, marking } of pressureCable) {
     const terminal = project.objects.find(object => object.id === pressureTerminations.id + '-' + ref.toLowerCase());
     const cablePin = pin(terminal, '2'), target = pin(sensor, pinNumber);
-    if(id!=='switch'){
-      const cabinet = id === 'signal' ? output : reference;
-      const cabinetPin = pin(cabinet, '1'), input = pin(terminal, '1');
-      const send = id === 'power' ? power : wire(id + '-send', analogSheet, cabinetPin, { x: 210, y: cabinetPin.y }, potential);
+    if(id==='power'){
+      const input = pin(terminal, '1');
       const feed = wire(id + '-xt17-feed', pressureTerminations.id, { x: 210, y: input.y }, input, potential);
-      link(id, marking, send, feed, id === 'power' ? 'X2' : cabinet.ref, ref, [id === 'power' ? 'right' : 'left', 'left']);
+      link(id, marking, power, feed, 'X2', ref);
     }
     const cableSend = wire(id + '-cable-send', pressureTerminations.id, cablePin, { x: 890, y: cablePin.y }, potential);
     const signal = id === 'signal' || id === 'switch';
@@ -259,6 +258,29 @@ author(secondPressureSensor, ({ device, pin, wire, link, notes }) => {
   ]);
 });
 
+author(pressureAnalogAccess, ({ device, pin, wire, link, notes }) => {
+  for (const [route, cabinetId, fieldRef, ref, position, y, marking, potential] of [
+    ['signal', 'x22', 'X43', 'X57', '1', 285, 'B3 OUT2 to AI1', 'B3 analog output'],
+    ['reference', 'x23', 'X44', 'X58', '2', 390, 'CPU 2M reference', '0 V DC']
+  ]) {
+    const cabinet = project.objects.find(object => object.id === cabinetId);
+    const field = project.objects.find(object => object.id === pressureTerminations.id + '-' + fieldRef.toLowerCase());
+    const terminal = device(ref, 'phoenix-contact-3209510', 590, y, { terminalStrip: 'XT23', position, marking });
+    const cabinetPin = pin(cabinet, '1'), fieldPin = pin(field, '1');
+    const cabinetWire = wire(route + '-xt9', cabinet.sheetId, cabinetPin, { x: 210, y: cabinetPin.y }, potential);
+    const accessIn = wire(route + '-access-in', pressureAnalogAccess.id, { x: 205, y }, pin(terminal, '1'), potential);
+    link(route + '-cabinet', marking + ' · XT9 to XT23', cabinetWire, accessIn, cabinet.ref, ref, ['left', 'left']);
+    const accessOut = wire(route + '-access-out', pressureAnalogAccess.id, pin(terminal, '2'), { x: 970, y }, potential);
+    const fieldWire = wire(route + '-xt17', field.sheetId, { x: 210, y: fieldPin.y }, fieldPin, potential);
+    link(route + '-field', marking + ' · XT23 to XT17', accessOut, fieldWire, ref, field.ref);
+  }
+  notes([
+    ['title', 108, 'XT23 · B3 ANALOG SIGNAL AND REFERENCE ACCESS'],
+    ['signal', 195, 'XT23:1 carries B3 OUT2 to CPU AI1. XT23:2 carries the CPU 2M reference.'],
+    ['scope', 465, 'The terminal strip provides access to the modeled voltage signal and reference. Scaling remains unassigned.']
+  ]);
+});
+
 author(pressureStatus, ({ device, pin, wire, link, notes }) => {
   const signal = device('X46', 'phoenix-contact-3209510', 550, 280,
     { terminalStrip: 'XT18', position: '1', marking: 'B3 OUT1 boundary' });
@@ -270,7 +292,7 @@ author(pressureStatus, ({ device, pin, wire, link, notes }) => {
   link('switch', 'B3 OUT1 to XT18:1',
     wire('switch-send', pressureTerminations.id, start, { x: 215, y: start.y }, statusPotential),
     wire('switch-receive', pressureStatus.id, { x: 215, y: end.y }, end, statusPotential), fieldTerminal.ref, signal.ref, ['left', 'left']);
-  const returnFeed = project.objects.find(object=>object.id===secondPressureSensor.id+'-return-xt17-feed');
+  const returnFeed = project.objects.find(object=>object.id===pressureAnalogAccess.id+'-reference-xt17');
   const tapX = 355, boundaryY = 645, returnPin = pin(reference, '1');
   if (returnFeed.y1 !== returnFeed.y2 || tapX <= returnFeed.x1 || tapX >= returnFeed.x2) throw new Error('XT18 return tap no longer meets XT17.');
   link('reference', 'B3 return to XT18:2',
