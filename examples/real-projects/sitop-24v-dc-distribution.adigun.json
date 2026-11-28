@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.22",
+  "revision": "3.23",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -275,6 +275,18 @@
       "id": "annunciator-command-isolation",
       "number": "A2/044",
       "name": "XT32 K3 annunciator command isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "starter-command-isolation",
+      "number": "A2/045",
+      "name": "XT33 K1 starter command isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "remote-status-command-isolation",
+      "number": "A2/046",
+      "name": "XT34 K2 remote status command isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -6223,6 +6235,254 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "starter-command-isolation-x77",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X77",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT33",
+        "position": "1",
+        "marking": "PLC Q0.0 output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "starter-command-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "starter-command-isolation-x78",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X78",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT33",
+        "position": "2",
+        "marking": "K1 A1 side"
+      },
+      "sheetId": "starter-command-isolation"
+    },
+    {
+      "id": "starter-command-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "starter-command-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "Q0.0 relay command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "starter-command-isolation-x77",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "starter-command-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "starter-command-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "Q0.0 relay command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "starter-command-isolation-x78",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "starter-command-isolation-signal",
+      "kind": "wire",
+      "sheetId": "starter-command-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "Q0.0 relay command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "starter-command-isolation-x77",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "starter-command-isolation-x78",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "starter-command-isolation-title",
+      "kind": "text",
+      "sheetId": "starter-command-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT33 · PLC Q0.0 SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "starter-command-isolation-signal",
+      "kind": "text",
+      "sheetId": "starter-command-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X77 opens the PLC Q0.0 output path to K1 A1. X78 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "starter-command-isolation-scope",
+      "kind": "text",
+      "sheetId": "starter-command-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X77 separates the K1 coil command. The coil return and contactor circuit wiring stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "remote-status-command-isolation-x79",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X79",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT34",
+        "position": "1",
+        "marking": "PLC Q0.1 output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "remote-status-command-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "remote-status-command-isolation-x80",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X80",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT34",
+        "position": "2",
+        "marking": "K2 A1 side"
+      },
+      "sheetId": "remote-status-command-isolation"
+    },
+    {
+      "id": "remote-status-command-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "remote-status-command-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "Q0.1 remote status command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "remote-status-command-isolation-x79",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "remote-status-command-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "remote-status-command-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "Q0.1 remote status command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "remote-status-command-isolation-x80",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "remote-status-command-isolation-signal",
+      "kind": "wire",
+      "sheetId": "remote-status-command-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "Q0.1 remote status command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "remote-status-command-isolation-x79",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "remote-status-command-isolation-x80",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "remote-status-command-isolation-title",
+      "kind": "text",
+      "sheetId": "remote-status-command-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT34 · PLC Q0.1 SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "remote-status-command-isolation-signal",
+      "kind": "text",
+      "sheetId": "remote-status-command-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X79 opens the PLC Q0.1 output path to K2 A1. X80 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "remote-status-command-isolation-scope",
+      "kind": "text",
+      "sheetId": "remote-status-command-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X79 separates the K2 coil command. The coil return and dry status contacts stay wired.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -8052,16 +8312,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "plc-relay-output",
-            "targetRef": "K1"
+            "targetSheetId": "starter-command-isolation",
+            "targetRef": "X77"
           }
         },
         {
-          "sheetId": "plc-relay-output",
-          "wireId": "q0-relay-receive",
+          "sheetId": "starter-command-isolation",
+          "wireId": "starter-command-isolation-incoming",
           "point": {
-            "x": 210,
-            "y": 345
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -8913,16 +9173,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "remote-status-relay",
-            "targetRef": "K2"
+            "targetSheetId": "remote-status-command-isolation",
+            "targetRef": "X79"
           }
         },
         {
-          "sheetId": "remote-status-relay",
-          "wireId": "q1-relay-receive",
+          "sheetId": "remote-status-command-isolation",
+          "wireId": "remote-status-command-isolation-incoming",
           "point": {
-            "x": 210,
-            "y": 350
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -10239,6 +10499,70 @@
             "direction": "left",
             "targetSheetId": "annunciator-command-isolation",
             "targetRef": "X76"
+          }
+        }
+      ]
+    },
+    {
+      "id": "starter-command-isolation-plc-input",
+      "name": "XT33 switched path to K1 A1",
+      "endpoints": [
+        {
+          "sheetId": "starter-command-isolation",
+          "wireId": "starter-command-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "plc-relay-output",
+            "targetRef": "K1"
+          }
+        },
+        {
+          "sheetId": "plc-relay-output",
+          "wireId": "q0-relay-receive",
+          "point": {
+            "x": 210,
+            "y": 345
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "starter-command-isolation",
+            "targetRef": "X78"
+          }
+        }
+      ]
+    },
+    {
+      "id": "remote-status-command-isolation-plc-input",
+      "name": "XT34 switched path to K2 A1",
+      "endpoints": [
+        {
+          "sheetId": "remote-status-command-isolation",
+          "wireId": "remote-status-command-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "remote-status-relay",
+            "targetRef": "K2"
+          }
+        },
+        {
+          "sheetId": "remote-status-relay",
+          "wireId": "q1-relay-receive",
+          "point": {
+            "x": 210,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "remote-status-command-isolation",
+            "targetRef": "X80"
           }
         }
       ]
