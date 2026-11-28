@@ -64,6 +64,7 @@ export function mountProductAccount() {
     <div class="product-account-actions">
       <button type="button" data-guest>Start four-minute trial</button>
       <button type="button" data-close hidden>Back to tools</button>
+      <button type="button" data-overview hidden>Back to Overview</button>
       <button type="button" data-signout hidden>Sign out</button>
     </div>`;
   document.body.append(dialog);
@@ -75,6 +76,8 @@ export function mountProductAccount() {
   const message = find('[role="status"]');
   const guest = find("[data-guest]");
   const close = find("[data-close]");
+  const overviewButton = find("[data-overview]");
+  const overviewLink = workspace.querySelector(".studio-back");
   const signout = find("[data-signout]");
   const restart = find("[data-restart]");
   let timer;
@@ -98,10 +101,12 @@ export function mountProductAccount() {
   }
 
   function showAccount() {
+    if (workspace.hidden) return;
     form.hidden = signedIn;
     signout.hidden = !signedIn;
     guest.hidden = !trialAvailable || !workspace.inert;
     close.hidden = workspace.inert;
+    overviewButton.hidden = !overviewLink;
     if (!dialog.open) dialog.showModal();
   }
 
@@ -140,12 +145,20 @@ export function mountProductAccount() {
   }
 
   workspace.inert = true;
+  new MutationObserver(() => {
+    if (workspace.hidden) {
+      if (dialog.open) dialog.close();
+    } else if (workspace.inert) {
+      showAccount();
+    }
+  }).observe(workspace, { attributes: true, attributeFilter: ["hidden"] });
   mode.addEventListener("change", () => {
     password.autocomplete = mode.value === "sign-in" ? "current-password" : "new-password";
   });
   accountButton.addEventListener("click", showAccount);
   languagePicker?.addEventListener("change", () => setAccountState(accountButton.dataset.accountState || "unknown"));
   close.addEventListener("click", () => dialog.close());
+  overviewButton.addEventListener("click", () => overviewLink?.click());
   dialog.addEventListener("cancel", (event) => {
     if (workspace.inert) event.preventDefault();
   });
