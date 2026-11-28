@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.14",
+  "revision": "1.15",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -213,6 +213,54 @@
       "id": "dosing-cabinet-leak-input-feed-disconnect",
       "number": "A2/035",
       "name": "Cabinet leak contact feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-ready-feedback-return-disconnect",
+      "number": "A2/036",
+      "name": "Ready PLC input disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-running-feedback-return-disconnect",
+      "number": "A2/037",
+      "name": "Running PLC input disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-fault-feedback-return-disconnect",
+      "number": "A2/038",
+      "name": "Fault PLC input disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-chemical-available-return-disconnect",
+      "number": "A2/039",
+      "name": "Chemical available PLC input disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-operational-stop-return-disconnect",
+      "number": "A2/040",
+      "name": "Operational stop PLC input disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-tank-high-input-return-disconnect",
+      "number": "A2/041",
+      "name": "Tank high level PLC input disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-filter-service-complete-return-disconnect",
+      "number": "A2/042",
+      "name": "Service complete PLC input disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-return-disconnect",
+      "number": "A2/043",
+      "name": "Cabinet leak PLC input disconnect",
       "projectSectionId": "A2"
     },
     {
@@ -2204,6 +2252,41 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "x71",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X71",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT35",
+        "position": "1",
+        "marking": "DI a.0 input disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-ready-feedback-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x72",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X72",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT35",
+        "position": "2",
+        "marking": "W-01 core 2 field return",
+        "comment": ""
+      },
+      "sheetId": "dosing-ready-feedback-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "x55",
       "componentId": "phoenix-contact-3210156",
       "ref": "X55",
@@ -2342,7 +2425,7 @@
       "coreId": "1"
     },
     {
-      "id": "dosing-ready-feedback-input-cabinet",
+      "id": "dosing-ready-feedback-input-isolation-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "XT3 ready feedback to DI a.0",
@@ -2368,6 +2451,72 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-7"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-input-isolation-field",
+      "sheetId": "dosing-ready-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT3 ready feedback to DI a.0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x71",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-return-disconnect-input-link",
+      "sheetId": "dosing-ready-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT3 ready feedback to DI a.0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x71",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x72",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-ready-feedback-input-cabinet",
+      "sheetId": "dosing-ready-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT3 ready feedback to DI a.0",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x72",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -2411,7 +2560,23 @@
       "kind": "text",
       "x": 105,
       "y": 585,
-      "text": "Opening X55 disconnects W-01 core 1. Core 2 stays wired to DI a.0."
+      "text": "Opening X55 disconnects W-01 core 1. The core 2 path is independent."
+    },
+    {
+      "id": "dosing-ready-feedback-return-disconnect-title",
+      "sheetId": "dosing-ready-feedback-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "READY PLC INPUT DISCONNECT · XT35"
+    },
+    {
+      "id": "dosing-ready-feedback-return-disconnect-note",
+      "sheetId": "dosing-ready-feedback-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X71 separates DI a.0 from W-01 core 2. Core 1 may remain energized."
     },
     {
       "schemaVersion": 1,
@@ -2446,6 +2611,41 @@
         "comment": ""
       },
       "sheetId": "dosing-running-feedback"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x73",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X73",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT36",
+        "position": "1",
+        "marking": "DI a.1 input disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-running-feedback-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x74",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X74",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT36",
+        "position": "2",
+        "marking": "W-02 core 2 field return",
+        "comment": ""
+      },
+      "sheetId": "dosing-running-feedback-return-disconnect"
     },
     {
       "schemaVersion": 1,
@@ -2588,7 +2788,7 @@
       "coreId": "1"
     },
     {
-      "id": "dosing-running-feedback-input-cabinet",
+      "id": "dosing-running-feedback-input-isolation-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "XT4 running feedback to DI a.1",
@@ -2614,6 +2814,72 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-8"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-running-feedback-input-isolation-field",
+      "sheetId": "dosing-running-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT4 running feedback to DI a.1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x73",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-running-feedback-return-disconnect-input-link",
+      "sheetId": "dosing-running-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT4 running feedback to DI a.1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x73",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x74",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-running-feedback-input-cabinet",
+      "sheetId": "dosing-running-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT4 running feedback to DI a.1",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x74",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -2657,7 +2923,23 @@
       "kind": "text",
       "x": 105,
       "y": 585,
-      "text": "Opening X57 disconnects W-02 core 1. Core 2 stays wired to DI a.1."
+      "text": "Opening X57 disconnects W-02 core 1. The core 2 path is independent."
+    },
+    {
+      "id": "dosing-running-feedback-return-disconnect-title",
+      "sheetId": "dosing-running-feedback-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "RUNNING PLC INPUT DISCONNECT · XT36"
+    },
+    {
+      "id": "dosing-running-feedback-return-disconnect-note",
+      "sheetId": "dosing-running-feedback-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X73 separates DI a.1 from W-02 core 2. Core 1 may remain energized."
     },
     {
       "schemaVersion": 1,
@@ -2692,6 +2974,41 @@
         "comment": ""
       },
       "sheetId": "dosing-fault-feedback"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x75",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X75",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT37",
+        "position": "1",
+        "marking": "DI a.2 input disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-fault-feedback-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x76",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X76",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT37",
+        "position": "2",
+        "marking": "W-03 core 2 field return",
+        "comment": ""
+      },
+      "sheetId": "dosing-fault-feedback-return-disconnect"
     },
     {
       "schemaVersion": 1,
@@ -2834,7 +3151,7 @@
       "coreId": "1"
     },
     {
-      "id": "dosing-fault-feedback-input-cabinet",
+      "id": "dosing-fault-feedback-input-isolation-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "XT5 fault feedback to DI a.2",
@@ -2860,6 +3177,72 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-9"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-input-isolation-field",
+      "sheetId": "dosing-fault-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT5 fault feedback to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x75",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-return-disconnect-input-link",
+      "sheetId": "dosing-fault-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT5 fault feedback to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x75",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x76",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-fault-feedback-input-cabinet",
+      "sheetId": "dosing-fault-feedback-return-disconnect",
+      "kind": "wire",
+      "potential": "XT5 fault feedback to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x76",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -2903,7 +3286,23 @@
       "kind": "text",
       "x": 105,
       "y": 585,
-      "text": "Opening X59 disconnects W-03 core 1. Core 2 stays wired to DI a.2."
+      "text": "Opening X59 disconnects W-03 core 1. The core 2 path is independent."
+    },
+    {
+      "id": "dosing-fault-feedback-return-disconnect-title",
+      "sheetId": "dosing-fault-feedback-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FAULT PLC INPUT DISCONNECT · XT37"
+    },
+    {
+      "id": "dosing-fault-feedback-return-disconnect-note",
+      "sheetId": "dosing-fault-feedback-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X75 separates DI a.2 from W-03 core 2. Core 1 may remain energized."
     },
     {
       "schemaVersion": 1,
@@ -2938,6 +3337,41 @@
         "comment": ""
       },
       "sheetId": "dosing-chemical-available"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x77",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X77",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT38",
+        "position": "1",
+        "marking": "DI a.3 input disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-chemical-available-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x78",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X78",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT38",
+        "position": "2",
+        "marking": "W-04 core 2 field return",
+        "comment": ""
+      },
+      "sheetId": "dosing-chemical-available-return-disconnect"
     },
     {
       "schemaVersion": 1,
@@ -3080,7 +3514,7 @@
       "coreId": "1"
     },
     {
-      "id": "dosing-chemical-available-input-cabinet",
+      "id": "dosing-chemical-available-input-isolation-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "XT8 chemical available feedback to DI a.3",
@@ -3106,6 +3540,72 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-10"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-chemical-available-input-isolation-field",
+      "sheetId": "dosing-chemical-available-return-disconnect",
+      "kind": "wire",
+      "potential": "XT8 chemical available feedback to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x77",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-chemical-available-return-disconnect-input-link",
+      "sheetId": "dosing-chemical-available-return-disconnect",
+      "kind": "wire",
+      "potential": "XT8 chemical available feedback to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x77",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x78",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-chemical-available-input-cabinet",
+      "sheetId": "dosing-chemical-available-return-disconnect",
+      "kind": "wire",
+      "potential": "XT8 chemical available feedback to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x78",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -3149,7 +3649,23 @@
       "kind": "text",
       "x": 105,
       "y": 585,
-      "text": "Opening X61 disconnects W-04 core 1. Core 2 stays wired to DI a.3."
+      "text": "Opening X61 disconnects W-04 core 1. The core 2 path is independent."
+    },
+    {
+      "id": "dosing-chemical-available-return-disconnect-title",
+      "sheetId": "dosing-chemical-available-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CHEMICAL AVAILABLE PLC INPUT DISCONNECT · XT38"
+    },
+    {
+      "id": "dosing-chemical-available-return-disconnect-note",
+      "sheetId": "dosing-chemical-available-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X77 separates DI a.3 from W-04 core 2. Core 1 may remain energized."
     },
     {
       "schemaVersion": 1,
@@ -3184,6 +3700,41 @@
         "comment": ""
       },
       "sheetId": "dosing-operational-stop"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x79",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X79",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT39",
+        "position": "1",
+        "marking": "DI a.4 input disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-operational-stop-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x80",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X80",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT39",
+        "position": "2",
+        "marking": "W-05 core 2 field return",
+        "comment": ""
+      },
+      "sheetId": "dosing-operational-stop-return-disconnect"
     },
     {
       "schemaVersion": 1,
@@ -3326,7 +3877,7 @@
       "coreId": "1"
     },
     {
-      "id": "dosing-operational-stop-input-cabinet",
+      "id": "dosing-operational-stop-input-isolation-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "XT9 operational stop feedback to DI a.4",
@@ -3352,6 +3903,72 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-11"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-operational-stop-input-isolation-field",
+      "sheetId": "dosing-operational-stop-return-disconnect",
+      "kind": "wire",
+      "potential": "XT9 operational stop feedback to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x79",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-operational-stop-return-disconnect-input-link",
+      "sheetId": "dosing-operational-stop-return-disconnect",
+      "kind": "wire",
+      "potential": "XT9 operational stop feedback to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x79",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x80",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-operational-stop-input-cabinet",
+      "sheetId": "dosing-operational-stop-return-disconnect",
+      "kind": "wire",
+      "potential": "XT9 operational stop feedback to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x80",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -3395,7 +4012,23 @@
       "kind": "text",
       "x": 105,
       "y": 585,
-      "text": "Opening X63 disconnects W-05 core 1. Core 2 stays wired to DI a.4."
+      "text": "Opening X63 disconnects W-05 core 1. The core 2 path is independent."
+    },
+    {
+      "id": "dosing-operational-stop-return-disconnect-title",
+      "sheetId": "dosing-operational-stop-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "OPERATIONAL STOP PLC INPUT DISCONNECT · XT39"
+    },
+    {
+      "id": "dosing-operational-stop-return-disconnect-note",
+      "sheetId": "dosing-operational-stop-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X79 separates DI a.4 from W-05 core 2. Core 1 may remain energized."
     },
     {
       "schemaVersion": 1,
@@ -3430,6 +4063,41 @@
         "comment": ""
       },
       "sheetId": "dosing-tank-high-input"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x81",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X81",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT40",
+        "position": "1",
+        "marking": "DI a.5 input disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-tank-high-input-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x82",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X82",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT40",
+        "position": "2",
+        "marking": "W-06 core 2 field return",
+        "comment": ""
+      },
+      "sheetId": "dosing-tank-high-input-return-disconnect"
     },
     {
       "schemaVersion": 1,
@@ -3572,7 +4240,7 @@
       "coreId": "1"
     },
     {
-      "id": "dosing-tank-high-input-input-cabinet",
+      "id": "dosing-tank-high-input-input-isolation-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "XT19 tank high level feedback to DI a.5",
@@ -3598,6 +4266,72 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-12"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-input-isolation-field",
+      "sheetId": "dosing-tank-high-input-return-disconnect",
+      "kind": "wire",
+      "potential": "XT19 tank high level feedback to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x81",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-return-disconnect-input-link",
+      "sheetId": "dosing-tank-high-input-return-disconnect",
+      "kind": "wire",
+      "potential": "XT19 tank high level feedback to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x81",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x82",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-tank-high-input-input-cabinet",
+      "sheetId": "dosing-tank-high-input-return-disconnect",
+      "kind": "wire",
+      "potential": "XT19 tank high level feedback to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x82",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -3641,7 +4375,23 @@
       "kind": "text",
       "x": 105,
       "y": 585,
-      "text": "Opening X65 disconnects W-06 core 1. Core 2 stays wired to DI a.5."
+      "text": "Opening X65 disconnects W-06 core 1. The core 2 path is independent."
+    },
+    {
+      "id": "dosing-tank-high-input-return-disconnect-title",
+      "sheetId": "dosing-tank-high-input-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "TANK HIGH LEVEL PLC INPUT DISCONNECT · XT40"
+    },
+    {
+      "id": "dosing-tank-high-input-return-disconnect-note",
+      "sheetId": "dosing-tank-high-input-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X81 separates DI a.5 from W-06 core 2. Core 1 may remain energized."
     },
     {
       "schemaVersion": 1,
@@ -3676,6 +4426,41 @@
         "comment": ""
       },
       "sheetId": "dosing-filter-service-complete"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x83",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X83",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT41",
+        "position": "1",
+        "marking": "DI a.6 input disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-filter-service-complete-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x84",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X84",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT41",
+        "position": "2",
+        "marking": "W-07 core 2 field return",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-complete-return-disconnect"
     },
     {
       "schemaVersion": 1,
@@ -3818,7 +4603,7 @@
       "coreId": "1"
     },
     {
-      "id": "dosing-filter-service-complete-input-cabinet",
+      "id": "dosing-filter-service-complete-input-isolation-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "XT20 service complete feedback to DI a.6",
@@ -3844,6 +4629,72 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-13"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-input-isolation-field",
+      "sheetId": "dosing-filter-service-complete-return-disconnect",
+      "kind": "wire",
+      "potential": "XT20 service complete feedback to DI a.6",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x83",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-return-disconnect-input-link",
+      "sheetId": "dosing-filter-service-complete-return-disconnect",
+      "kind": "wire",
+      "potential": "XT20 service complete feedback to DI a.6",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x83",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x84",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-filter-service-complete-input-cabinet",
+      "sheetId": "dosing-filter-service-complete-return-disconnect",
+      "kind": "wire",
+      "potential": "XT20 service complete feedback to DI a.6",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x84",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -3887,7 +4738,23 @@
       "kind": "text",
       "x": 105,
       "y": 585,
-      "text": "Opening X67 disconnects W-07 core 1. Core 2 stays wired to DI a.6."
+      "text": "Opening X67 disconnects W-07 core 1. The core 2 path is independent."
+    },
+    {
+      "id": "dosing-filter-service-complete-return-disconnect-title",
+      "sheetId": "dosing-filter-service-complete-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "SERVICE COMPLETE PLC INPUT DISCONNECT · XT41"
+    },
+    {
+      "id": "dosing-filter-service-complete-return-disconnect-note",
+      "sheetId": "dosing-filter-service-complete-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X83 separates DI a.6 from W-07 core 2. Core 1 may remain energized."
     },
     {
       "schemaVersion": 1,
@@ -3922,6 +4789,41 @@
         "comment": ""
       },
       "sheetId": "dosing-cabinet-leak-input"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x85",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X85",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT42",
+        "position": "1",
+        "marking": "DI a.7 input disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "dosing-cabinet-leak-input-return-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x86",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X86",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT42",
+        "position": "2",
+        "marking": "W-08 core 2 field return",
+        "comment": ""
+      },
+      "sheetId": "dosing-cabinet-leak-input-return-disconnect"
     },
     {
       "schemaVersion": 1,
@@ -4064,7 +4966,7 @@
       "coreId": "1"
     },
     {
-      "id": "dosing-cabinet-leak-input-input-cabinet",
+      "id": "dosing-cabinet-leak-input-input-isolation-cabinet",
       "sheetId": "dosing-controller",
       "kind": "wire",
       "potential": "XT21 cabinet leak feedback to DI a.7",
@@ -4090,6 +4992,72 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-14"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-input-isolation-field",
+      "sheetId": "dosing-cabinet-leak-input-return-disconnect",
+      "kind": "wire",
+      "potential": "XT21 cabinet leak feedback to DI a.7",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 415,
+      "y": 330,
+      "x1": 415,
+      "y1": 330,
+      "x2": 215,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x85",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-return-disconnect-input-link",
+      "sheetId": "dosing-cabinet-leak-input-return-disconnect",
+      "kind": "wire",
+      "potential": "XT21 cabinet leak feedback to DI a.7",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x85",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x86",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dosing-cabinet-leak-input-input-cabinet",
+      "sheetId": "dosing-cabinet-leak-input-return-disconnect",
+      "kind": "wire",
+      "potential": "XT21 cabinet leak feedback to DI a.7",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x86",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -4133,7 +5101,23 @@
       "kind": "text",
       "x": 105,
       "y": 585,
-      "text": "Opening X69 disconnects W-08 core 1. Core 2 stays wired to DI a.7."
+      "text": "Opening X69 disconnects W-08 core 1. The core 2 path is independent."
+    },
+    {
+      "id": "dosing-cabinet-leak-input-return-disconnect-title",
+      "sheetId": "dosing-cabinet-leak-input-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "CABINET LEAK PLC INPUT DISCONNECT · XT42"
+    },
+    {
+      "id": "dosing-cabinet-leak-input-return-disconnect-note",
+      "sheetId": "dosing-cabinet-leak-input-return-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "Opening X85 separates DI a.7 from W-08 core 2. Core 1 may remain energized."
     },
     {
       "schemaVersion": 1,
@@ -5635,7 +6619,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.14 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.15 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -5651,7 +6635,15 @@
       "kind": "text",
       "x": 105,
       "y": 212,
-      "text": "A2/004 X6:1 · A2/004 X6:2"
+      "text": "A2/004 X6:1 · A2/004 X6:2 · A2/036 X71:1 · A2/036 X71:2 · A2/036 X72:1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:7-pins-1",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 227,
+      "text": "A2/036 X72:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:8-channel",
@@ -5667,7 +6659,15 @@
       "kind": "text",
       "x": 105,
       "y": 264,
-      "text": "A2/005 X8:1 · A2/005 X8:2"
+      "text": "A2/005 X8:1 · A2/005 X8:2 · A2/037 X73:1 · A2/037 X73:2 · A2/037 X74:1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:8-pins-1",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 279,
+      "text": "A2/037 X74:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:9-channel",
@@ -5683,7 +6683,15 @@
       "kind": "text",
       "x": 105,
       "y": 316,
-      "text": "A2/006 X10:1 · A2/006 X10:2"
+      "text": "A2/006 X10:1 · A2/006 X10:2 · A2/038 X75:1 · A2/038 X75:2 · A2/038 X76:1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:9-pins-1",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 331,
+      "text": "A2/038 X76:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:10-channel",
@@ -5699,7 +6707,15 @@
       "kind": "text",
       "x": 105,
       "y": 368,
-      "text": "A2/009 X18:1 · A2/009 X18:2"
+      "text": "A2/009 X18:1 · A2/009 X18:2 · A2/039 X77:1 · A2/039 X77:2 · A2/039 X78:1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:10-pins-1",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "A2/039 X78:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:11-channel",
@@ -5715,7 +6731,15 @@
       "kind": "text",
       "x": 105,
       "y": 420,
-      "text": "A2/010 X20:1 · A2/010 X20:2"
+      "text": "A2/010 X20:1 · A2/010 X20:2 · A2/040 X79:1 · A2/040 X79:2 · A2/040 X80:1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:11-pins-1",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 435,
+      "text": "A2/040 X80:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:12-channel",
@@ -5731,7 +6755,15 @@
       "kind": "text",
       "x": 105,
       "y": 472,
-      "text": "A2/020 X40:1 · A2/020 X40:2"
+      "text": "A2/020 X40:1 · A2/020 X40:2 · A2/041 X81:1 · A2/041 X81:2 · A2/041 X82:1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:12-pins-1",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 487,
+      "text": "A2/041 X82:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:13-channel",
@@ -5747,7 +6779,15 @@
       "kind": "text",
       "x": 105,
       "y": 524,
-      "text": "A2/021 X42:1 · A2/021 X42:2"
+      "text": "A2/021 X42:1 · A2/021 X42:2 · A2/042 X83:1 · A2/042 X83:2 · A2/042 X84:1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:13-pins-1",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 539,
+      "text": "A2/042 X84:2"
     },
     {
       "id": "dosing-digital-input-schedule-X10:14-channel",
@@ -5763,7 +6803,15 @@
       "kind": "text",
       "x": 105,
       "y": 576,
-      "text": "A2/022 X44:1 · A2/022 X44:2"
+      "text": "A2/022 X44:1 · A2/022 X44:2 · A2/043 X85:1 · A2/043 X85:2 · A2/043 X86:1"
+    },
+    {
+      "id": "dosing-digital-input-schedule-X10:14-pins-1",
+      "sheetId": "dosing-digital-input-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 591,
+      "text": "A2/043 X86:2"
     },
     {
       "id": "dosing-digital-output-schedule-title",
@@ -5779,7 +6827,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.14 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.15 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -5891,7 +6939,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.14 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.15 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -6648,18 +7696,50 @@
       ]
     },
     {
-      "id": "dosing-ready-feedback-input",
+      "id": "dosing-ready-feedback-input-isolation",
       "name": "XT3 ready feedback to DI a.0",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-ready-feedback-input-cabinet",
+          "wireId": "dosing-ready-feedback-input-isolation-cabinet",
           "point": {
             "x": 215,
             "y": 365
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-ready-feedback-return-disconnect",
+            "targetRef": "X71"
+          }
+        },
+        {
+          "sheetId": "dosing-ready-feedback-return-disconnect",
+          "wireId": "dosing-ready-feedback-input-isolation-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-ready-feedback-input",
+      "name": "XT3 ready feedback to DI a.0",
+      "endpoints": [
+        {
+          "sheetId": "dosing-ready-feedback-return-disconnect",
+          "wireId": "dosing-ready-feedback-input-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-ready-feedback",
             "targetRef": "X6"
           }
@@ -6673,8 +7753,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-ready-feedback-return-disconnect",
+            "targetRef": "X72"
           }
         }
       ]
@@ -6744,18 +7824,50 @@
       ]
     },
     {
-      "id": "dosing-running-feedback-input",
+      "id": "dosing-running-feedback-input-isolation",
       "name": "XT4 running feedback to DI a.1",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-running-feedback-input-cabinet",
+          "wireId": "dosing-running-feedback-input-isolation-cabinet",
           "point": {
             "x": 215,
             "y": 410
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-running-feedback-return-disconnect",
+            "targetRef": "X73"
+          }
+        },
+        {
+          "sheetId": "dosing-running-feedback-return-disconnect",
+          "wireId": "dosing-running-feedback-input-isolation-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-running-feedback-input",
+      "name": "XT4 running feedback to DI a.1",
+      "endpoints": [
+        {
+          "sheetId": "dosing-running-feedback-return-disconnect",
+          "wireId": "dosing-running-feedback-input-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-running-feedback",
             "targetRef": "X8"
           }
@@ -6769,8 +7881,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-running-feedback-return-disconnect",
+            "targetRef": "X74"
           }
         }
       ]
@@ -6840,18 +7952,50 @@
       ]
     },
     {
-      "id": "dosing-fault-feedback-input",
+      "id": "dosing-fault-feedback-input-isolation",
       "name": "XT5 fault feedback to DI a.2",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-fault-feedback-input-cabinet",
+          "wireId": "dosing-fault-feedback-input-isolation-cabinet",
           "point": {
             "x": 215,
             "y": 455
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-fault-feedback-return-disconnect",
+            "targetRef": "X75"
+          }
+        },
+        {
+          "sheetId": "dosing-fault-feedback-return-disconnect",
+          "wireId": "dosing-fault-feedback-input-isolation-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-fault-feedback-input",
+      "name": "XT5 fault feedback to DI a.2",
+      "endpoints": [
+        {
+          "sheetId": "dosing-fault-feedback-return-disconnect",
+          "wireId": "dosing-fault-feedback-input-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-fault-feedback",
             "targetRef": "X10"
           }
@@ -6865,8 +8009,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-fault-feedback-return-disconnect",
+            "targetRef": "X76"
           }
         }
       ]
@@ -6936,18 +8080,50 @@
       ]
     },
     {
-      "id": "dosing-chemical-available-input",
+      "id": "dosing-chemical-available-input-isolation",
       "name": "XT8 chemical available feedback to DI a.3",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-chemical-available-input-cabinet",
+          "wireId": "dosing-chemical-available-input-isolation-cabinet",
           "point": {
             "x": 215,
             "y": 490
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-chemical-available-return-disconnect",
+            "targetRef": "X77"
+          }
+        },
+        {
+          "sheetId": "dosing-chemical-available-return-disconnect",
+          "wireId": "dosing-chemical-available-input-isolation-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-chemical-available-input",
+      "name": "XT8 chemical available feedback to DI a.3",
+      "endpoints": [
+        {
+          "sheetId": "dosing-chemical-available-return-disconnect",
+          "wireId": "dosing-chemical-available-input-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-chemical-available",
             "targetRef": "X18"
           }
@@ -6961,8 +8137,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-chemical-available-return-disconnect",
+            "targetRef": "X78"
           }
         }
       ]
@@ -7032,18 +8208,50 @@
       ]
     },
     {
-      "id": "dosing-operational-stop-input",
+      "id": "dosing-operational-stop-input-isolation",
       "name": "XT9 operational stop feedback to DI a.4",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-operational-stop-input-cabinet",
+          "wireId": "dosing-operational-stop-input-isolation-cabinet",
           "point": {
             "x": 215,
             "y": 520
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-operational-stop-return-disconnect",
+            "targetRef": "X79"
+          }
+        },
+        {
+          "sheetId": "dosing-operational-stop-return-disconnect",
+          "wireId": "dosing-operational-stop-input-isolation-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-operational-stop-input",
+      "name": "XT9 operational stop feedback to DI a.4",
+      "endpoints": [
+        {
+          "sheetId": "dosing-operational-stop-return-disconnect",
+          "wireId": "dosing-operational-stop-input-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-operational-stop",
             "targetRef": "X20"
           }
@@ -7057,8 +8265,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-operational-stop-return-disconnect",
+            "targetRef": "X80"
           }
         }
       ]
@@ -7128,18 +8336,50 @@
       ]
     },
     {
-      "id": "dosing-tank-high-input-input",
+      "id": "dosing-tank-high-input-input-isolation",
       "name": "XT19 tank high level feedback to DI a.5",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-tank-high-input-input-cabinet",
+          "wireId": "dosing-tank-high-input-input-isolation-cabinet",
           "point": {
             "x": 215,
             "y": 558
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-tank-high-input-return-disconnect",
+            "targetRef": "X81"
+          }
+        },
+        {
+          "sheetId": "dosing-tank-high-input-return-disconnect",
+          "wireId": "dosing-tank-high-input-input-isolation-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-tank-high-input-input",
+      "name": "XT19 tank high level feedback to DI a.5",
+      "endpoints": [
+        {
+          "sheetId": "dosing-tank-high-input-return-disconnect",
+          "wireId": "dosing-tank-high-input-input-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-tank-high-input",
             "targetRef": "X40"
           }
@@ -7153,8 +8393,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-tank-high-input-return-disconnect",
+            "targetRef": "X82"
           }
         }
       ]
@@ -7224,18 +8464,50 @@
       ]
     },
     {
-      "id": "dosing-filter-service-complete-input",
+      "id": "dosing-filter-service-complete-input-isolation",
       "name": "XT20 service complete feedback to DI a.6",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-filter-service-complete-input-cabinet",
+          "wireId": "dosing-filter-service-complete-input-isolation-cabinet",
           "point": {
             "x": 215,
             "y": 595
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-filter-service-complete-return-disconnect",
+            "targetRef": "X83"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-complete-return-disconnect",
+          "wireId": "dosing-filter-service-complete-input-isolation-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-complete-input",
+      "name": "XT20 service complete feedback to DI a.6",
+      "endpoints": [
+        {
+          "sheetId": "dosing-filter-service-complete-return-disconnect",
+          "wireId": "dosing-filter-service-complete-input-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-filter-service-complete",
             "targetRef": "X42"
           }
@@ -7249,8 +8521,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-filter-service-complete-return-disconnect",
+            "targetRef": "X84"
           }
         }
       ]
@@ -7320,18 +8592,50 @@
       ]
     },
     {
-      "id": "dosing-cabinet-leak-input-input",
+      "id": "dosing-cabinet-leak-input-input-isolation",
       "name": "XT21 cabinet leak feedback to DI a.7",
       "endpoints": [
         {
           "sheetId": "dosing-controller",
-          "wireId": "dosing-cabinet-leak-input-input-cabinet",
+          "wireId": "dosing-cabinet-leak-input-input-isolation-cabinet",
           "point": {
             "x": 215,
             "y": 628
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "dosing-cabinet-leak-input-return-disconnect",
+            "targetRef": "X85"
+          }
+        },
+        {
+          "sheetId": "dosing-cabinet-leak-input-return-disconnect",
+          "wireId": "dosing-cabinet-leak-input-input-isolation-field",
+          "point": {
+            "x": 215,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-cabinet-leak-input-input",
+      "name": "XT21 cabinet leak feedback to DI a.7",
+      "endpoints": [
+        {
+          "sheetId": "dosing-cabinet-leak-input-return-disconnect",
+          "wireId": "dosing-cabinet-leak-input-input-cabinet",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "dosing-cabinet-leak-input",
             "targetRef": "X44"
           }
@@ -7345,8 +8649,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "dosing-controller",
-            "targetRef": "A1"
+            "targetSheetId": "dosing-cabinet-leak-input-return-disconnect",
+            "targetRef": "X86"
           }
         }
       ]
