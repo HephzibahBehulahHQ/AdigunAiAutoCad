@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.30",
+  "revision": "3.31",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -359,6 +359,18 @@
       "id": "h4-feed-isolation",
       "number": "A2/058",
       "name": "XT46 H4 switched feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "h1-external-supply-isolation",
+      "number": "A2/059",
+      "name": "XT47 H1 external supply isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "k4-external-supply-isolation",
+      "number": "A2/060",
+      "name": "XT48 K4 indicator supply isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -9568,6 +9580,254 @@
       "y": 465,
       "text": "W-H3 core 3 terminates at X103. Opening the disconnect separates H4 while the shared return stays wired.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h1-external-supply-isolation-x105",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X105",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT47",
+        "position": "1",
+        "marking": "H1 external supply output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "h1-external-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h1-external-supply-isolation-x106",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X106",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT47",
+        "position": "2",
+        "marking": "XT12 side"
+      },
+      "sheetId": "h1-external-supply-isolation"
+    },
+    {
+      "id": "h1-external-supply-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "h1-external-supply-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "External annunciator +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "h1-external-supply-isolation-x105",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h1-external-supply-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "h1-external-supply-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "External annunciator +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1-external-supply-isolation-x106",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "h1-external-supply-isolation-signal",
+      "kind": "wire",
+      "sheetId": "h1-external-supply-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "External annunciator +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1-external-supply-isolation-x105",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h1-external-supply-isolation-x106",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "h1-external-supply-isolation-title",
+      "kind": "text",
+      "sheetId": "h1-external-supply-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT47 · H1 external supply SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h1-external-supply-isolation-signal",
+      "kind": "text",
+      "sheetId": "h1-external-supply-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X105 opens the H1 external supply output path to XT12. X106 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "h1-external-supply-isolation-scope",
+      "kind": "text",
+      "sheetId": "h1-external-supply-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X105 separates the external supply from K3 common. The command and indicator return stay wired.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k4-external-supply-isolation-x107",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X107",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT48",
+        "position": "1",
+        "marking": "K4 indicator supply output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "k4-external-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k4-external-supply-isolation-x108",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X108",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT48",
+        "position": "2",
+        "marking": "XT14 side"
+      },
+      "sheetId": "k4-external-supply-isolation"
+    },
+    {
+      "id": "k4-external-supply-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "k4-external-supply-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "K4 Dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "k4-external-supply-isolation-x107",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k4-external-supply-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "k4-external-supply-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "K4 Dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k4-external-supply-isolation-x108",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "k4-external-supply-isolation-signal",
+      "kind": "wire",
+      "sheetId": "k4-external-supply-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "K4 Dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k4-external-supply-isolation-x107",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "k4-external-supply-isolation-x108",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k4-external-supply-isolation-title",
+      "kind": "text",
+      "sheetId": "k4-external-supply-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT48 · K4 indicator supply SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "k4-external-supply-isolation-signal",
+      "kind": "text",
+      "sheetId": "k4-external-supply-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X107 opens the K4 indicator supply output path to XT14. X108 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "k4-external-supply-isolation-scope",
+      "kind": "text",
+      "sheetId": "k4-external-supply-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X107 separates K4 common from the independent indicator supply. H5 still monitors that supply upstream.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -11210,16 +11470,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "field-indicator",
-            "targetRef": "X28"
+            "targetSheetId": "h1-external-supply-isolation",
+            "targetRef": "X105"
           }
         },
         {
-          "sheetId": "field-indicator",
-          "wireId": "field-indicator-feed-receive",
+          "sheetId": "h1-external-supply-isolation",
+          "wireId": "h1-external-supply-isolation-incoming",
           "point": {
-            "x": 225,
-            "y": 280
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -12458,19 +12718,19 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "branch-b-loss-alert",
-            "targetRef": "X33"
+            "targetSheetId": "k4-external-supply-isolation",
+            "targetRef": "X107"
           }
         },
         {
-          "sheetId": "branch-b-loss-alert",
-          "wireId": "branch-b-loss-alert-common-receive",
+          "sheetId": "k4-external-supply-isolation",
+          "wireId": "k4-external-supply-isolation-incoming",
           "point": {
-            "x": 940,
-            "y": 245
+            "x": 205,
+            "y": 330
           },
           "connector": {
-            "direction": "right",
+            "direction": "left",
             "targetSheetId": "branch-b-monitor",
             "targetRef": "X30"
           }
@@ -12985,6 +13245,70 @@
             "direction": "left",
             "targetSheetId": "h4-feed-isolation",
             "targetRef": "X104"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h1-external-supply-isolation-plc-input",
+      "name": "XT47 switched path to XT12",
+      "endpoints": [
+        {
+          "sheetId": "h1-external-supply-isolation",
+          "wireId": "h1-external-supply-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "field-indicator",
+            "targetRef": "X28"
+          }
+        },
+        {
+          "sheetId": "field-indicator",
+          "wireId": "field-indicator-feed-receive",
+          "point": {
+            "x": 225,
+            "y": 280
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "h1-external-supply-isolation",
+            "targetRef": "X106"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k4-external-supply-isolation-plc-input",
+      "name": "XT48 switched path to XT14",
+      "endpoints": [
+        {
+          "sheetId": "k4-external-supply-isolation",
+          "wireId": "k4-external-supply-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "branch-b-loss-alert",
+            "targetRef": "X33"
+          }
+        },
+        {
+          "sheetId": "branch-b-loss-alert",
+          "wireId": "branch-b-loss-alert-common-receive",
+          "point": {
+            "x": 940,
+            "y": 245
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "k4-external-supply-isolation",
+            "targetRef": "X108"
           }
         }
       ]

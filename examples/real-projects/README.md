@@ -315,7 +315,9 @@ A2/056 terminates W-H6 core 2 at X99 on XT44. Opening X99 separates the H6 switc
 
 A2/057 and A2/058 terminate W-H3 switched cores 1 and 3 at X101 and X103. Each disconnect opens only its own H3 or H4 lamp feed. The shared return remains on W-H3 core 2.
 
-Reproduce A2/020–A2/058 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A2/059 adds X105 between the external H1 supply and K3 common. A2/060 adds X107 between the independent indicator supply and K4 common. The H5 monitor remains on the supply side of X107.
+
+Reproduce A2/020–A2/060 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 

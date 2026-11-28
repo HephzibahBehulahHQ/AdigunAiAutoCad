@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [58, 107, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [60, 109, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2362,13 +2362,13 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
     ['K1:12', 'X10:1', 'X10:2', 'A1:X10:12', 'X87:1', 'X87:2', 'X88:1', 'X88:2'],
     ['A1:X12:4', 'K2:A1', 'X79:1', 'X79:2', 'X80:1', 'X80:2'],
     ['A1:X12:5', 'K3:A1', 'X75:1', 'X75:2', 'X76:1', 'X76:2'],
-    ['K3:11', 'X24:1', 'X24:2', 'X28:1', 'X28:2'],
+    ['K3:11', 'X24:1', 'X24:2', 'X28:1', 'X28:2', 'X105:1', 'X105:2', 'X106:1', 'X106:2'],
     ['K3:14', 'X25:1', 'X25:2', 'H1:X1', 'X93:1', 'X93:2', 'X94:1', 'X94:2'],
     ['H1:X2', 'X29:1', 'X29:2'],
     ['K2:11', 'X16:1', 'X16:2'],
     ['K2:12', 'X17:1', 'X17:2'],
     ['K2:14', 'X18:1', 'X18:2'],
-    ['K4:11', 'X30:1', 'X30:2', 'X33:1', 'X33:2', 'X40:1', 'X40:2', 'H5:X1'],
+    ['K4:11', 'X30:1', 'X30:2', 'X33:1', 'X33:2', 'X40:1', 'X40:2', 'H5:X1', 'X107:1', 'X107:2', 'X108:1', 'X108:2'],
     ['K4:12', 'X31:1', 'X31:2', 'X35:1', 'X35:2', 'X36:1', 'X36:2', 'H3:X1', 'X101:1', 'X101:2', 'X102:1', 'X102:2'],
     ['K4:14', 'X32:1', 'X32:2', 'X38:1', 'X38:2', 'X39:1', 'X39:2', 'H4:X1', 'X103:1', 'X103:2', 'X104:1', 'X104:2'],
     ['H3:X2', 'H4:X2', 'X34:1', 'X34:2', 'X37:1', 'X37:2', 'X41:1', 'X41:2', 'H5:X2'],
@@ -2543,6 +2543,23 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   assert.equal(lampNet('K3', 'A1'), lampNet('A1', 'X12:5'));
   assert.equal(lampNet('K3', 'A2'), lampNet('PS1', '-'));
   assert.equal(lampNet('H1', 'X2'), lampNet('X29', '2'));
+  for (const [disconnect, relay, source, otherRelay, otherSource] of [
+    ['X105', 'K3', 'X28', 'K4', 'X33'], ['X107', 'K4', 'X33', 'K3', 'X28']
+  ]) {
+    const isolatedSupply = structuredClone(reopened.project);
+    isolatedSupply.objects.find(object => object.ref === disconnect).properties.knifePosition = 'open';
+    const supplyReport = engine.analyzeProject(isolatedSupply);
+    assert.equal(supplyReport.valid, true, supplyReport.errors.join(' '));
+    const supplyNet = (ref, number) => supplyReport.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+    assert.notEqual(supplyNet(relay, '11'), supplyNet(source, '1'));
+    assert.equal(supplyNet(disconnect, '1'), supplyNet(relay, '11'));
+    assert.equal(supplyNet(disconnect, '2'), supplyNet(source, '1'));
+    assert.equal(supplyNet(otherRelay, '11'), supplyNet(otherSource, '1'));
+    assert.equal(supplyNet('H5', 'X1'), supplyNet('X33', '1'));
+    assert.equal(supplyNet('H1', 'X2'), supplyNet('X29', '2'));
+    assert.equal(supplyNet('K3', 'A1'), supplyNet('A1', 'X12:5'));
+    assert.equal(supplyNet('K4', 'A1'), supplyNet('PS1', '+'));
+  }
   for (const [disconnect, terminal, lamp, stripTerminal, otherLamp, otherContact] of [
     ['X95', 'X96', 'H7', 'X52', 'H8', '12'],
     ['X97', 'X98', 'H8', 'X55', 'H7', '11']
