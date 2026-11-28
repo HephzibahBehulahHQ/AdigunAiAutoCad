@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.10",
+  "revision": "3.11",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -203,6 +203,12 @@
       "id": "b3-pressure-status-lamp",
       "number": "A2/032",
       "name": "XT20 externally powered B3 pressure indication",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b3-indicator-supply-monitor",
+      "number": "A2/033",
+      "name": "XT21 B3 indicator supply monitoring",
       "projectSectionId": "A2"
     }
   ],
@@ -5916,6 +5922,216 @@
       "y": 500,
       "text": "H5 shows local supply indication. Test equipment, source protection and cable sizing remain unassigned.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-indicator-supply-monitor-h7",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H7",
+      "x": 620,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "marking": "Pressure indicator supply present"
+      },
+      "sheetId": "b3-indicator-supply-monitor"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-indicator-supply-monitor-x52",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X52",
+      "x": 385,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT21",
+        "position": "1",
+        "marking": "Indicator supply +24 V"
+      },
+      "sheetId": "b3-indicator-supply-monitor"
+    },
+    {
+      "id": "b3-indicator-supply-monitor-feed-send",
+      "kind": "wire",
+      "sheetId": "b3-pressure-status-lamp",
+      "x": 445,
+      "y": 245,
+      "x1": 445,
+      "y1": 245,
+      "x2": 205,
+      "y2": 245,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-pressure-status-lamp-x50",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-indicator-supply-monitor-feed-receive",
+      "kind": "wire",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 350,
+      "y2": 330,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b3-indicator-supply-monitor-x52",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-indicator-supply-monitor-feed-lamp",
+      "kind": "wire",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 420,
+      "y": 330,
+      "x1": 420,
+      "y1": 330,
+      "x2": 593,
+      "y2": 330,
+      "potential": "K5 dry contact common",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-indicator-supply-monitor-x52",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b3-indicator-supply-monitor-h7",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-indicator-supply-monitor-x53",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X53",
+      "x": 850,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT21",
+        "position": "2",
+        "marking": "Indicator supply 0 V"
+      },
+      "sheetId": "b3-indicator-supply-monitor"
+    },
+    {
+      "id": "b3-indicator-supply-monitor-return-send",
+      "kind": "wire",
+      "sheetId": "b3-pressure-status-lamp",
+      "x": 885,
+      "y": 370,
+      "x1": 885,
+      "y1": 370,
+      "x2": 1020,
+      "y2": 370,
+      "potential": "H6 external indicator 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-pressure-status-lamp-x51",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b3-indicator-supply-monitor-return-receive",
+      "kind": "wire",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 1020,
+      "y": 330,
+      "x1": 1020,
+      "y1": 330,
+      "x2": 885,
+      "y2": 330,
+      "potential": "H6 external indicator 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b3-indicator-supply-monitor-x53",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "b3-indicator-supply-monitor-return-lamp",
+      "kind": "wire",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 815,
+      "y": 330,
+      "x1": 815,
+      "y1": 330,
+      "x2": 647,
+      "y2": 330,
+      "potential": "H6 external indicator 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-indicator-supply-monitor-x53",
+          "pinId": "level-1-left"
+        },
+        "end": {
+          "instanceId": "b3-indicator-supply-monitor-h7",
+          "pinId": "x2"
+        }
+      }
+    },
+    {
+      "id": "b3-indicator-supply-monitor-title",
+      "kind": "text",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 110,
+      "y": 108,
+      "text": "XT21 · B3 PRESSURE INDICATOR SUPPLY MONITOR",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-indicator-supply-monitor-feed",
+      "kind": "text",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 110,
+      "y": 195,
+      "text": "H7 monitors the external 24 V supply at XT20 ahead of the K5 pressure-status contact.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-indicator-supply-monitor-function",
+      "kind": "text",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 110,
+      "y": 455,
+      "text": "H7 shows supply presence. H6 separately indicates the switched pressure-status circuit.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-indicator-supply-monitor-scope",
+      "kind": "text",
+      "sheetId": "b3-indicator-supply-monitor",
+      "x": 110,
+      "y": 510,
+      "text": "External source, circuit protection and installed wiring details remain unassigned.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -8405,6 +8621,70 @@
             "direction": "right",
             "targetSheetId": "branch-b-loss-alert",
             "targetRef": "X34"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-indicator-supply-monitor-feed",
+      "name": "H7 indicator supply feed",
+      "endpoints": [
+        {
+          "sheetId": "b3-pressure-status-lamp",
+          "wireId": "b3-indicator-supply-monitor-feed-send",
+          "point": {
+            "x": 205,
+            "y": 245
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b3-indicator-supply-monitor",
+            "targetRef": "X52"
+          }
+        },
+        {
+          "sheetId": "b3-indicator-supply-monitor",
+          "wireId": "b3-indicator-supply-monitor-feed-receive",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "b3-pressure-status-lamp",
+            "targetRef": "X50"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-indicator-supply-monitor-return",
+      "name": "H7 indicator supply return",
+      "endpoints": [
+        {
+          "sheetId": "b3-pressure-status-lamp",
+          "wireId": "b3-indicator-supply-monitor-return-send",
+          "point": {
+            "x": 1020,
+            "y": 370
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-indicator-supply-monitor",
+            "targetRef": "X53"
+          }
+        },
+        {
+          "sheetId": "b3-indicator-supply-monitor",
+          "wireId": "b3-indicator-supply-monitor-return-receive",
+          "point": {
+            "x": 1020,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-pressure-status-lamp",
+            "targetRef": "X51"
           }
         }
       ]

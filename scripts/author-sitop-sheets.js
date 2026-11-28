@@ -22,11 +22,12 @@ const pressureTerminations = { id: 'b3-field-terminations', number: 'A2/029', na
 const pressureStatus = { id: 'b3-switching-boundary', number: 'A2/030', name: 'XT18 B3 switching output boundary', projectSectionId: 'A2' };
 const pressureRelay = { id: 'b3-switching-relay', number: 'A2/031', name: 'K5 pressure status relay and dry output', projectSectionId: 'A2' };
 const pressureLamp = { id: 'b3-pressure-status-lamp', number: 'A2/032', name: 'XT20 externally powered B3 pressure indication', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp];
+const pressureLampSupply = { id: 'b3-indicator-supply-monitor', number: 'A2/033', name: 'XT21 B3 indicator supply monitoring', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.10';
+project.revision = '3.11';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -474,6 +475,32 @@ author(indicatorSupplyTest, ({ device, pin, wire, link, notes }) => {
     ['purpose', 210, 'H5 monitors the supply feeding K4 common ahead of the changeover contacts.'],
     ['test', 460, 'XT16:1 and XT16:2 provide local test access to the independent 24 V supply.'],
     ['scope', 500, 'H5 shows local supply indication. Test equipment, source protection and cable sizing remain unassigned.']
+  ]);
+});
+
+author(pressureLampSupply, ({ device, pin, wire, link, notes }) => {
+  const lamp = device('H7', 'schneider-electric-xb5avb3', 620, 330,
+    { marking: 'Pressure indicator supply present' });
+  for (const [id, sourceRef, sourcePin, ref, position, marking, potential, lampPin, direction] of [
+    ['feed', 'X50', '1', 'X52', '1', 'Indicator supply +24 V', 'K5 dry contact common', 'X1', 'left'],
+    ['return', 'X51', '2', 'X53', '2', 'Indicator supply 0 V', 'H6 external indicator 0 V', 'X2', 'right']
+  ]) {
+    const left = direction === 'left';
+    const source = project.objects.find(object => object.id === pressureLamp.id + '-' + sourceRef.toLowerCase());
+    const terminal = device(ref, 'phoenix-contact-3209510', left ? 385 : 850, 330,
+      { terminalStrip: 'XT21', position, marking });
+    const start = pin(source, sourcePin), entry = pin(terminal, left ? '1' : '2');
+    const boundaryX = left ? 205 : 1020;
+    const send = wire(id + '-send', pressureLamp.id, start, { x: boundaryX, y: start.y }, potential);
+    const receive = wire(id + '-receive', pressureLampSupply.id, { x: boundaryX, y: entry.y }, entry, potential);
+    link(id, 'H7 indicator supply ' + id, send, receive, sourceRef, ref, [direction, direction]);
+    wire(id + '-lamp', pressureLampSupply.id, pin(terminal, left ? '2' : '1'), pin(lamp, lampPin), potential);
+  }
+  notes([
+    ['title', 108, 'XT21 · B3 PRESSURE INDICATOR SUPPLY MONITOR'],
+    ['feed', 195, 'H7 monitors the external 24 V supply at XT20 ahead of the K5 pressure-status contact.'],
+    ['function', 455, 'H7 shows supply presence. H6 separately indicates the switched pressure-status circuit.'],
+    ['scope', 510, 'External source, circuit protection and installed wiring details remain unassigned.']
   ]);
 });
 
