@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.16",
+  "revision": "1.17",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -303,6 +303,54 @@
       "id": "dosing-analog-input-schedule",
       "number": "A4/003",
       "name": "Dosing analog input schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1",
+      "number": "A4/004",
+      "name": "Dosing field cable terminations (1 of 1)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-1",
+      "number": "A4/005",
+      "name": "Dosing terminal strip index (1 of 7)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-2",
+      "number": "A4/006",
+      "name": "Dosing terminal strip index (2 of 7)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-3",
+      "number": "A4/007",
+      "name": "Dosing terminal strip index (3 of 7)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-4",
+      "number": "A4/008",
+      "name": "Dosing terminal strip index (4 of 7)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-5",
+      "number": "A4/009",
+      "name": "Dosing terminal strip index (5 of 7)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-6",
+      "number": "A4/010",
+      "name": "Dosing terminal strip index (6 of 7)",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "dosing-terminal-schedule-7",
+      "number": "A4/011",
+      "name": "Dosing terminal strip index (7 of 7)",
       "projectSectionId": "A4"
     }
   ],
@@ -7347,7 +7395,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.16 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.17 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-input-schedule-X10:7-channel",
@@ -7555,7 +7603,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.16 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.17 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-digital-output-schedule-X12:3-channel",
@@ -7667,7 +7715,7 @@
       "kind": "text",
       "x": 105,
       "y": 145,
-      "text": "Revision 1.16 · PLC terminal assignments and connected pins"
+      "text": "Revision 1.17 · PLC terminal assignments and connected pins"
     },
     {
       "id": "dosing-analog-input-schedule-X11:2-channel",
@@ -7716,6 +7764,1046 @@
       "x": 105,
       "y": 279,
       "text": "A2/027 X53:1 · A2/027 X53:2"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-title",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING FIELD CABLE TERMINATIONS (1 OF 1)"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-revision",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.17 · Saved wiring"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-01-1",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "W-01/1 · A2/004 X5:1 ↔ A2/028 X56:2 · global-net-5"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-01-2",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "W-01/2 · A2/004 X6:1 ↔ A2/036 X72:2 · global-net-13"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-02-1",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "W-02/1 · A2/005 X7:1 ↔ A2/029 X58:2 · global-net-5"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-02-2",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "W-02/2 · A2/005 X8:1 ↔ A2/037 X74:2 · global-net-15"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-03-1",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "W-03/1 · A2/006 X9:1 ↔ A2/030 X60:2 · global-net-5"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-03-2",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "W-03/2 · A2/006 X10:1 ↔ A2/038 X76:2 · global-net-21"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-04-1",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "W-04/1 · A2/009 X17:1 ↔ A2/031 X62:2 · global-net-5"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-04-2",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "W-04/2 · A2/009 X18:1 ↔ A2/039 X78:2 · global-net-7"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-05-1",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "W-05/1 · A2/010 X19:1 ↔ A2/032 X64:2 · global-net-5"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-05-2",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "W-05/2 · A2/010 X20:1 ↔ A2/040 X80:2 · global-net-12"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-06-1",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "W-06/1 · A2/020 X39:1 ↔ A2/033 X66:2 · global-net-5"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-06-2",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "W-06/2 · A2/020 X40:1 ↔ A2/041 X82:2 · global-net-18"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-07-1",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "W-07/1 · A2/021 X41:1 ↔ A2/034 X68:2 · global-net-5"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-07-2",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "W-07/2 · A2/021 X42:1 ↔ A2/042 X84:2 · global-net-22"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-08-1",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "W-08/1 · A2/022 X43:1 ↔ A2/035 X70:2 · global-net-5"
+    },
+    {
+      "id": "dosing-field-cable-schedule-1-W-08-2",
+      "sheetId": "dosing-field-cable-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "W-08/2 · A2/022 X44:1 ↔ A2/043 X86:2 · global-net-6"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-title",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (1 OF 7)"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-revision",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.17 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X1",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT1:1 · A2/001 X1 · PS1 control +24 V DC · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X2",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT1:2 · A2/001 X2 · PS1 control 0 V · 1=global-net-4 · 2=global-net-4"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X3",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT2:1 · A2/003 X3 · External dosing controller common · 1=global-net-24 · 2=global-net-24"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X4",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT2:2 · A2/003 X4 · External dosing enable request · 1=global-net-25 · 2=global-net-25"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X5",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT3:1 · A2/004 X5 · Ready contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X6",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT3:2 · A2/004 X6 · Ready contact return · 1=global-net-13 · 2=global-net-13"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X7",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT4:1 · A2/005 X7 · Running contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X8",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT4:2 · A2/005 X8 · Running contact return · 1=global-net-15 · 2=global-net-15"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X9",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT5:1 · A2/006 X9 · Fault contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X10",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT5:2 · A2/006 X10 · Fault contact return · 1=global-net-21 · 2=global-net-21"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X11",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT6:1 · A2/007 X11 · Incoming L · 1=global-net-8 · 2=global-net-8"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X12",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT6:2 · A2/007 X12 · Incoming N · 1=global-net-9 · 2=global-net-9"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X13",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT6:3 · A2/007 X13 · Incoming PE · 1=global-net-10 · 2=global-net-10"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X14",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT7:1 · A2/008 X14 · PE from XT6 · 1=global-net-10 · 2=global-net-10"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X15",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT7:2 · A2/008 X15 · Control cabinet enclosure PE boundary · 1=global-net-10 · 2=global-net-10"
+    },
+    {
+      "id": "dosing-terminal-schedule-1-X16",
+      "sheetId": "dosing-terminal-schedule-1",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT7:3 · A2/008 X16 · Dosing equipment enclosure PE boundary · 1=global-net-10 · 2=global-net-10"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-title",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (2 OF 7)"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-revision",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.17 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X17",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT8:1 · A2/009 X17 · Chemical available contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X18",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT8:2 · A2/009 X18 · Chemical available contact return · 1=global-net-7 · 2=global-net-7"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X19",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT9:1 · A2/010 X19 · Operational stop contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X20",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT9:2 · A2/010 X20 · Operational stop contact return · 1=global-net-12 · 2=global-net-12"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X21",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT10:1 · A2/011 X21 · Dosing alarm common · 1=global-net-2 · 2=global-net-2"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X22",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT10:2 · A2/011 X22 · Dosing alarm NO · 1=global-net-3 · 2=global-net-3"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X23",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT11:1 · A2/012 X23 · Filter service request common · 1=global-net-26 · 2=global-net-26"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X24",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT11:2 · A2/012 X24 · Filter service request NO · 1=global-net-27 · 2=global-net-27"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X25",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT12:1 · A2/013 X25 · Dosing status switched feed · 1=global-net-17 · 2=global-net-17"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X26",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT12:2 · A2/013 X26 · Dosing status 0 V return · 1=global-net-4 · 2=global-net-4"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X27",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT13:1 · A2/014 X27 · B1 analog disconnect · 1=global-net-11 · 2=global-net-11"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X28",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT13:2 · A2/014 X28 · PLC analog input side · 1=global-net-11 · 2=global-net-11"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X29",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT14:1 · A2/015 X29 · B2 analog disconnect · 1=global-net-19 · 2=global-net-19"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X30",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT14:2 · A2/015 X30 · PLC analog input side · 1=global-net-19 · 2=global-net-19"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X31",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT15:1 · A2/016 X31 · Pressure transmitter supply · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-2-X32",
+      "sheetId": "dosing-terminal-schedule-2",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT15:2 · A2/016 X32 · Switched B1 and B2 supply · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-title",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (3 OF 7)"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-revision",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.17 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X33",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT16:1 · A2/017 X33 · K1 coil command disconnect · 1=global-net-20 · 2=global-net-20"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X34",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT16:2 · A2/017 X34 · K1 coil side · 1=global-net-20 · 2=global-net-20"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X35",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT17:1 · A2/018 X35 · K2 coil command disconnect · 1=global-net-1 · 2=global-net-1"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X36",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT17:2 · A2/018 X36 · K2 coil side · 1=global-net-1 · 2=global-net-1"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X37",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT18:1 · A2/019 X37 · K3 coil command disconnect · 1=global-net-16 · 2=global-net-16"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X38",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT18:2 · A2/019 X38 · K3 coil side · 1=global-net-16 · 2=global-net-16"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X39",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT19:1 · A2/020 X39 · Tank high level contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X40",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT19:2 · A2/020 X40 · Tank high level contact return · 1=global-net-18 · 2=global-net-18"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X41",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT20:1 · A2/021 X41 · Service complete contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X42",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT20:2 · A2/021 X42 · Service complete contact return · 1=global-net-22 · 2=global-net-22"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X43",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT21:1 · A2/022 X43 · Cabinet leak contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X44",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT21:2 · A2/022 X44 · Cabinet leak contact return · 1=global-net-6 · 2=global-net-6"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X45",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT22:1 · A2/023 X45 · Local alarm switched feed · 1=global-net-23 · 2=global-net-23"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X46",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT22:2 · A2/023 X46 · Local alarm 0 V return · 1=global-net-4 · 2=global-net-4"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X47",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT23:1 · A2/024 X47 · External reset dry common · 1=global-net-28 · 2=global-net-28"
+    },
+    {
+      "id": "dosing-terminal-schedule-3-X48",
+      "sheetId": "dosing-terminal-schedule-3",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT23:2 · A2/024 X48 · External reset dry NO · 1=global-net-29 · 2=global-net-29"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-title",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (4 OF 7)"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-revision",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.17 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X49",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT24:1 · A2/025 X49 · K4 coil command disconnect · 1=global-net-14 · 2=global-net-14"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X50",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT24:2 · A2/025 X50 · K4 coil side · 1=global-net-14 · 2=global-net-14"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X51",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT25:1 · A2/026 X51 · B1 PLC-side voltage test · 1=global-net-11 · 2=global-net-11"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X52",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT25:2 · A2/026 X52 · Analog reference test · 1=global-net-4 · 2=global-net-4"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X53",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT26:1 · A2/027 X53 · B2 PLC-side voltage test · 1=global-net-19 · 2=global-net-19"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X54",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT26:2 · A2/027 X54 · Analog reference test · 1=global-net-4 · 2=global-net-4"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X55",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT27:1 · A2/028 X55 · Ready contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X56",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT27:2 · A2/028 X56 · W-01 core 1 switched feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X57",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT28:1 · A2/029 X57 · Running contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X58",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT28:2 · A2/029 X58 · W-02 core 1 switched feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X59",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT29:1 · A2/030 X59 · Fault contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X60",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT29:2 · A2/030 X60 · W-03 core 1 switched feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X61",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT30:1 · A2/031 X61 · Chemical available contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X62",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT30:2 · A2/031 X62 · W-04 core 1 switched feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X63",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT31:1 · A2/032 X63 · Operational stop contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-4-X64",
+      "sheetId": "dosing-terminal-schedule-4",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT31:2 · A2/032 X64 · W-05 core 1 switched feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-title",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (5 OF 7)"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-revision",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.17 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X65",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT32:1 · A2/033 X65 · Tank high level contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X66",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT32:2 · A2/033 X66 · W-06 core 1 switched feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X67",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT33:1 · A2/034 X67 · Service complete contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X68",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT33:2 · A2/034 X68 · W-07 core 1 switched feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X69",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT34:1 · A2/035 X69 · Cabinet leak contact feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X70",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT34:2 · A2/035 X70 · W-08 core 1 switched feed · 1=global-net-5 · 2=global-net-5"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X71",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT35:1 · A2/036 X71 · DI a.0 input disconnect · 1=global-net-13 · 2=global-net-13"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X72",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT35:2 · A2/036 X72 · W-01 core 2 field return · 1=global-net-13 · 2=global-net-13"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X73",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT36:1 · A2/037 X73 · DI a.1 input disconnect · 1=global-net-15 · 2=global-net-15"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X74",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT36:2 · A2/037 X74 · W-02 core 2 field return · 1=global-net-15 · 2=global-net-15"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X75",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT37:1 · A2/038 X75 · DI a.2 input disconnect · 1=global-net-21 · 2=global-net-21"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X76",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT37:2 · A2/038 X76 · W-03 core 2 field return · 1=global-net-21 · 2=global-net-21"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X77",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT38:1 · A2/039 X77 · DI a.3 input disconnect · 1=global-net-7 · 2=global-net-7"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X78",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT38:2 · A2/039 X78 · W-04 core 2 field return · 1=global-net-7 · 2=global-net-7"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X79",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT39:1 · A2/040 X79 · DI a.4 input disconnect · 1=global-net-12 · 2=global-net-12"
+    },
+    {
+      "id": "dosing-terminal-schedule-5-X80",
+      "sheetId": "dosing-terminal-schedule-5",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT39:2 · A2/040 X80 · W-05 core 2 field return · 1=global-net-12 · 2=global-net-12"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-title",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (6 OF 7)"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-revision",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.17 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X81",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT40:1 · A2/041 X81 · DI a.5 input disconnect · 1=global-net-18 · 2=global-net-18"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X82",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT40:2 · A2/041 X82 · W-06 core 2 field return · 1=global-net-18 · 2=global-net-18"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X83",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 251,
+      "text": "XT41:1 · A2/042 X83 · DI a.6 input disconnect · 1=global-net-22 · 2=global-net-22"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X84",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 284,
+      "text": "XT41:2 · A2/042 X84 · W-07 core 2 field return · 1=global-net-22 · 2=global-net-22"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X85",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 317,
+      "text": "XT42:1 · A2/043 X85 · DI a.7 input disconnect · 1=global-net-6 · 2=global-net-6"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X86",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 350,
+      "text": "XT42:2 · A2/043 X86 · W-08 core 2 field return · 1=global-net-6 · 2=global-net-6"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X87",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 383,
+      "text": "XT43:1 · A2/044 X87 · Dosing enable NO disconnect · 1=global-net-25 · 2=global-net-25"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X88",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 416,
+      "text": "XT43:2 · A2/044 X88 · Dosing enable field NO · 1=global-net-25 · 2=global-net-25"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X89",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 449,
+      "text": "XT43:3 · A2/044 X89 · Dosing enable field common · 1=global-net-24 · 2=global-net-24"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X90",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 482,
+      "text": "XT44:1 · A2/045 X90 · Dosing alarm NO disconnect · 1=global-net-3 · 2=global-net-3"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X91",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 515,
+      "text": "XT44:2 · A2/045 X91 · Dosing alarm field NO · 1=global-net-3 · 2=global-net-3"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X92",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 548,
+      "text": "XT44:3 · A2/045 X92 · Dosing alarm field common · 1=global-net-2 · 2=global-net-2"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X93",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 581,
+      "text": "XT45:1 · A2/046 X93 · Filter service request NO disconnect · 1=global-net-27 · 2=global-net-27"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X94",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 614,
+      "text": "XT45:2 · A2/046 X94 · Filter service request field NO · 1=global-net-27 · 2=global-net-27"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X95",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 647,
+      "text": "XT45:3 · A2/046 X95 · Filter service request field common · 1=global-net-26 · 2=global-net-26"
+    },
+    {
+      "id": "dosing-terminal-schedule-6-X96",
+      "sheetId": "dosing-terminal-schedule-6",
+      "kind": "text",
+      "x": 105,
+      "y": 680,
+      "text": "XT46:1 · A2/047 X96 · Dosing reset NO disconnect · 1=global-net-29 · 2=global-net-29"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-title",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TERMINAL STRIP INDEX (7 OF 7)"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-revision",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 145,
+      "text": "Revision 1.17 · Saved wiring"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X97",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 185,
+      "text": "XT46:2 · A2/047 X97 · Dosing reset field NO · 1=global-net-29 · 2=global-net-29"
+    },
+    {
+      "id": "dosing-terminal-schedule-7-X98",
+      "sheetId": "dosing-terminal-schedule-7",
+      "kind": "text",
+      "x": 105,
+      "y": 218,
+      "text": "XT46:3 · A2/047 X98 · Dosing reset field common · 1=global-net-28 · 2=global-net-28"
     }
   ],
   "crossSheetConnections": [

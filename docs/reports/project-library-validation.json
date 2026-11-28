@@ -1560,7 +1560,7 @@
       "briefId": "12",
       "role": "standalone-example",
       "path": "examples/real-projects/water-treatment-dosing.adigun.json",
-      "revision": "1.16",
+      "revision": "1.17",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1577,12 +1577,20 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 50,
+        "additionalAuthoredSheetsRequired": 42,
         "additionalConnectedSheetsRequired": 23,
         "sheetIdsWithoutElectricalConnectivity": [
           "dosing-digital-input-schedule",
           "dosing-digital-output-schedule",
-          "dosing-analog-input-schedule"
+          "dosing-analog-input-schedule",
+          "dosing-field-cable-schedule-1",
+          "dosing-terminal-schedule-1",
+          "dosing-terminal-schedule-2",
+          "dosing-terminal-schedule-3",
+          "dosing-terminal-schedule-4",
+          "dosing-terminal-schedule-5",
+          "dosing-terminal-schedule-6",
+          "dosing-terminal-schedule-7"
         ]
       },
       "wirePreview": {
@@ -1599,13 +1607,13 @@
         "plcIo": "860bbb01bc0d7a968682343de2cb96f5f4e4eb70f11a0a4c594da1ff9ff644a7",
         "cables": "c3cfd2f845b5a73f3041e9d53f0d3b8764ce0d5ed91d3db599bdbf13c19dd2d9",
         "devices": "94b7aca6fd2bfe63e323f2238c7c2cdc491ac573c33976a80bbd9f40af3d9097",
-        "sheets": "be3ad438af136a1da40fd2fc7ab44593d77e1f3e9a72b6a8789e18a841f987fa"
+        "sheets": "5aab1a60ee866125f42c41864d93d45d89b4a164ceeaf076e50b4021cd5c9f4d"
       },
       "metrics": {
-        "sheetCount": 50,
-        "authoredSheetCount": 50,
+        "sheetCount": 58,
+        "authoredSheetCount": 58,
         "connectedSheetCount": 47,
-        "contentObjectCount": 445,
+        "contentObjectCount": 575,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 108,
