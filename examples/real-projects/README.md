@@ -281,7 +281,9 @@ A2/034 adds H8 at XT22. K5 normally closed contact 11–12 supplies H8 when the 
 
 A2/035 routes B3 OUT2 and its CPU 2M reference through separate XT23 terminals between XT17 and XT9. The reciprocal drawing links let users trace either conductor from the field side to the PLC side.
 
-Reproduce A2/020–A2/035 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A2/036 adds X59, a knife-disconnect terminal for the B3 +24 V feed, and X60 for downstream terminal access. Changing **Knife position** to **Open** in Properties separates B3 from the supply net while keeping the other Branch B loads and the B3 signal and reference connected.
+
+Reproduce A2/020–A2/036 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 

@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.13",
+  "revision": "3.14",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -221,6 +221,12 @@
       "id": "b3-analog-test-access",
       "number": "A2/035",
       "name": "XT23 B3 analog signal and reference access",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "b3-supply-isolation",
+      "number": "A2/036",
+      "name": "XT24 B3 supply isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -3927,6 +3933,90 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "b3-supply-isolation-x59",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X59",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT24",
+        "position": "1",
+        "marking": "B3 +24 V disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "b3-supply-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b3-supply-isolation-x60",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X60",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT24",
+        "position": "2",
+        "marking": "B3 switched supply"
+      },
+      "sheetId": "b3-supply-isolation"
+    },
+    {
+      "id": "b3-supply-isolation-switched-feed",
+      "kind": "wire",
+      "sheetId": "b3-supply-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-supply-isolation-x59",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b3-supply-isolation-x60",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b3-supply-isolation-title",
+      "kind": "text",
+      "sheetId": "b3-supply-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT24 · B3 SENSOR SUPPLY DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-supply-isolation-feed",
+      "kind": "text",
+      "sheetId": "b3-supply-isolation",
+      "x": 110,
+      "y": 195,
+      "text": "X59 opens the B3 +24 V feed. X60 provides downstream terminal access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "b3-supply-isolation-scope",
+      "kind": "text",
+      "sheetId": "b3-supply-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "The PLC signal and reference conductors remain connected. This drawing shows feed isolation only.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "ai1-pressure-sensor-b3",
       "componentId": "ifm-pn2070",
       "ref": "B3",
@@ -3952,6 +4042,46 @@
       "potential": "+24 V DC",
       "stroke": "#38734b",
       "strokeWidth": 1.5
+    },
+    {
+      "id": "ai1-pressure-sensor-isolation-receive",
+      "kind": "wire",
+      "sheetId": "b3-supply-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "b3-supply-isolation-x59",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "ai1-pressure-sensor-isolation-send",
+      "kind": "wire",
+      "sheetId": "b3-supply-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b3-supply-isolation-x60",
+          "pinId": "level-1-right"
+        }
+      }
     },
     {
       "id": "ai1-pressure-sensor-power-xt17-feed",
@@ -8276,8 +8406,8 @@
       ]
     },
     {
-      "id": "ai1-pressure-sensor-power",
-      "name": "B3 supply",
+      "id": "ai1-pressure-sensor-isolation-input",
+      "name": "Branch B +24 V to XT24",
       "endpoints": [
         {
           "sheetId": "distribution",
@@ -8285,6 +8415,38 @@
           "point": {
             "x": 690,
             "y": 425
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b3-supply-isolation",
+            "targetRef": "X59"
+          }
+        },
+        {
+          "sheetId": "b3-supply-isolation",
+          "wireId": "ai1-pressure-sensor-isolation-receive",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "distribution",
+            "targetRef": "X2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai1-pressure-sensor-power",
+      "name": "B3 supply through XT24",
+      "endpoints": [
+        {
+          "sheetId": "b3-supply-isolation",
+          "wireId": "ai1-pressure-sensor-isolation-send",
+          "point": {
+            "x": 965,
+            "y": 330
           },
           "connector": {
             "direction": "right",
@@ -8301,8 +8463,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "distribution",
-            "targetRef": "X2"
+            "targetSheetId": "b3-supply-isolation",
+            "targetRef": "X60"
           }
         }
       ]

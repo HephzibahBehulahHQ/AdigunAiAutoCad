@@ -25,11 +25,12 @@ const pressureLamp = { id: 'b3-pressure-status-lamp', number: 'A2/032', name: 'X
 const pressureLampSupply = { id: 'b3-indicator-supply-monitor', number: 'A2/033', name: 'XT21 B3 indicator supply monitoring', projectSectionId: 'A2' };
 const pressureIdleLamp = { id: 'b3-relay-idle-indicator', number: 'A2/034', name: 'XT22 B3 relay de-energized indication', projectSectionId: 'A2' };
 const pressureAnalogAccess = { id: 'b3-analog-test-access', number: 'A2/035', name: 'XT23 B3 analog signal and reference access', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess];
+const pressureIsolation = { id: 'b3-supply-isolation', number: 'A2/036', name: 'XT24 B3 supply isolation', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.13';
+project.revision = '3.14';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -212,6 +213,19 @@ author(pressureTerminations, ({ device, notes }) => {
   ]);
 });
 
+author(pressureIsolation, ({ device, pin, wire, notes }) => {
+  const disconnect = device('X59', 'phoenix-contact-3210156', 450, 330,
+    { terminalStrip: 'XT24', position: '1', marking: 'B3 +24 V disconnect', knifePosition: 'closed' });
+  const terminal = device('X60', 'phoenix-contact-3209510', 750, 330,
+    { terminalStrip: 'XT24', position: '2', marking: 'B3 switched supply' });
+  wire('switched-feed', pressureIsolation.id, pin(disconnect, '2'), pin(terminal, '1'), '+24 V DC');
+  notes([
+    ['title', 108, 'XT24 · B3 SENSOR SUPPLY DISCONNECT'],
+    ['feed', 195, 'X59 opens the B3 +24 V feed. X60 provides downstream terminal access.'],
+    ['scope', 465, 'The PLC signal and reference conductors remain connected. This drawing shows feed isolation only.']
+  ]);
+});
+
 author(secondPressureSensor, ({ device, pin, wire, link, notes }) => {
   const sensor = device('B3', 'ifm-pn2070', 510, 325, {
     marking: 'Second pressure input', signalConfigurationNote: 'Illustrative connection assumes OUT2 configured for 0–10 V.'
@@ -240,9 +254,15 @@ author(secondPressureSensor, ({ device, pin, wire, link, notes }) => {
     const terminal = project.objects.find(object => object.id === pressureTerminations.id + '-' + ref.toLowerCase());
     const cablePin = pin(terminal, '2'), target = pin(sensor, pinNumber);
     if(id==='power'){
+      const disconnect = project.objects.find(object => object.id === pressureIsolation.id + '-x59');
+      const supplyTerminal = project.objects.find(object => object.id === pressureIsolation.id + '-x60');
+      const incoming = pin(disconnect, '1'), outgoing = pin(supplyTerminal, '2');
       const input = pin(terminal, '1');
+      const receive = wire('isolation-receive', pressureIsolation.id, { x: 205, y: incoming.y }, incoming, potential);
+      const send = wire('isolation-send', pressureIsolation.id, outgoing, { x: 965, y: outgoing.y }, potential);
       const feed = wire(id + '-xt17-feed', pressureTerminations.id, { x: 210, y: input.y }, input, potential);
-      link(id, marking, power, feed, 'X2', ref);
+      link('isolation-input', 'Branch B +24 V to XT24', power, receive, 'X2', disconnect.ref);
+      link(id, marking + ' through XT24', send, feed, supplyTerminal.ref, ref);
     }
     const cableSend = wire(id + '-cable-send', pressureTerminations.id, cablePin, { x: 890, y: cablePin.y }, potential);
     const signal = id === 'signal' || id === 'switch';
