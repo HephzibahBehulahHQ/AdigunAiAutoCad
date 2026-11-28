@@ -2336,7 +2336,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   const copy = engine.copyExampleProject(source.project, 'distribution-test', 'Editable distribution');
   const reopened = engine.parseProject(engine.serializeProject(copy));
   const report = engine.analyzeProject(reopened.project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [73, 120, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount], [78, 120, 0]);
   const membership = groups => groups.map(pins => pins.sort().join(',')).sort();
   assert.deepEqual(membership(report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number))), membership([
     ['X7:1', 'X7:2', 'PS1:L'],
@@ -2654,6 +2654,18 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
   assert.deepEqual(io.rows.filter(row => row.netId).map(row => row.terminal),
     ['X10:7', 'X10:8', 'X10:9', 'X10:10', 'X10:11', 'X10:12', 'X10:13', 'X10:14', 'X11:2', 'X11:3', 'X12:3', 'X12:4', 'X12:5']);
   assert.match(io.rows.find(row => row.terminal === 'X11:2').connectedPins[0], / B2:2$/);
+  const modeledCableRows = engine.wireList(reopened.project).rows.filter(row => row.cableId);
+  const cableText = new Map(reopened.project.objects.filter(object=>object.kind==='text'&&object.sheetId.startsWith('sitop-cable-'))
+    .map(object=>[object.id,object.text]));
+  const drawingNumbers = new Map(reopened.project.sheets.map(sheet=>[sheet.id,sheet.number]));
+  assert.equal([...cableText.keys()].filter(id=>id.endsWith('-segment')).length,modeledCableRows.length);
+  for(const row of modeledCableRows){
+    const prefix='sitop-cable-'+row.cableId.toLowerCase()+'-'+row.wireId;
+    assert.equal(cableText.get(prefix+'-segment'),row.wireId);
+    assert.equal(cableText.get(prefix+'-core'),'Core '+row.coreId+' · '+drawingNumbers.get(row.sheetId)+' · '+row.potential);
+    const pins=[...new Set([...row.startPinRefs,...row.endPinRefs])];
+    assert.equal(cableText.get(prefix+'-terminals'),pins.length?'Terminals · '+pins.join(' · '):undefined);
+  }
   const cables = engine.cableScheduleCsv(reopened.project);
   assert.equal(cables.trim().split('\r\n').length, 26);
   assert.ok(cables.includes('"W-H6","1","b3-switching-relay","b3-pressure-status-lamp-core-1-relay"'));
