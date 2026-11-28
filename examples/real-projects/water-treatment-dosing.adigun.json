@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Water-treatment dosing and pressure monitoring",
-  "revision": "1.8",
+  "revision": "1.9",
   "description": "Two independent filter pressure inputs and an isolated dosing-enable contact interface.",
   "activeSheet": "dosing-controller",
   "sheets": [
@@ -117,6 +117,18 @@
       "id": "dosing-service-command-isolation",
       "number": "A2/019",
       "name": "Filter-service command disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-tank-high-input",
+      "number": "A2/020",
+      "name": "Dosing tank high-level status contact",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "dosing-filter-service-complete",
+      "number": "A2/021",
+      "name": "Filter service completion contact",
       "projectSectionId": "A2"
     }
   ],
@@ -2469,6 +2481,264 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "x39",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X39",
+      "x": 470,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT19",
+        "position": "1",
+        "marking": "Tank high level contact feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-tank-high-input"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x40",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X40",
+      "x": 470,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT19",
+        "position": "2",
+        "marking": "Tank high level contact return",
+        "comment": ""
+      },
+      "sheetId": "dosing-tank-high-input"
+    },
+    {
+      "id": "dosing-tank-high-input-feed-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 975,
+      "y": 298,
+      "x1": 975,
+      "y1": 298,
+      "x2": 1020,
+      "y2": 298,
+      "cableId": "W-06",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-tank-high-input-feed-field",
+      "sheetId": "dosing-tank-high-input",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 265,
+      "x1": 435,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x39",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-06",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-tank-high-input-input-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "XT19 tank high level feedback to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 600,
+      "y": 432,
+      "x1": 600,
+      "y1": 432,
+      "x2": 215,
+      "y2": 558,
+      "bends": [
+        {
+          "x": 645,
+          "y": 432
+        },
+        {
+          "x": 645,
+          "y": 558
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-12"
+        },
+        "end": null
+      },
+      "cableId": "W-06",
+      "coreId": "2"
+    },
+    {
+      "id": "dosing-tank-high-input-input-field",
+      "sheetId": "dosing-tank-high-input",
+      "kind": "wire",
+      "potential": "XT19 tank high level feedback to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 390,
+      "x1": 435,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x40",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-06",
+      "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x41",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X41",
+      "x": 470,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT20",
+        "position": "1",
+        "marking": "Service complete contact feed",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-complete"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x42",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X42",
+      "x": 470,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT20",
+        "position": "2",
+        "marking": "Service complete contact return",
+        "comment": ""
+      },
+      "sheetId": "dosing-filter-service-complete"
+    },
+    {
+      "id": "dosing-filter-service-complete-feed-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 975,
+      "y": 324,
+      "x1": 975,
+      "y1": 324,
+      "x2": 1020,
+      "y2": 324,
+      "cableId": "W-07",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-filter-service-complete-feed-field",
+      "sheetId": "dosing-filter-service-complete",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 265,
+      "x1": 435,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x41",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-07",
+      "coreId": "1"
+    },
+    {
+      "id": "dosing-filter-service-complete-input-cabinet",
+      "sheetId": "dosing-controller",
+      "kind": "wire",
+      "potential": "XT20 service complete feedback to DI a.6",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 600,
+      "y": 450,
+      "x1": 600,
+      "y1": 450,
+      "x2": 215,
+      "y2": 595,
+      "bends": [
+        {
+          "x": 655,
+          "y": 450
+        },
+        {
+          "x": 655,
+          "y": 595
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-13"
+        },
+        "end": null
+      },
+      "cableId": "W-07",
+      "coreId": "2"
+    },
+    {
+      "id": "dosing-filter-service-complete-input-field",
+      "sheetId": "dosing-filter-service-complete",
+      "kind": "wire",
+      "potential": "XT20 service complete feedback to DI a.6",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 390,
+      "x1": 435,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x42",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-07",
+      "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "h1",
       "componentId": "schneider-electric-xb5avb3",
       "ref": "H1",
@@ -3346,6 +3616,38 @@
       "x": 105,
       "y": 585,
       "text": "Opening X37 separates DQ a.2 from K3 A1. The K3 return and dry-contact wiring stay connected."
+    },
+    {
+      "id": "dosing-tank-high-input-note-0",
+      "sheetId": "dosing-tank-high-input",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "DOSING TANK HIGH LEVEL CONTACT · XT19"
+    },
+    {
+      "id": "dosing-tank-high-input-note-1",
+      "sheetId": "dosing-tank-high-input",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "DI a.5 reports an external contact that closes at high tank level. The level device and PLC response remain unassigned."
+    },
+    {
+      "id": "dosing-filter-service-complete-note-0",
+      "sheetId": "dosing-filter-service-complete",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FILTER SERVICE COMPLETION CONTACT · XT20"
+    },
+    {
+      "id": "dosing-filter-service-complete-note-1",
+      "sheetId": "dosing-filter-service-complete",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "DI a.6 reports an external completion contact independently of the K3 filter-service request."
     }
   ],
   "crossSheetConnections": [
@@ -4169,6 +4471,134 @@
         {
           "sheetId": "dosing-operational-stop",
           "wireId": "dosing-operational-stop-input-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-tank-high-input-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-tank-high-input-feed-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 298
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-tank-high-input",
+            "targetRef": "X39"
+          }
+        },
+        {
+          "sheetId": "dosing-tank-high-input",
+          "wireId": "dosing-tank-high-input-feed-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-tank-high-input-input",
+      "name": "XT19 tank high level feedback to DI a.5",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-tank-high-input-input-cabinet",
+          "point": {
+            "x": 215,
+            "y": 558
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-tank-high-input",
+            "targetRef": "X40"
+          }
+        },
+        {
+          "sheetId": "dosing-tank-high-input",
+          "wireId": "dosing-tank-high-input-input-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-complete-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-filter-service-complete-feed-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 324
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "dosing-filter-service-complete",
+            "targetRef": "X41"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-complete",
+          "wireId": "dosing-filter-service-complete-feed-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-controller",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dosing-filter-service-complete-input",
+      "name": "XT20 service complete feedback to DI a.6",
+      "endpoints": [
+        {
+          "sheetId": "dosing-controller",
+          "wireId": "dosing-filter-service-complete-input-cabinet",
+          "point": {
+            "x": 215,
+            "y": 595
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "dosing-filter-service-complete",
+            "targetRef": "X42"
+          }
+        },
+        {
+          "sheetId": "dosing-filter-service-complete",
+          "wireId": "dosing-filter-service-complete-input-field",
           "point": {
             "x": 215,
             "y": 390
