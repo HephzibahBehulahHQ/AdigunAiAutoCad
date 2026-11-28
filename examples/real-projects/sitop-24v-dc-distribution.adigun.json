@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.23",
+  "revision": "3.24",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -287,6 +287,12 @@
       "id": "remote-status-command-isolation",
       "number": "A2/046",
       "name": "XT34 K2 remote status command isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "contactor-coil-isolation",
+      "number": "A2/047",
+      "name": "XT35 KM1 coil feed isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -1234,7 +1240,13 @@
       "y2": 350,
       "stroke": "#38734b",
       "strokeWidth": 1.5,
-      "potential": "KM1 switched coil feed"
+      "potential": "KM1 switched coil feed",
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k1",
+          "pinId": "contact-14"
+        }
+      }
     },
     {
       "id": "km1-coil-feed",
@@ -6483,6 +6495,130 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "contactor-coil-isolation-x81",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X81",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT35",
+        "position": "1",
+        "marking": "K1 normally open output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "contactor-coil-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "contactor-coil-isolation-x82",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X82",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT35",
+        "position": "2",
+        "marking": "KM1 A1 side"
+      },
+      "sheetId": "contactor-coil-isolation"
+    },
+    {
+      "id": "contactor-coil-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "contactor-coil-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "KM1 switched coil feed",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "contactor-coil-isolation-x81",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "contactor-coil-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "contactor-coil-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "KM1 switched coil feed",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "contactor-coil-isolation-x82",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "contactor-coil-isolation-signal",
+      "kind": "wire",
+      "sheetId": "contactor-coil-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "KM1 switched coil feed",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "contactor-coil-isolation-x81",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "contactor-coil-isolation-x82",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "contactor-coil-isolation-title",
+      "kind": "text",
+      "sheetId": "contactor-coil-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT35 · K1 normally open SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "contactor-coil-isolation-signal",
+      "kind": "text",
+      "sheetId": "contactor-coil-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X81 opens the K1 normally open output path to KM1 A1. X82 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "contactor-coil-isolation-scope",
+      "kind": "text",
+      "sheetId": "contactor-coil-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X81 separates the KM1 coil feed. K1 command, KM1 return and feedback wiring stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -8408,16 +8544,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "contactor-feedback",
-            "targetRef": "KM1"
+            "targetSheetId": "contactor-coil-isolation",
+            "targetRef": "X81"
           }
         },
         {
-          "sheetId": "contactor-feedback",
-          "wireId": "km1-coil-feed",
+          "sheetId": "contactor-coil-isolation",
+          "wireId": "contactor-coil-isolation-incoming",
           "point": {
-            "x": 190,
-            "y": 300
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -10563,6 +10699,38 @@
             "direction": "left",
             "targetSheetId": "remote-status-command-isolation",
             "targetRef": "X80"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contactor-coil-isolation-plc-input",
+      "name": "XT35 switched path to KM1 A1",
+      "endpoints": [
+        {
+          "sheetId": "contactor-coil-isolation",
+          "wireId": "contactor-coil-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "contactor-feedback",
+            "targetRef": "KM1"
+          }
+        },
+        {
+          "sheetId": "contactor-feedback",
+          "wireId": "km1-coil-feed",
+          "point": {
+            "x": 190,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "contactor-coil-isolation",
+            "targetRef": "X82"
           }
         }
       ]
