@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.34",
+  "revision": "3.35",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -407,6 +407,18 @@
       "id": "cpu-output-supply-isolation",
       "number": "A2/066",
       "name": "XT54 CPU digital-output supply isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "branch-a-field-feed-isolation",
+      "number": "A2/067",
+      "name": "XT55 Branch A field feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "branch-b-field-feed-isolation",
+      "number": "A2/068",
+      "name": "XT56 Branch B field feed isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -10608,6 +10620,254 @@
       "y": 465,
       "text": "Opening X119 separates 3L+ from the supply. CPU L+ and all return wiring stay connected.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "branch-a-field-feed-isolation-x121",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X121",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT55",
+        "position": "1",
+        "marking": "Branch A field feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "branch-a-field-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "branch-a-field-feed-isolation-x122",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X122",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT55",
+        "position": "2",
+        "marking": "XT5 X13 side"
+      },
+      "sheetId": "branch-a-field-feed-isolation"
+    },
+    {
+      "id": "branch-a-field-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "branch-a-field-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "branch-a-field-feed-isolation-x121",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "branch-a-field-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "branch-a-field-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "branch-a-field-feed-isolation-x122",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "branch-a-field-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "branch-a-field-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "branch-a-field-feed-isolation-x121",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "branch-a-field-feed-isolation-x122",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "branch-a-field-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "branch-a-field-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT55 · Branch A field feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "branch-a-field-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "branch-a-field-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X121 opens the Branch A field feed output path to XT5 X13. X122 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "branch-a-field-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "branch-a-field-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X121 separates the B1 field feed. The H2 cabinet monitor stays on the supply side.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "branch-b-field-feed-isolation-x123",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X123",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT56",
+        "position": "1",
+        "marking": "Branch B field feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "branch-b-field-feed-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "branch-b-field-feed-isolation-x124",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X124",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT56",
+        "position": "2",
+        "marking": "XT25 X61 side"
+      },
+      "sheetId": "branch-b-field-feed-isolation"
+    },
+    {
+      "id": "branch-b-field-feed-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "branch-b-field-feed-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "branch-b-field-feed-isolation-x123",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "branch-b-field-feed-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "branch-b-field-feed-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "branch-b-field-feed-isolation-x124",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "branch-b-field-feed-isolation-signal",
+      "kind": "wire",
+      "sheetId": "branch-b-field-feed-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "branch-b-field-feed-isolation-x123",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "branch-b-field-feed-isolation-x124",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "branch-b-field-feed-isolation-title",
+      "kind": "text",
+      "sheetId": "branch-b-field-feed-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT56 · Branch B field feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "branch-b-field-feed-isolation-signal",
+      "kind": "text",
+      "sheetId": "branch-b-field-feed-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X123 opens the Branch B field feed output path to XT25 X61. X124 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "branch-b-field-feed-isolation-scope",
+      "kind": "text",
+      "sheetId": "branch-b-field-feed-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X123 separates B2 and K4. The separately tapped B3 supply stays connected.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -10686,16 +10946,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "ifs204-field-interface",
-            "targetRef": "X13"
+            "targetSheetId": "branch-a-field-feed-isolation",
+            "targetRef": "X121"
           }
         },
         {
-          "sheetId": "ifs204-field-interface",
-          "wireId": "x13-field-in",
+          "sheetId": "branch-a-field-feed-isolation",
+          "wireId": "branch-a-field-feed-isolation-incoming",
           "point": {
-            "x": 180,
-            "y": 235
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -10750,13 +11010,13 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "b2-supply-isolation",
-            "targetRef": "X61"
+            "targetSheetId": "branch-b-field-feed-isolation",
+            "targetRef": "X123"
           }
         },
         {
-          "sheetId": "b2-supply-isolation",
-          "wireId": "b2-supply-isolation-incoming",
+          "sheetId": "branch-b-field-feed-isolation",
+          "wireId": "branch-b-field-feed-isolation-incoming",
           "point": {
             "x": 205,
             "y": 330
@@ -14281,6 +14541,70 @@
             "direction": "right",
             "targetSheetId": "cpu-output-supply-isolation",
             "targetRef": "X120"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-a-field-feed-isolation-plc-input",
+      "name": "XT55 switched path to XT5 X13",
+      "endpoints": [
+        {
+          "sheetId": "branch-a-field-feed-isolation",
+          "wireId": "branch-a-field-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "ifs204-field-interface",
+            "targetRef": "X13"
+          }
+        },
+        {
+          "sheetId": "ifs204-field-interface",
+          "wireId": "x13-field-in",
+          "point": {
+            "x": 180,
+            "y": 235
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "branch-a-field-feed-isolation",
+            "targetRef": "X122"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-b-field-feed-isolation-plc-input",
+      "name": "XT56 switched path to XT25 X61",
+      "endpoints": [
+        {
+          "sheetId": "branch-b-field-feed-isolation",
+          "wireId": "branch-b-field-feed-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "b2-supply-isolation",
+            "targetRef": "X61"
+          }
+        },
+        {
+          "sheetId": "b2-supply-isolation",
+          "wireId": "b2-supply-isolation-incoming",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "branch-b-field-feed-isolation",
+            "targetRef": "X124"
           }
         }
       ]

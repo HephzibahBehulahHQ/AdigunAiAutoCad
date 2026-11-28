@@ -323,7 +323,9 @@ A2/063 adds X113 to the H2 Branch A monitor feed. A2/064 adds X115 to the K4 Bra
 
 A2/065 adds X117 for the CPU logic supply at A1 X10:1. A2/066 adds X119 for the digital-output group supply at A1 X12:1. Each disconnect separates its own feed and leaves the other feed and the returns wired.
 
-Reproduce A2/020–A2/066 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A2/067 adds X121 upstream of the B1 field feed while keeping the H2 cabinet monitor on the source side. A2/068 adds X123 upstream of the B2 field feed and K4 monitor while keeping the separately tapped B3 supply connected.
+
+Reproduce A2/020–A2/068 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 
