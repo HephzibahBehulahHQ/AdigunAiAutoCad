@@ -297,7 +297,9 @@ A2/042 routes B3 OUT1 through X71 on XT30. Opening X71 separates K5 A1 from OUT1
 
 A2/043 routes B3 OUT2 through X73 on XT31 between XT23 and XT17. Opening X73 separates AI1 while B3 supply, reference and the OUT1 path to K5 stay connected.
 
-Reproduce A2/020–A2/043 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
+A2/044 routes the PLC Q0.2 annunciator command through X75 on XT32. Opening X75 separates K3 A1 from the PLC output while keeping the coil return and external H1 circuit connected.
+
+Reproduce A2/020–A2/044 with `node scripts/author-sitop-sheets.js --write`. The generation check resolves component anchors from the CAD engine and verifies the committed sheets. [Manufacturer product record](https://www.phoenixcontact.com/en-be/products/ground-terminal-pt-25-pe-3209536)
 
 The analog connection assumes PN2070 OUT2 is configured for 0–10 V. Its factory mode is 4–20 mA. The OUT1 branch assumes PNP switching mode and leaves the setpoint open. The contactor main poles remain unwired. Upstream supply, cabinet bonding, branch protection, conductor sizing, and controller logic remain outside the example. [SITOP component record](../../docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md) [PN2070 component record](../../docs/components/ifm-pn2070.md) [LC1D09BD component record](../../docs/components/schneider-electric-lc1d09bd.md)
 

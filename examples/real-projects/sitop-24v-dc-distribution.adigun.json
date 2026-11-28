@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.21",
+  "revision": "3.22",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -269,6 +269,12 @@
       "id": "b3-analog-isolation",
       "number": "A2/043",
       "name": "XT31 B3 analog signal isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "annunciator-command-isolation",
+      "number": "A2/044",
+      "name": "XT32 K3 annunciator command isolation",
       "projectSectionId": "A2"
     }
   ],
@@ -6093,6 +6099,130 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "annunciator-command-isolation-x75",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X75",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT32",
+        "position": "1",
+        "marking": "PLC Q0.2 output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "annunciator-command-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "annunciator-command-isolation-x76",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X76",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT32",
+        "position": "2",
+        "marking": "K3 A1 side"
+      },
+      "sheetId": "annunciator-command-isolation"
+    },
+    {
+      "id": "annunciator-command-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "annunciator-command-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "Q0.2 annunciator request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "annunciator-command-isolation-x75",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "annunciator-command-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "annunciator-command-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "Q0.2 annunciator request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "annunciator-command-isolation-x76",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "annunciator-command-isolation-signal",
+      "kind": "wire",
+      "sheetId": "annunciator-command-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "Q0.2 annunciator request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "annunciator-command-isolation-x75",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "annunciator-command-isolation-x76",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "annunciator-command-isolation-title",
+      "kind": "text",
+      "sheetId": "annunciator-command-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT32 · PLC Q0.2 SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "annunciator-command-isolation-signal",
+      "kind": "text",
+      "sheetId": "annunciator-command-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X75 opens the PLC Q0.2 output path to K3 A1. X76 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "annunciator-command-isolation-scope",
+      "kind": "text",
+      "sheetId": "annunciator-command-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X75 separates the coil command. The coil return and external annunciator wiring stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "branch-b-monitor-k4",
       "componentId": "phoenix-contact-2966171",
       "ref": "K4",
@@ -9102,16 +9232,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "annunciator-interface",
-            "targetRef": "K3"
+            "targetSheetId": "annunciator-command-isolation",
+            "targetRef": "X75"
           }
         },
         {
-          "sheetId": "annunciator-interface",
-          "wireId": "annunciator-interface-coil",
+          "sheetId": "annunciator-command-isolation",
+          "wireId": "annunciator-command-isolation-incoming",
           "point": {
-            "x": 195,
-            "y": 365
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -10077,6 +10207,38 @@
             "direction": "left",
             "targetSheetId": "b3-analog-isolation",
             "targetRef": "X74"
+          }
+        }
+      ]
+    },
+    {
+      "id": "annunciator-command-isolation-plc-input",
+      "name": "XT32 switched path to K3 A1",
+      "endpoints": [
+        {
+          "sheetId": "annunciator-command-isolation",
+          "wireId": "annunciator-command-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "annunciator-interface",
+            "targetRef": "K3"
+          }
+        },
+        {
+          "sheetId": "annunciator-interface",
+          "wireId": "annunciator-interface-coil",
+          "point": {
+            "x": 195,
+            "y": 365
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "annunciator-command-isolation",
+            "targetRef": "X76"
           }
         }
       ]
