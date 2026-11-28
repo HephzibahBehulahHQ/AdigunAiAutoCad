@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "SITOP 24 V DC two-branch terminal distribution",
-  "revision": "3.35",
+  "revision": "3.36",
   "description": "SITOP distribution, digital and analog sensor inputs, and CPU output with relay, contactor and feedback wiring.",
   "activeSheet": "supply",
   "theme": "light",
@@ -419,6 +419,18 @@
       "id": "branch-b-field-feed-isolation",
       "number": "A2/068",
       "name": "XT56 Branch B field feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "distribution-bus-isolation",
+      "number": "A2/069",
+      "name": "XT57 distribution bus isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "distribution-bus-monitor",
+      "number": "A2/070",
+      "name": "XT58 switched distribution bus indication",
       "projectSectionId": "A2"
     }
   ],
@@ -10868,6 +10880,319 @@
       "y": 465,
       "text": "Opening X123 separates B2 and K4. The separately tapped B3 supply stays connected.",
       "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "distribution-bus-isolation-x125",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X125",
+      "x": 450,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT57",
+        "position": "1",
+        "marking": "Distribution bus feed output disconnect",
+        "knifePosition": "closed"
+      },
+      "sheetId": "distribution-bus-isolation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "distribution-bus-isolation-x126",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X126",
+      "x": 750,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT57",
+        "position": "2",
+        "marking": "DC distribution bus side"
+      },
+      "sheetId": "distribution-bus-isolation"
+    },
+    {
+      "id": "distribution-bus-isolation-incoming",
+      "kind": "wire",
+      "sheetId": "distribution-bus-isolation",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 415,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "distribution-bus-isolation-x125",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "distribution-bus-isolation-outgoing",
+      "kind": "wire",
+      "sheetId": "distribution-bus-isolation",
+      "x": 785,
+      "y": 330,
+      "x1": 785,
+      "y1": 330,
+      "x2": 965,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "distribution-bus-isolation-x126",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "distribution-bus-isolation-signal",
+      "kind": "wire",
+      "sheetId": "distribution-bus-isolation",
+      "x": 485,
+      "y": 330,
+      "x1": 485,
+      "y1": 330,
+      "x2": 715,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "distribution-bus-isolation-x125",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "distribution-bus-isolation-x126",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "distribution-bus-isolation-title",
+      "kind": "text",
+      "sheetId": "distribution-bus-isolation",
+      "x": 110,
+      "y": 108,
+      "text": "XT57 · Distribution bus feed SIGNAL DISCONNECT",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "distribution-bus-isolation-signal",
+      "kind": "text",
+      "sheetId": "distribution-bus-isolation",
+      "x": 110,
+      "y": 175,
+      "text": "X125 opens the Distribution bus feed output path to DC distribution bus. X126 provides downstream access.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "distribution-bus-isolation-scope",
+      "kind": "text",
+      "sheetId": "distribution-bus-isolation",
+      "x": 110,
+      "y": 465,
+      "text": "Opening X125 separates the field distribution bus. Direct PS1 feeds to the CPU stay connected.",
+      "stroke": "#13263b"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "distribution-bus-monitor-h9",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H9",
+      "x": 620,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "marking": "Switched DC bus present"
+      },
+      "sheetId": "distribution-bus-monitor"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "distribution-bus-monitor-x127",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X127",
+      "x": 385,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT58",
+        "position": "1",
+        "marking": "Switched bus +24 V"
+      },
+      "sheetId": "distribution-bus-monitor"
+    },
+    {
+      "id": "distribution-bus-monitor-feed-send",
+      "kind": "wire",
+      "sheetId": "distribution",
+      "x": 300,
+      "y": 240,
+      "x1": 300,
+      "y1": 240,
+      "x2": 300,
+      "y2": 175,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "distribution-bus-monitor-feed-receive",
+      "kind": "wire",
+      "sheetId": "distribution-bus-monitor",
+      "x": 205,
+      "y": 330,
+      "x1": 205,
+      "y1": 330,
+      "x2": 350,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "distribution-bus-monitor-x127",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "distribution-bus-monitor-feed-lamp",
+      "kind": "wire",
+      "sheetId": "distribution-bus-monitor",
+      "x": 420,
+      "y": 330,
+      "x1": 420,
+      "y1": 330,
+      "x2": 593,
+      "y2": 330,
+      "potential": "+24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "distribution-bus-monitor-x127",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "distribution-bus-monitor-h9",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "distribution-bus-monitor-x128",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X128",
+      "x": 850,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT58",
+        "position": "2",
+        "marking": "Distribution 0 V"
+      },
+      "sheetId": "distribution-bus-monitor"
+    },
+    {
+      "id": "distribution-bus-monitor-return-send",
+      "kind": "wire",
+      "sheetId": "distribution",
+      "x": 300,
+      "y": 580,
+      "x1": 300,
+      "y1": 580,
+      "x2": 300,
+      "y2": 645,
+      "potential": "0 V DC",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "distribution-bus-monitor-return-receive",
+      "kind": "wire",
+      "sheetId": "distribution-bus-monitor",
+      "x": 1020,
+      "y": 330,
+      "x1": 1020,
+      "y1": 330,
+      "x2": 885,
+      "y2": 330,
+      "potential": "0 V DC",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "end": {
+          "instanceId": "distribution-bus-monitor-x128",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "distribution-bus-monitor-return-lamp",
+      "kind": "wire",
+      "sheetId": "distribution-bus-monitor",
+      "x": 815,
+      "y": 330,
+      "x1": 815,
+      "y1": 330,
+      "x2": 647,
+      "y2": 330,
+      "potential": "0 V DC",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "distribution-bus-monitor-x128",
+          "pinId": "level-1-left"
+        },
+        "end": {
+          "instanceId": "distribution-bus-monitor-h9",
+          "pinId": "x2"
+        }
+      }
+    },
+    {
+      "id": "distribution-bus-monitor-title",
+      "kind": "text",
+      "sheetId": "distribution-bus-monitor",
+      "x": 110,
+      "y": 108,
+      "text": "XT58 · SWITCHED DISTRIBUTION BUS INDICATION",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "distribution-bus-monitor-scope",
+      "kind": "text",
+      "sheetId": "distribution-bus-monitor",
+      "x": 110,
+      "y": 190,
+      "text": "H9 indicates voltage at the downstream bus after X125. The CPU has separate feeds from PS1.",
+      "stroke": "#13263b"
+    },
+    {
+      "id": "distribution-bus-monitor-return",
+      "kind": "text",
+      "sheetId": "distribution-bus-monitor",
+      "x": 110,
+      "y": 460,
+      "text": "X128 connects H9 to the distribution 0 V return.",
+      "stroke": "#13263b"
     }
   ],
   "crossSheetConnections": [
@@ -10884,15 +11209,16 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "distribution"
+            "targetSheetId": "distribution-bus-isolation",
+            "targetRef": "X125"
           }
         },
         {
-          "sheetId": "distribution",
-          "wireId": "positive-trunk",
+          "sheetId": "distribution-bus-isolation",
+          "wireId": "distribution-bus-isolation-incoming",
           "point": {
-            "x": 180,
-            "y": 240
+            "x": 205,
+            "y": 330
           },
           "connector": {
             "direction": "left",
@@ -14605,6 +14931,102 @@
             "direction": "left",
             "targetSheetId": "branch-b-field-feed-isolation",
             "targetRef": "X124"
+          }
+        }
+      ]
+    },
+    {
+      "id": "distribution-bus-isolation-plc-input",
+      "name": "XT57 switched path to DC distribution bus",
+      "endpoints": [
+        {
+          "sheetId": "distribution-bus-isolation",
+          "wireId": "distribution-bus-isolation-outgoing",
+          "point": {
+            "x": 965,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "distribution",
+            "targetRef": "X1"
+          }
+        },
+        {
+          "sheetId": "distribution",
+          "wireId": "positive-trunk",
+          "point": {
+            "x": 180,
+            "y": 240
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "distribution-bus-isolation",
+            "targetRef": "X126"
+          }
+        }
+      ]
+    },
+    {
+      "id": "distribution-bus-monitor-feed",
+      "name": "H9 distribution monitor feed",
+      "endpoints": [
+        {
+          "sheetId": "distribution",
+          "wireId": "distribution-bus-monitor-feed-send",
+          "point": {
+            "x": 300,
+            "y": 175
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "distribution-bus-monitor",
+            "targetRef": "X127"
+          }
+        },
+        {
+          "sheetId": "distribution-bus-monitor",
+          "wireId": "distribution-bus-monitor-feed-receive",
+          "point": {
+            "x": 205,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "distribution",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "distribution-bus-monitor-return",
+      "name": "H9 distribution monitor return",
+      "endpoints": [
+        {
+          "sheetId": "distribution",
+          "wireId": "distribution-bus-monitor-return-send",
+          "point": {
+            "x": 300,
+            "y": 645
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "distribution-bus-monitor",
+            "targetRef": "X128"
+          }
+        },
+        {
+          "sheetId": "distribution-bus-monitor",
+          "wireId": "distribution-bus-monitor-return-receive",
+          "point": {
+            "x": 1020,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "distribution",
+            "targetRef": "X3"
           }
         }
       ]

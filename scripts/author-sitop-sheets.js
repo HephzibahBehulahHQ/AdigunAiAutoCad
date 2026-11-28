@@ -58,11 +58,13 @@ const cpuSupplyIsolation = { id: 'cpu-logic-supply-isolation', number: 'A2/065',
 const outputSupplyIsolation = { id: 'cpu-output-supply-isolation', number: 'A2/066', name: 'XT54 CPU digital-output supply isolation', projectSectionId: 'A2' };
 const branchAFieldIsolation = { id: 'branch-a-field-feed-isolation', number: 'A2/067', name: 'XT55 Branch A field feed isolation', projectSectionId: 'A2' };
 const branchBFieldIsolation = { id: 'branch-b-field-feed-isolation', number: 'A2/068', name: 'XT56 Branch B field feed isolation', projectSectionId: 'A2' };
-const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation];
+const distributionIsolation = { id: 'distribution-bus-isolation', number: 'A2/069', name: 'XT57 distribution bus isolation', projectSectionId: 'A2' };
+const distributionMonitor = { id: 'distribution-bus-monitor', number: 'A2/070', name: 'XT58 switched distribution bus indication', projectSectionId: 'A2' };
+const authoredSheets = [annunciator, testAccess, fieldIndicator, branchIndicator, secondPressureSensor, branchBMonitor, branchBLossAlert, remoteLossIndicator, indicatorSupplyTest, pressureTerminations, pressureStatus, pressureRelay, pressureLamp, pressureLampSupply, pressureIdleLamp, pressureAnalogAccess, pressureIsolation, pressureB2Isolation, proximityIsolation, proximitySignalIsolation, pressureAnalogIsolation, pressureSwitchIsolation, pressureB3SwitchIsolation, pressureB3AnalogIsolation, annunciatorIsolation, starterCommandIsolation, remoteCommandIsolation, contactorCoilIsolation, contactorNoIsolation, contactorNcIsolation, k1FeedbackIsolation, startIsolation, stopIsolation, fieldIndicatorIsolation, indicatorSupplyIsolation, indicatorIdleIsolation, pressureLampIsolation, h3FeedIsolation, h4FeedIsolation, h1SupplyIsolation, k4SupplyIsolation, k5SupplyIsolation, h5FeedIsolation, h2FeedIsolation, k4CoilIsolation, cpuSupplyIsolation, outputSupplyIsolation, branchAFieldIsolation, branchBFieldIsolation, distributionIsolation, distributionMonitor];
 const authoredObject = item => authoredSheets.some(sheet => item.id.startsWith(sheet.id + '-'));
 
 const project = structuredClone(source);
-project.revision = '3.35';
+project.revision = '3.36';
 project.sheets = project.sheets.filter(item => !authoredSheets.some(sheet => sheet.id === item.id));
 project.sheets.push(...authoredSheets);
 project.objects = project.objects.filter(object => !authoredObject(object));
@@ -823,6 +825,36 @@ authorSignalIsolation(branchBFieldIsolation, { strip: 'XT56', disconnectRef: 'X1
   sensorId: 'x2', signalRef: 'Branch B field feed', sourceId: 'b-positive-send',
   destinationId: pressureB2Isolation.id + '-incoming', destinationRef: 'X61', connectionId: 'b-positive', input: 'XT25 X61',
   scope: 'Opening X123 separates B2 and K4. The separately tapped B3 supply stays connected.' });
+
+authorSignalIsolation(distributionIsolation, { strip: 'XT57', disconnectRef: 'X125', terminalRef: 'X126',
+  sensorId: 'ps1', signalRef: 'Distribution bus feed', sourceId: 'positive-supply', destinationId: 'positive-trunk',
+  destinationRef: 'X1', connectionId: 'dc-positive', input: 'DC distribution bus',
+  scope: 'Opening X125 separates the field distribution bus. Direct PS1 feeds to the CPU stay connected.' });
+
+author(distributionMonitor, ({ device, pin, wire, link, notes }) => {
+  const lamp = device('H9', 'schneider-electric-xb5avb3', 620, 330, { marking: 'Switched DC bus present' });
+  for (const [id, trunkId, ref, position, x, edge, lampPin, sourceRef, direction] of [
+    ['feed', 'positive-trunk', 'X127', '1', 385, 205, 'X1', 'X1', 'left'],
+    ['return', 'return-trunk', 'X128', '2', 850, 1020, 'X2', 'X3', 'right']
+  ]) {
+    const trunk = project.objects.find(object => object.id === trunkId);
+    const terminal = device(ref, 'phoenix-contact-3209510', x, 330,
+      { terminalStrip: 'XT58', position, marking: id === 'feed' ? 'Switched bus +24 V' : 'Distribution 0 V' });
+    const left = direction === 'left', tapX = 300;
+    if (trunk.y1 !== trunk.y2 || tapX <= trunk.x1 || tapX >= trunk.x2) throw new Error('H9 monitor tap misses ' + trunkId);
+    const tap = { x: tapX, y: trunk.y1 };
+    const send = wire(id + '-send', trunk.sheetId, tap, { x: tap.x, y: tap.y + (left ? -65 : 65) }, trunk.potential);
+    const entry = pin(terminal, left ? '1' : '2');
+    const receive = wire(id + '-receive', distributionMonitor.id, { x: edge, y: entry.y }, entry, trunk.potential);
+    link(id, 'H9 distribution monitor ' + id, send, receive, sourceRef, terminal.ref, ['right', direction]);
+    wire(id + '-lamp', distributionMonitor.id, pin(terminal, left ? '2' : '1'), pin(lamp, lampPin), trunk.potential);
+  }
+  notes([
+    ['title', 108, 'XT58 · SWITCHED DISTRIBUTION BUS INDICATION'],
+    ['scope', 190, 'H9 indicates voltage at the downstream bus after X125. The CPU has separate feeds from PS1.'],
+    ['return', 460, 'X128 connects H9 to the distribution 0 V return.']
+  ]);
+});
 
 const analysis = engine.analyzeProject(project);
 const errors = (analysis.findings || []).filter(finding => finding.severity === 'error');
