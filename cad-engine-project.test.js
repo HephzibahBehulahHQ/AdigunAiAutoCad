@@ -3500,7 +3500,18 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const file = path.join(__dirname, 'examples/real-projects/pneumatic-pick-place.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [66, 66, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [69, 66, 0, 0]);
+  for (const [sheet, refs, off, on] of [
+    ['gripper', ['K1', 'K2'], 'Separated', 'Connected'],
+    ['slide-request', ['K3', 'K4'], 'Separated', 'Connected'],
+    ['slide-inhibit', ['K6', 'K5'], 'Connected', 'Separated']
+  ]) {
+    for (const ref of refs) {
+      const prefix = 'pick-place-relay-check-' + sheet + '-' + ref;
+      assert.equal(project.objects.find(object => object.id === prefix + '-off')?.text, off);
+      assert.equal(project.objects.find(object => object.id === prefix + '-on')?.text, on);
+    }
+  }
   const hardware = engine.billOfMaterials(project.objects);
   assert.equal(hardware.valid, true);
   for (const row of hardware.rows) {

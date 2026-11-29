@@ -38,7 +38,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.28',
+  revision: '1.29',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -726,6 +726,48 @@ for (const [index, row] of bom.rows.entries()) {
     addDrawingText(bomSheet, row.componentId + '-' + column, value, bomColumns[column], y));
 }
 addDrawingText(bomSheet, 'scope', 'Counts cover schematic instances. Cable hardware, enclosure and pneumatic components remain unassigned.', 105, 610);
+
+const relayChecks = [
+  ['gripper', 'Remote gripper command contacts', [
+    ['K1', 'Vacuum command', 'w-06-core-1-field', 'w-06-core-2-field', true, 'XT22:1 ↔ XT22:2'],
+    ['K2', 'Release command', 'w-06-core-3-field', 'w-06-core-4-field', true, 'XT22:3 ↔ XT22:4']
+  ]],
+  ['slide-request', 'Slide request relay contacts', [
+    ['K3', 'Extend request', 'w-07-core-1-field', 'k6-contact-feed-field', true, 'XT23:1 ↔ K6:11'],
+    ['K4', 'Retract request', 'w-07-core-3-field', 'k5-contact-feed-field', true, 'XT23:3 ↔ K5:11']
+  ]],
+  ['slide-inhibit', 'Opposite-command inhibit contacts', [
+    ['K6', 'Extend path with retract inhibit', 'k6-contact-feed-field', 'w-07-core-2-field', false, 'K6:11 ↔ XT23:2'],
+    ['K5', 'Retract path with extend inhibit', 'k5-contact-feed-field', 'w-07-core-4-field', false, 'K5:11 ↔ XT23:4']
+  ]]
+];
+const wireSheetById = new Map(wiredProject.objects.filter(object => object.kind === 'wire').map(wire => [wire.id, wire.sheetId]));
+for (const [index, [id, title, cases]] of relayChecks.entries()) {
+  const sheet = { id: 'pick-place-relay-check-' + id, number: 'A4/' + String(index + 34).padStart(3, '0'),
+    name: title, projectSectionId: 'A4' };
+  project.sheets.push(sheet);
+  addDrawingText(sheet, 'title', title.toUpperCase(), 105, 105);
+  addDrawingText(sheet, 'revision', 'Expected contact continuity · Revision ' + project.revision, 105, 150);
+  addDrawingText(sheet, 'deenergized', 'Coil de-energized', 510, 210);
+  addDrawingText(sheet, 'energized', 'Coil energized', 750, 210);
+  for (const [row, [ref, purpose, from, to, normallyOpen, termination]] of cases.entries()) {
+    const timeline = engine.relayCircuitTimeline(wiredProject, ref.toLowerCase(), [
+      { timeMs: 0, energized: false }, { timeMs: 100, energized: true }
+    ]);
+    const wireKeys = [from, to].map(wireId => wireSheetById.get(wireId) + ':' + wireId);
+    const y = 275 + row * 105;
+    addDrawingText(sheet, ref + '-purpose', ref + ' · ' + purpose, 105, y);
+    addDrawingText(sheet, ref + '-terminations', termination, 105, y + 27);
+    for (const [state, event, x, expected] of [
+      ['off', timeline[0], 510, !normallyOpen], ['on', timeline.at(-1), 750, normallyOpen]
+    ]) {
+      const connected = event.paths.some(path => wireKeys.every(key => path.wireIds.includes(key)));
+      if (connected !== expected) throw new Error('Unexpected pneumatic contact path for ' + ref + ' in ' + state + ' state');
+      addDrawingText(sheet, ref + '-' + state, connected ? 'Connected' : 'Separated', x, y);
+    }
+  }
+  addDrawingText(sheet, 'scope', 'Results describe steady-state contact paths in the CAD model. Valve response and field timing are unassigned.', 105, 540);
+}
 
 project.sheets.sort((a, b) => a.number.localeCompare(b.number));
 const overview = { id: 'pick-place-overview', number: 'A1/001', name: 'Project overview and design boundary', projectSectionId: 'A1' };
