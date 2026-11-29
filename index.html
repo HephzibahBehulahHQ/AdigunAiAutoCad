@@ -2119,7 +2119,10 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       +(state.projectModel&&def.id==='siemens-6es7212-1ae40-0xb0'
         ?'<div class="inspector-block" data-plc-pulse><label class="property-row"><span>Test output</span><select>'
           +def.symbol.pins.filter(pin=>/^DQ /.test(pin.name)).map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join('')
-          +'</select></label><label class="property-row"><span>Ideal output pulse (ms)</span><input type="number" min="0.001" step="any" value="20"></label>'
+          +'</select></label><label class="property-row"><span>Pulse trigger</span><select data-plc-input><option value="">Manual output</option>'
+          +def.symbol.pins.filter(pin=>/^DI /.test(pin.name)).map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join('')
+          +'</select></label><label class="property-row"><span>Pulse duration (ms)</span><input data-plc-duration type="number" min="0.001" step="any" value="20"></label>'
+          +'<label class="property-row"><span>Scenario scan interval (ms)</span><input data-plc-scan type="number" min="0.001" step="any" value="10"></label>'
           +'<button type="button" class="command-item" data-run-plc-pulse="'+escapeHtml(obj.id)+'">Run output pulse</button><output aria-live="polite" style="white-space:pre-line"></output></div>':'')
       +drawingAppearanceFields(obj)
     
@@ -2216,13 +2219,22 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const plc=event.target.closest('[data-run-plc-pulse]');
     if(plc){
       const block=plc.closest('[data-plc-pulse]');
-      const duration=block.querySelector('input');
+      const duration=block.querySelector('[data-plc-duration]');
       if(!duration.reportValidity()||!(duration.valueAsNumber>0))return;
       const output=block.querySelector('output');
       try{
-        const result=window.AdigunCADEngine.plcOutputPulse(electricalProject(),plc.dataset.runPlcPulse,block.querySelector('select').value,duration.valueAsNumber);
-        output.textContent=result.relays.length?result.relays.map(relay=>relay.ref+' · '+relay.timeline.map(step=>step.timeMs+' ms '
-          +(step.energized?'picked up':'released')).join(' → ')).join('\n'):'No supported relay with a connected coil and return.';
+        const engine=window.AdigunCADEngine,project=electricalProject();
+        const input=block.querySelector('[data-plc-input]').value;
+        const terminal=block.querySelector('select').value;
+        const scan=block.querySelector('[data-plc-scan]');
+        if(input&&!scan.reportValidity())return;
+        const result=input?engine.plcDigitalScenario(project,plc.dataset.runPlcPulse,input,terminal,scan.valueAsNumber,
+          [{timeMs:1,active:true},{timeMs:1+duration.valueAsNumber,active:false}])
+          :engine.plcOutputPulse(project,plc.dataset.runPlcPulse,terminal,duration.valueAsNumber);
+        const trace=result.outputTransitions?terminal+' follows '+input+' at scan boundaries · '
+          +(result.outputTransitions.map(step=>step.timeMs+' ms '+(step.energized?'on':'off')).join(' → ')||'pulse missed')+'\n':'';
+        output.textContent=trace+(result.relays.length?result.relays.map(relay=>relay.ref+' · '+relay.timeline.map(step=>step.timeMs+' ms '
+          +(step.energized?'picked up':'released')).join(' → ')).join('\n'):'No supported relay with a connected coil and return.');
       }catch(error){output.textContent=error.message;}
       return;
     }

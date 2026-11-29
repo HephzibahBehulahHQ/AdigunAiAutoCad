@@ -3168,6 +3168,17 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   isolatedCommand.objects.find(object=>object.ref==='X33').properties.knifePosition='open';
   assert.deepEqual(engine.plcOutputPulse(isolatedCommand,'a1','X12:3',20).relays,[]);
   assert.deepEqual(engine.plcOutputPulse(isolatedCommand,'a1','X12:4',20).relays.map(relay=>relay.ref),['K2']);
+  const inputPulse = [
+    {timeMs:1,active:true}, {timeMs:21,active:false}
+  ];
+  const scenario = engine.plcDigitalScenario(project,'a1','X10:7','X12:3',10,inputPulse);
+  assert.deepEqual(scenario.outputTransitions,[{timeMs:10,energized:true},{timeMs:30,energized:false}]);
+  assert.deepEqual(scenario.relays[0].timeline.map(event=>event.timeMs),[0,15,38]);
+  const missedPulse = engine.plcDigitalScenario(project,'a1','X10:7','X12:3',10,[
+    {timeMs:1,active:true},{timeMs:3,active:false}
+  ]);
+  assert.deepEqual(missedPulse.outputTransitions,[]);
+  assert.deepEqual(missedPulse.relays[0].timeline.map(event=>event.timeMs),[0]);
   const report = engine.analyzeProject(project);
   assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [100, 116, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();

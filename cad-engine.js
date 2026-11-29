@@ -5259,9 +5259,36 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
   }
 
   function plcOutputPulse(project, plcId, terminal, durationMs) {
+    if (!finite(durationMs) || durationMs <= 0) throw new Error('Pulse duration must be a positive number.');
+    return plcOutputTimeline(project, plcId, terminal, [{ timeMs: 0, energized: true }, { timeMs: durationMs, energized: false }]);
+  }
+  function plcDigitalScenario(project, plcId, inputTerminal, outputTerminal, scanMs, transitions) {
+    if (!finite(scanMs) || scanMs <= 0) throw new Error('Scan interval must be a positive number.');
+    if (!Array.isArray(transitions)) throw new Error('Input transitions must be an array.');
+    const scans = new Map();
+    let lastTime = -1;
+    for (const transition of transitions) {
+      if (!finite(transition?.timeMs) || transition.timeMs < 0 || transition.timeMs <= lastTime
+        || typeof transition.active !== 'boolean') {
+        throw new Error('Input transitions need strictly increasing nonnegative times and Boolean states.');
+      }
+      lastTime = transition.timeMs;
+      const timeMs = Math.ceil(lastTime / scanMs) * scanMs;
+      if (!finite(timeMs)) throw new Error('Input transition exceeds the supported scan interval.');
+      scans.set(timeMs, transition.active);
+    }
+    let active = false;
+    const outputTransitions = [];
+    for (const [timeMs, next] of scans) {
+      if (next === active) continue;
+      active = next;
+      outputTransitions.push({ timeMs, energized: active });
+    }
+    return { ...plcOutputTimeline(project, plcId, outputTerminal, outputTransitions, inputTerminal), outputTransitions };
+  }
+  function plcOutputTimeline(project, plcId, terminal, transitions, inputTerminal) {
     const plc = project.objects.find(object => object.id === plcId && object.kind === 'component-instance');
     if (plc?.componentId !== 'siemens-6es7212-1ae40-0xb0') throw new Error('Select a supported CPU 1212C DC/DC/DC.');
-    if (!finite(durationMs) || durationMs <= 0) throw new Error('Pulse duration must be a positive number.');
     const definition = component(plc.componentId);
     const output = definition.symbol.pins.find(pin => pin.localNumber === terminal && plcChannelType(pin) === 'DQ');
     if (!output) throw new Error('Select a PLC digital output.');
@@ -5279,9 +5306,17 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
         && netAt(object, profile.positive) === cpuFeed && netAt(object, profile.negative) === cpuReturn;
     });
     if (!supply) throw new Error('The PLC CPU and output group need connected 24 V and return paths.');
+    if (inputTerminal !== undefined) {
+      const input = definition.symbol.pins.find(pin => pin.localNumber === inputTerminal && plcChannelType(pin) === 'DI');
+      if (!input) throw new Error('Select a PLC digital input.');
+      if (netAt(plc, 'x10-6') !== cpuReturn) throw new Error('Connect the PLC digital input reference to the supply return.');
+      const inputNet = netAt(plc, input.id);
+      if (!inputNet?.pins.some(pin => pin.instanceId !== plc.id) || inputNet === cpuFeed || inputNet === cpuReturn) {
+        throw new Error('The scenario needs a wired digital input that is separate from the supply rails.');
+      }
+    }
     const command = netAt(plc, output.id);
     if (command === groupFeed || command === groupReturn) throw new Error('The output is tied directly to a supply rail.');
-    const transitions = [{ timeMs: 0, energized: true }, { timeMs: durationMs, energized: false }];
     const relays = project.objects.filter(object => {
       if (!command || object.kind !== 'component-instance') return false;
       const def = component(object.componentId, object.customSymbol);
@@ -5401,6 +5436,7 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     dcSupplyProfile: dcSupplyProfile,
     dcSupplyTrace: dcSupplyTrace,
     plcOutputPulse: plcOutputPulse,
+    plcDigitalScenario: plcDigitalScenario,
     relayTimingProfile: relayTimingProfile,
     createPanelEnvelope: createPanelEnvelope,
     createProjectModel: createProjectModel,
