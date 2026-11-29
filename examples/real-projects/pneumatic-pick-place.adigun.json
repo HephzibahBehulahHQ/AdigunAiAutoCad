@@ -1,10 +1,28 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.16",
+  "revision": "1.17",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
+    {
+      "id": "pick-place-overview",
+      "number": "A1/001",
+      "name": "Project overview and design boundary",
+      "projectSectionId": "A1"
+    },
+    {
+      "id": "pick-place-electrical-index",
+      "number": "A1/002",
+      "name": "Electrical drawing index",
+      "projectSectionId": "A1"
+    },
+    {
+      "id": "pick-place-document-index",
+      "number": "A1/003",
+      "name": "Layout and documentation index",
+      "projectSectionId": "A1"
+    },
     {
       "id": "pick-place-plc",
       "number": "A2/001",
@@ -3992,7 +4010,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.16",
+      "text": "A1 hardware channel connections · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -4416,7 +4434,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.16",
+      "text": "Expected CAD continuity · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -4552,7 +4570,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.16",
+      "text": "Expected CAD continuity · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -4688,7 +4706,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.16",
+      "text": "Expected CAD continuity · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -4824,7 +4842,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.16",
+      "text": "Expected CAD continuity · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -4960,7 +4978,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.16",
+      "text": "Expected CAD continuity · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -5096,7 +5114,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.16",
+      "text": "Expected CAD continuity · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -5232,7 +5250,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.16",
+      "text": "Field cable terminations · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -5352,7 +5370,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.16",
+      "text": "Field cable terminations · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -5472,7 +5490,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.16",
+      "text": "Field cable terminations · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -5624,7 +5642,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.16",
+      "text": "Saved wiring · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -5904,7 +5922,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.16",
+      "text": "Saved wiring · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -6184,7 +6202,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.16",
+      "text": "Saved wiring · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -6464,7 +6482,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.16",
+      "text": "Saved wiring · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -6744,7 +6762,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.16",
+      "text": "Saved wiring · Revision 1.17",
       "x": 105,
       "y": 150
     },
@@ -8019,6 +8037,646 @@
       "text": "A2/012",
       "x": 124,
       "y": 521
+    },
+    {
+      "id": "pick-place-overview-title",
+      "kind": "text",
+      "sheetId": "pick-place-overview",
+      "text": "PNEUMATIC PICK-AND-PLACE CONTROLS",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-overview-revision",
+      "kind": "text",
+      "sheetId": "pick-place-overview",
+      "text": "Design reference · Revision 1.17",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-overview-note-0",
+      "kind": "text",
+      "sheetId": "pick-place-overview",
+      "text": "PS1 supplies the 24 V DC control circuit. A1 reads position, feedback and operator requests.",
+      "x": 105,
+      "y": 215
+    },
+    {
+      "id": "pick-place-overview-note-1",
+      "kind": "text",
+      "sheetId": "pick-place-overview",
+      "text": "K1–K4 provide isolated dry-contact pilot requests. K5 and K6 inhibit the opposite slide command.",
+      "x": 105,
+      "y": 264
+    },
+    {
+      "id": "pick-place-overview-note-2",
+      "kind": "text",
+      "sheetId": "pick-place-overview",
+      "text": "W-01, W-02 and W-03 carry the external vacuum, air-pressure and operator-station signals.",
+      "x": 105,
+      "y": 313
+    },
+    {
+      "id": "pick-place-overview-note-3",
+      "kind": "text",
+      "sheetId": "pick-place-overview",
+      "text": "A1/002 lists the electrical drawings. A1/003 lists the mounting zones and derived reports.",
+      "x": 105,
+      "y": 362
+    },
+    {
+      "id": "pick-place-overview-note-4",
+      "kind": "text",
+      "sheetId": "pick-place-overview",
+      "text": "PLC sequencing, valve hardware, protective device selection and field dimensions are unassigned.",
+      "x": 105,
+      "y": 411
+    },
+    {
+      "id": "pick-place-overview-note-5",
+      "kind": "text",
+      "sheetId": "pick-place-overview",
+      "text": "The operational stop is a PLC request. Safety functions and field acceptance are outside this design.",
+      "x": 105,
+      "y": 460
+    },
+    {
+      "id": "pick-place-electrical-index-title",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "ELECTRICAL DRAWING INDEX",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-electrical-index-revision",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Drawing register · Revision 1.17",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-plc-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/001",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-plc-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "PLC power and I/O",
+      "x": 215,
+      "y": 200
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-position-sensors-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/002",
+      "x": 105,
+      "y": 223
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-position-sensors-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Retracted and extended position sensing",
+      "x": 215,
+      "y": 223
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-vacuum-pilot-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/003",
+      "x": 105,
+      "y": 246
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-vacuum-pilot-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Vacuum pilot interface",
+      "x": 215,
+      "y": 246
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-release-pilot-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/004",
+      "x": 105,
+      "y": 269
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-release-pilot-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Release pilot interface",
+      "x": 215,
+      "y": 269
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/005",
+      "x": 105,
+      "y": 292
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Vacuum achieved switch interface",
+      "x": 215,
+      "y": 292
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/006",
+      "x": 105,
+      "y": 315
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Compressed-air pressure switch interface",
+      "x": 215,
+      "y": 315
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-slide-extend-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/007",
+      "x": 105,
+      "y": 338
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-slide-extend-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Slide extend pilot interface",
+      "x": 215,
+      "y": 338
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-slide-retract-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/008",
+      "x": 105,
+      "y": 361
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-slide-retract-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Slide retract pilot interface",
+      "x": 215,
+      "y": 361
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-slide-interlock-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/009",
+      "x": 105,
+      "y": 384
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-slide-interlock-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Opposite-command slide inhibit",
+      "x": 215,
+      "y": 384
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-control-supply-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/010",
+      "x": 105,
+      "y": 407
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-control-supply-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "PS1 control supply and AC inlet",
+      "x": 215,
+      "y": 407
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/011",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Cabinet protective-earth distribution",
+      "x": 215,
+      "y": 430
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-field-protective-earth-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/012",
+      "x": 105,
+      "y": 453
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-field-protective-earth-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Remote valve and slide frame PE terminals",
+      "x": 215,
+      "y": 453
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-local-operator-station-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/013",
+      "x": 105,
+      "y": 476
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-local-operator-station-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Local start and operational stop station",
+      "x": 215,
+      "y": 476
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-sensor-test-access-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/014",
+      "x": 105,
+      "y": 499
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-sensor-test-access-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Position sensor feed disconnect and test terminals",
+      "x": 215,
+      "y": 499
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-motion-command-test-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/015",
+      "x": 105,
+      "y": 522
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-motion-command-test-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Slide command disconnect and test terminals",
+      "x": 215,
+      "y": 522
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-gripper-command-test-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/016",
+      "x": 105,
+      "y": 545
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-gripper-command-test-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Vacuum and release command disconnect and test terminals",
+      "x": 215,
+      "y": 545
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/017",
+      "x": 105,
+      "y": 568
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Vacuum and air-pressure feedback test terminals",
+      "x": 215,
+      "y": 568
+    },
+    {
+      "id": "pick-place-document-index-title",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "LAYOUT AND DOCUMENTATION INDEX",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-document-index-revision",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Drawing register · Revision 1.17",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-document-index-pick-place-layout-cabinet-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A3/001",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-document-index-pick-place-layout-cabinet-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Control cabinet mounting zones",
+      "x": 215,
+      "y": 200
+    },
+    {
+      "id": "pick-place-document-index-pick-place-layout-field-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A3/002",
+      "x": 105,
+      "y": 223
+    },
+    {
+      "id": "pick-place-document-index-pick-place-layout-field-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Field equipment and connection zones",
+      "x": 215,
+      "y": 223
+    },
+    {
+      "id": "pick-place-document-index-pick-place-plc-io-schedule-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/001",
+      "x": 105,
+      "y": 246
+    },
+    {
+      "id": "pick-place-document-index-pick-place-plc-io-schedule-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Wired PLC I/O schedule",
+      "x": 215,
+      "y": 246
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x33-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/002",
+      "x": 105,
+      "y": 269
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x33-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Vacuum command continuity checks",
+      "x": 215,
+      "y": 269
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x34-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/003",
+      "x": 105,
+      "y": 292
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x34-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Release command continuity checks",
+      "x": 215,
+      "y": 292
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x29-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/004",
+      "x": 105,
+      "y": 315
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x29-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Slide extend command continuity checks",
+      "x": 215,
+      "y": 315
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x30-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/005",
+      "x": 105,
+      "y": 338
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x30-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Slide retract command continuity checks",
+      "x": 215,
+      "y": 338
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x37-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/006",
+      "x": 105,
+      "y": 361
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x37-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Vacuum achieved feedback continuity checks",
+      "x": 215,
+      "y": 361
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x38-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/007",
+      "x": 105,
+      "y": 384
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x38-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Air pressure ready feedback continuity checks",
+      "x": 215,
+      "y": 384
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-01-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/008",
+      "x": 105,
+      "y": 407
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-01-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "W-01 · Vacuum switch cable schedule",
+      "x": 215,
+      "y": 407
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-02-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/009",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-02-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "W-02 · Air-pressure switch cable schedule",
+      "x": 215,
+      "y": 430
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-03-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/010",
+      "x": 105,
+      "y": 453
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-03-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "W-03 · Local operator station cable schedule",
+      "x": 215,
+      "y": 453
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-1-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/011",
+      "x": 105,
+      "y": 476
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-1-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Terminal strip index · XT1:1 to XT4:2",
+      "x": 215,
+      "y": 476
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-2-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/012",
+      "x": 105,
+      "y": 499
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-2-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Terminal strip index · XT5:1 to XT8:2",
+      "x": 215,
+      "y": 499
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-3-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/013",
+      "x": 105,
+      "y": 522
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-3-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Terminal strip index · XT9:1 to XT11:2",
+      "x": 215,
+      "y": 522
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-4-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/014",
+      "x": 105,
+      "y": 545
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-4-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Terminal strip index · XT11:3 to XT13:4",
+      "x": 215,
+      "y": 545
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-5-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/015",
+      "x": 105,
+      "y": 568
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-5-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Terminal strip index · XT14:1 to XT15:4",
+      "x": 215,
+      "y": 568
     }
   ],
   "crossSheetConnections": [
