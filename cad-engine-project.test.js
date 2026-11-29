@@ -3205,7 +3205,8 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const scenarioProject=structuredClone(project);
   const savedCpu=scenarioProject.objects.find(object=>object.id==='a1');
   savedCpu.plcScenario={output:'X12:3',input:'X10:7',secondInput:'X10:8',operator:'and',
-    durationMs:20,scanMs:10,delayMs:10,secondDurationMs:20,seriesResistanceOhms:50,inputSource:'X6:2',secondInputSource:'X8:2'};
+    durationMs:20,scanMs:10,delayMs:10,secondDurationMs:20,seriesResistanceOhms:50,inputSource:'X6:2',secondInputSource:'X8:2',
+    inputSourceInstanceId:'x6',secondInputSourceInstanceId:'x8'};
   const reopenedScenario=engine.parseProject(engine.serializeProject(scenarioProject));
   assert.equal(reopenedScenario.valid,true);
   assert.deepEqual(reopenedScenario.project.objects.find(object=>object.id==='a1').plcScenario,savedCpu.plcScenario);

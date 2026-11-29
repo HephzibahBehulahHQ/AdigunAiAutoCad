@@ -2152,7 +2152,13 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       +'<button class="command-item" data-delete-object="'+escapeHtml(obj.id)+'"><span>⌫</span><span>Remove verified component</span><kbd>Delete</kbd></button>';
     const plcBlock=host.querySelector('[data-plc-pulse]');
     if(plcBlock&&obj.plcScenario){
-      for(const [name,field] of Object.entries(plcScenarioFields(plcBlock)))field.value=obj.plcScenario[name]??'';
+      const fields=plcScenarioFields(plcBlock);
+      for(const [name,field] of Object.entries(fields))field.value=obj.plcScenario[name]??'';
+      const objects=collectProjectObjects();
+      for(const key of ['inputSource','secondInputSource']){
+        const bound=objects.find(object=>object.id===obj.plcScenario[key+'InstanceId']);
+        if(bound)fields[key].value=bound.ref+obj.plcScenario[key].slice(obj.plcScenario[key].lastIndexOf(':'));
+      }
     }
   }
   function plcScenarioFields(block){
@@ -2248,6 +2254,18 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       ]));
       const validation=window.AdigunCADEngine.validateInstance({...object,plcScenario:scenario});
       if(!validation.valid){output.textContent=validation.errors.join(' ');return;}
+      const objects=collectProjectObjects();
+      for(const key of ['inputSource','secondInputSource']){
+        if(!scenario[key])continue;
+        const separator=scenario[key].lastIndexOf(':');
+        const ref=scenario[key].slice(0,separator),pin=scenario[key].slice(separator+1);
+        const target=objects.find(item=>item.kind==='component-instance'&&item.ref===ref);
+        if(!target||!window.AdigunCADEngine.worldPins(target).some(anchor=>anchor.number===pin)){
+          output.textContent='Field terminal '+scenario[key]+' is missing.';
+          return;
+        }
+        scenario[key+'InstanceId']=target.id;
+      }
       if(JSON.stringify(object.plcScenario)!==JSON.stringify(scenario)){
         pushUndo();
         object.plcScenario=scenario;
@@ -2271,6 +2289,13 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         const second=block.querySelector('[data-plc-input-two]').value;
         const inputSource=block.querySelector('[data-plc-input-source]').value.trim();
         const secondSource=block.querySelector('[data-plc-input-source-two]').value.trim();
+        const cpu=state.objects.find(object=>object.id===plc.dataset.runPlcPulse);
+        for(const [key,value] of [['inputSource',inputSource],['secondInputSource',secondSource]]){
+          const boundId=cpu?.plcScenario?.[key+'InstanceId'];
+          if(boundId&&value===cpu.plcScenario[key]&&!project.objects.some(object=>object.id===boundId)){
+            throw new Error('Saved field terminal '+value+' was removed. Choose a replacement and save the scenario.');
+          }
+        }
         const rule=block.querySelector('[data-plc-operator]').value;
         const delay=block.querySelector('[data-plc-delay]'),secondDuration=block.querySelector('[data-plc-duration-two]');
         if(second&&!input)throw new Error('Choose the first input before testing a two-input rule.');

@@ -4174,7 +4174,7 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
   function validPlcScenario(definition, scenario) {
     if (definition?.id !== 'siemens-6es7212-1ae40-0xb0' || !scenario || typeof scenario !== 'object') return false;
     const { output, input, secondInput, operator, durationMs, scanMs, delayMs, secondDurationMs, seriesResistanceOhms,
-      inputSource, secondInputSource } = scenario;
+      inputSource, secondInputSource, inputSourceInstanceId, secondInputSourceInstanceId } = scenario;
     const channel = (terminal, type) => definition.symbol.pins.some(pin => pin.localNumber === terminal && plcChannelType(pin) === type);
     return channel(output, 'DQ') && (input === '' || channel(input, 'DI'))
       && (secondInput === '' || input !== '' && secondInput !== input && channel(secondInput, 'DI'))
@@ -4182,10 +4182,12 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       && finite(delayMs) && delayMs >= 0
       && (inputSource === undefined || inputSource === '' || input !== '' && Boolean(plcFieldTerminal(inputSource)))
       && (secondInputSource === undefined || secondInputSource === '' || secondInput !== '' && Boolean(plcFieldTerminal(secondInputSource)))
+      && [[inputSource,inputSourceInstanceId],[secondInputSource,secondInputSourceInstanceId]].every(([source,id]) =>
+        id === undefined || Boolean(source) && typeof id === 'string' && id.length > 0 && id.length <= 100)
       && (seriesResistanceOhms === null || finite(seriesResistanceOhms) && seriesResistanceOhms >= 0);
   }
   function plcFieldTerminal(source) {
-    return typeof source === 'string' ? /^([^:\s]{1,32}):([^:\s]{1,32})$/.exec(source) : null;
+    return typeof source === 'string' ? /^(.{1,32}):([^:\s]{1,32})$/.exec(source) : null;
   }
 
   function moveInstance(instance, x, y) {
