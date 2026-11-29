@@ -25,6 +25,10 @@ const valvePower = 'pick-place-valve-power-boundary';
 const valveSupply = 'pick-place-valve-supply-ps2';
 const valveIsolation = 'pick-place-valve-power-disconnect';
 const valveSupplyIndicators = 'pick-place-valve-supply-indicators';
+const valveGroups = [
+  ['pick-place-gripper-power-disconnect', 'Gripper', 'XT37', 'X94', 'X95'],
+  ['pick-place-slide-power-disconnect', 'Slide', 'XT38', 'X96', 'X97']
+];
 const valveCoils = [
   ['pick-place-vacuum-coil', 'Vacuum', 'X58', 'X59'],
   ['pick-place-release-coil', 'Release', 'X60', 'X61'],
@@ -57,7 +61,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.41',
+  revision: '1.42',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -112,6 +116,9 @@ const project = {
     ...valveCoils.map(([id, name], index) => ({
       id: id + '-voltage', number: 'A2/' + String(index + 50).padStart(3, '0'),
       name: name + ' winding voltage indication', projectSectionId: 'A2'
+    })),
+    ...valveGroups.map(([id, name], index) => ({
+      id, number: 'A2/' + String(index + 54).padStart(3, '0'), name: name + ' valve group feed isolation', projectSectionId: 'A2'
     })),
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
@@ -544,10 +551,21 @@ connectSheets('valve-indicator-common', 'Valve 0 V',
   fieldPort(valveSupplyIndicators, 'H7', valveIndicatorCommon, 960, valveIndicatorCommon.y, 'right'));
 
 const valveFeedBus = { x: 475, y: 235 }, valveReturnBus = { x: 610, y: 360 };
-wire(valvePower, 'valve-feed-bus', 'Valve +24 V DC', valveFeedBus, { x: 475, y: 355 });
+wire(valvePower, 'valve-feed-bus', 'Valve +24 V DC', valveFeedBus, { x: 475, y: 285 });
 wire(valvePower, 'valve-return-bus', 'Valve 0 V', valveReturnBus, { x: 610, y: 480 });
 wire(valvePower, 'valve-feed-source', 'Valve +24 V DC', pin(valveFeed, '2'), valveFeedBus);
 wire(valvePower, 'valve-return-source', 'Valve 0 V', pin(valveReturn, '2'), valveReturnBus);
+const valveGroupFeeds = valveGroups.map(([sheet, name, strip, disconnectRef, testRef], index) => {
+  const disconnect = device(sheet, disconnectRef, 'phoenix-contact-3210156', 440, 305,
+    { terminalStrip: strip, position: '1', marking: name + ' valve group disconnect', knifePosition: 'closed' });
+  const test = terminal(sheet, testRef, 710, 305, strip, '2', name + ' valve group test point');
+  const y = valveFeedBus.y + index * 50;
+  connectSheets(disconnect.id + '-group-feed', 'Valve +24 V DC',
+    fieldPort(valvePower, valveFeed.ref, { x: valveFeedBus.x, y }, 215, y, 'left'),
+    fieldPort(sheet, disconnect.ref, pin(disconnect, '1'), 215, disconnect.y, 'left'));
+  wire(sheet, test.id + '-group-test', 'Valve +24 V DC', pin(disconnect, '2'), pin(test, '1'));
+  return test;
+});
 for (const [index, [sheet, name, commonRef, commandRef]] of valveCoils.entries()) {
   const ref = 'Y' + (index + 1);
   const coil = device(sheet, ref, 'festo-4527', 620, 325, { marking: name + ' valve winding' });
@@ -559,10 +577,13 @@ for (const [index, [sheet, name, commonRef, commandRef]] of valveCoils.entries()
   const disconnect = device(disconnectSheet, 'X' + (86 + index * 2), 'phoenix-contact-3210156', 440, 325,
     { terminalStrip: strip, position: '1', marking: name + ' winding disconnect', knifePosition: 'closed' });
   const testPoint = terminal(disconnectSheet, 'X' + (87 + index * 2), 710, 325, strip, '2', name + ' winding test');
-  const sourceY = 235 + index * 40;
   const returnY = 360 + index * 40;
+  const groupFeed = valveGroupFeeds[Math.floor(index / 2)];
+  const groupPin = pin(groupFeed, '2');
+  const groupExitY = groupPin.y + index % 2 * 100;
   connectSheets(coil.id + '-contact-feed', 'Valve +24 V DC',
-    fieldPort(valvePower, valveFeed.ref, { x: valveFeedBus.x, y: sourceY }, 215, sourceY, 'left'),
+    { ...fieldPort(groupFeed.sheetId, groupFeed.ref, groupPin, 960, groupExitY, 'right'),
+      bends: groupExitY === groupPin.y ? undefined : [{ x: groupPin.x, y: groupExitY }] },
     fieldPort(common.sheetId, commonRef, pin(common, '2'), 960, common.y, 'right'));
   connectSheets(coil.id + '-disconnect-inlet', cableCommand.potential,
     fieldPort(command.sheetId, commandRef, pin(command, '2'), 960, command.y, 'right'),
@@ -699,7 +720,9 @@ for (const [sheetId, title, text] of [
   ...valveCoils.map(([sheet, name], index) => [sheet + '-disconnect', name.toUpperCase() + ' WINDING TEST ACCESS · XT' + (33 + index),
     'X' + (86 + index * 2) + ' opens this winding feed. X' + (87 + index * 2) + ' exposes the coil-side switched lead.']),
   ...valveCoils.map(([sheet, name], index) => [sheet + '-voltage', name.toUpperCase() + ' WINDING VOLTAGE · H' + (index + 9),
-    'The indicator is wired in parallel with Y' + (index + 1) + '. Its voltage indicates the electrical command at the winding.'])
+    'The indicator is wired in parallel with Y' + (index + 1) + '. Its voltage indicates the electrical command at the winding.']),
+  ...valveGroups.map(([sheet, name, strip, disconnect, test]) => [sheet, name.toUpperCase() + ' VALVE GROUP FEED · ' + strip,
+    disconnect + ' opens the group feed while ' + test + ' exposes the switched side. The other valve group remains connected to PS2.'])
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -796,6 +819,12 @@ const commissioningCases = [
   ]],
   ['X83', 'Valve distribution supply', 'PS2:+', 'X84:1', 'X78:1', 'PS1:+', 'A1:X10:1', [
     ['Valve winding return', 'PS2:-', 'Y4:2', true], ['Valve winding PE', 'PS2:PE', 'Y4:PE', true]
+  ]],
+  ['X94', 'Gripper valve group supply', 'PS2:+', 'X95:1', 'K1:11', 'PS2:+', 'K3:11', [
+    ['Release branch common', 'X95:1', 'K2:11', true], ['Gripper winding return', 'PS2:-', 'Y1:2', true]
+  ]],
+  ['X96', 'Slide valve group supply', 'PS2:+', 'X97:1', 'K3:11', 'PS2:+', 'K1:11', [
+    ['Retract branch common', 'X97:1', 'K4:11', true], ['Slide winding return', 'PS2:-', 'Y3:2', true]
   ]]
 ];
 function pinNetIndex(model) {
@@ -809,7 +838,7 @@ const wiredProject = JSON.parse(engine.serializeProject(project));
 const closedNets = pinNetIndex(wiredProject);
 for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPlcPin, otherFieldPin, extraChecks = []]] of commissioningCases.entries()) {
   const sheetId = 'pick-place-commission-' + disconnect.toLowerCase();
-  const sheetNumber = index < 6 ? index + 2 : index < 15 ? index + 12 : index < 19 ? index + 25 : index + 26;
+  const sheetNumber = index < 6 ? index + 2 : index < 15 ? index + 12 : index < 19 ? index + 25 : index === 19 ? 45 : index + 29;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: functionName + ' continuity checks', projectSectionId: 'A4' });
   const opened = structuredClone(wiredProject);
@@ -903,7 +932,7 @@ for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
   const sheetId = 'pick-place-terminal-index-' + (page + 1);
   const pageRows = terminals.slice(offset, offset + terminalsPerPage);
   const range = terminalPositions[offset] + ' to ' + terminalPositions[offset + pageRows.length - 1];
-  const sheetNumber = page < 7 ? page + 11 : page === 7 ? 30 : page === 8 ? 33 : page === 9 ? 39 : page === 10 ? 44 : page + 37;
+  const sheetNumber = page < 7 ? page + 11 : page === 7 ? 30 : page === 8 ? 33 : page === 9 ? 39 : page === 10 ? 44 : page === 11 ? 48 : page + 39;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: 'Terminal strip index · ' + range, projectSectionId: 'A4' });
   const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
