@@ -3163,6 +3163,13 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const commandPulse = engine.plcOutputPulse(project, 'a1', 'X12:3', 20);
   assert.equal(commandPulse.supply, 'PS1');
   assert.deepEqual(commandPulse.relays.map(({ref,timeline})=>[ref,timeline.map(event=>event.timeMs)]), [['K1',[0,5,28]]]);
+  const idealCoil = engine.plcRelayLoadEstimate(project,commandPulse,0);
+  assert.equal(idealCoil.coilVoltage,24);
+  assert.ok(Math.abs(idealCoil.currentAmps-0.009)<1e-10);
+  const loadedCoil = engine.plcRelayLoadEstimate(project,commandPulse,24/0.009);
+  assert.equal(loadedCoil.coilVoltage,12);
+  assert.equal(loadedCoil.dropVoltage,12);
+  assert.ok(Math.abs(loadedCoil.currentAmps-0.0045)<1e-10);
   assert.throws(()=>engine.plcOutputPulse(isolatedOutputGroup,'a1','X12:3',20), /output group need connected/);
   const isolatedCommand = structuredClone(project);
   isolatedCommand.objects.find(object=>object.ref==='X33').properties.knifePosition='open';
