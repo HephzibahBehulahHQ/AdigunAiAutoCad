@@ -2448,6 +2448,9 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         }
         supply.setAttribute('aria-pressed','true');
         output.textContent=trace.voltage+' V nominal · '+positive.size+' positive segments · '+returns.size+' return segments';
+        if(trace.connectedIndicators.length){
+          output.textContent+=' · Indicators across supply: '+trace.connectedIndicators.map(indicator=>indicator.ref).join(', ');
+        }
       }catch(error){output.textContent=error.message;}
       return;
     }
