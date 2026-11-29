@@ -27,7 +27,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.15',
+  revision: '1.16',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -485,6 +485,52 @@ for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
     label(terminal.ref + '-nets', rows.map(row => 'Pin ' + row.pin + ' · ' + (row.netId || 'Unwired')).join(' / '), 235, y + 18);
   }
   label('scope', 'Export the terminal list after wiring edits to see current net members.', 105, 610);
+}
+
+const panelLayouts = [
+  ['cabinet', 'Control cabinet mounting zones', [
+    ['Supply and incoming power', ['PS1', 'XT9', 'XT10']],
+    ['PLC and control distribution', ['A1', 'XT1', 'XT12']],
+    ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
+    ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
+    ['Slide command access', ['XT6', 'XT7', 'XT13']],
+    ['Feedback test access', ['XT15']]
+  ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
+  ['field', 'Field equipment and connection zones', [
+    ['Local operator station', ['S1', 'S2']],
+    ['Slide position sensors', ['B1', 'B2']],
+    ['Vacuum switch interface', ['XT4']],
+    ['Air-pressure switch interface', ['XT5']],
+    ['Remote bonding terminal boundary', ['XT11']]
+  ], 'Conceptual field locations. Cable routes, final mounting and valve hardware are unassigned.']
+];
+const symbolsByRef = new Map(wiredProject.objects.filter(object => object.componentId).map(object => [object.ref, object]));
+const drawingNumbers = new Map(wiredProject.sheets.map(sheet => [sheet.id, sheet.number]));
+const stripRows = Object.groupBy(terminalReport.rows, row => row.strip);
+for (const [index, [id, title, zones, scope]] of panelLayouts.entries()) {
+  const sheetId = 'pick-place-layout-' + id;
+  const layoutSheet = { id: sheetId, number: 'A3/' + String(index + 1).padStart(3, '0'), name: title, projectSectionId: 'A3' };
+  project.sheets.splice(project.sheets.findIndex(sheet => sheet.projectSectionId === 'A4'), 0, layoutSheet);
+  const text = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
+  const rect = (id, x, y, width, height, stroke) => project.objects.push({ id: sheetId + '-' + id, kind: 'rect',
+    sheetId, x, y, x2: x + width, y2: y + height, stroke, strokeWidth: 1.5, fill: 'none' });
+  text('title', title.toUpperCase() + ' · NOT TO SCALE', 105, 105);
+  text('scope', scope, 105, 600);
+  for (const [zoneIndex, [zone, refs]] of zones.entries()) {
+    const x = 105 + zoneIndex % 2 * 510;
+    const y = 148 + Math.floor(zoneIndex / 2) * 143;
+    rect('zone-' + zoneIndex, x, y, 475, 124, '#17324d');
+    text('zone-title-' + zoneIndex, zone, x + 12, y + 24);
+    for (const [itemIndex, ref] of refs.entries()) {
+      const symbol = symbolsByRef.get(ref);
+      const strip = stripRows[ref]?.[0];
+      if (!symbol && !strip) throw new Error('Layout reference has no schematic source: ' + ref);
+      const itemX = x + 12 + itemIndex * 91;
+      rect(ref, itemX, y + 42, 84, 61, '#38627c');
+      text(ref + '-ref', ref, itemX + 7, y + 65);
+      text(ref + '-sheet', symbol ? drawingNumbers.get(symbol.sheetId) : strip.sheet, itemX + 7, y + 87);
+    }
+  }
 }
 
 const serialized = engine.serializeProject(project);
