@@ -1125,7 +1125,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(await pinTarget.count(), 0, '16 px is outside the desktop terminal snap radius');
     await wiringPage.mouse.move(startClick.x, startClick.y + 5);
     assert.equal(await pinTarget.getAttribute('data-wire-pin-target'), 'connection-2');
-    assert.ok(Math.abs((await pinTarget.boundingBox()).width - 18) < 1, 'the snap ring has a 9 px radius');
+    const snapRingRadius = await pinTarget.evaluate(node => node.r.baseVal.value * Math.abs(node.getScreenCTM().a));
+    assert.ok(Math.abs(snapRingRadius - 9) < 0.1, 'the snap ring has a 9 px radius');
     await wiringPage.mouse.move(startClick.x, startClick.y);
     await wiringPage.mouse.down();
     await wiringPage.mouse.move(startClick.x, startClick.y + 4);
