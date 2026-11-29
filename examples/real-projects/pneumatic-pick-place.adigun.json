@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.20",
+  "revision": "1.21",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -138,6 +138,12 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "pick-place-field-switch-supply",
+      "number": "A2/020",
+      "name": "Field switch supply disconnects",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "pick-place-layout-cabinet",
       "number": "A3/001",
       "name": "Control cabinet mounting zones",
@@ -242,7 +248,7 @@
     {
       "id": "pick-place-terminal-index-6",
       "number": "A4/016",
-      "name": "Terminal strip index · XT16:1 to XT17:3",
+      "name": "Terminal strip index · XT16:1 to XT18:2",
       "projectSectionId": "A4"
     },
     {
@@ -1336,51 +1342,6 @@
       "sheetId": "pick-place-vacuum-confirmation"
     },
     {
-      "id": "vacuum-switch-feed-cabinet",
-      "sheetId": "pick-place-plc",
-      "kind": "wire",
-      "potential": "+24 V DC",
-      "stroke": "#b42318",
-      "strokeWidth": 1.5,
-      "x": 270,
-      "y": 234,
-      "x1": 270,
-      "y1": 234,
-      "x2": 215,
-      "y2": 190,
-      "bends": [
-        {
-          "x": 270,
-          "y": 190
-        }
-      ],
-      "cableId": "W-01",
-      "coreId": "1"
-    },
-    {
-      "id": "vacuum-switch-feed-field",
-      "sheetId": "pick-place-vacuum-confirmation",
-      "kind": "wire",
-      "potential": "+24 V DC",
-      "stroke": "#b42318",
-      "strokeWidth": 1.5,
-      "x": 435,
-      "y": 265,
-      "x1": 435,
-      "y1": 265,
-      "x2": 215,
-      "y2": 265,
-      "pinAttachments": {
-        "start": {
-          "instanceId": "x7",
-          "pinId": "level-1-left"
-        },
-        "end": null
-      },
-      "cableId": "W-01",
-      "coreId": "1"
-    },
-    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x9",
@@ -1415,7 +1376,130 @@
       "sheetId": "pick-place-air-pressure-confirmation"
     },
     {
-      "id": "air-switch-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x47",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X47",
+      "x": 530,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT18",
+        "position": "1",
+        "marking": "Vacuum switch supply",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-field-switch-supply"
+    },
+    {
+      "id": "vacuum-switch-feed-source-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 270,
+      "y": 234,
+      "x1": 270,
+      "y1": 234,
+      "x2": 215,
+      "y2": 190,
+      "bends": [
+        {
+          "x": 270,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "vacuum-switch-feed-source-field",
+      "sheetId": "pick-place-field-switch-supply",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 495,
+      "y": 265,
+      "x1": 495,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x47",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "vacuum-switch-feed-cabinet",
+      "sheetId": "pick-place-field-switch-supply",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 565,
+      "y": 265,
+      "x1": 565,
+      "y1": 265,
+      "x2": 960,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x47",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "1"
+    },
+    {
+      "id": "vacuum-switch-feed-field",
+      "sheetId": "pick-place-vacuum-confirmation",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 265,
+      "x1": 435,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x7",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "1"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x48",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X48",
+      "x": 530,
+      "y": 425,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT18",
+        "position": "2",
+        "marking": "Air-pressure switch supply",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-field-switch-supply"
+    },
+    {
+      "id": "air-switch-feed-source-cabinet",
       "sheetId": "pick-place-plc",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -1426,7 +1510,49 @@
       "x1": 960,
       "y1": 185,
       "x2": 1020,
-      "y2": 185,
+      "y2": 185
+    },
+    {
+      "id": "air-switch-feed-source-field",
+      "sheetId": "pick-place-field-switch-supply",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 495,
+      "y": 425,
+      "x1": 495,
+      "y1": 425,
+      "x2": 215,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x48",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "air-switch-feed-cabinet",
+      "sheetId": "pick-place-field-switch-supply",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 565,
+      "y": 425,
+      "x1": 565,
+      "y1": 425,
+      "x2": 960,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x48",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-02",
       "coreId": "1"
     },
@@ -4435,6 +4561,22 @@
       "text": "X44 opens CPU supply at X10:1. X45 and X46 expose the CPU-side feed and return. The separate output group feed remains connected."
     },
     {
+      "id": "pick-place-field-switch-supply-note-0",
+      "sheetId": "pick-place-field-switch-supply",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "FIELD SWITCH SUPPLY DISCONNECTS · XT18"
+    },
+    {
+      "id": "pick-place-field-switch-supply-note-1",
+      "sheetId": "pick-place-field-switch-supply",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "X47 opens W-01 core 1 and X48 opens W-02 core 1. Each feedback return remains wired to its PLC input."
+    },
+    {
       "id": "plc-io-title",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
@@ -4446,7 +4588,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.20",
+      "text": "A1 hardware channel connections · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -4870,7 +5012,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.20",
+      "text": "Expected CAD continuity · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -5006,7 +5148,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.20",
+      "text": "Expected CAD continuity · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -5142,7 +5284,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.20",
+      "text": "Expected CAD continuity · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -5278,7 +5420,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.20",
+      "text": "Expected CAD continuity · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -5414,7 +5556,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.20",
+      "text": "Expected CAD continuity · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -5550,7 +5692,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.20",
+      "text": "Expected CAD continuity · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -5686,7 +5828,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.20",
+      "text": "Expected CAD continuity · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -5886,7 +6028,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.20",
+      "text": "Field cable terminations · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -5942,7 +6084,7 @@
       "id": "pick-place-cable-w-01-core-1-2",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "A2/001 · +24 V DC junction",
+      "text": "A2/020 · X47:2",
       "x": 440,
       "y": 270
     },
@@ -6006,7 +6148,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.20",
+      "text": "Field cable terminations · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -6062,7 +6204,7 @@
       "id": "pick-place-cable-w-02-core-1-2",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "A2/001 · +24 V DC junction",
+      "text": "A2/020 · X48:2",
       "x": 440,
       "y": 270
     },
@@ -6126,7 +6268,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.20",
+      "text": "Field cable terminations · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -6278,7 +6420,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.20",
+      "text": "Saved wiring · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -6558,7 +6700,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.20",
+      "text": "Saved wiring · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -6838,7 +6980,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.20",
+      "text": "Saved wiring · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -7118,7 +7260,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.20",
+      "text": "Saved wiring · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -7398,7 +7540,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.20",
+      "text": "Saved wiring · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -7670,7 +7812,7 @@
       "id": "pick-place-terminal-index-6-title",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "TERMINAL STRIP INDEX · XT16:1 to XT17:3",
+      "text": "TERMINAL STRIP INDEX · XT16:1 to XT18:2",
       "x": 105,
       "y": 105
     },
@@ -7678,7 +7820,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.20",
+      "text": "Saved wiring · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -7873,6 +8015,70 @@
       "text": "Pin 1 · global-net-4 / Pin 2 · global-net-4",
       "x": 235,
       "y": 458
+    },
+    {
+      "id": "pick-place-terminal-index-6-X47-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "XT18:1",
+      "x": 105,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-6-X47-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "A2/020 · X47 · 3210156",
+      "x": 235,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-6-X47-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Vacuum switch supply",
+      "x": 530,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-6-X47-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 506
+    },
+    {
+      "id": "pick-place-terminal-index-6-X48-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "XT18:2",
+      "x": 105,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-6-X48-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "A2/020 · X48 · 3210156",
+      "x": 235,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-6-X48-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Air-pressure switch supply",
+      "x": 530,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-6-X48-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 554
     },
     {
       "id": "pick-place-terminal-index-6-scope",
@@ -8635,6 +8841,34 @@
       "y": 521
     },
     {
+      "id": "pick-place-layout-cabinet-XT18",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 809,
+      "y": 476,
+      "x2": 893,
+      "y2": 537,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT18-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT18",
+      "x": 816,
+      "y": 499
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT18-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/020",
+      "x": 816,
+      "y": 521
+    },
+    {
       "id": "pick-place-layout-field-title",
       "kind": "text",
       "sheetId": "pick-place-layout-field",
@@ -8958,7 +9192,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.20",
+      "text": "Design reference · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -9022,7 +9256,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.20",
+      "text": "Drawing register · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -9331,6 +9565,22 @@
       "y": 596
     },
     {
+      "id": "pick-place-electrical-index-pick-place-field-switch-supply-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/020",
+      "x": 105,
+      "y": 618
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-field-switch-supply-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Field switch supply disconnects",
+      "x": 215,
+      "y": 618
+    },
+    {
       "id": "pick-place-document-index-title",
       "kind": "text",
       "sheetId": "pick-place-document-index",
@@ -9342,7 +9592,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.20",
+      "text": "Drawing register · Revision 1.21",
       "x": 105,
       "y": 150
     },
@@ -9630,7 +9880,7 @@
       "id": "pick-place-document-index-pick-place-terminal-index-6-name",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Terminal strip index · XT16:1 to XT17:3",
+      "text": "Terminal strip index · XT16:1 to XT18:2",
       "x": 215,
       "y": 574
     },
@@ -10037,18 +10287,50 @@
       ]
     },
     {
-      "id": "vacuum-switch-feed",
+      "id": "vacuum-switch-feed-source",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "pick-place-plc",
-          "wireId": "vacuum-switch-feed-cabinet",
+          "wireId": "vacuum-switch-feed-source-cabinet",
           "point": {
             "x": 215,
             "y": 190
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "pick-place-field-switch-supply",
+            "targetRef": "X47"
+          }
+        },
+        {
+          "sheetId": "pick-place-field-switch-supply",
+          "wireId": "vacuum-switch-feed-source-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vacuum-switch-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-field-switch-supply",
+          "wireId": "vacuum-switch-feed-cabinet",
+          "point": {
+            "x": 960,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "pick-place-vacuum-confirmation",
             "targetRef": "X7"
           }
@@ -10059,6 +10341,38 @@
           "point": {
             "x": 215,
             "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-field-switch-supply",
+            "targetRef": "X47"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-switch-feed-source",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "air-switch-feed-source-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 185
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-field-switch-supply",
+            "targetRef": "X48"
+          }
+        },
+        {
+          "sheetId": "pick-place-field-switch-supply",
+          "wireId": "air-switch-feed-source-field",
+          "point": {
+            "x": 215,
+            "y": 425
           },
           "connector": {
             "direction": "left",
@@ -10073,11 +10387,11 @@
       "name": "+24 V DC",
       "endpoints": [
         {
-          "sheetId": "pick-place-plc",
+          "sheetId": "pick-place-field-switch-supply",
           "wireId": "air-switch-feed-cabinet",
           "point": {
-            "x": 1020,
-            "y": 185
+            "x": 960,
+            "y": 425
           },
           "connector": {
             "direction": "right",
@@ -10094,8 +10408,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "pick-place-plc",
-            "targetRef": "X1"
+            "targetSheetId": "pick-place-field-switch-supply",
+            "targetRef": "X48"
           }
         }
       ]
