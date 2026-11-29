@@ -421,6 +421,9 @@ function run() {
     for (const { id, matches } of gate.duplicateReleaseProjects) {
       console.error(id + ': Shares a brief, topology ID or electrical structure fingerprint with ' + matches + '.');
     }
+    for (const project of report.projects.filter(entry => entry.releaseScale.qualified && !entry.briefId)) {
+      console.error(project.id + ': Meets the sheet targets. Release credit requires a matching project brief.');
+    }
     const missingBriefs = gate.briefCoverage.filter(brief => !brief.projectIds.length);
     if (missingBriefs.length) console.error(`${missingBriefs.length} required briefs have no mapped project yet.`);
     process.exitCode = 1;
