@@ -133,6 +133,10 @@
     .workspace.maximized #rightPanel.open:not(.context-inspector){display:none}
     #compactUtilities{display:flex;align-items:center;gap:3px}
     #compactUtilities[hidden]{display:none}
+    #studioContinuity{position:fixed;right:10px;bottom:12px;z-index:43;display:flex;align-items:center;gap:4px;max-width:46vw;padding:4px;border:1px solid #39556c;border-radius:9px;background:#101a29ed;color:#e4f1f7}
+    #studioContinuity[hidden]{display:none}
+    #studioContinuity output{font:11px system-ui,sans-serif;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #userDrawings [data-continuity-net]{stroke:#078589;filter:drop-shadow(0 0 2px #5eead466)}
   }
   #rightPanel.context-inspector.open{position:fixed;inset:auto;left:var(--inspector-x);top:var(--inspector-y);width:min(320px,calc(100vw - 16px));max-height:min(360px,calc(100vh - 16px));z-index:45;box-shadow:0 12px 35px #0009;border:1px solid #39556c;border-radius:10px;overflow:auto}
   #rightPanel.context-inspector:not(.drafting-settings) #inspectorContent>.inspector-block:not(#selectionDetails){display:none}
@@ -142,7 +146,7 @@
   #studioShortcutHelp dd{margin:0}
   @media(max-width:840px){.overview-hero,.overview-cards{grid-template-columns:1fr}.studio-back span{display:none}}
   @media(prefers-reduced-motion:reduce){.preview-wire{animation:none}}
-  @media print{#overview,.studio-back,#studioComponentDock,#compactUtilities{display:none!important}}
+  @media print{#overview,.studio-back,#studioComponentDock,#compactUtilities,#studioContinuity{display:none!important}}
 </style>
 </head>
 <body>
@@ -1827,7 +1831,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         else if(obj.kind==='dimension'){el=buildDimension(obj,stroke,width);}
         else if(obj.kind==='text'){el=document.createElementNS('http://www.w3.org/2000/svg','text');el.setAttribute('x',obj.x);el.setAttribute('y',obj.y);el.setAttribute('font-size',Number.isFinite(obj.fontSize)&&obj.fontSize>0?obj.fontSize:12);el.setAttribute('fill',stroke);el.setAttribute('class',`drawing-object ${state.selectedObjectIds.includes(obj.id)||obj.id===state.selected?'selected-object':''}`);el.textContent=obj.text;}
         else {el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('transform',`translate(${obj.x} ${obj.y}) rotate(${obj.rotation||0})`);el.setAttribute('class',`drawing-object ${state.selectedObjectIds.includes(obj.id)||obj.id===state.selected?'selected-object':''}`);const shape=document.createElementNS('http://www.w3.org/2000/svg',obj.kind==='motor'?'circle':'rect');if(obj.kind==='motor'){shape.setAttribute('cx','0');shape.setAttribute('cy','0');shape.setAttribute('r','18');}else{shape.setAttribute('x','-21');shape.setAttribute('y','-14');shape.setAttribute('width','42');shape.setAttribute('height','28');}shape.setAttribute('fill','#fff');shape.setAttribute('stroke',stroke);shape.setAttribute('stroke-width','1.5');el.append(shape);const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','0');t.setAttribute('y','4');t.setAttribute('text-anchor','middle');t.setAttribute('font-size','9');t.setAttribute('fill',stroke);t.textContent=({terminal:'X1',relay:'K2',contact:'13/14',breaker:'F2',sensor:'B2',motor:'M2',plc:'I1',ground:'PE'})[obj.kind]||'DEV';el.append(t);}
-        if(obj.rotation&&obj.kind!=='component-instance'){const center=objectCenter(obj);el.setAttribute('transform','rotate('+obj.rotation+' '+center.x+' '+center.y+')');}el.dataset.object=obj.id;el.dataset.layer=drawingLayerForObject(obj);el.addEventListener('click',e=>{if(state.tool==='select'){e.stopPropagation();const current=state.objects.find(function(item){return item.id===obj.id;});if(current){state.selected=current.id;renderObjects();showObject(current);}}});el.addEventListener('dblclick',e=>handleObjectDoubleClick(e,obj.id));if(!drawingObjectVisible(obj))el.style.display='none';if(obj.lineType==='dashed')el.setAttribute('stroke-dasharray','8 5');else if(obj.lineType==='dotted')el.setAttribute('stroke-dasharray','1 4');if(obj.locked)el.dataset.locked='true';if(obj.flipX||obj.flipY){const center=objectCenter(obj);el.setAttribute('transform',`translate(${obj.flipX?center.x*2:0} ${obj.flipY?center.y*2:0}) scale(${obj.flipX?-1:1} ${obj.flipY?-1:1})`);}userDrawings.append(el);if(obj.kind==='wire'&&drawingObjectVisible(obj))appendWireJunctions(obj,stroke,width);}renderCrossSheetConnectors();renderResizeHandles();}
+        if(obj.rotation&&obj.kind!=='component-instance'){const center=objectCenter(obj);el.setAttribute('transform','rotate('+obj.rotation+' '+center.x+' '+center.y+')');}el.dataset.object=obj.id;el.dataset.layer=drawingLayerForObject(obj);el.addEventListener('click',e=>{if(state.tool==='select'){e.stopPropagation();const current=state.objects.find(function(item){return item.id===obj.id;});if(current){state.selected=current.id;renderObjects();showObject(current);}}});el.addEventListener('dblclick',e=>handleObjectDoubleClick(e,obj.id));if(!drawingObjectVisible(obj))el.style.display='none';if(obj.lineType==='dashed')el.setAttribute('stroke-dasharray','8 5');else if(obj.lineType==='dotted')el.setAttribute('stroke-dasharray','1 4');if(obj.locked)el.dataset.locked='true';if(obj.flipX||obj.flipY){const center=objectCenter(obj);el.setAttribute('transform',`translate(${obj.flipX?center.x*2:0} ${obj.flipY?center.y*2:0}) scale(${obj.flipX?-1:1} ${obj.flipY?-1:1})`);}userDrawings.append(el);if(obj.kind==='wire'&&drawingObjectVisible(obj))appendWireJunctions(obj,stroke,width);}renderCrossSheetConnectors();renderResizeHandles();updateContinuity();}
 
   function renderCrossSheetConnectors(){
     const graphics=window.AdigunCADEngine.crossSheetConnectors({sheets:state.sheets,crossSheetConnections:state.crossSheetConnections},state.sheet);
@@ -2717,6 +2721,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     $('#maximize').setAttribute('aria-pressed',String(compact));
     studioComponentDock.hidden=!compact;
     compactUtilities.hidden=!compact;
+    continuityHud.hidden=!compact;
+    if(!compact)resetContinuity();
     workspace.classList.remove('tools-open');
     compactTools.setAttribute('aria-expanded','false');
     for(const [button,slot] of compactActions){
@@ -2782,6 +2788,54 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     studioComponentDock.append(button);
   }
   app.append(studioComponentDock);
+  const continuityHud=document.createElement('div');
+  continuityHud.id='studioContinuity';
+  continuityHud.hidden=true;
+  continuityHud.setAttribute('role','group');
+  continuityHud.setAttribute('aria-label','Continuity analysis');
+  continuityHud.innerHTML='<button type="button" class="tool" data-continuity-run aria-label="Run continuity analysis" title="Run continuity analysis">▶</button>'
+    +'<button type="button" class="tool" data-continuity-reset aria-label="Reset continuity analysis" title="Reset continuity analysis">↺</button>'
+    +'<output aria-live="polite">Continuity</output>';
+  app.append(continuityHud);
+  const continuityRun=continuityHud.querySelector('[data-continuity-run]');
+  const continuityOutput=continuityHud.querySelector('output');
+  let continuityRunning=false,continuityFrame=0;
+  function setContinuityRunning(running){
+    continuityRunning=running;
+    continuityRun.textContent=running?'■':'▶';
+    const label=(running?'Stop':'Run')+' continuity analysis';
+    continuityRun.title=label;
+    continuityRun.setAttribute('aria-label',label);
+    if(running)updateContinuity();
+    else{
+      cancelAnimationFrame(continuityFrame);
+      continuityFrame=0;
+    }
+  }
+  function resetContinuity(){
+    setContinuityRunning(false);
+    userDrawings.querySelectorAll('[data-continuity-net]').forEach(wire=>wire.removeAttribute('data-continuity-net'));
+    continuityOutput.textContent='Continuity';
+  }
+  function updateContinuity(){
+    if(!continuityRunning||continuityFrame)return;
+    continuityFrame=requestAnimationFrame(()=>{
+      continuityFrame=0;
+      const engine=window.AdigunCADEngine;
+      const linked=Boolean(state.crossSheetConnections.length);
+      const report=linked?engine.analyzeProject(electricalProject()):engine.analyze(state.objects);
+      const nets=linked?report.globalNets:report.nets;
+      const selected=new Set(state.selectedObjectIds);
+      const wireIds=new Set((nets||[]).filter(net=>net.wireIds.some(id=>selected.has(id))
+        ||net.pins.some(pin=>selected.has(pin.instanceId))).flatMap(net=>net.wireIds));
+      for(const wire of userDrawings.querySelectorAll('path[data-object]')){
+        wire.toggleAttribute('data-continuity-net',wireIds.has(wire.dataset.object));
+      }
+      continuityOutput.textContent=report.errors.length?'Review wiring':(nets?.length||0)+' nets · '+report.openEndpointCount+' open';
+    });
+  }
+  continuityRun.addEventListener('click',()=>setContinuityRunning(!continuityRunning));
+  continuityHud.querySelector('[data-continuity-reset]').addEventListener('click',resetContinuity);
   function applyDrawingTheme(){
     const dark=state.theme==='dark';
     wrap.classList.toggle('dark-paper',dark);
