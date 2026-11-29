@@ -167,6 +167,7 @@
         <svg id="overviewSchematic" role="img" aria-label="Published S7-1200 loopback schematic" hidden></svg>
         <figcaption id="overviewSchematicStatus" role="status">Loading drawing A2/0001</figcaption>
         <ul id="overviewNet" aria-label="Connected loopback terminals"></ul>
+        <button type="button" id="retryOverviewSchematic" hidden>Retry preview</button>
         <a href="?example=s7-1200-io-loopback&amp;sheet=plc-loopback#studio">Open editable drawing →</a>
       </figure>
     </section>
@@ -3805,7 +3806,10 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   }
   async function renderOverviewSchematic(){
     const svg=$('#overviewSchematic'),status=$('#overviewSchematicStatus');
+    const retry=$('#retryOverviewSchematic');
     const engine=window.AdigunCADEngine;
+    retry.hidden=true;
+    status.textContent='Loading drawing A2/0001';
     try{
       const library=await loadExampleCatalog();
       const entry=library.projects.find(item=>item.id==='s7-1200-io-loopback');
@@ -3848,7 +3852,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       status.textContent=sheet.number+' · '+sheet.name+' · '+devices.length+' devices · '+paths.length+' wires';
       svg.removeAttribute('hidden');
     }catch{
-      status.textContent='The drawing preview is unavailable. Open the editable example to inspect its wiring.';
+      status.textContent='The drawing preview could not load.';
+      retry.hidden=false;
     }
   }
   async function openEditableExample(entry,{sheetId=null,atStartup=false}={}){
@@ -4088,6 +4093,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   renderSymbolSidebar();
   setProjectExplorerView('list');
   renderEditableExampleProjects();
+  $('#retryOverviewSchematic').addEventListener('click',renderOverviewSchematic);
   void renderOverviewSchematic();
   workspace.classList.toggle('mobile-tools',compactSidebarMedia.matches);
   compactSidebarMedia.addEventListener('change',event=>{
