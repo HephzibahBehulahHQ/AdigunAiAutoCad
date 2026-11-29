@@ -5258,6 +5258,40 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     ], report.rows);
   }
 
+  function plcOutputPulse(project, plcId, terminal, durationMs) {
+    const plc = project.objects.find(object => object.id === plcId && object.kind === 'component-instance');
+    if (plc?.componentId !== 'siemens-6es7212-1ae40-0xb0') throw new Error('Select a supported CPU 1212C DC/DC/DC.');
+    if (!finite(durationMs) || durationMs <= 0) throw new Error('Pulse duration must be a positive number.');
+    const definition = component(plc.componentId);
+    const output = definition.symbol.pins.find(pin => pin.localNumber === terminal && plcChannelType(pin) === 'DQ');
+    if (!output) throw new Error('Select a PLC digital output.');
+    const analysis = analyzeProject(project);
+    if (!analysis.valid) throw new Error(analysis.errors.join(' '));
+    const { pinKey, netByPin } = projectPinIndex(analysis);
+    const netAt = (instance, pinId) => netByPin.get(pinKey(instance.id, pinId));
+    const cpuFeed = netAt(plc, 'x10-1'), cpuReturn = netAt(plc, 'x10-2');
+    const groupFeed = netAt(plc, 'x12-1'), groupReturn = netAt(plc, 'x12-2');
+    const supply = project.objects.find(object => {
+      if (object.kind !== 'component-instance') return false;
+      const profile = dcSupplyProfile(component(object.componentId, object.customSymbol));
+      if (profile?.voltage !== 24 || !cpuFeed || !cpuReturn || cpuFeed === cpuReturn) return false;
+      return cpuFeed === groupFeed && cpuReturn === groupReturn
+        && netAt(object, profile.positive) === cpuFeed && netAt(object, profile.negative) === cpuReturn;
+    });
+    if (!supply) throw new Error('The PLC CPU and output group need connected 24 V and return paths.');
+    const command = netAt(plc, output.id);
+    if (command === groupFeed || command === groupReturn) throw new Error('The output is tied directly to a supply rail.');
+    const transitions = [{ timeMs: 0, energized: true }, { timeMs: durationMs, energized: false }];
+    const relays = project.objects.filter(object => {
+      if (!command || object.kind !== 'component-instance') return false;
+      const def = component(object.componentId, object.customSymbol);
+      return relayTimingProfile(def) && def.specifications.nominalCoilVoltage?.value === 24
+        && netAt(object, 'coil-a1') === command && netAt(object, 'coil-a2') === groupReturn;
+    });
+    return { terminal, supply: supply.ref, relays: relays.map(relay => ({
+      ref: relay.ref, instanceId: relay.id, timeline: relayContactTimeline(relay, transitions)
+    })) };
+  }
   function plcIoList(project) {
     const analysis = analyzeProject(project);
     if (!analysis.valid) return { valid: false, errors: analysis.errors, rows: [] };
@@ -5366,6 +5400,7 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     relayCircuitTimeline: relayCircuitTimeline,
     dcSupplyProfile: dcSupplyProfile,
     dcSupplyTrace: dcSupplyTrace,
+    plcOutputPulse: plcOutputPulse,
     relayTimingProfile: relayTimingProfile,
     createPanelEnvelope: createPanelEnvelope,
     createProjectModel: createProjectModel,

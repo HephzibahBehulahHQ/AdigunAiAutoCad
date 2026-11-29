@@ -3160,6 +3160,14 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   const isolatedTrace = engine.dcSupplyTrace(isolatedOutputGroup, 'ps1');
   assert.equal(isolatedTrace.positiveWireIds.includes('dosing-output-group-test:dosing-output-group-test-positive-field'), false);
   assert.deepEqual(isolatedTrace.returnWireIds, supplyTrace.returnWireIds);
+  const commandPulse = engine.plcOutputPulse(project, 'a1', 'X12:3', 20);
+  assert.equal(commandPulse.supply, 'PS1');
+  assert.deepEqual(commandPulse.relays.map(({ref,timeline})=>[ref,timeline.map(event=>event.timeMs)]), [['K1',[0,5,28]]]);
+  assert.throws(()=>engine.plcOutputPulse(isolatedOutputGroup,'a1','X12:3',20), /output group need connected/);
+  const isolatedCommand = structuredClone(project);
+  isolatedCommand.objects.find(object=>object.ref==='X33').properties.knifePosition='open';
+  assert.deepEqual(engine.plcOutputPulse(isolatedCommand,'a1','X12:3',20).relays,[]);
+  assert.deepEqual(engine.plcOutputPulse(isolatedCommand,'a1','X12:4',20).relays.map(relay=>relay.ref),['K2']);
   const report = engine.analyzeProject(project);
   assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [100, 116, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
