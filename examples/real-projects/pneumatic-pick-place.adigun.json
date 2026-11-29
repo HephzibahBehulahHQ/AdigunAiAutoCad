@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.12",
+  "revision": "1.13",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -111,6 +111,42 @@
       "id": "pick-place-plc-io-schedule",
       "number": "A4/001",
       "name": "Wired PLC I/O schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x33",
+      "number": "A4/002",
+      "name": "Vacuum command continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x34",
+      "number": "A4/003",
+      "name": "Release command continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x29",
+      "number": "A4/004",
+      "name": "Slide extend command continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x30",
+      "number": "A4/005",
+      "name": "Slide retract command continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x37",
+      "number": "A4/006",
+      "name": "Vacuum achieved feedback continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x38",
+      "number": "A4/007",
+      "name": "Air pressure ready feedback continuity checks",
       "projectSectionId": "A4"
     }
   ],
@@ -3896,7 +3932,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.12",
+      "text": "A1 hardware channel connections · Revision 1.13",
       "x": 105,
       "y": 150
     },
@@ -4307,6 +4343,822 @@
       "text": "Revision snapshot of wired hardware channels. PLC addresses, program logic and timing remain unassigned.",
       "x": 105,
       "y": 610
+    },
+    {
+      "id": "pick-place-commission-x33-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "VACUUM COMMAND · X33",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x33-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Expected CAD continuity · Revision 1.13",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x33-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "X33 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x33-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x33-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "PLC to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x33-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "A1:X12:3 ↔ X35:1",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x33-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x33-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x33-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Test point to field pin",
+      "x": 105,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x33-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "X35:1 ↔ K1:A1",
+      "x": 105,
+      "y": 349
+    },
+    {
+      "id": "pick-place-commission-x33-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Connected",
+      "x": 480,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x33-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Connected",
+      "x": 705,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x33-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Other channel to field pin",
+      "x": 105,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x33-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "A1:X12:4 ↔ K2:A1",
+      "x": 105,
+      "y": 424
+    },
+    {
+      "id": "pick-place-commission-x33-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Connected",
+      "x": 480,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x33-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "Connected",
+      "x": 705,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x33-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x33",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-commission-x34-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "RELEASE COMMAND · X34",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x34-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Expected CAD continuity · Revision 1.13",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x34-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "X34 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x34-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x34-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "PLC to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x34-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "A1:X12:4 ↔ X36:1",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x34-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x34-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x34-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Test point to field pin",
+      "x": 105,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x34-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "X36:1 ↔ K2:A1",
+      "x": 105,
+      "y": 349
+    },
+    {
+      "id": "pick-place-commission-x34-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Connected",
+      "x": 480,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x34-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Connected",
+      "x": 705,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x34-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Other channel to field pin",
+      "x": 105,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x34-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "A1:X12:3 ↔ K1:A1",
+      "x": 105,
+      "y": 424
+    },
+    {
+      "id": "pick-place-commission-x34-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Connected",
+      "x": 480,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x34-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "Connected",
+      "x": 705,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x34-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x34",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-commission-x29-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "SLIDE EXTEND COMMAND · X29",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x29-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Expected CAD continuity · Revision 1.13",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x29-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "X29 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x29-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x29-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "PLC to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x29-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "A1:X12:5 ↔ X31:1",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x29-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x29-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x29-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Test point to field pin",
+      "x": 105,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x29-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "X31:1 ↔ K3:A1",
+      "x": 105,
+      "y": 349
+    },
+    {
+      "id": "pick-place-commission-x29-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Connected",
+      "x": 480,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x29-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Connected",
+      "x": 705,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x29-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Other channel to field pin",
+      "x": 105,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x29-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "A1:X12:6 ↔ K4:A1",
+      "x": 105,
+      "y": 424
+    },
+    {
+      "id": "pick-place-commission-x29-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Connected",
+      "x": 480,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x29-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "Connected",
+      "x": 705,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x29-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x29",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-commission-x30-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "SLIDE RETRACT COMMAND · X30",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x30-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Expected CAD continuity · Revision 1.13",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x30-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "X30 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x30-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x30-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "PLC to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x30-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "A1:X12:6 ↔ X32:1",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x30-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x30-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x30-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Test point to field pin",
+      "x": 105,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x30-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "X32:1 ↔ K4:A1",
+      "x": 105,
+      "y": 349
+    },
+    {
+      "id": "pick-place-commission-x30-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Connected",
+      "x": 480,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x30-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Connected",
+      "x": 705,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x30-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Other channel to field pin",
+      "x": 105,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x30-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "A1:X12:5 ↔ K3:A1",
+      "x": 105,
+      "y": 424
+    },
+    {
+      "id": "pick-place-commission-x30-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Connected",
+      "x": 480,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x30-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "Connected",
+      "x": 705,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x30-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x30",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-commission-x37-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "VACUUM ACHIEVED FEEDBACK · X37",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x37-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Expected CAD continuity · Revision 1.13",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x37-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "X37 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x37-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x37-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "PLC to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x37-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "A1:X10:9 ↔ X39:1",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x37-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x37-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x37-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Test point to field pin",
+      "x": 105,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x37-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "X39:1 ↔ X8:1",
+      "x": 105,
+      "y": 349
+    },
+    {
+      "id": "pick-place-commission-x37-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Connected",
+      "x": 480,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x37-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Connected",
+      "x": 705,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x37-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Other channel to field pin",
+      "x": 105,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x37-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "A1:X10:10 ↔ X10:1",
+      "x": 105,
+      "y": 424
+    },
+    {
+      "id": "pick-place-commission-x37-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Connected",
+      "x": 480,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x37-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "Connected",
+      "x": 705,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x37-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x37",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-commission-x38-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "AIR PRESSURE READY FEEDBACK · X38",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x38-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Expected CAD continuity · Revision 1.13",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x38-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "X38 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x38-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x38-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "PLC to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x38-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "A1:X10:10 ↔ X40:1",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x38-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x38-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x38-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Test point to field pin",
+      "x": 105,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x38-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "X40:1 ↔ X10:1",
+      "x": 105,
+      "y": 349
+    },
+    {
+      "id": "pick-place-commission-x38-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Connected",
+      "x": 480,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x38-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Connected",
+      "x": 705,
+      "y": 325
+    },
+    {
+      "id": "pick-place-commission-x38-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Other channel to field pin",
+      "x": 105,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x38-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "A1:X10:9 ↔ X8:1",
+      "x": 105,
+      "y": 424
+    },
+    {
+      "id": "pick-place-commission-x38-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Connected",
+      "x": 480,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x38-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "Connected",
+      "x": 705,
+      "y": 400
+    },
+    {
+      "id": "pick-place-commission-x38-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x38",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 540
     }
   ],
   "crossSheetConnections": [

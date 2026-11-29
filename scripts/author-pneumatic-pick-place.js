@@ -27,7 +27,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.12',
+  revision: '1.13',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -366,6 +366,51 @@ channels.forEach((row, index) => {
   }
 });
 scheduleText('scope', 'Revision snapshot of wired hardware channels. PLC addresses, program logic and timing remain unassigned.', 105, 610);
+
+const commissioningCases = [
+  ['X33', 'Vacuum command', 'A1:X12:3', 'X35:1', 'K1:A1', 'A1:X12:4', 'K2:A1'],
+  ['X34', 'Release command', 'A1:X12:4', 'X36:1', 'K2:A1', 'A1:X12:3', 'K1:A1'],
+  ['X29', 'Slide extend command', 'A1:X12:5', 'X31:1', 'K3:A1', 'A1:X12:6', 'K4:A1'],
+  ['X30', 'Slide retract command', 'A1:X12:6', 'X32:1', 'K4:A1', 'A1:X12:5', 'K3:A1'],
+  ['X37', 'Vacuum achieved feedback', 'A1:X10:9', 'X39:1', 'X8:1', 'A1:X10:10', 'X10:1'],
+  ['X38', 'Air pressure ready feedback', 'A1:X10:10', 'X40:1', 'X10:1', 'A1:X10:9', 'X8:1']
+];
+function pinNetIndex(model) {
+  const analysis = engine.analyzeProject(model);
+  if (!analysis.valid || analysis.openEndpointCount) throw new Error('Invalid pneumatic commissioning model.');
+  return new Map(analysis.globalNets.flatMap(net => net.pins.map(pin => [pin.ref + ':' + pin.number, net.id])));
+}
+const wiredProject = JSON.parse(engine.serializeProject(project));
+const closedNets = pinNetIndex(wiredProject);
+for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPlcPin, otherFieldPin]] of commissioningCases.entries()) {
+  const sheetId = 'pick-place-commission-' + disconnect.toLowerCase();
+  project.sheets.push({ id: sheetId, number: 'A4/' + String(index + 2).padStart(3, '0'),
+    name: functionName + ' continuity checks', projectSectionId: 'A4' });
+  const opened = structuredClone(wiredProject);
+  opened.objects.find(object => object.ref === disconnect).properties.knifePosition = 'open';
+  const openNets = pinNetIndex(opened);
+  const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
+  label('title', functionName.toUpperCase() + ' · ' + disconnect, 105, 105);
+  label('revision', 'Expected CAD continuity · Revision ' + project.revision, 105, 150);
+  label('open', disconnect + ' open', 705, 205);
+  label('closed', 'All disconnects closed', 480, 205);
+  const checks = [
+    ['PLC to test point', plcPin, testPin, false],
+    ['Test point to field pin', testPin, fieldPin, true],
+    ['Other channel to field pin', otherPlcPin, otherFieldPin, true]
+  ];
+  checks.forEach(([description, from, to, expectedOpen], row) => {
+    const y = 250 + row * 75;
+    label('check-' + row, description, 105, y);
+    label('pins-' + row, from + ' ↔ ' + to, 105, y + 24);
+    for (const [state, nets, x, expected] of [['closed', closedNets, 480, true], ['open', openNets, 705, expectedOpen]]) {
+      const connected = nets.get(from) === nets.get(to);
+      if (!nets.has(from) || !nets.has(to) || connected !== expected) throw new Error('Unexpected continuity for ' + disconnect + ': ' + from + ' ↔ ' + to);
+      label('result-' + row + '-' + state, connected ? 'Connected' : 'Separated', x, y);
+    }
+  });
+  label('scope', 'The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.', 105, 540);
+}
 
 const serialized = engine.serializeProject(project);
 const report = engine.analyzeProject(JSON.parse(serialized));
