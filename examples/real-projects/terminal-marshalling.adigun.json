@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.20",
+  "revision": "1.21",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -102,6 +102,12 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "marshalling-incoming-supply-test",
+      "number": "A2/017",
+      "name": "XT17 incoming 24 V supply test",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "marshalling-cable-schedule",
       "number": "A4/001",
       "name": "Field cable core terminations",
@@ -128,7 +134,7 @@
     {
       "id": "marshalling-terminal-index-5",
       "number": "A4/005",
-      "name": "Terminal index XT9–XT16",
+      "name": "Terminal index XT9–XT17",
       "projectSectionId": "A4"
     },
     {
@@ -332,7 +338,14 @@
           "pinId": "level-1-left"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 405,
+          "y": 350,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "cpu-feed-out-cabinet-1",
@@ -423,7 +436,14 @@
       "y2": 282,
       "potential": "Sensor return",
       "stroke": "#164eac",
-      "strokeWidth": 1.5
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 620,
+          "y": 260,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "external-return-3",
@@ -3450,6 +3470,138 @@
       }
     },
     {
+      "id": "incoming-plus-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 405,
+      "y": 350,
+      "x1": 405,
+      "y1": 350,
+      "x2": 405,
+      "y2": 445,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "incoming-plus-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 405,
+      "y": 445,
+      "x1": 405,
+      "y1": 445,
+      "x2": 300,
+      "y2": 445,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x49",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X49",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "1",
+        "marking": "Incoming +24 V before X31",
+        "comment": ""
+      },
+      "sheetId": "marshalling-incoming-supply-test"
+    },
+    {
+      "id": "incoming-plus-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-incoming-supply-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x49",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "incoming-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 620,
+      "y": 260,
+      "x1": 620,
+      "y1": 260,
+      "x2": 620,
+      "y2": 270,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "incoming-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 620,
+      "y": 270,
+      "x1": 620,
+      "y1": 270,
+      "x2": 340,
+      "y2": 270,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x50",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X50",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "2",
+        "marking": "Incoming control 0 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-incoming-supply-test"
+    },
+    {
+      "id": "incoming-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-incoming-supply-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x50",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "indicator-output-test-branch-1",
       "kind": "wire",
       "sheetId": "marshalling-field-indicator",
@@ -4560,6 +4712,30 @@
       "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
     },
     {
+      "id": "marshalling-incoming-supply-test-title",
+      "sheetId": "marshalling-incoming-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT17 · INCOMING CONTROL SUPPLY TEST"
+    },
+    {
+      "id": "marshalling-incoming-supply-test-note",
+      "sheetId": "marshalling-incoming-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X49 traces incoming +24 V before X31. X50 traces the incoming 0 V boundary."
+    },
+    {
+      "id": "marshalling-incoming-supply-test-scope",
+      "sheetId": "marshalling-incoming-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
       "id": "marshalling-operator-station-operational-scope",
       "sheetId": "marshalling-operator-station",
       "kind": "text",
@@ -5157,7 +5333,7 @@
       "kind": "text",
       "x": 105,
       "y": 96,
-      "text": "TERMINAL INDEX XT9–XT16"
+      "text": "TERMINAL INDEX XT9–XT17"
     },
     {
       "id": "marshalling-terminal-index-5-columns",
@@ -5302,6 +5478,22 @@
       "x": 105,
       "y": 613,
       "text": "XT16:1 | X47 | A2/016 | 3210156 | H1 command disconnect"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x49",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 641,
+      "text": "XT17:1 | X49 | A2/017 | 3209510 | Incoming +24 V before X31"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x50",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 669,
+      "text": "XT17:2 | X50 | A2/017 | 3209510 | Incoming control 0 V"
     },
     {
       "id": "marshalling-terminal-index-5-scope",
@@ -6221,6 +6413,70 @@
         {
           "sheetId": "marshalling-cpu-supply-test",
           "wireId": "cpu-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incoming-plus-test",
+      "name": "Incoming +24 V before X31",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cpu-disconnect",
+          "wireId": "incoming-plus-test-branch-2",
+          "point": {
+            "x": 300,
+            "y": 445
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-incoming-supply-test",
+            "targetRef": "X49"
+          }
+        },
+        {
+          "sheetId": "marshalling-incoming-supply-test",
+          "wireId": "incoming-plus-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cpu-disconnect",
+            "targetRef": "X31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incoming-return-test",
+      "name": "Incoming control 0 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "incoming-return-test-branch-2",
+          "point": {
+            "x": 340,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-incoming-supply-test",
+            "targetRef": "X50"
+          }
+        },
+        {
+          "sheetId": "marshalling-incoming-supply-test",
+          "wireId": "incoming-return-test-landing-1",
           "point": {
             "x": 240,
             "y": 410
