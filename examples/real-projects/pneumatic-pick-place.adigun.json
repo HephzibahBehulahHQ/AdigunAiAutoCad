@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.10",
+  "revision": "1.11",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -93,6 +93,12 @@
       "id": "pick-place-motion-command-test",
       "number": "A2/015",
       "name": "Slide command disconnect and test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-gripper-command-test",
+      "number": "A2/016",
+      "name": "Vacuum and release command disconnect and test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -1108,6 +1114,76 @@
     {
       "schemaVersion": 1,
       "kind": "component-instance",
+      "id": "x33",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X33",
+      "x": 440,
+      "y": 255,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "1",
+        "marking": "Vacuum command disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-gripper-command-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x35",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X35",
+      "x": 710,
+      "y": 255,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "2",
+        "marking": "Vacuum downstream command test point",
+        "comment": ""
+      },
+      "sheetId": "pick-place-gripper-command-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x34",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X34",
+      "x": 440,
+      "y": 425,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "3",
+        "marking": "Release command disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-gripper-command-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x36",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X36",
+      "x": 710,
+      "y": 425,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "4",
+        "marking": "Release downstream command test point",
+        "comment": ""
+      },
+      "sheetId": "pick-place-gripper-command-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
       "id": "k1",
       "componentId": "phoenix-contact-2966171",
       "ref": "K1",
@@ -1247,6 +1323,72 @@
     },
     {
       "id": "k1-request-field",
+      "sheetId": "pick-place-gripper-command-test",
+      "kind": "wire",
+      "potential": "Vacuum pilot request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 405,
+      "y": 255,
+      "x1": 405,
+      "y1": 255,
+      "x2": 215,
+      "y2": 255,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x33",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "k1-downstream-test",
+      "sheetId": "pick-place-gripper-command-test",
+      "kind": "wire",
+      "potential": "Vacuum pilot request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 475,
+      "y": 255,
+      "x1": 475,
+      "y1": 255,
+      "x2": 675,
+      "y2": 255,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x33",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x35",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k1-gated-request-cabinet",
+      "sheetId": "pick-place-gripper-command-test",
+      "kind": "wire",
+      "potential": "Vacuum pilot request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 745,
+      "y": 255,
+      "x1": 745,
+      "y1": 255,
+      "x2": 960,
+      "y2": 255,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x35",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "k1-gated-request-field",
       "sheetId": "pick-place-vacuum-pilot",
       "kind": "wire",
       "potential": "Vacuum pilot request",
@@ -1443,6 +1585,72 @@
     },
     {
       "id": "k2-request-field",
+      "sheetId": "pick-place-gripper-command-test",
+      "kind": "wire",
+      "potential": "Release pilot request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 405,
+      "y": 425,
+      "x1": 405,
+      "y1": 425,
+      "x2": 215,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x34",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "k2-downstream-test",
+      "sheetId": "pick-place-gripper-command-test",
+      "kind": "wire",
+      "potential": "Release pilot request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 475,
+      "y": 425,
+      "x1": 475,
+      "y1": 425,
+      "x2": 675,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x34",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x36",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "k2-gated-request-cabinet",
+      "sheetId": "pick-place-gripper-command-test",
+      "kind": "wire",
+      "potential": "Release pilot request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 745,
+      "y": 425,
+      "x1": 745,
+      "y1": 425,
+      "x2": 960,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x36",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "k2-gated-request-field",
       "sheetId": "pick-place-release-pilot",
       "kind": "wire",
       "potential": "Release pilot request",
@@ -3437,6 +3645,22 @@
       "text": "X29 and X30 open the respective extend and retract coil commands. X31 and X32 expose the downstream signals. Physical energy isolation remains outside this drawing."
     },
     {
+      "id": "pick-place-gripper-command-test-note-0",
+      "sheetId": "pick-place-gripper-command-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "VACUUM AND RELEASE COMMAND TEST ACCESS · XT14"
+    },
+    {
+      "id": "pick-place-gripper-command-test-note-1",
+      "sheetId": "pick-place-gripper-command-test",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "X33 opens the K1 vacuum command and X34 opens the K2 release command. X35 and X36 expose the corresponding relay-side signals."
+    },
+    {
       "id": "plc-io-title",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
@@ -3448,7 +3672,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.10",
+      "text": "A1 hardware channel connections · Revision 1.11",
       "x": 105,
       "y": 150
     },
@@ -3704,9 +3928,17 @@
       "id": "plc-io-row-6-pins-0",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A2/003 K1:A1",
+      "text": "A2/003 K1:A1 · A2/016 X33:1 · A2/016 X33:2",
       "x": 640,
       "y": 453
+    },
+    {
+      "id": "plc-io-row-6-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "A2/016 X35:1 · A2/016 X35:2",
+      "x": 640,
+      "y": 469
     },
     {
       "id": "plc-io-row-7-0",
@@ -3736,9 +3968,17 @@
       "id": "plc-io-row-7-pins-0",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A2/004 K2:A1",
+      "text": "A2/004 K2:A1 · A2/016 X34:1 · A2/016 X34:2",
       "x": 640,
       "y": 490
+    },
+    {
+      "id": "plc-io-row-7-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "A2/016 X36:1 · A2/016 X36:2",
+      "x": 640,
+      "y": 506
     },
     {
       "id": "plc-io-row-8-0",
@@ -4163,21 +4403,53 @@
           },
           "connector": {
             "direction": "right",
+            "targetSheetId": "pick-place-gripper-command-test",
+            "targetRef": "X33"
+          }
+        },
+        {
+          "sheetId": "pick-place-gripper-command-test",
+          "wireId": "k1-request-field",
+          "point": {
+            "x": 215,
+            "y": 255
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k1-gated-request",
+      "name": "Vacuum pilot request",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-gripper-command-test",
+          "wireId": "k1-gated-request-cabinet",
+          "point": {
+            "x": 960,
+            "y": 255
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "pick-place-vacuum-pilot",
             "targetRef": "K1"
           }
         },
         {
           "sheetId": "pick-place-vacuum-pilot",
-          "wireId": "k1-request-field",
+          "wireId": "k1-gated-request-field",
           "point": {
             "x": 215,
             "y": 365
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "pick-place-plc",
-            "targetRef": "A1"
+            "targetSheetId": "pick-place-gripper-command-test",
+            "targetRef": "X35"
           }
         }
       ]
@@ -4227,21 +4499,53 @@
           },
           "connector": {
             "direction": "right",
+            "targetSheetId": "pick-place-gripper-command-test",
+            "targetRef": "X34"
+          }
+        },
+        {
+          "sheetId": "pick-place-gripper-command-test",
+          "wireId": "k2-request-field",
+          "point": {
+            "x": 215,
+            "y": 425
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "k2-gated-request",
+      "name": "Release pilot request",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-gripper-command-test",
+          "wireId": "k2-gated-request-cabinet",
+          "point": {
+            "x": 960,
+            "y": 425
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "pick-place-release-pilot",
             "targetRef": "K2"
           }
         },
         {
           "sheetId": "pick-place-release-pilot",
-          "wireId": "k2-request-field",
+          "wireId": "k2-gated-request-field",
           "point": {
             "x": 215,
             "y": 365
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "pick-place-plc",
-            "targetRef": "A1"
+            "targetSheetId": "pick-place-gripper-command-test",
+            "targetRef": "X36"
           }
         }
       ]
