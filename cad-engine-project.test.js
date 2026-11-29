@@ -1277,6 +1277,13 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(await bendJunction.count(), 1, 'wire can attach at an existing elbow');
     assert.equal(await bendJunction.getAttribute('cx'), '280');
     assert.equal(await bendJunction.getAttribute('cy'), '200');
+    await wiringPage.keyboard.press('Control+z');
+    await wiringPage.getByRole('button', { name: 'Select and move', exact: true }).click();
+    await reopenedWire.dispatchEvent('click', { bubbles: true });
+    await wiringPage.getByRole('button', { name: 'Reconnect end' }).click();
+    await clickDrawingPoint(280, 200);
+    assert.equal(await bendJunction.count(), 1, 'reconnecting an endpoint creates a junction');
+    assert.match(await reopenedWire.getAttribute('d'), /L280 200$/);
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();

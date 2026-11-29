@@ -871,7 +871,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     if(event!==lastWirePointerEvent){
       lastWirePointerEvent=event;
       const point=svgPoint(event);
-      lastWirePointerPoint=wirePinPoint(event)||((wireStart||state.tool==='wire'&&drawStart)&&wireJunctionTarget(point))||snapObjectPoint(point);
+      lastWirePointerPoint=wirePinPoint(event)||((wireReconnection||wireStart||state.tool==='wire'&&drawStart)&&wireJunctionTarget(point,wireReconnection?.id))||snapObjectPoint(point);
     }
     return lastWirePointerPoint;
   }
@@ -2478,11 +2478,11 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       if(matches)return wire;
     }
   }
-  function wireJunctionTarget(point){
+  function wireJunctionTarget(point,excludedWireId){
     const scale=Math.abs(userDrawings.getScreenCTM()?.a||0);
     let distance=scale?9/scale:0,target=null;
     for(const wire of state.objects){
-      if(wire.kind!=='wire'||wire.locked||!drawingObjectVisible(wire))continue;
+      if(wire.id===excludedWireId||wire.kind!=='wire'||wire.locked||!drawingObjectVisible(wire))continue;
       const route=window.AdigunCADEngine.wireRoutePoints(wire);
       for(let index=1;index<route.length-1;index++){
         const vertex=route[index];
@@ -2546,6 +2546,10 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     clearWireDraft();
     drawing.style.cursor='default';
   }
+  function markWireJunction(end){
+    end.route.splice(end.index,end.atVertex?1:0,{x:end.x,y:end.y,junction:true});
+    end.junctionHost.bends=end.route.filter((node,index,route)=>!index||node.x!==route[index-1].x||node.y!==route[index-1].y).slice(1,-1);
+  }
   function finishWire(end,bends=wireBends.length?wireBends:undefined){
     if(!wireStart)return;
     if(!bends?.length&&Math.hypot(end.x-wireStart.x,end.y-wireStart.y)<1e-7)return;
@@ -2553,10 +2557,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const wire=makeStyledObject('wire',wireStart,end,bends?{bends:bends.slice()}:{});
     wire.pinAttachments={start:wireStart.attachment||null,end:end.attachment||null};
     pushUndo();
-    if(end.junctionHost){
-      end.route.splice(end.index,end.atVertex?1:0,{x:end.x,y:end.y,junction:true});
-      end.junctionHost.bends=end.route.filter((node,index,route)=>!index||node.x!==route[index-1].x||node.y!==route[index-1].y).slice(1,-1);
-    }
+    if(end.junctionHost)markWireJunction(end);
     state.objects.push(wire);
     clearWireDraft();
     renderObjects();
@@ -2611,13 +2612,14 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     }
     const previous=wireEndpointCoordinates(wire);
     const oldAttachment=wire.pinAttachments?.[end];
-    if(previous['x'+index]!==next.x||previous['y'+index]!==next.y||oldAttachment?.instanceId!==next.attachment?.instanceId||oldAttachment?.pinId!==next.attachment?.pinId){
+    if(next.junctionHost||previous['x'+index]!==next.x||previous['y'+index]!==next.y||oldAttachment?.instanceId!==next.attachment?.instanceId||oldAttachment?.pinId!==next.attachment?.pinId){
       pushUndo();
       wire['x'+index]=next.x;
       wire['y'+index]=next.y;
       (wire.pinAttachments??={})[end]=next.attachment||null;
       if(index===1){wire.x=next.x;wire.y=next.y;}
       remapOffPageWireEndpoints(wire,previous);
+      if(next.junctionHost)markWireJunction(next);
       persist();
     }
     clearWireDraft();
