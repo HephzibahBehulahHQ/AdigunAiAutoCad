@@ -10,6 +10,29 @@ Use **Save project locally** to download the `.adigun.json` project under its pr
 
 Select a wire to edit its **Cable ID** and **Core ID** in Properties. **Electrical checks → Export cable schedule CSV** lists the assigned wire segments and their net pin references. The SITOP example assigns W-B1 and W-B2 to the modeled sensor conductors. These assignments document the schematic and leave cable procurement and installed route lengths open.
 
+## Published catalog
+
+The catalog contains **14 editable projects** and **754 sheets**. The formal release gate qualifies **1 of 50 briefs**.
+
+| Project | Sheets | Electrically connected | Brief |
+| --- | ---: | ---: | --- |
+| [24 V DC relay-operated contactor coil](24v-relay-contactor-control.adigun.json) | 72 | 3 | Unassigned |
+| [IFM IFS204 sensor to Siemens S7-1200 input](ifm-ifs204-siemens-s7-1200-sensor-input.adigun.json) | 1 | 1 | Unassigned |
+| [Siemens 3RM12 reversing starter](siemens-3rm12-reversing-starter.adigun.json) | 100 | 1 | 01 |
+| [DOL motor feeder](siemens-schneider-sew-dol-starter.adigun.json) | 1 | 1 | Unassigned |
+| [Siemens/SEW star-delta starter](siemens-sew-star-delta-starter.adigun.json) | 2 | 1 | 02 |
+| [Star-delta 102-sheet reference package](siemens-sew-star-delta-reference.adigun.json) | 102 | 29 | 02 |
+| [DOL motor feeder 100-sheet reference project opening](siemens-schneider-sew-dol-reference.adigun.json) | 100 | 2 | Unassigned |
+| [SITOP 24 V DC two-branch terminal distribution](sitop-24v-dc-distribution.adigun.json) | 100 | 70 | Unassigned |
+| [Controller-to-field terminal marshalling](terminal-marshalling.adigun.json) | 25 | 19 | 44 |
+| [Relay changeover test bench](relay-test-bench.adigun.json) | 11 | 10 | 40 |
+| [Irrigation pressure monitoring and pump request](irrigation-controller.adigun.json) | 15 | 14 | 46 |
+| [Pneumatic pick-and-place controls](pneumatic-pick-place.adigun.json) | 124 | 63 | 34 |
+| [Water-treatment dosing and pressure monitoring](water-treatment-dosing.adigun.json) | 100 | 70 | 12 |
+| [Siemens S7-1200 digital I/O loopback](s7-1200-io-loopback.adigun.json) | 1 | 1 | Unassigned |
+
+Counts come from the [generated library report](../../docs/reports/project-library-validation.json). A project needs both sheet thresholds and a matching brief to count toward release.
+
 ## Controller-to-field terminal marshalling
 
 Open **Controller-to-field terminal marshalling** from Project Explorer. The first sheet contains the CPU 1212C and cabinet strip XT1. The second contains field strip XT2 and the IFM IFS204 sensor. Three editable cross-sheet connections carry the sensor feed, return, and PNP switching signal. The generated cable schedule lists both ends of each W-01 core.
@@ -22,7 +45,7 @@ Sheet A2/005 adds an ifm PN2070 pressure sensor via XT5 and W-03. Its OUT2 wire 
 
 A2/006 adds a Schneider Electric Harmony XB5AVB3 field indicator via XT6. W-04 carries switched power from PLC DQ a.0 and the control return. The drawing documents the circuit and leaves the PLC command and process meaning unassigned.
 
-This six-sheet reference extends brief 44. XT0 marks the external 24 V supply boundary. Cable construction and PLC logic remain unassigned. Run `node scripts/author-terminal-marshalling.js --write` to regenerate the native drawing.
+This 25-sheet reference extends brief 44, with 19 electrically connected schematics. XT0 marks the external 24 V supply boundary. Cable construction and PLC logic remain unassigned. Run `node scripts/author-terminal-marshalling.js --write` to regenerate the native drawing.
 
 ## Water-treatment dosing and pressure monitoring
 

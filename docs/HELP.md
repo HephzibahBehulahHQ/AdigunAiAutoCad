@@ -1,4 +1,6 @@
-# AdigunAiAutoCad Help
+# AdigunAiAutoCad workspace help
+
+See the [editor guide](../README.md) for drafting, components, wiring, and project files.
 
 ## Using the Adigun BOT Floating Window
 

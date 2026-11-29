@@ -1,5 +1,25 @@
 # AdigunAiAutoCad
-This is adigunAiAutoCad Project 
+
+Browser-based electrical CAD for drafting, wiring, and documenting native multi-sheet projects. The Studio overview previews the live S7-1200 loopback drawing and its model-derived I/O connections.
+
+[Open Studio](https://adigunaiautocad.hephzibahbehulah.com/#studio) · [Example library](examples/real-projects/README.md) · [Workspace help](docs/HELP.md)
+
+## Production baseline
+
+| Metric | Current value |
+| --- | ---: |
+| Published native projects | 14 |
+| Published editable sheets | 754 |
+| Distinct topologies with at least 100 authored sheets | 6 |
+| Source-backed manufacturer order codes | 10,016 |
+| Schematic symbol families | 40 |
+| Order codes with terminal maps | 10,016 |
+| Order codes with documented physical representations | 10,012 |
+| Entries in the Common parts tab | 100 |
+| Projects qualifying for the formal client library | 1 of 50 |
+| Sheets in qualifying projects | 100 of 5,000 |
+
+The inventory counts order codes, including variants that share a schematic family. Project Explorer opens independent editable copies. The pneumatic project is revision 1.45, with 124 sheets and 63 electrically connected schematics. Water-treatment dosing qualifies under brief 12. The strict release gate remains open.
 
 ## Edit a circuit
 
@@ -79,19 +99,31 @@ In the command palette, **Export current sheet as DXF** writes visible lines, ci
 
 Use **Print project set** in the command palette to print every sheet in project order. Choose **Save as PDF** in the browser print dialog for a single project PDF.
 
+## Repository and verification
 
-## Verified reference project increment
+- `index.html`, `cad-engine.js`, `terminal-catalog.js`, `cad-dxf.js`, and `service-worker.js` provide the static editor and offline support.
+- `examples/real-projects/` contains the native example projects and their release brief manifest. `scripts/` includes deterministic authoring, catalog extraction, validation, and deployment staging.
+- `cloudflare/` and `supabase/migrations/` provide the optional account and Adigun BOT deployment. The static editor can run without those services.
+- `docs/reports/` contains generated component and project validation data. `docs/specs/` records the workspace requirements and verified behavior.
 
-The opening set contains 100 authored sheets through A1/100, including the source-backed Siemens/SEW starter, IFM sensor and PLC examples, and PN2070 manufacturer reference records. A1/019 now wires the spare PLC output and its return to XT6. The project has 40 component instances, 354 routed wire segments, 76 sheet-local nets and 29 explicit cross-sheet connections with no unresolved open endpoints.  See `examples/real-projects/siemens-sew-star-delta-reference.adigun.json`.
+Serve the repository root over HTTP with a static server for local browsing. GitHub Pages publishes an explicit set of runtime files. The published file set and validation commands are in [the Pages workflow](.github/workflows/deploy-pages.yml).
 
-## Deployment and release
+Run these checks with Node.js 24.
 
-After an online visit, supported browsers can reload the editor offline or during a temporary server error. Project Explorer keeps previously opened examples on this device so you can open and save an independent drawing without a network connection.
+```sh
+node --test cad-engine.test.js cad-engine-project.test.js tests/*.test.mjs
+node scripts/export-component-bank.js
+node scripts/project-library-validation.js --check
+```
 
-The GitHub Pages workflow checks the committed example report and publishes the editor, native example files, and validation report. Before client release, run **Verify client release** in GitHub Actions against the candidate branch. It requires the full project library and then runs the Chromium CAD workflow. The equivalent library-only check is `node scripts/project-library-validation.js --check --require-release-scale`. Verify the remaining acceptance criteria in the master specification before delivering the release.
+[CAD CI](.github/workflows/cad-engine-tests.yml) installs pinned Playwright and Chromium and runs the browser workflow. Regenerate changed reports with the corresponding script's `--write` option.
 
-The release count checks declared topology IDs and electrical structure fingerprints. Renaming devices and sheets or rerouting the same connections does not qualify a copy as another project. Matching fingerprints are flagged for review because they do not prove graph equivalence.
+## Client release gate
 
-The report flags sheets with identical visible editable content even if their IDs or object order differ. Hidden-only sheets count as empty. The check catches exact copies. Engineering review is still required to assess relevance and originality.
+Run [Verify client release](.github/workflows/verify-client-release.yml) on the release candidate. Its library gate requires 50 distinct mapped projects, each with at least 100 meaningfully authored sheets and 70 electrically connected sheets. The equivalent library check is:
 
-The library manifest records the 50 required project briefs and links published examples to the briefs they address. The release report shows which briefs lack a project and which have a qualifying project. Unmapped examples remain available in Project Explorer.
+```sh
+node scripts/project-library-validation.js --check --require-release-scale
+```
+
+The ordinary project report validates the published examples. The strict gate currently reports 1 qualifying project and 100 qualifying sheets. Six further briefs have published projects and 43 have no mapped example. The [acceptance specification](adigunaiautocad%20pursuing%20goal.md) defines the broader client verification and engineering review requirements.
