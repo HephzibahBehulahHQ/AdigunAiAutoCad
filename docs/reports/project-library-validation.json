@@ -1489,7 +1489,7 @@
       "briefId": "34",
       "role": "standalone-example",
       "path": "examples/real-projects/pneumatic-pick-place.adigun.json",
-      "revision": "1.40",
+      "revision": "1.41",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1507,7 +1507,7 @@
       "releaseScale": {
         "qualified": false,
         "additionalAuthoredSheetsRequired": 0,
-        "additionalConnectedSheetsRequired": 21,
+        "additionalConnectedSheetsRequired": 17,
         "sheetIdsWithoutElectricalConnectivity": [
           "pick-place-overview",
           "pick-place-electrical-index",
@@ -1569,33 +1569,33 @@
         "sheetName": "PLC power and I/O",
         "segments": "22,11,31,11 22,17,30,17 30,17,30,13 30,13,48,13 37,13,37,22 37,22,48,22 30,17,30,57 30,57,89,57 89,57,89,28 89,28,80,28 31,11,31,0 31,0,100,0 93,0,93,14 80,26,100,26 89,57,100,57 31,11,31,3 31,3,0,3 48,11,43,11 43,11,43,24 43,24,0,24 30,17,30,28 30,28,0,28 13,11,0,11 13,17,0,17 48,25,42,25 42,25,42,27 42,27,0,27 48,27,45,27 45,27,45,33 45,33,0,33 7,11,7,6 7,6,0,6 93,5,100,5 48,29,46,29 46,29,46,38 46,38,0,38 48,31,47,31 47,31,47,42 47,42,0,42 80,30,88,30 88,30,88,33 88,33,100,33 89,46,100,46 80,32,86,32 86,32,86,37 86,37,100,37 89,49,100,49 80,34,84,34 84,34,84,40 84,40,100,40 89,52,100,52 80,36,83,36 83,36,83,43 83,43,100,43 89,55,100,55 93,12,100,12 48,38,48,54 48,54,0,54 93,14,100,14 48,40,49,40 49,40,49,58 49,58,0,58 11,11,11,14 11,14,0,14 11,17,11,20 11,20,0,20 93,9,100,9 48,34,47,34 47,34,47,47 47,47,0,47 48,36,48,51 48,51,0,51 80,38,81,38 81,38,81,60 81,60,100,60 89,53,100,53 80,40,83,40 83,40,83,63 83,63,100,63 89,54,100,54"
       },
-      "topologySha256": "bd0f51b6df1ff0597715f8957a44072c602dfdad1bd7f0c87428c3c03778d47a",
-      "electricalStructureSha256": "59008217b9ebf49700bd1f18eb88e3239fb728b6e94acc06ab8cc117c23a42ff",
+      "topologySha256": "4858b4066f9b56e4353e3051285e5a94bdd25e167140b9bbec4b4d81b1286fd4",
+      "electricalStructureSha256": "7dc75431dda72508eac910d7b2155daa546c8f2d181b38c68863349bbffbd92c",
       "csvSha256": {
-        "bom": "d9e0878d0bcc5bce11015ab6f4be6b9f87e62ddd895f5d97c7b31462f78e07ae",
-        "wires": "bbbc33bbca83e2642d85d0641e9f6d028a4b54c36a84070ec660f05b69802772",
-        "terminals": "1de94299aff708ec21601042c6435b7953e5261bf2e97cccc694cf504534b9de",
+        "bom": "332f48c91ac7adcce81b74c7662215fc5fae9170e8ca0221cbb96038f45a0d51",
+        "wires": "a0f2ff392fa3f079a83bc4da4889e0fc6ae3bf7baf6e76d0c4d2d2eecd8bb8c4",
+        "terminals": "f7029bcfdf36edda867ec0deb4780e1897bbc16c33ef2b7ce785d3c5563e0ad9",
         "plcIo": "296e598c09b509d6a60a60e97de8f7d50054eaeb2f32aa928c09b986bcdbc3a3",
-        "cables": "7c37cc99e42a341c8eaafdb423f73cd2527575c92ffd80163b768879d7e8e631",
-        "devices": "a03473d215d11f902d107cfe8e1e2829827bb1e4bf0f4cd7aa71a1cfec079b69",
-        "sheets": "23548637368ff485c2cea66ae13876ae5f8ec28ae12c34632556de3f259c0ba7"
+        "cables": "9e1248eb1e3ba5146af4453f9a6d5e024937b6daa2e5d6ce150471901cf16e88",
+        "devices": "522c5e37f5bf3130f6e45c2d448b0e5bd5011efb8d3b54e181b670a39d979664",
+        "sheets": "79e7499e191e3d0f3c7b180695c3127ab10c9de9be8daa922a1b9f65568aa74e"
       },
       "metrics": {
-        "sheetCount": 102,
-        "authoredSheetCount": 102,
-        "connectedSheetCount": 49,
-        "contentObjectCount": 2006,
+        "sheetCount": 106,
+        "authoredSheetCount": 106,
+        "connectedSheetCount": 53,
+        "contentObjectCount": 2042,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 118,
-        "wireCount": 279,
-        "netCount": 140,
+        "componentCount": 122,
+        "wireCount": 295,
+        "netCount": 148,
         "globalNetCount": 29,
-        "crossSheetConnectionCount": 111,
+        "crossSheetConnectionCount": 119,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 11,
-        "wireListRowCount": 279,
+        "wireListRowCount": 295,
         "terminalListRowCount": 186
       },
       "errors": []

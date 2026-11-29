@@ -57,7 +57,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.40',
+  revision: '1.41',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -109,6 +109,10 @@ const project = {
       name: name + ' winding disconnect and test point', projectSectionId: 'A2'
     })),
     { id: valveSupplyIndicators, number: 'A2/049', name: 'Valve power diagnostic indicators', projectSectionId: 'A2' },
+    ...valveCoils.map(([id, name], index) => ({
+      id: id + '-voltage', number: 'A2/' + String(index + 50).padStart(3, '0'),
+      name: name + ' winding voltage indication', projectSectionId: 'A2'
+    })),
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -570,6 +574,17 @@ for (const [index, [sheet, name, commonRef, commandRef]] of valveCoils.entries()
   connectSheets(coil.id + '-valve-return', 'Valve 0 V',
     fieldPort(valvePower, valveReturn.ref, { x: valveReturnBus.x, y: returnY }, 960, returnY, 'right'),
     fieldPort(sheet, ref, pin(coil, '2'), 960, coil.y, 'right'));
+  const indicatorSheet = sheet + '-voltage';
+  const lamp = device(indicatorSheet, 'H' + (9 + index), 'schneider-electric-xb5avb3', 560, 325,
+    { marking: name + ' winding voltage' });
+  const windingFeed = pin(coil, '1');
+  const windingReturn = pin(coil, '2');
+  connectSheets(coil.id + '-indicator-feed', cableCommand.potential,
+    { ...fieldPort(sheet, coil.ref, windingFeed, 215, 215, 'left'), bends: [{ x: windingFeed.x, y: 215 }] },
+    fieldPort(indicatorSheet, lamp.ref, pin(lamp, 'X1'), 215, lamp.y, 'left'));
+  connectSheets(coil.id + '-indicator-return', 'Valve 0 V',
+    { ...fieldPort(sheet, coil.ref, windingReturn, 960, 215, 'right'), bends: [{ x: windingReturn.x, y: 215 }] },
+    fieldPort(indicatorSheet, lamp.ref, pin(lamp, 'X2'), 960, lamp.y, 'right'));
   const earth = index < 2 ? project.objects.find(object => object.ref === 'X77') : valveBond;
   const earthPin = pin(earth, '2');
   const earthY = 440 + index % 2 * 75;
@@ -682,7 +697,9 @@ for (const [sheetId, title, text] of [
   ...valveCoils.map(([sheet, name, , command], index) => [sheet, name.toUpperCase() + ' VALVE WINDING · Y' + (index + 1),
     command + ' carries the switched feed through XT' + (33 + index) + '. The winding returns to XT30 and its earth terminal connects to PE.']),
   ...valveCoils.map(([sheet, name], index) => [sheet + '-disconnect', name.toUpperCase() + ' WINDING TEST ACCESS · XT' + (33 + index),
-    'X' + (86 + index * 2) + ' opens this winding feed. X' + (87 + index * 2) + ' exposes the coil-side switched lead.'])
+    'X' + (86 + index * 2) + ' opens this winding feed. X' + (87 + index * 2) + ' exposes the coil-side switched lead.']),
+  ...valveCoils.map(([sheet, name], index) => [sheet + '-voltage', name.toUpperCase() + ' WINDING VOLTAGE · H' + (index + 9),
+    'The indicator is wired in parallel with Y' + (index + 1) + '. Its voltage indicates the electrical command at the winding.'])
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -1024,7 +1041,8 @@ for (const [group, title] of ['Gripper winding isolation checks', 'Slide winding
     const openNets = pinNetIndex(opened);
     const joined = (nets, from, to) => nets.has(from) && nets.has(to) && nets.get(from) === nets.get(to);
     if (!joined(closedNets, command + ':2', coil + ':1') || joined(openNets, command + ':2', coil + ':1')
-      || !joined(openNets, testPoint + ':1', coil + ':1') || !joined(openNets, 'PS2:-', coil + ':2')
+      || !joined(openNets, testPoint + ':1', coil + ':1') || !joined(openNets, 'H' + (9 + index) + ':X1', coil + ':1')
+      || !joined(openNets, 'PS2:-', coil + ':2')
       || !joined(openNets, 'PS2:PE', coil + ':PE')
       || valveCoils.some(([, , , otherCommand], otherIndex) => otherIndex !== index
         && !joined(openNets, otherCommand + ':2', 'Y' + (otherIndex + 1) + ':1'))) {
