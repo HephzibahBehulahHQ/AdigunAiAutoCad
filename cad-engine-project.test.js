@@ -2312,7 +2312,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(unused, undefined);
   const lampOutput = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'H1' && pin.number === 'X1'));
   assert.deepEqual(lampOutput.pins.map(pin => pin.ref + ':' + pin.number).sort(),
-    ['A1:X12:3', 'H1:X1', 'X25:1', 'X25:2', 'X27:1', 'X27:2', 'X37:1', 'X37:2']);
+    ['A1:X12:3', 'H1:X1', 'X25:1', 'X25:2', 'X27:1', 'X27:2', 'X37:1', 'X37:2', 'X47:1', 'X47:2']);
   assert.ok(reference.pins.some(pin => pin.ref === 'X38' && pin.sheetId === 'marshalling-indicator-test'));
   assert.notEqual(lampOutput.id, reference.id);
   assert.ok(feed.pins.some(pin => pin.ref === 'A1' && pin.number === 'X12:1'));
@@ -2323,8 +2323,8 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   const scheduleRows = project.objects.filter(object => object.sheetId === 'marshalling-cable-schedule' && object.id.includes('-W-'));
   assert.equal(scheduleRows.length, 11);
   const terminalIndexRows = project.objects.filter(object => /^marshalling-terminal-index-\d+-x\d+$/.test(object.id));
-  assert.equal(terminalIndexRows.length, 46);
-  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 46);
+  assert.equal(terminalIndexRows.length, 47);
+  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 47);
   assert.ok(terminalIndexRows.some(object => object.text.startsWith('XT15:3 | X46 | A2/015 |')));
   const assignments = project.objects.filter(object => object.sheetId === 'marshalling-io-schedule');
   assert.equal(assignments.filter(object => /^marshalling-io-schedule-a1-x\d+-\d+$/.test(object.id)).length, 5);
@@ -2360,6 +2360,16 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
     ['1', '3', '2'].map(pin => findNet(signalReport, 'B2', pin).id));
   assert.equal(findNet(signalReport, 'B2', '3'), findNet(signalReport, 'A1', 'X11:1'));
   assert.equal(findNet(signalReport, 'B2', '1'), findNet(signalReport, 'A1', 'X10:1'));
+  const lampIsolated = structuredClone(project);
+  lampIsolated.objects.find(object => object.ref === 'X47').properties.knifePosition = 'open';
+  const lampReport = engine.analyzeProject(lampIsolated);
+  assert.equal(lampReport.valid, true);
+  assert.equal(lampReport.openEndpointCount, 0);
+  const isolatedLamp = findNet(lampReport, 'H1', 'X1');
+  assert.ok(isolatedLamp && findNet(lampReport, 'A1', 'X12:3'));
+  assert.equal(isolatedLamp, findNet(lampReport, 'X37', '1'));
+  assert.notEqual(isolatedLamp, findNet(lampReport, 'A1', 'X12:3'));
+  assert.equal(findNet(lampReport, 'H1', 'X2'), findNet(lampReport, 'X38', '1'));
 });
 
 test('relay test bench regenerates with separate coil and indication supplies', () => {

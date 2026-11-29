@@ -1286,7 +1286,7 @@
       "briefId": "44",
       "role": "standalone-example",
       "path": "examples/real-projects/terminal-marshalling.adigun.json",
-      "revision": "1.17",
+      "revision": "1.18",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1303,8 +1303,8 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 79,
-        "additionalConnectedSheetsRequired": 55,
+        "additionalAuthoredSheetsRequired": 78,
+        "additionalConnectedSheetsRequired": 54,
         "sheetIdsWithoutElectricalConnectivity": [
           "marshalling-cable-schedule",
           "marshalling-io-schedule",
@@ -1319,34 +1319,34 @@
         "sheetName": "Controller and XT1 terminals",
         "segments": "33,7,44,7 51,13,45,13 33,12,34,12 34,12,42,12 42,12,42,15 42,15,51,15 15,18,33,18 33,18,33,19 33,19,51,19 15,21,33,21 33,21,33,20 33,20,51,20 49,15,49,20 49,20,49,22 49,22,51,22 15,30,36,30 36,30,36,24 36,24,51,24 8,18,0,18 8,21,0,21 8,30,0,30 30,18,30,14 30,14,15,14 15,34,39,34 39,34,39,26 39,26,51,26 15,38,41,38 41,38,41,27 41,27,51,27 8,14,0,14 8,34,0,34 8,38,0,38 8,55,0,55 38,7,38,0 38,0,84,0 84,0,84,5 84,5,84,7 84,7,85,7 36,12,36,3 36,3,81,3 81,3,81,10 81,10,85,10 81,10,81,12 81,12,81,13 81,13,79,13 79,13,77,13 85,15,84,15 84,15,84,12 84,12,94,12 77,15,78,15 78,15,78,18 78,18,87,18 92,7,100,7 92,10,100,10 92,15,100,15 84,5,83,5 83,5,83,25 83,25,77,25 81,12,81,22 81,22,81,26 81,26,77,26 81,22,85,22 77,28,85,28 92,28,100,28 92,22,100,22 79,13,79,17 79,17,94,17 34,12,34,9 34,9,16,9"
       },
-      "topologySha256": "2696970678987498397422ee6abbae4da185c8614aced35b0a7a7c4db3b64fa9",
-      "electricalStructureSha256": "2cba4c6a22ecb8358892faf65d412ece45edf067000396a1cf738d16fb53589a",
+      "topologySha256": "7a4c81d807c32c8f6d99d8d95cf637a8362fb4c51b29a0411fa5b7a1881cd5f9",
+      "electricalStructureSha256": "a09502458b015491efee222230aaabc3924ce71e56c980394371aaa18fc64949",
       "csvSha256": {
-        "bom": "a8dbdea7d1f5ada3cfda52dfd9ad9652d774845f8fb19454dfde77bafe24cefa",
-        "wires": "ab1ef4329208b1709e40095900b076270999c2942f80700ce69ee8e13dc6e189",
-        "terminals": "4b1a018e58e2a91925817452ba9465498339c3c9edde82426423234d4066766b",
-        "plcIo": "539132f3e34c8db0dab5cb11169cf45c640d46971b719b53568c5d2181acd1d8",
-        "cables": "245f71858c6ee3993d201aa6565c509a41a615bcc3731265f377c1d9e7569389",
-        "devices": "8e776afdfffdbf46b97fc7bd825f9bcf68c1a3daf01751bac75c83def107b8d0",
-        "sheets": "c22b357fbbc122b9f45514af359854947d51536226742f2562639bc238a51ac7"
+        "bom": "e62b06c1b2b1ae4483fbc3facb847fd4f8b00a50b283d0a5de59536e3b183a8c",
+        "wires": "df95c9972c9a418c22c3da559edddd83091b7403433f88168783e53c6cc779ef",
+        "terminals": "cf85166d47068e097eeef61cc268f271ff043ca88c82daccea6758332fbb2cd8",
+        "plcIo": "22a48b534e4ad24caed73fbfae7c568fbdb4718a29bcfad15f90f3166e65eeed",
+        "cables": "2309285e296a0a42c35c5c905a51bdf33c3cfaf577e2001e8a20ce1bba649724",
+        "devices": "03c4a6e259d4a119e05b05228a41a286a3b66938f243bf969fa42cbe81d3fff8",
+        "sheets": "718f234805f7df0f4c5df1cf730b9ea93e10c8fe1a805aaff84cbbc89a1056c1"
       },
       "metrics": {
-        "sheetCount": 21,
-        "authoredSheetCount": 21,
-        "connectedSheetCount": 15,
-        "contentObjectCount": 355,
+        "sheetCount": 22,
+        "authoredSheetCount": 22,
+        "connectedSheetCount": 16,
+        "contentObjectCount": 364,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 52,
-        "wireCount": 156,
-        "netCount": 42,
+        "componentCount": 53,
+        "wireCount": 159,
+        "netCount": 44,
         "globalNetCount": 9,
-        "crossSheetConnectionCount": 33,
+        "crossSheetConnectionCount": 35,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 10,
-        "wireListRowCount": 156,
-        "terminalListRowCount": 96
+        "wireListRowCount": 159,
+        "terminalListRowCount": 98
       },
       "errors": []
     },
