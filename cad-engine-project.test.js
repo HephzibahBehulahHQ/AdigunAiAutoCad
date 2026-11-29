@@ -2010,6 +2010,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await pneumaticRow.waitFor();
     assert.equal(await examplePage.locator('#editableExampleProjects [data-example-project]').count(), 1);
     assert.match(await pneumaticRow.getAttribute('aria-description'), /Brief 34/);
+    await examplePage.locator('#projectSearch').fill('counts toward library release');
+    const qualifiedRow = examplePage.locator('#editableExampleProjects [data-example-project="water-treatment-dosing"]');
+    await qualifiedRow.waitFor();
+    assert.equal(await examplePage.locator('#editableExampleProjects [data-example-project]').count(), gate.qualifiedDistinctProjects);
     const sitopValidation = validation.projects.find(project => project.id === 'sitop-24v-dc-distribution');
     const { sheetCount, connectedSheetCount, componentCount, wireCount } = sitopValidation.metrics;
     assert.equal(sitopValidation.releaseScale.qualified, true);
@@ -2020,7 +2024,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.match(await distributionRow.getAttribute('aria-description'), new RegExp(
       `${connectedSheetCount} electrically connected sheets.*${componentCount} components.*${wireCount} wire segments.*Model checks passed.*Meets project sheet targets`
     ));
-    assert.match(await distributionRow.locator('small').textContent(), /Meets project sheet targets/);
+    assert.match(await distributionRow.locator('small').textContent(), /Release brief unassigned/);
     assert.equal(await distributionRow.locator('canvas').evaluate(canvas => {
       const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
       return pixels.some((value, index) => index % 4 === 3 && value > 0);
