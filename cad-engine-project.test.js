@@ -2283,7 +2283,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
     assert.ok(net.pins.some(pin => pin.ref === 'A1' && pin.number === terminal));
     const sheets = ['marshalling-cabinet', 'marshalling-field'];
     if (terminal === 'X10:4') sheets.push('marshalling-operator-station');
-    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator');
+    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test');
     assert.deepEqual([...net.sheetIds].sort(), sheets.sort());
   }
   const start = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'S1' && pin.number === '14'));
@@ -2304,7 +2304,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(new Set([feed.id, signal.id, reference.id]).size, 3);
   assert.ok(feed.pins.some(pin => pin.ref === 'A1' && pin.number === 'X10:1'));
   assert.deepEqual(signal.pins.map(pin => pin.ref + ':' + pin.number).sort(),
-    ['A1:X11:2', 'B2:2', 'X21:1', 'X21:2', 'X24:1', 'X24:2', 'X32:1', 'X32:2']);
+    ['A1:X11:2', 'B2:2', 'X21:1', 'X21:2', 'X24:1', 'X24:2', 'X32:1', 'X32:2', 'X33:1', 'X33:2']);
   assert.equal(reference.id, nets[1].id);
   assert.ok(reference.pins.some(pin => pin.ref === 'A1' && pin.number === 'X11:1'));
   assert.equal(unused, undefined);
@@ -2342,6 +2342,8 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(signalReport.openEndpointCount, 0);
   assert.ok(findNet(signalReport, 'B2', '2') && findNet(signalReport, 'A1', 'X11:2'));
   assert.notEqual(findNet(signalReport, 'B2', '2'), findNet(signalReport, 'A1', 'X11:2'));
+  assert.equal(findNet(signalReport, 'X33', '1'), findNet(signalReport, 'A1', 'X11:2'));
+  assert.equal(findNet(signalReport, 'X34', '1'), findNet(signalReport, 'A1', 'X11:1'));
   assert.equal(findNet(signalReport, 'B2', '3'), findNet(signalReport, 'A1', 'X11:1'));
   assert.equal(findNet(signalReport, 'B2', '1'), findNet(signalReport, 'A1', 'X10:1'));
 });
