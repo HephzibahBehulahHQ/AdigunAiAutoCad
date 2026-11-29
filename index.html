@@ -2813,8 +2813,9 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     inspector.classList.add('open');
     workspace.classList.toggle('inspector-open',!anchor);
     if(anchor){
-      inspector.style.setProperty('--inspector-x',Math.max(8,Math.min(anchor.clientX+12,innerWidth-inspector.offsetWidth-8))+'px');
-      inspector.style.setProperty('--inspector-y',Math.max(8,Math.min(anchor.clientY+12,innerHeight-inspector.offsetHeight-8))+'px');
+      const bounds=drawing.getBoundingClientRect();
+      inspector.style.setProperty('--inspector-x',Math.max(bounds.left+8,Math.min(anchor.clientX+12,bounds.right-inspector.offsetWidth-8))+'px');
+      inspector.style.setProperty('--inspector-y',Math.max(bounds.top+8,Math.min(anchor.clientY+12,bounds.bottom-inspector.offsetHeight-8))+'px');
     }
     $$('[data-inspector]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inspector===name)));
     const panel=$('#inspectorContent');
@@ -3683,6 +3684,10 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     void navigator.serviceWorker.register(new URL('service-worker.js',document.baseURI)).catch(()=>{});
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flushBrowserDraft();});
+  document.addEventListener('pointerdown',event=>{
+    const inspector=$('#rightPanel');
+    if(inspector.classList.contains('context-inspector')&&!inspector.contains(event.target))inspector.classList.remove('open');
+  },true);
   document.addEventListener('keydown',event=>{
     if(app.hidden||event.defaultPrevented||event.target.closest?.('input,textarea,select,button,[contenteditable],dialog'))return;
     if(event.code==='KeyF'&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
