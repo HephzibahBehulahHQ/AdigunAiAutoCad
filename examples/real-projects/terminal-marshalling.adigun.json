@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.21",
+  "revision": "1.22",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -108,6 +108,12 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "marshalling-station-disconnect",
+      "number": "A2/018",
+      "name": "XT18 operator station feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "marshalling-cable-schedule",
       "number": "A4/001",
       "name": "Field cable core terminations",
@@ -134,7 +140,7 @@
     {
       "id": "marshalling-terminal-index-5",
       "number": "A4/005",
-      "name": "Terminal index XT9–XT17",
+      "name": "Terminal index XT9–XT18",
       "projectSectionId": "A4"
     },
     {
@@ -1262,14 +1268,32 @@
       }
     },
     {
-      "id": "station-feed-trunk-1",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x51",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X51",
+      "x": 565,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT18",
+        "position": "1",
+        "marking": "Start and Stop common feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "marshalling-station-disconnect"
+    },
+    {
+      "id": "station-feed-in-1",
       "kind": "wire",
       "sheetId": "marshalling-operator-station",
       "x": 345,
       "y": 250,
       "x1": 345,
       "y1": 250,
-      "x2": 410,
+      "x2": 350,
       "y2": 250,
       "potential": "Sensor +24 V",
       "stroke": "#b42318",
@@ -1280,7 +1304,70 @@
           "pinId": "level-1-right"
         },
         "end": null
-      },
+      }
+    },
+    {
+      "id": "station-feed-in-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 350,
+      "y": 250,
+      "x1": 350,
+      "y1": 250,
+      "x2": 350,
+      "y2": 170,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-feed-in-3",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 350,
+      "y": 170,
+      "x1": 350,
+      "y1": 170,
+      "x2": 505,
+      "y2": 170,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-feed-in-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-station-disconnect",
+      "x": 530,
+      "y": 350,
+      "x1": 530,
+      "y1": 350,
+      "x2": 235,
+      "y2": 350,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x51",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "station-feed-trunk-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 375,
+      "y": 250,
+      "x1": 375,
+      "y1": 250,
+      "x2": 410,
+      "y2": 250,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
       "bends": [
         {
           "x": 380,
@@ -1336,6 +1423,27 @@
           "instanceId": "s2",
           "pinId": "contact-21"
         }
+      }
+    },
+    {
+      "id": "station-feed-out-1",
+      "kind": "wire",
+      "sheetId": "marshalling-station-disconnect",
+      "x": 600,
+      "y": 350,
+      "x1": 600,
+      "y1": 350,
+      "x2": 920,
+      "y2": 350,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x51",
+          "pinId": "level-1-right"
+        },
+        "end": null
       }
     },
     {
@@ -4736,6 +4844,30 @@
       "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
     },
     {
+      "id": "marshalling-station-disconnect-title",
+      "sheetId": "marshalling-station-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT18 · OPERATOR STATION FEED DISCONNECT"
+    },
+    {
+      "id": "marshalling-station-disconnect-note",
+      "sheetId": "marshalling-station-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "Open X51 to isolate the Start and Stop common feed without changing their PLC input wiring."
+    },
+    {
+      "id": "marshalling-station-disconnect-scope",
+      "sheetId": "marshalling-station-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
       "id": "marshalling-operator-station-operational-scope",
       "sheetId": "marshalling-operator-station",
       "kind": "text",
@@ -5333,7 +5465,7 @@
       "kind": "text",
       "x": 105,
       "y": 96,
-      "text": "TERMINAL INDEX XT9–XT17"
+      "text": "TERMINAL INDEX XT9–XT18"
     },
     {
       "id": "marshalling-terminal-index-5-columns",
@@ -5494,6 +5626,14 @@
       "x": 105,
       "y": 669,
       "text": "XT17:2 | X50 | A2/017 | 3209510 | Incoming control 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x51",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 697,
+      "text": "XT18:1 | X51 | A2/018 | 3210156 | Start and Stop common feed"
     },
     {
       "id": "marshalling-terminal-index-5-scope",
@@ -5781,6 +5921,70 @@
             "direction": "left",
             "targetSheetId": "marshalling-cabinet",
             "targetRef": "X2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-feed-in",
+      "name": "W-02 feed to X51",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "station-feed-in-3",
+          "point": {
+            "x": 505,
+            "y": 170
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-station-disconnect",
+            "targetRef": "X51"
+          }
+        },
+        {
+          "sheetId": "marshalling-station-disconnect",
+          "wireId": "station-feed-in-landing-1",
+          "point": {
+            "x": 235,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "X10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-feed-out",
+      "name": "X51 to Start and Stop common",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-station-disconnect",
+          "wireId": "station-feed-out-1",
+          "point": {
+            "x": 920,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "S1"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "station-feed-trunk-1",
+          "point": {
+            "x": 375,
+            "y": 250
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-station-disconnect",
+            "targetRef": "X51"
           }
         }
       ]

@@ -24,8 +24,9 @@ const proximityTest = 'marshalling-proximity-test';
 const transmitterTest = 'marshalling-transmitter-test';
 const indicatorDisconnect = 'marshalling-indicator-disconnect';
 const incomingSupplyTest = 'marshalling-incoming-supply-test';
+const stationDisconnect = 'marshalling-station-disconnect';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.21',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.22',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -45,7 +46,8 @@ const project = {
     { id: proximityTest, number: 'A2/014', name: 'XT14 proximity sensor test terminals', projectSectionId: 'A2' },
     { id: transmitterTest, number: 'A2/015', name: 'XT15 pressure transmitter field-side test terminals', projectSectionId: 'A2' },
     { id: indicatorDisconnect, number: 'A2/016', name: 'XT16 field indicator command disconnect', projectSectionId: 'A2' },
-    { id: incomingSupplyTest, number: 'A2/017', name: 'XT17 incoming 24 V supply test', projectSectionId: 'A2' }
+    { id: incomingSupplyTest, number: 'A2/017', name: 'XT17 incoming 24 V supply test', projectSectionId: 'A2' },
+    { id: stationDisconnect, number: 'A2/018', name: 'XT18 operator station feed disconnect', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -149,7 +151,26 @@ const start = 'Start request', stop = 'Operational stop request';
 wire(cabinet, 'station-feed', sensorPlus, [point(500, 312), point(500, 274), pin(operatorFeed, '2')]);
 wire(cabinet, 'start-input', start, [pin(startInput, '2'), point(590, 480), point(590, 390), pin(cpu, 'X10:8')]);
 wire(cabinet, 'stop-input', stop, [pin(stopInput, '2'), point(615, 520), point(615, 408), pin(cpu, 'X10:9')]);
-wire(operator, 'station-feed-trunk', sensorPlus, [pin(stationFeed, '2'), point(410, 250), point(410, 300), point(410, 420), pin(stopSwitch, '21')]);
+const stationKnife = device(stationDisconnect, 'X51', 'phoenix-contact-3210156', 565, 350,
+  { terminalStrip: 'XT18', position: '1', marking: 'Start and Stop common feed', knifePosition: 'closed' });
+const stationSourceEnd = point(505, 170);
+wire(operator, 'station-feed-in', sensorPlus, [pin(stationFeed, '2'), point(350, 250), point(350, 170), stationSourceEnd]);
+const stationLinePin = pin(stationKnife, '1');
+const stationLineEnd = point(235, stationLinePin.y);
+const stationLineWire = wire(stationDisconnect, 'station-feed-in-landing', sensorPlus, [stationLinePin, stationLineEnd]);
+project.crossSheetConnections.push({ id: 'station-feed-in', name: 'W-02 feed to X51', endpoints: [
+  { sheetId: operator, wireId: 'station-feed-in-3', point: stationSourceEnd, connector: { direction: 'right', targetSheetId: stationDisconnect, targetRef: 'X51' } },
+  { sheetId: stationDisconnect, wireId: stationLineWire.id, point: stationLineEnd, connector: { direction: 'left', targetSheetId: operator, targetRef: stationFeed.ref } }
+] });
+const stationOutlet = point(375, 250);
+wire(operator, 'station-feed-trunk', sensorPlus, [stationOutlet, point(410, 250), point(410, 300), point(410, 420), pin(stopSwitch, '21')]);
+const stationLoadPin = pin(stationKnife, '2');
+const stationLoadEnd = point(920, stationLoadPin.y);
+const stationLoadWire = wire(stationDisconnect, 'station-feed-out', sensorPlus, [stationLoadPin, stationLoadEnd]);
+project.crossSheetConnections.push({ id: 'station-feed-out', name: 'X51 to Start and Stop common', endpoints: [
+  { sheetId: stationDisconnect, wireId: stationLoadWire.id, point: stationLoadEnd, connector: { direction: 'right', targetSheetId: operator, targetRef: 'S1' } },
+  { sheetId: operator, wireId: 'station-feed-trunk-1', point: stationOutlet, connector: { direction: 'left', targetSheetId: stationDisconnect, targetRef: 'X51' } }
+] });
 wire(operator, 'station-start-feed', sensorPlus, [point(410, 300), pin(startSwitch, '13')]);
 wire(operator, 'station-start-return', start, [pin(startSwitch, '14'), pin(stationStart, '1')]);
 wire(operator, 'station-stop-return', stop, [pin(stopSwitch, '22'), pin(stationStop, '1')]);
@@ -286,7 +307,8 @@ for (const [sheetId, title, note] of [
   [proximityTest, 'XT14 · PROXIMITY SENSOR TEST TERMINALS', 'X41 traces B1 supply, X42 traces sensor return, and X43 traces B1 OUT to DI a.0.'],
   [transmitterTest, 'XT15 · PRESSURE TRANSMITTER FIELD TEST', 'X44 and X45 trace B2 supply and return. X46 stays with B2 OUT2 when X32 disconnects the PLC input.'],
   [indicatorDisconnect, 'XT16 · FIELD INDICATOR COMMAND DISCONNECT', 'Open X47 to separate H1 and X37 from DQ a.0. H1 and X38 retain their 0 V return.'],
-  [incomingSupplyTest, 'XT17 · INCOMING CONTROL SUPPLY TEST', 'X49 traces incoming +24 V before X31. X50 traces the incoming 0 V boundary.']
+  [incomingSupplyTest, 'XT17 · INCOMING CONTROL SUPPLY TEST', 'X49 traces incoming +24 V before X31. X50 traces the incoming 0 V boundary.'],
+  [stationDisconnect, 'XT18 · OPERATOR STATION FEED DISCONNECT', 'Open X51 to isolate the Start and Stop common feed without changing their PLC input wiring.']
 ]) {
   project.objects.push({ id: sheetId + '-title', sheetId, kind: 'text', x: 105, y: 97, text: title });
   project.objects.push({ id: sheetId + '-note', sheetId, kind: 'text', x: 105, y: 565, text: note });
@@ -351,7 +373,7 @@ if (!terminalReport.valid) throw Error(terminalReport.errors.join(' '));
 const positions = [...new Map(terminalReport.rows.map(row => [row.ref, row])).values()]
   .sort((a, b) => a.strip.localeCompare(b.strip, undefined, { numeric: true })
     || a.position.localeCompare(b.position, undefined, { numeric: true }));
-for (const [page, first, last] of [[3, 0, 2], [4, 3, 8], [5, 9, 17]]) {
+for (const [page, first, last] of [[3, 0, 2], [4, 3, 8], [5, 9, 18]]) {
   const sheetId = 'marshalling-terminal-index-' + page;
   const title = 'Terminal index XT' + first + '–XT' + last;
   project.sheets.push({ id: sheetId, number: 'A4/00' + page, name: title, projectSectionId: 'A4' });

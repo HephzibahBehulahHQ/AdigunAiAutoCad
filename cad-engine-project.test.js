@@ -2341,7 +2341,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   for (const [net, terminal] of nets.map((net, index) => [net, ['X10:4', 'X10:5', 'X10:7'][index]])) {
     assert.ok(net.pins.some(pin => pin.ref === 'A1' && pin.number === terminal));
     const sheets = ['marshalling-cabinet', 'marshalling-field', 'marshalling-proximity-test'];
-    if (terminal === 'X10:4') sheets.push('marshalling-operator-station', 'marshalling-operator-test');
+    if (terminal === 'X10:4') sheets.push('marshalling-operator-station', 'marshalling-operator-test', 'marshalling-station-disconnect');
     if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test', 'marshalling-indicator-test', 'marshalling-transmitter-test', 'marshalling-incoming-supply-test');
     assert.deepEqual([...net.sheetIds].sort(), sheets.sort());
   }
@@ -2386,8 +2386,8 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   const scheduleRows = project.objects.filter(object => object.sheetId === 'marshalling-cable-schedule' && object.id.includes('-W-'));
   assert.equal(scheduleRows.length, 11);
   const terminalIndexRows = project.objects.filter(object => /^marshalling-terminal-index-\d+-x\d+$/.test(object.id));
-  assert.equal(terminalIndexRows.length, 50);
-  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 50);
+  assert.equal(terminalIndexRows.length, 51);
+  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 51);
   assert.ok(terminalIndexRows.some(object => object.text.startsWith('XT15:3 | X46 | A2/015 |')));
   const assignments = project.objects.filter(object => object.sheetId === 'marshalling-io-schedule');
   assert.equal(assignments.filter(object => /^marshalling-io-schedule-a1-x\d+-\d+$/.test(object.id)).length, 5);
@@ -2435,6 +2435,18 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(isolatedLamp, findNet(lampReport, 'X37', '1'));
   assert.notEqual(isolatedLamp, findNet(lampReport, 'A1', 'X12:3'));
   assert.equal(findNet(lampReport, 'H1', 'X2'), findNet(lampReport, 'X38', '1'));
+  const stationIsolated = structuredClone(project);
+  stationIsolated.objects.find(object => object.ref === 'X51').properties.knifePosition = 'open';
+  const stationReport = engine.analyzeProject(stationIsolated);
+  assert.equal(stationReport.valid, true);
+  assert.equal(stationReport.openEndpointCount, 0);
+  const isolatedFeed = findNet(stationReport, 'X48', '1');
+  assert.ok(isolatedFeed && findNet(stationReport, 'A1', 'X10:4'));
+  assert.notEqual(isolatedFeed, findNet(stationReport, 'A1', 'X10:4'));
+  assert.equal(isolatedFeed, findNet(stationReport, 'S1', '13'));
+  assert.equal(isolatedFeed, findNet(stationReport, 'S2', '21'));
+  assert.equal(findNet(stationReport, 'S1', '14'), findNet(stationReport, 'A1', 'X10:8'));
+  assert.equal(findNet(stationReport, 'S2', '22'), findNet(stationReport, 'A1', 'X10:9'));
 });
 
 test('relay test bench regenerates with separate coil and indication supplies', () => {
