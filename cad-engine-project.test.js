@@ -766,10 +766,14 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     });
     const address = 'http://127.0.0.1:' + server.address().port + '/';
     const page = await context.newPage();
+    await page.route('**/s7-1200-io-loopback.adigun.json', route => route.fulfill({ status: 503 }), { times: 1 });
     await page.goto(address);
     await page.getByRole('heading', { name: /Draw the circuit/ }).waitFor();
+    const retryOverview = page.getByRole('button', { name: 'Retry preview' });
+    await retryOverview.click();
     const overviewDrawing = page.locator('#overviewSchematic');
     await overviewDrawing.waitFor();
+    assert.equal(await retryOverview.isVisible(), false);
     assert.deepEqual(await overviewDrawing.locator('[data-preview-device]').evaluateAll(nodes =>
       nodes.map(node => node.dataset.previewDevice)), ['A1', 'A2', 'A3', 'PS1']);
     assert.deepEqual(await overviewDrawing.locator('.preview-wire').evaluateAll(nodes =>
