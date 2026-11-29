@@ -61,7 +61,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.42',
+  revision: '1.43',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -1099,21 +1099,35 @@ const overviewNotes = [
   'PS1 supplies the 24 V DC control circuit. A1 reads position, feedback and operator requests.',
   'K1–K4 provide isolated dry-contact pilot requests. K5 and K6 inhibit the opposite slide command.',
   'W-01, W-02 and W-03 carry the external vacuum, air-pressure and operator-station signals.',
-  'A1/002 lists the electrical drawings. A1/003 lists the mounting zones and derived reports.',
+  'The electrical register starts at A1/002. The layout and documentation register starts at A1/003.',
   'PLC sequencing, valve bodies and upstream protective device selection are unassigned.',
   'The operational stop is a PLC request. Safety functions and field acceptance are outside this design.'
 ];
 overviewNotes.forEach((note, index) => addDrawingText(overview, 'note-' + index, note, 105, 215 + index * 49));
-for (const [indexSheet, sections] of [[electricalIndex, ['A2']], [documentIndex, ['A3', 'A4']]]) {
-  addDrawingText(indexSheet, 'title', indexSheet.name.toUpperCase(), 105, 105);
-  addDrawingText(indexSheet, 'revision', 'Drawing register · Revision ' + project.revision, 105, 150);
+const indexPageSize = 20;
+let nextIndexNumber = 4;
+const indexContinuations = [];
+for (const [firstPage, sections] of [[electricalIndex, ['A2']], [documentIndex, ['A3', 'A4']]]) {
   const entries = project.sheets.filter(sheet => sections.includes(sheet.projectSectionId));
-  for (const [index, sheet] of entries.entries()) {
-    const y = 200 + index * Math.min(22, 408 / Math.max(1, entries.length - 1));
-    addDrawingText(indexSheet, sheet.id + '-number', sheet.number, 105, y);
-    addDrawingText(indexSheet, sheet.id + '-name', sheet.name, 215, y);
+  const pages = Math.ceil(entries.length / indexPageSize);
+  const registerTitle = firstPage.name;
+  for (let page = 0; page < pages; page++) {
+    const indexSheet = page === 0 ? firstPage : {
+      id: firstPage.id + '-' + (page + 1), number: 'A1/' + String(nextIndexNumber++).padStart(3, '0'), projectSectionId: 'A1'
+    };
+    indexSheet.name = registerTitle + ' (' + (page + 1) + ' of ' + pages + ')';
+    if (page > 0) indexContinuations.push(indexSheet);
+    const rows = entries.slice(page * indexPageSize, (page + 1) * indexPageSize);
+    addDrawingText(indexSheet, 'title', indexSheet.name.toUpperCase(), 105, 105);
+    addDrawingText(indexSheet, 'revision', 'Revision ' + project.revision + ' · ' + rows[0].number + ' through ' + rows.at(-1).number, 105, 150);
+    for (const [index, sheet] of rows.entries()) {
+      const y = 200 + index * 20;
+      addDrawingText(indexSheet, sheet.id + '-number', sheet.number, 105, y);
+      addDrawingText(indexSheet, sheet.id + '-name', sheet.name, 215, y);
+    }
   }
 }
+project.sheets.splice(3, 0, ...indexContinuations);
 
 const serialized = engine.serializeProject(project);
 const report = engine.analyzeProject(JSON.parse(serialized));

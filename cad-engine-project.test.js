@@ -3530,7 +3530,17 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const file = path.join(__dirname, 'examples/real-projects/pneumatic-pick-place.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [111, 121, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [115, 121, 0, 0]);
+  for (const [prefix, sections] of [['electrical', ['A2']], ['document', ['A3', 'A4']]]) {
+    const register = project.sheets.filter(sheet => sheet.id.startsWith('pick-place-' + prefix + '-index'));
+    assert.equal(register.length, 3);
+    const entries = register.flatMap(sheet => {
+      const rows = project.objects.filter(object => object.sheetId === sheet.id && object.id.endsWith('-number'));
+      assert.ok(rows.length <= 20 && rows.every((row, index) => row.y === 200 + index * 20));
+      return rows.map(row => row.text);
+    });
+    assert.deepEqual(entries, project.sheets.filter(sheet => sections.includes(sheet.projectSectionId)).map(sheet => sheet.number));
+  }
   const remotePaths = [['X70', 'X71', 'X67', 'X10:13'], ['X72', 'X73', 'X69', 'X10:14']];
   for (const [index, [disconnect, testPoint, field, input]] of remotePaths.entries()) {
     const isolated = structuredClone(project);
