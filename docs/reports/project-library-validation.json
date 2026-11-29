@@ -1489,7 +1489,7 @@
       "briefId": "34",
       "role": "standalone-example",
       "path": "examples/real-projects/pneumatic-pick-place.adigun.json",
-      "revision": "1.42",
+      "revision": "1.43",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1512,6 +1512,10 @@
           "pick-place-overview",
           "pick-place-electrical-index",
           "pick-place-document-index",
+          "pick-place-electrical-index-2",
+          "pick-place-electrical-index-3",
+          "pick-place-document-index-2",
+          "pick-place-document-index-3",
           "pick-place-layout-cabinet",
           "pick-place-layout-field",
           "pick-place-plc-io-schedule",
@@ -1581,13 +1585,13 @@
         "plcIo": "296e598c09b509d6a60a60e97de8f7d50054eaeb2f32aa928c09b986bcdbc3a3",
         "cables": "3b8a84a2c65f4a884c15821ab74de13097c1c6dc827c071d7fcb88eb741933b9",
         "devices": "fcd5c91ca04ce5917195cacc19d3751a08cfe1fcf01f75153dad30306e973512",
-        "sheets": "a53ecebb3825e605cb77a7ff45390688bfb0ce9b5ffb886bc7e861d88839105a"
+        "sheets": "eb375e2c3a4e6b06edd57ab3bd8060b59041273fdd82b769194284ab728a7490"
       },
       "metrics": {
-        "sheetCount": 111,
-        "authoredSheetCount": 111,
+        "sheetCount": 115,
+        "authoredSheetCount": 115,
         "connectedSheetCount": 55,
-        "contentObjectCount": 2135,
+        "contentObjectCount": 2143,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 126,
