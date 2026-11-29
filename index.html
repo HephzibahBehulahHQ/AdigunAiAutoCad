@@ -2626,7 +2626,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     drawing.style.cursor='default';
     renderObjects();
     refreshSelectedProperties();
-    notify('Wire endpoint updated.');
+    notify(next.junctionHost?'Wire endpoint joined to the existing wire.':'Wire endpoint updated.');
   }
   function beginSelectionBox(event){const point=svgPoint(event),rect=document.createElementNS('http://www.w3.org/2000/svg','rect');rect.setAttribute('class','selection-window');rect.setAttribute('fill','#22d3ee22');rect.setAttribute('stroke','#22d3ee');rect.setAttribute('stroke-width','1.5');rect.setAttribute('stroke-dasharray','6 4');rect.setAttribute('pointer-events','none');userDrawings.append(rect);selectionBox={start:point,rect:rect,screenX:event.clientX,screenY:event.clientY,extend:event.shiftKey||event.ctrlKey||event.metaKey};drawing.setPointerCapture(event.pointerId);}
   function updateSelectionBox(point){if(!selectionBox)return;const x=Math.min(selectionBox.start.x,point.x),y=Math.min(selectionBox.start.y,point.y);selectionBox.rect.setAttribute('x',x);selectionBox.rect.setAttribute('y',y);selectionBox.rect.setAttribute('width',Math.abs(point.x-selectionBox.start.x));selectionBox.rect.setAttribute('height',Math.abs(point.y-selectionBox.start.y));}
@@ -3734,7 +3734,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     setTool('select');
     wireReconnection={id:button.dataset.reconnectWire,end:button.dataset.wireEnd};
     drawing.style.cursor='crosshair';
-    notify('Choose a new '+wireReconnection.end+' point · Esc to cancel.');
+    notify('Choose a terminal, wire, or open point for this endpoint. Press Esc to cancel.');
   });
   $('#inspectorContent').addEventListener('change',function(event){
     const outline=event.target.closest('[data-place-panel-outline]');
