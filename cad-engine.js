@@ -4261,14 +4261,20 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       };
     });
   }
+  const terminalLayouts = new WeakMap();
   function componentTerminalLayout(instance, symbol) {
     const pins = symbol.pins;
     const grid = instance.pinGridInterval;
-    if (!(grid > 0)) return pins.map(pin => ({ pin, x: pin.x, y: pin.y }));
     const localGrid = grid / (instance.symbolScale ?? 1);
+    if (!finite(localGrid) || localGrid <= 0) return pins.map(pin => ({ pin, x: pin.x, y: pin.y }));
+    const cached = terminalLayouts.get(symbol);
+    if (cached?.localGrid === localGrid) return cached.layout;
     const used = new Set();
-    return pins.map(pin => {
+    const layout = pins.map(pin => {
       const column = Math.round(pin.x / localGrid), row = Math.round(pin.y / localGrid);
+      if (Math.max(Math.abs(column), Math.abs(row)) > Number.MAX_SAFE_INTEGER - pins.length) {
+        return Object.freeze({ pin, x: pin.x, y: pin.y });
+      }
       for (let ring = 0; ; ring++) {
         for (let y = -ring; y <= ring; y++) {
           for (let x = -ring; x <= ring; x++) {
@@ -4276,11 +4282,14 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
             const key = (column + x) + ',' + (row + y);
             if (used.has(key)) continue;
             used.add(key);
-            return { pin, x: (column + x) * localGrid, y: (row + y) * localGrid };
+            return Object.freeze({ pin, x: (column + x) * localGrid, y: (row + y) * localGrid });
           }
         }
       }
     });
+    Object.freeze(layout);
+    terminalLayouts.set(symbol, { localGrid, layout });
+    return layout;
   }
   function relayTimingProfile(definition) {
     const { changeoverContact, changeoverContacts, normallyOpenContacts } = definition?.electricalFunctions || {};
