@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.14",
+  "revision": "1.15",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -87,6 +87,12 @@
       "id": "marshalling-proximity-test",
       "number": "A2/014",
       "name": "XT14 proximity sensor test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-transmitter-test",
+      "number": "A2/015",
+      "name": "XT15 pressure transmitter field-side test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -2283,7 +2289,14 @@
           "pinId": "level-1-right"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 430,
+          "y": 300,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "transducer-feed-2",
@@ -2339,7 +2352,14 @@
           "pinId": "level-1-right"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 430,
+          "y": 425,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "transducer-return-2",
@@ -2398,7 +2418,14 @@
           "instanceId": "x24",
           "pinId": "level-1-left"
         }
-      }
+      },
+      "bends": [
+        {
+          "x": 775,
+          "y": 340,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "w03-core-1-source-1",
@@ -3770,6 +3797,204 @@
       }
     },
     {
+      "id": "transmitter-feed-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 430,
+      "y": 300,
+      "x1": 430,
+      "y1": 300,
+      "x2": 430,
+      "y2": 255,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "transmitter-feed-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 430,
+      "y": 255,
+      "x1": 430,
+      "y1": 255,
+      "x2": 235,
+      "y2": 255,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x44",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X44",
+      "x": 560,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "1",
+        "marking": "B2 supply",
+        "comment": ""
+      },
+      "sheetId": "marshalling-transmitter-test"
+    },
+    {
+      "id": "transmitter-feed-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-transmitter-test",
+      "x": 525,
+      "y": 270,
+      "x1": 525,
+      "y1": 270,
+      "x2": 240,
+      "y2": 270,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x44",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "transmitter-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 430,
+      "y": 425,
+      "x1": 430,
+      "y1": 425,
+      "x2": 430,
+      "y2": 485,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "transmitter-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 430,
+      "y": 485,
+      "x1": 430,
+      "y1": 485,
+      "x2": 235,
+      "y2": 485,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x45",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X45",
+      "x": 560,
+      "y": 360,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "2",
+        "marking": "B2 return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-transmitter-test"
+    },
+    {
+      "id": "transmitter-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-transmitter-test",
+      "x": 525,
+      "y": 360,
+      "x1": 525,
+      "y1": 360,
+      "x2": 240,
+      "y2": 360,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x45",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "transmitter-output-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 775,
+      "y": 340,
+      "x1": 775,
+      "y1": 340,
+      "x2": 775,
+      "y2": 405,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "transmitter-output-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 775,
+      "y": 405,
+      "x1": 775,
+      "y1": 405,
+      "x2": 1020,
+      "y2": 405,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x46",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X46",
+      "x": 560,
+      "y": 450,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "3",
+        "marking": "B2 OUT2 before X32",
+        "comment": ""
+      },
+      "sheetId": "marshalling-transmitter-test"
+    },
+    {
+      "id": "transmitter-output-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-transmitter-test",
+      "x": 525,
+      "y": 450,
+      "x1": 525,
+      "y1": 450,
+      "x2": 240,
+      "y2": 450,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x46",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "marshalling-cabinet-title",
       "sheetId": "marshalling-cabinet",
       "kind": "text",
@@ -4106,6 +4331,30 @@
       "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
     },
     {
+      "id": "marshalling-transmitter-test-title",
+      "sheetId": "marshalling-transmitter-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT15 · PRESSURE TRANSMITTER FIELD TEST"
+    },
+    {
+      "id": "marshalling-transmitter-test-note",
+      "sheetId": "marshalling-transmitter-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X44 and X45 trace B2 supply and return. X46 stays with B2 OUT2 when X32 disconnects the PLC input."
+    },
+    {
+      "id": "marshalling-transmitter-test-scope",
+      "sheetId": "marshalling-transmitter-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
       "id": "marshalling-operator-station-operational-scope",
       "sheetId": "marshalling-operator-station",
       "kind": "text",
@@ -4359,7 +4608,7 @@
       "kind": "text",
       "x": 135,
       "y": 509,
-      "text": "A2/010 X33:2"
+      "text": "A2/010 X33:2 · A2/015 X46:1 · A2/015 X46:2"
     },
     {
       "id": "marshalling-io-schedule-a1-x12-3",
@@ -5351,6 +5600,102 @@
             "direction": "left",
             "targetSheetId": "marshalling-field",
             "targetRef": "B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transmitter-feed-test",
+      "name": "B2 supply",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "transmitter-feed-test-branch-2",
+          "point": {
+            "x": 235,
+            "y": 255
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-transmitter-test",
+            "targetRef": "X44"
+          }
+        },
+        {
+          "sheetId": "marshalling-transmitter-test",
+          "wireId": "transmitter-feed-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "B2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transmitter-return-test",
+      "name": "B2 return",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "transmitter-return-test-branch-2",
+          "point": {
+            "x": 235,
+            "y": 485
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-transmitter-test",
+            "targetRef": "X45"
+          }
+        },
+        {
+          "sheetId": "marshalling-transmitter-test",
+          "wireId": "transmitter-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 360
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "B2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transmitter-output-test",
+      "name": "B2 OUT2 before X32",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "transmitter-output-test-branch-2",
+          "point": {
+            "x": 1020,
+            "y": 405
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-transmitter-test",
+            "targetRef": "X46"
+          }
+        },
+        {
+          "sheetId": "marshalling-transmitter-test",
+          "wireId": "transmitter-output-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 450
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "B2"
           }
         }
       ]

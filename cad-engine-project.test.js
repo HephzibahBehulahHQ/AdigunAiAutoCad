@@ -1716,10 +1716,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await feedSegment.dispatchEvent('contextmenu', { bubbles: true, button: 2, clientX: feedPoint.x, clientY: feedPoint.y });
     await linkedExample.getByRole('menuitem', { name: 'Select wires on this net' }).dispatchEvent('click', { bubbles: true });
     const selectedWires = linkedExample.locator('#userDrawings path[data-object].selected-object');
-    assert.equal(await selectedWires.count(), 4);
+    assert.equal(await selectedWires.count(), 6);
     await linkedExample.locator('[data-action="palette"]').click();
     await linkedExample.locator('#paletteSwatches [data-color="#ed3f38"]').click();
-    assert.deepEqual(await selectedWires.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('stroke'))), Array(4).fill('#ed3f38'));
+    assert.deepEqual(await selectedWires.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('stroke'))), Array(6).fill('#ed3f38'));
     assert.equal(await returnSegment.getAttribute('stroke'), originalReturnColor);
     await linkedExample.keyboard.press('Control+z');
     assert.equal(await feedSegment.getAttribute('stroke'), originalFeedColor);
@@ -2283,7 +2283,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
     assert.ok(net.pins.some(pin => pin.ref === 'A1' && pin.number === terminal));
     const sheets = ['marshalling-cabinet', 'marshalling-field', 'marshalling-proximity-test'];
     if (terminal === 'X10:4') sheets.push('marshalling-operator-station');
-    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test', 'marshalling-indicator-test');
+    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test', 'marshalling-indicator-test', 'marshalling-transmitter-test');
     assert.deepEqual([...net.sheetIds].sort(), sheets.sort());
   }
   const start = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'S1' && pin.number === '14'));
@@ -2306,7 +2306,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(new Set([feed.id, signal.id, reference.id]).size, 3);
   assert.ok(feed.pins.some(pin => pin.ref === 'A1' && pin.number === 'X10:1'));
   assert.deepEqual(signal.pins.map(pin => pin.ref + ':' + pin.number).sort(),
-    ['A1:X11:2', 'B2:2', 'X21:1', 'X21:2', 'X24:1', 'X24:2', 'X32:1', 'X32:2', 'X33:1', 'X33:2']);
+    ['A1:X11:2', 'B2:2', 'X21:1', 'X21:2', 'X24:1', 'X24:2', 'X32:1', 'X32:2', 'X33:1', 'X33:2', 'X46:1', 'X46:2']);
   assert.equal(reference.id, nets[1].id);
   assert.ok(reference.pins.some(pin => pin.ref === 'A1' && pin.number === 'X11:1'));
   assert.equal(unused, undefined);
@@ -2352,6 +2352,8 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.notEqual(findNet(signalReport, 'B2', '2'), findNet(signalReport, 'A1', 'X11:2'));
   assert.equal(findNet(signalReport, 'X33', '1'), findNet(signalReport, 'A1', 'X11:2'));
   assert.equal(findNet(signalReport, 'X34', '1'), findNet(signalReport, 'A1', 'X11:1'));
+  assert.deepEqual(['X44', 'X45', 'X46'].map(ref => findNet(signalReport, ref, '1')?.id),
+    ['1', '3', '2'].map(pin => findNet(signalReport, 'B2', pin).id));
   assert.equal(findNet(signalReport, 'B2', '3'), findNet(signalReport, 'A1', 'X11:1'));
   assert.equal(findNet(signalReport, 'B2', '1'), findNet(signalReport, 'A1', 'X10:1'));
 });
