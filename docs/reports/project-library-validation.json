@@ -1489,7 +1489,7 @@
       "briefId": "34",
       "role": "standalone-example",
       "path": "examples/real-projects/pneumatic-pick-place.adigun.json",
-      "revision": "1.17",
+      "revision": "1.18",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1506,8 +1506,8 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 63,
-        "additionalConnectedSheetsRequired": 53,
+        "additionalAuthoredSheetsRequired": 61,
+        "additionalConnectedSheetsRequired": 52,
         "sheetIdsWithoutElectricalConnectivity": [
           "pick-place-overview",
           "pick-place-electrical-index",
@@ -1528,42 +1528,43 @@
           "pick-place-terminal-index-2",
           "pick-place-terminal-index-3",
           "pick-place-terminal-index-4",
-          "pick-place-terminal-index-5"
+          "pick-place-terminal-index-5",
+          "pick-place-terminal-index-6"
         ]
       },
       "wirePreview": {
         "sheetId": "pick-place-plc",
         "sheetName": "PLC power and I/O",
-        "segments": "22,11,48,11 22,17,30,17 30,17,30,13 30,13,48,13 37,13,37,22 37,22,48,22 31,11,31,0 31,0,93,0 93,0,93,26 93,26,80,26 30,17,30,57 30,57,89,57 89,57,89,28 89,28,80,28 13,11,0,11 13,17,0,17 48,25,42,25 42,25,42,27 42,27,0,27 48,27,45,27 45,27,45,33 45,33,0,33 7,11,7,6 7,6,0,6 93,5,100,5 48,29,46,29 46,29,46,38 46,38,0,38 48,31,47,31 47,31,47,42 47,42,0,42 80,30,88,30 88,30,88,33 88,33,100,33 89,46,100,46 80,32,86,32 86,32,86,37 86,37,100,37 89,49,100,49 80,34,84,34 84,34,84,40 84,40,100,40 89,52,100,52 80,36,83,36 83,36,83,43 83,43,100,43 89,55,100,55 11,11,11,14 11,14,0,14 11,17,11,20 11,20,0,20 93,9,100,9 48,34,47,34 47,34,47,47 47,47,0,47 48,36,48,51 48,51,0,51"
+        "segments": "22,11,48,11 22,17,30,17 30,17,30,13 30,13,48,13 37,13,37,22 37,22,48,22 30,17,30,57 30,57,89,57 89,57,89,28 89,28,80,28 31,11,31,0 31,0,100,0 93,0,93,9 80,26,100,26 89,57,100,57 13,11,0,11 13,17,0,17 48,25,42,25 42,25,42,27 42,27,0,27 48,27,45,27 45,27,45,33 45,33,0,33 7,11,7,6 7,6,0,6 93,5,100,5 48,29,46,29 46,29,46,38 46,38,0,38 48,31,47,31 47,31,47,42 47,42,0,42 80,30,88,30 88,30,88,33 88,33,100,33 89,46,100,46 80,32,86,32 86,32,86,37 86,37,100,37 89,49,100,49 80,34,84,34 84,34,84,40 84,40,100,40 89,52,100,52 80,36,83,36 83,36,83,43 83,43,100,43 89,55,100,55 11,11,11,14 11,14,0,14 11,17,11,20 11,20,0,20 93,9,100,9 48,34,47,34 47,34,47,47 47,47,0,47 48,36,48,51 48,51,0,51"
       },
-      "topologySha256": "2a0c39209d370ed84927d1b5335a1997bb0cdfb58720c05945f8cd521e6e736c",
-      "electricalStructureSha256": "676a9a97f6feb4f2934e142195b7531f37afc4604c319452632d4e2474ed0259",
+      "topologySha256": "ca9e40d3b890322dada93fae1bde35b7e3ae7af390194e693c985cacab3d3349",
+      "electricalStructureSha256": "fdfc799d2db41f49cc15b1af946eca723f654ad180dedfe4c6314f181f98b4b6",
       "csvSha256": {
-        "bom": "1c28906ca29a55699e8eff55a88e9672616ace8a91fc419ca17245d99e112d7d",
-        "wires": "cb5c318291cd3dac7b90d7a848b204b9fe348f2b2ef88f9d107cd96913efa4a6",
-        "terminals": "9b24391f0c54b6e4ef0c834dd8f8e68891193d6e408ce8f49eabe96f7a7b09c8",
+        "bom": "b9571c9b9c3831b4c0c85bc6f7e860e9da53f84f2b7bcdb80c6ad5597e1f961e",
+        "wires": "5bdbb7cf2105dc00fd996ef898784af8881cf1ab030a0f06d6ac825ad723cba9",
+        "terminals": "66f950d4acda0a3886e17bb65a33415ac2c3bb6f89d6bcd2753d182150768010",
         "plcIo": "341e940557accf997431bf0c6b5a35f03fc60b8912366d0d2ff7c3772690f692",
-        "cables": "fced13a82e1bb425ae26ba41ed4167df874e0b8396bb3b462af8ec3e560a7ef8",
-        "devices": "10ce82804b8d85f66532dc6574c2525c304eed7a089d104a1532f6af9740eb5f",
-        "sheets": "96e3efdd0cfcbe932fcc65cfc844b8a334e4b8f5e46b45c8cdff0585725d010c"
+        "cables": "c9d012be88d435caef853ecc6479c3d679e80063037029a784db54188f0c86be",
+        "devices": "a1bf19da42983454a7138f26817cf0742d24acfc1655166fdfd397fe0b347c7e",
+        "sheets": "ef10e99c65898344c89d9e508051329d0757a8e34d816272d1ee46afb7ff62cc"
       },
       "metrics": {
-        "sheetCount": 37,
-        "authoredSheetCount": 37,
-        "connectedSheetCount": 17,
-        "contentObjectCount": 725,
+        "sheetCount": 39,
+        "authoredSheetCount": 39,
+        "connectedSheetCount": 18,
+        "contentObjectCount": 758,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 52,
-        "wireCount": 111,
-        "netCount": 62,
+        "componentCount": 55,
+        "wireCount": 118,
+        "netCount": 65,
         "globalNetCount": 25,
-        "crossSheetConnectionCount": 37,
+        "crossSheetConnectionCount": 40,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 9,
-        "wireListRowCount": 111,
-        "terminalListRowCount": 80
+        "wireListRowCount": 118,
+        "terminalListRowCount": 86
       },
       "errors": []
     },

@@ -23,11 +23,12 @@ const sensorTest = 'pick-place-sensor-test-access';
 const motionTest = 'pick-place-motion-command-test';
 const gripperTest = 'pick-place-gripper-command-test';
 const feedbackTest = 'pick-place-pressure-feedback-test';
+const outputSupply = 'pick-place-output-supply-disconnect';
 const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.17',
+  revision: '1.18',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -48,6 +49,7 @@ const project = {
     { id: motionTest, number: 'A2/015', name: 'Slide command disconnect and test terminals', projectSectionId: 'A2' },
     { id: gripperTest, number: 'A2/016', name: 'Vacuum and release command disconnect and test terminals', projectSectionId: 'A2' },
     { id: feedbackTest, number: 'A2/017', name: 'Vacuum and air-pressure feedback test terminals', projectSectionId: 'A2' },
+    { id: outputSupply, number: 'A2/018', name: 'PLC output group supply disconnect and test access', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -103,8 +105,6 @@ const b2 = device(sensors, 'B2', 'ifm-ifs204', 630, 435, { marking: 'Slide exten
 wire(cabinet, 'cpu-feed', '+24 V DC', pin(plus, '2'), pin(plc, 'X10:1'));
 wire(cabinet, 'cpu-return', '0 V', pin(zero, '2'), pin(plc, 'X10:2'), [{ x: 455, y: 280 }, { x: 455, y: 252 }]);
 wire(cabinet, 'di-common', '0 V', { x: 510, y: 252 }, pin(plc, 'X10:6'), [{ x: 510, y: 324 }]);
-wire(cabinet, 'dq-feed', '+24 V DC', { x: 465, y: 234 }, pin(plc, 'X12:1'),
-  [{ x: 465, y: 144 }, { x: 960, y: 144 }, { x: 960, y: 352 }]);
 wire(cabinet, 'dq-common', '0 V', { x: 455, y: 280 }, pin(plc, 'X12:2'),
   [{ x: 455, y: 602 }, { x: 935, y: 602 }, { x: 935, y: 368 }]);
 
@@ -112,6 +112,21 @@ const fieldPlus = { x: 390, y: 270 };
 const fieldCommon = { x: 435, y: 455 };
 const cabinetPort = (ref, connection, x, y, direction, bends) => ({ sheet: cabinet, ref, connection, edge: { x, y }, direction, bends });
 const fieldPort = (sheet, ref, connection, x, y, direction) => ({ sheet, ref, connection, edge: { x, y }, direction });
+const outputDisconnect = device(outputSupply, 'X41', 'phoenix-contact-3210156', 440, 270,
+  { terminalStrip: 'XT16', position: '1', marking: 'PLC output group feed disconnect', knifePosition: 'closed' });
+const outputTest = terminal(outputSupply, 'X42', 710, 270, 'XT16', '2', 'PLC output group feed test');
+const outputCommonTest = terminal(outputSupply, 'X43', 710, 420, 'XT16', '3', 'PLC output group return test');
+connectSheets('dq-feed-source', '+24 V DC',
+  cabinetPort('X1', { x: 465, y: 234 }, 1020, 144, 'right', [{ x: 465, y: 144 }]),
+  fieldPort(outputSupply, outputDisconnect.ref, pin(outputDisconnect, '1'), 215, 270, 'left'));
+wire(cabinet, 'field-switch-supply-drop', '+24 V DC', { x: 960, y: 144 }, { x: 960, y: 215 });
+wire(outputSupply, 'dq-feed-test', '+24 V DC', pin(outputDisconnect, '2'), pin(outputTest, '1'));
+const dqFeedPin = pin(plc, 'X12:1');
+connectSheets('dq-feed', '+24 V DC', cabinetPort(plc.ref, dqFeedPin, 1020, dqFeedPin.y, 'right'),
+  fieldPort(outputSupply, outputTest.ref, pin(outputTest, '2'), 960, 270, 'right'));
+connectSheets('dq-return-test', '0 V',
+  cabinetPort('X2', { x: 935, y: 602 }, 1020, 602, 'right'),
+  fieldPort(outputSupply, outputCommonTest.ref, pin(outputCommonTest, '1'), 215, 420, 'left'));
 const sensorDisconnect = device(sensorTest, 'X26', 'phoenix-contact-3210156', 440, 290,
   { terminalStrip: 'XT12', position: '1', marking: 'Position sensor feed disconnect', knifePosition: 'closed' });
 const sensorTestFeed = terminal(sensorTest, 'X27', 710, 290, 'XT12', '2', 'Switched position sensor feed');
@@ -324,7 +339,8 @@ for (const [sheetId, title, text] of [
   [sensorTest, 'POSITION SENSOR FEED TEST ACCESS · XT12', 'X26 disconnects the B1 and B2 feed. X27 and X28 expose the downstream +24 V and 0 V reference. Test equipment and procedures remain unassigned.'],
   [motionTest, 'SLIDE COMMAND TEST ACCESS · XT13', 'X29 and X30 open the respective extend and retract coil commands. X31 and X32 expose the downstream signals. Physical energy isolation remains outside this drawing.'],
   [gripperTest, 'VACUUM AND RELEASE COMMAND TEST ACCESS · XT14', 'X33 opens the K1 vacuum command and X34 opens the K2 release command. X35 and X36 expose the corresponding relay-side signals.'],
-  [feedbackTest, 'VACUUM AND AIR-PRESSURE FEEDBACK TEST ACCESS · XT15', 'X37 and X38 separate DI a.2 and DI a.3 from the field returns at X39 and X40. Both field switch feeds stay connected.']
+  [feedbackTest, 'VACUUM AND AIR-PRESSURE FEEDBACK TEST ACCESS · XT15', 'X37 and X38 separate DI a.2 and DI a.3 from the field returns at X39 and X40. Both field switch feeds stay connected.'],
+  [outputSupply, 'PLC OUTPUT GROUP SUPPLY · XT16', 'X41 opens the output-group +24 V supply. X42 and X43 expose the downstream feed and return. CPU power remains connected.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -377,7 +393,9 @@ const commissioningCases = [
 ];
 function pinNetIndex(model) {
   const analysis = engine.analyzeProject(model);
-  if (!analysis.valid || analysis.openEndpointCount) throw new Error('Invalid pneumatic commissioning model.');
+  if (!analysis.valid || analysis.openEndpointCount) {
+    throw new Error('Invalid pneumatic commissioning model: ' + JSON.stringify({ errors: analysis.errors, openEndpoints: analysis.openEndpoints }));
+  }
   return new Map(analysis.globalNets.flatMap(net => net.pins.map(pin => [pin.ref + ':' + pin.number, net.id])));
 }
 const wiredProject = JSON.parse(engine.serializeProject(project));
@@ -494,7 +512,7 @@ const panelLayouts = [
     ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
-    ['Feedback test access', ['XT15']]
+    ['Feedback and output supply test access', ['XT15', 'XT16']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
     ['Local operator station', ['S1', 'S2']],
