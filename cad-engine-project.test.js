@@ -3530,7 +3530,7 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const file = path.join(__dirname, 'examples/real-projects/pneumatic-pick-place.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [94, 104, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [101, 108, 0, 0]);
   const remotePaths = [['X70', 'X71', 'X67', 'X10:13'], ['X72', 'X73', 'X69', 'X10:14']];
   for (const [index, [disconnect, testPoint, field, input]] of remotePaths.entries()) {
     const isolated = structuredClone(project);
@@ -3644,8 +3644,8 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
     'A1:X10:2,A1:X10:6,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,H3:X2,H4:X2,H5:X2,H6:X2,K1:A2,K2:A2,K3:A2,K4:A2,K5:A2,K6:A2,PS1:-,X28:1,X28:2,X2:1,X2:2,X43:1,X43:2,X46:1,X46:2,X55:1,X55:2,X57:1,X57:2',
     'A1:X10:7,B1:4,X49:1,X49:2', 'A1:X10:8,B2:4,X50:1,X50:2', 'A1:X10:9,X37:1,X37:2,X39:1,X39:2,X8:1,X8:2', 'A1:X12:3,K1:A1,X33:1,X33:2,X35:1,X35:2', 'A1:X12:4,K2:A1,X34:1,X34:2,X36:1,X36:2', 'A1:X12:5,K3:A1,K5:A1,X29:1,X29:2,X31:1,X31:2', 'A1:X12:6,K4:A1,K6:A1,X30:1,X30:2,X32:1,X32:2',
     'A1:X12:7,H1:X1', 'A1:X12:8,H2:X1',
-    'K1:11,K2:11,K3:11,K4:11,PS2:+,X11:1,X11:2,X13:1,X13:2,X3:1,X3:2,X58:1,X58:2,X5:1,X5:2,X60:1,X60:2,X62:1,X62:2,X64:1,X64:2,X78:1,X78:2,X83:1,X83:2,X84:1,X84:2', 'K1:14,X4:1,X4:2,X59:1,X59:2,Y1:1', 'K2:14,X61:1,X61:2,X6:1,X6:2,Y2:1',
-    'K3:14,K6:11,X12:1,X12:2', 'K4:14,K5:11,X14:1,X14:2', 'K5:12,X15:1,X15:2,X65:1,X65:2,Y4:1', 'K6:12,X16:1,X16:2,X63:1,X63:2,Y3:1', 'PS1:L,X17:1,X17:2', 'PS1:N,X18:1,X18:2', 'PS1:PE,PS2:PE,X19:1,X19:2,X20:1,X20:2,X21:1,X21:2,X22:1,X22:2,X23:1,X23:2,X24:1,X24:2,X25:1,X25:2,X76:1,X76:2,X77:1,X77:2,X82:1,X82:2,Y1:PE,Y2:PE,Y3:PE,Y4:PE', 'PS2:-,X79:1,X79:2,X85:1,X85:2,Y1:2,Y2:2,Y3:2,Y4:2', 'PS2:L,X80:1,X80:2', 'PS2:N,X81:1,X81:2'
+    'K1:11,K2:11,K3:11,K4:11,PS2:+,X11:1,X11:2,X13:1,X13:2,X3:1,X3:2,X58:1,X58:2,X5:1,X5:2,X60:1,X60:2,X62:1,X62:2,X64:1,X64:2,X78:1,X78:2,X83:1,X83:2,X84:1,X84:2', 'K1:14,X4:1,X4:2,X59:1,X59:2,X86:1,X86:2,X87:1,X87:2,Y1:1', 'K2:14,X61:1,X61:2,X6:1,X6:2,X88:1,X88:2,X89:1,X89:2,Y2:1',
+    'K3:14,K6:11,X12:1,X12:2', 'K4:14,K5:11,X14:1,X14:2', 'K5:12,X15:1,X15:2,X65:1,X65:2,X92:1,X92:2,X93:1,X93:2,Y4:1', 'K6:12,X16:1,X16:2,X63:1,X63:2,X90:1,X90:2,X91:1,X91:2,Y3:1', 'PS1:L,X17:1,X17:2', 'PS1:N,X18:1,X18:2', 'PS1:PE,PS2:PE,X19:1,X19:2,X20:1,X20:2,X21:1,X21:2,X22:1,X22:2,X23:1,X23:2,X24:1,X24:2,X25:1,X25:2,X76:1,X76:2,X77:1,X77:2,X82:1,X82:2,Y1:PE,Y2:PE,Y3:PE,Y4:PE', 'PS2:-,X79:1,X79:2,X85:1,X85:2,Y1:2,Y2:2,Y3:2,Y4:2', 'PS2:L,X80:1,X80:2', 'PS2:N,X81:1,X81:2'
   ]);
   const opened = structuredClone(project);
   opened.objects.find(object => object.ref === 'X26').properties.knifePosition = 'open';
