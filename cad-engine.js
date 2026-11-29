@@ -5343,6 +5343,28 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       ref: relay.ref, instanceId: relay.id, timeline: relayContactTimeline(relay, transitions)
     })) };
   }
+  function plcRelayLoadEstimate(project, pulse, seriesResistanceOhms) {
+    if (!finite(seriesResistanceOhms) || seriesResistanceOhms < 0) throw new Error('Series resistance must be nonnegative.');
+    if (!pulse.relays.length) return null;
+    const load = pulse.relays.map(relay => {
+      const instance = project.objects.find(object => object.id === relay.instanceId);
+      const specifications = component(instance?.componentId, instance?.customSymbol)?.specifications;
+      const voltage = specifications?.nominalCoilVoltage;
+      const current = specifications?.typicalInputCurrent;
+      const currentAmps = current?.unit === 'mA' ? current.value / 1000 : current?.unit === 'A' ? current.value : NaN;
+      if (voltage?.value !== 24 || !finite(currentAmps) || currentAmps <= 0) {
+        throw new Error('Relay '+relay.ref+' needs a catalog typical coil current for the load estimate.');
+      }
+      return { ref: relay.ref, resistanceOhms: voltage.value / currentAmps };
+    });
+    const conductance = load.reduce((total, relay) => total + 1 / relay.resistanceOhms, 0);
+    const coilVoltage = 24 / (1 + seriesResistanceOhms * conductance);
+    return {
+      coilVoltage, dropVoltage: 24 - coilVoltage,
+      currentAmps: coilVoltage * conductance,
+      coils: load.map(relay => ({ ...relay, currentAmps: coilVoltage / relay.resistanceOhms }))
+    };
+  }
   function plcIoList(project) {
     const analysis = analyzeProject(project);
     if (!analysis.valid) return { valid: false, errors: analysis.errors, rows: [] };
@@ -5454,6 +5476,7 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     plcOutputPulse: plcOutputPulse,
     plcDigitalScenario: plcDigitalScenario,
     plcDigitalRule: plcDigitalRule,
+    plcRelayLoadEstimate: plcRelayLoadEstimate,
     relayTimingProfile: relayTimingProfile,
     createPanelEnvelope: createPanelEnvelope,
     createProjectModel: createProjectModel,

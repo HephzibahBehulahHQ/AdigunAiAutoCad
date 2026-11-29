@@ -2129,6 +2129,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
           +'<label class="property-row"><span>Logic rule</span><select data-plc-operator><option value="and">AND</option><option value="or">OR</option></select></label>'
           +'<label class="property-row"><span>Second input delay (ms)</span><input data-plc-delay type="number" min="0" step="any" value="10"></label>'
           +'<label class="property-row"><span>Second pulse duration (ms)</span><input data-plc-duration-two type="number" min="0.001" step="any" value="20"></label></details>'
+          +'<details><summary>Relay load estimate</summary><label class="property-row"><span>Total series resistance (Ω)</span><input data-plc-series-resistance type="number" min="0" step="any" placeholder="Optional"></label></details>'
           +'<button type="button" class="command-item" data-run-plc-pulse="'+escapeHtml(obj.id)+'">Run output pulse</button><output aria-live="polite" style="white-space:pre-line"></output></div>':'')
       +drawingAppearanceFields(obj)
     
@@ -2248,6 +2249,12 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
           +(result.outputTransitions.map(step=>step.timeMs+' ms '+(step.energized?'on':'off')).join(' → ')||'pulse missed')+'\n':'';
         output.textContent=trace+(result.relays.length?result.relays.map(relay=>relay.ref+' · '+relay.timeline.map(step=>step.timeMs+' ms '
           +(step.energized?'picked up':'released')).join(' → ')).join('\n'):'No supported relay with a connected coil and return.');
+        const resistance=block.querySelector('[data-plc-series-resistance]');
+        if(resistance.value!==''&&resistance.reportValidity()&&(!result.outputTransitions||result.outputTransitions.some(step=>step.energized))){
+          const estimate=engine.plcRelayLoadEstimate(project,result,resistance.valueAsNumber);
+          if(estimate)output.textContent+='\nRelay-only steady-state estimate (timing above uses an ideal command) · '+estimate.coilVoltage.toFixed(2)+' V at coils · '
+            +(estimate.currentAmps*1000).toFixed(2)+' mA total · '+estimate.dropVoltage.toFixed(2)+' V series drop';
+        }
       }catch(error){output.textContent=error.message;}
       return;
     }
