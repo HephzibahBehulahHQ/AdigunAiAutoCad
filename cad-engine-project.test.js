@@ -1362,7 +1362,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001);
     }
     await wiringPage.locator('#studioComponentDock button').first().click();
-    await clickDrawingPoint(240, 220);
+    await clickDrawingPoint(355, 220);
     assert.match(await wiringPage.locator('#toast').innerText(), /placed with verified pins/);
     const placedPins = await wiringPage.locator('#userDrawings .selected-object [data-component-pin]').evaluateAll(nodes => {
       const drawingSpace = document.querySelector('#userDrawings').getScreenCTM().inverse();
