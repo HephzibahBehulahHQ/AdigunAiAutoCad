@@ -108,8 +108,10 @@
   @keyframes overview-enter{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
   .studio-back{color:#bfe6ea;white-space:nowrap;text-decoration:none;font:11px system-ui,sans-serif}
   .studio-back:hover,.studio-back:focus-visible{color:white;text-decoration:underline}
-  html.studio-open,html.studio-open body{width:100vw;height:100vh;overflow:hidden}
-  html.studio-open #app:not([hidden]){width:100vw;height:100vh;overflow:hidden}
+  @media screen{
+    html.studio-open,html.studio-open body{width:100vw;height:100vh;overflow:hidden}
+    html.studio-open #app:not([hidden]){width:100vw;height:100vh;overflow:hidden}
+  }
   #rightPanel.context-inspector.open{position:fixed;inset:auto;left:var(--inspector-x);top:var(--inspector-y);width:min(320px,calc(100vw - 16px));max-height:min(360px,calc(100vh - 16px));z-index:45;box-shadow:0 12px 35px #0009;border:1px solid #39556c;border-radius:10px;overflow:auto}
   #rightPanel.context-inspector #inspectorContent>.inspector-block:not(#selectionDetails){display:none}
   @media(max-width:840px){.overview-hero,.overview-cards{grid-template-columns:1fr}.studio-back span{display:none}}
