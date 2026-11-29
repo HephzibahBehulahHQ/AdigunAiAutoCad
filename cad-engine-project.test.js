@@ -3542,10 +3542,10 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const file = path.join(__dirname, 'examples/real-projects/pneumatic-pick-place.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [119, 129, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [124, 137, 0, 0]);
   for (const [prefix, sections] of [['electrical', ['A2']], ['document', ['A3', 'A4']]]) {
     const register = project.sheets.filter(sheet => sheet.id.startsWith('pick-place-' + prefix + '-index'));
-    assert.equal(register.length, 3);
+    assert.equal(register.length, prefix === 'electrical' ? 4 : 3);
     const entries = register.flatMap(sheet => {
       const rows = project.objects.filter(object => object.sheetId === sheet.id && object.id.endsWith('-number'));
       assert.ok(rows.length <= 20 && rows.every((row, index) => row.y === 200 + index * 20));
@@ -3663,8 +3663,8 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,H3:X1,H4:X1,H5:X1,H6:X1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X41:2,X42:1,X42:2,X44:1,X44:2,X45:1,X45:2,X47:1,X47:2,X48:1,X48:2,X51:1,X51:2,X54:1,X54:2,X56:1,X56:2,X66:1,X66:2,X68:1,X68:2,X74:1,X74:2,X75:1,X75:2,X7:1,X7:2,X9:1,X9:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2', 'A1:X10:11,S1:14,X52:1,X52:2', 'A1:X10:12,S2:22,X53:1,X53:2', 'A1:X10:13,X67:1,X67:2,X70:1,X70:2,X71:1,X71:2', 'A1:X10:14,X69:1,X69:2,X72:1,X72:2,X73:1,X73:2',
-    'A1:X10:2,A1:X10:6,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,H3:X2,H4:X2,H5:X2,H6:X2,K1:A2,K2:A2,K3:A2,K4:A2,K5:A2,K6:A2,PS1:-,X28:1,X28:2,X2:1,X2:2,X43:1,X43:2,X46:1,X46:2,X55:1,X55:2,X57:1,X57:2',
-    'A1:X10:7,B1:4,X49:1,X49:2', 'A1:X10:8,B2:4,X50:1,X50:2', 'A1:X10:9,X37:1,X37:2,X39:1,X39:2,X8:1,X8:2', 'A1:X12:3,K1:A1,X33:1,X33:2,X35:1,X35:2', 'A1:X12:4,K2:A1,X34:1,X34:2,X36:1,X36:2', 'A1:X12:5,K3:A1,K5:A1,X29:1,X29:2,X31:1,X31:2', 'A1:X12:6,K4:A1,K6:A1,X30:1,X30:2,X32:1,X32:2',
+    'A1:X10:2,A1:X10:6,A1:X12:2,B1:3,B2:3,H13:X2,H14:X2,H15:X2,H16:X2,H1:X2,H2:X2,H3:X2,H4:X2,H5:X2,H6:X2,K1:A2,K2:A2,K3:A2,K4:A2,K5:A2,K6:A2,PS1:-,X28:1,X28:2,X2:1,X2:2,X43:1,X43:2,X46:1,X46:2,X55:1,X55:2,X57:1,X57:2',
+    'A1:X10:7,B1:4,X49:1,X49:2', 'A1:X10:8,B2:4,X50:1,X50:2', 'A1:X10:9,X37:1,X37:2,X39:1,X39:2,X8:1,X8:2', 'A1:X12:3,H13:X1,K1:A1,X33:1,X33:2,X35:1,X35:2', 'A1:X12:4,H14:X1,K2:A1,X34:1,X34:2,X36:1,X36:2', 'A1:X12:5,H15:X1,K3:A1,K5:A1,X29:1,X29:2,X31:1,X31:2', 'A1:X12:6,H16:X1,K4:A1,K6:A1,X30:1,X30:2,X32:1,X32:2',
     'A1:X12:7,H1:X1', 'A1:X12:8,H2:X1',
     'H7:X1,H8:X1,K1:11,K2:11,K3:11,K4:11,PS2:+,X11:1,X11:2,X13:1,X13:2,X3:1,X3:2,X58:1,X58:2,X5:1,X5:2,X60:1,X60:2,X62:1,X62:2,X64:1,X64:2,X78:1,X78:2,X83:1,X83:2,X84:1,X84:2,X94:1,X94:2,X95:1,X95:2,X96:1,X96:2,X97:1,X97:2', 'H10:X2,H11:X2,H12:X2,H7:X2,H8:X2,H9:X2,PS2:-,V1:A,V2:A,V3:A,V4:A,X79:1,X79:2,X85:1,X85:2,Y1:2,Y2:2,Y3:2,Y4:2', 'H9:X1,K1:14,V1:K,X4:1,X4:2,X59:1,X59:2,X86:1,X86:2,X87:1,X87:2,Y1:1', 'H10:X1,K2:14,V2:K,X61:1,X61:2,X6:1,X6:2,X88:1,X88:2,X89:1,X89:2,Y2:1',
     'K3:14,K6:11,X12:1,X12:2', 'K4:14,K5:11,X14:1,X14:2', 'H12:X1,K5:12,V4:K,X15:1,X15:2,X65:1,X65:2,X92:1,X92:2,X93:1,X93:2,Y4:1', 'H11:X1,K6:12,V3:K,X16:1,X16:2,X63:1,X63:2,X90:1,X90:2,X91:1,X91:2,Y3:1', 'PS1:L,X17:1,X17:2', 'PS1:N,X18:1,X18:2', 'PS1:PE,PS2:PE,X19:1,X19:2,X20:1,X20:2,X21:1,X21:2,X22:1,X22:2,X23:1,X23:2,X24:1,X24:2,X25:1,X25:2,X76:1,X76:2,X77:1,X77:2,X82:1,X82:2,Y1:PE,Y2:PE,Y3:PE,Y4:PE', 'PS2:L,X80:1,X80:2', 'PS2:N,X81:1,X81:2'
@@ -3687,10 +3687,10 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
     ['X41', 'A1:X10:1,B1:1,B2:1,H3:X1,H5:X1,H6:X1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X44:1,X44:2,X45:1,X45:2,X47:1,X47:2,X48:1,X48:2,X51:1,X51:2,X54:1,X54:2,X56:1,X56:2,X66:1,X66:2,X68:1,X68:2,X74:1,X74:2,X75:1,X75:2,X7:1,X7:2,X9:1,X9:2', 'A1:X12:1,H4:X1,X41:2,X42:1,X42:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2'],
     ['X37', 'A1:X10:9,X37:1', 'X37:2,X39:1,X39:2,X8:1,X8:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2'],
     ['X38', 'A1:X10:10,X38:1', 'X10:1,X10:2,X38:2,X40:1,X40:2', 'A1:X10:9,X37:1,X37:2,X39:1,X39:2,X8:1,X8:2'],
-    ['X33', 'A1:X12:3,X33:1', 'K1:A1,X33:2,X35:1,X35:2', 'A1:X12:4,K2:A1,X34:1,X34:2,X36:1,X36:2'],
-    ['X34', 'A1:X12:4,X34:1', 'K2:A1,X34:2,X36:1,X36:2', 'A1:X12:3,K1:A1,X33:1,X33:2,X35:1,X35:2'],
-    ['X29', 'A1:X12:5,X29:1', 'K3:A1,K5:A1,X29:2,X31:1,X31:2', 'A1:X12:6,K4:A1,K6:A1,X30:1,X30:2,X32:1,X32:2'],
-    ['X30', 'A1:X12:6,X30:1', 'K4:A1,K6:A1,X30:2,X32:1,X32:2', 'A1:X12:5,K3:A1,K5:A1,X29:1,X29:2,X31:1,X31:2']
+    ['X33', 'A1:X12:3,X33:1', 'H13:X1,K1:A1,X33:2,X35:1,X35:2', 'A1:X12:4,H14:X1,K2:A1,X34:1,X34:2,X36:1,X36:2'],
+    ['X34', 'A1:X12:4,X34:1', 'H14:X1,K2:A1,X34:2,X36:1,X36:2', 'A1:X12:3,H13:X1,K1:A1,X33:1,X33:2,X35:1,X35:2'],
+    ['X29', 'A1:X12:5,X29:1', 'H15:X1,K3:A1,K5:A1,X29:2,X31:1,X31:2', 'A1:X12:6,H16:X1,K4:A1,K6:A1,X30:1,X30:2,X32:1,X32:2'],
+    ['X30', 'A1:X12:6,X30:1', 'H16:X1,K4:A1,K6:A1,X30:2,X32:1,X32:2', 'A1:X12:5,H15:X1,K3:A1,K5:A1,X29:1,X29:2,X31:1,X31:2']
   ]) {
     const commandOpened = structuredClone(project);
     commandOpened.objects.find(object => object.ref === ref).properties.knifePosition = 'open';

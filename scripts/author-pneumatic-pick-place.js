@@ -61,7 +61,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.44',
+  revision: '1.45',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -123,6 +123,10 @@ const project = {
     ...valveCoils.map(([id, name], index) => ({
       id: id + '-suppression', number: 'A2/' + String(index + 56).padStart(3, '0'),
       name: name + ' winding suppression', projectSectionId: 'A2'
+    })),
+    ...valveCoils.map(([id, name], index) => ({
+      id: id + '-relay-indicator', number: 'A2/' + String(index + 60).padStart(3, '0'),
+      name: name + ' PLC command indication', projectSectionId: 'A2'
     })),
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
@@ -372,6 +376,16 @@ for (const [sheet, ref, terminalNumber, strip, commonRef, noRef, role, outputY, 
   connectSheets(ref.toLowerCase() + '-return', '0 V',
     cabinetPort('A1', { x: 935, y: returnY }, 1020, returnY, 'right'),
     fieldPort(sheet, ref, commonPin, 215, commonPin.y, 'left'));
+  const index = Number(ref.slice(1)) - 1;
+  const indicatorSheet = valveCoils[index][0] + '-relay-indicator';
+  const lamp = device(indicatorSheet, 'H' + (13 + index), 'schneider-electric-xb5avb3', 565, 325,
+    { marking: role + ' relay input voltage' });
+  connectSheets(lamp.id + '-relay-input', signal,
+    { ...fieldPort(sheet, ref, coil, 215, 470, 'left'), bends: [{ x: coil.x, y: 470 }] },
+    fieldPort(indicatorSheet, lamp.ref, pin(lamp, 'X1'), 215, lamp.y, 'left'));
+  connectSheets(lamp.id + '-relay-return', '0 V',
+    { ...fieldPort(sheet, ref, commonPin, 215, 245, 'left'), bends: [{ x: commonPin.x, y: 245 }] },
+    fieldPort(indicatorSheet, lamp.ref, pin(lamp, 'X2'), 960, lamp.y, 'right'));
 }
 
 for (const [sheet, request, pilotRef, marker, y, oppositeSheet, oppositeRef, terminalRef, position] of [
@@ -739,7 +753,9 @@ for (const [sheetId, title, text] of [
   ...valveGroups.map(([sheet, name, strip, disconnect, test]) => [sheet, name.toUpperCase() + ' VALVE GROUP FEED · ' + strip,
     disconnect + ' opens the group feed while ' + test + ' exposes the switched side. The other valve group remains connected to PS2.']),
   ...valveCoils.map(([sheet, name], index) => [sheet + '-suppression', name.toUpperCase() + ' WINDING SUPPRESSION · V' + (index + 1),
-    'The banded cathode connects to the switched winding feed. The anode connects to valve 0 V. Turn-off timing remains unverified.'])
+    'The banded cathode connects to the switched winding feed. The anode connects to valve 0 V. Turn-off timing remains unverified.']),
+  ...valveCoils.map(([sheet, name], index) => [sheet + '-relay-indicator', name.toUpperCase() + ' PLC COMMAND · H' + (index + 13),
+    'The indicator shares the K' + (index + 1) + ' coil supply and return on the PLC side. Compare it with winding indicator H' + (index + 9) + '.'])
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
