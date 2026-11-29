@@ -1716,10 +1716,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await feedSegment.dispatchEvent('contextmenu', { bubbles: true, button: 2, clientX: feedPoint.x, clientY: feedPoint.y });
     await linkedExample.getByRole('menuitem', { name: 'Select wires on this net' }).dispatchEvent('click', { bubbles: true });
     const selectedWires = linkedExample.locator('#userDrawings path[data-object].selected-object');
-    assert.equal(await selectedWires.count(), 4);
+    assert.equal(await selectedWires.count(), 6);
     await linkedExample.locator('[data-action="palette"]').click();
     await linkedExample.locator('#paletteSwatches [data-color="#ed3f38"]').click();
-    assert.deepEqual(await selectedWires.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('stroke'))), Array(4).fill('#ed3f38'));
+    assert.deepEqual(await selectedWires.evaluateAll(nodes=>nodes.map(node=>node.getAttribute('stroke'))), Array(6).fill('#ed3f38'));
     assert.equal(await returnSegment.getAttribute('stroke'), originalReturnColor);
     await linkedExample.keyboard.press('Control+z');
     assert.equal(await feedSegment.getAttribute('stroke'), originalFeedColor);
