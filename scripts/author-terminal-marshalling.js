@@ -21,8 +21,9 @@ const cpuSupplyTest = 'marshalling-cpu-supply-test';
 const indicatorTest = 'marshalling-indicator-test';
 const operatorTest = 'marshalling-operator-test';
 const proximityTest = 'marshalling-proximity-test';
+const transmitterTest = 'marshalling-transmitter-test';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.14',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.15',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -39,7 +40,8 @@ const project = {
     { id: cpuSupplyTest, number: 'A2/011', name: 'XT11 CPU supply voltage test terminals', projectSectionId: 'A2' },
     { id: indicatorTest, number: 'A2/012', name: 'XT12 field indicator voltage test terminals', projectSectionId: 'A2' },
     { id: operatorTest, number: 'A2/013', name: 'XT13 operator request test terminals', projectSectionId: 'A2' },
-    { id: proximityTest, number: 'A2/014', name: 'XT14 proximity sensor test terminals', projectSectionId: 'A2' }
+    { id: proximityTest, number: 'A2/014', name: 'XT14 proximity sensor test terminals', projectSectionId: 'A2' },
+    { id: transmitterTest, number: 'A2/015', name: 'XT15 pressure transmitter field-side test terminals', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -239,7 +241,10 @@ for (const [key, ref, testSheet, strip, position, marking, potential, originShee
   ['stop-request-test', 'X40', operatorTest, 'XT13', '2', 'Operational stop request to DI a.2', stop, operator, 'station-stop-return-1', point(710, 420), point(1000, 470), 410, 'S2'],
   ['proximity-feed-test', 'X41', proximityTest, 'XT14', '1', 'B1 sensor +24 V', sensorPlus, field, 'sensor-power-1', point(465, 345), point(250, 275), 270, 'B1'],
   ['proximity-return-test', 'X42', proximityTest, 'XT14', '2', 'B1 sensor return', sensorReturn, field, 'sensor-ground-1', point(455, 375), point(230, 418), 360, 'B1'],
-  ['proximity-output-test', 'X43', proximityTest, 'XT14', '3', 'B1 output to DI a.0', switching, field, 'sensor-output-1', point(765, 365), point(970, 405), 450, 'B1']
+  ['proximity-output-test', 'X43', proximityTest, 'XT14', '3', 'B1 output to DI a.0', switching, field, 'sensor-output-1', point(765, 365), point(970, 405), 450, 'B1'],
+  ['transmitter-feed-test', 'X44', transmitterTest, 'XT15', '1', 'B2 supply', externalSupply, pressure, 'transducer-feed-1', point(430, 300), point(235, 255), 270, 'B2'],
+  ['transmitter-return-test', 'X45', transmitterTest, 'XT15', '2', 'B2 return', sensorReturn, pressure, 'transducer-return-1', point(430, 425), point(235, 485), 360, 'B2'],
+  ['transmitter-output-test', 'X46', transmitterTest, 'XT15', '3', 'B2 OUT2 before X32', pressureSignal, pressure, 'transducer-output-1', point(775, 340), point(1020, 405), 450, 'B2']
 ]) {
   const host = project.objects.find(object => object.id === hostId);
   host.bends = [{ ...junction, junction: true }];
@@ -266,7 +271,8 @@ for (const [sheetId, title, note] of [
   [cpuSupplyTest, 'XT11 · CPU SUPPLY VOLTAGE TEST', 'X35 follows CPU L+ downstream of X31. X36 connects to CPU M and the control 0 V net.'],
   [indicatorTest, 'XT12 · FIELD INDICATOR VOLTAGE TEST', 'X37 follows the DQ a.0 signal at H1:X1. X38 follows the 0 V return at H1:X2.'],
   [operatorTest, 'XT13 · OPERATOR REQUEST TEST TERMINALS', 'X39 follows the Start contact to DI a.1. X40 follows the operational Stop contact to DI a.2.'],
-  [proximityTest, 'XT14 · PROXIMITY SENSOR TEST TERMINALS', 'X41 traces B1 supply, X42 traces sensor return, and X43 traces B1 OUT to DI a.0.']
+  [proximityTest, 'XT14 · PROXIMITY SENSOR TEST TERMINALS', 'X41 traces B1 supply, X42 traces sensor return, and X43 traces B1 OUT to DI a.0.'],
+  [transmitterTest, 'XT15 · PRESSURE TRANSMITTER FIELD TEST', 'X44 and X45 trace B2 supply and return. X46 stays with B2 OUT2 when X32 disconnects the PLC input.']
 ]) {
   project.objects.push({ id: sheetId + '-title', sheetId, kind: 'text', x: 105, y: 97, text: title });
   project.objects.push({ id: sheetId + '-note', sheetId, kind: 'text', x: 105, y: 565, text: note });
