@@ -2028,7 +2028,9 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       'arrow keys in the properties dropdown do not nudge the selected symbol');
     await knifePosition.selectOption('open');
     await disconnectGlyph.locator('path[d="M-12 0L12 -11"]').waitFor({ state: 'attached' });
-    await disconnectPage.getByRole('button', { name: 'Electrical checks', exact: true }).click();
+    await disconnectPage.getByRole('button', { name: 'Electrical', exact: true }).click();
+    await disconnectPage.getByRole('menuitem', { name: 'Electrical Checks', exact: true }).click();
+    assert.equal(await disconnectPage.getByRole('button', { name: 'Open compact canvas' }).isVisible(), true);
     await disconnectPage.getByText('INFO · ERC-OPEN-DISCONNECT · X14 is modeled with its knife open.', { exact: true }).click();
     await disconnectPage.locator('[data-finding-object="x14"]').click();
     assert.equal(await knifePosition.inputValue(), 'open');
