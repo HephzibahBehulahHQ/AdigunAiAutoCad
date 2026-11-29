@@ -27,7 +27,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.13',
+  revision: '1.14',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -410,6 +410,50 @@ for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPl
     }
   });
   label('scope', 'The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.', 105, 540);
+}
+
+const cableDescriptions = {
+  'W-01': ['Vacuum switch', ['External switch feed', 'Vacuum achieved return']],
+  'W-02': ['Air-pressure switch', ['External switch feed', 'Air pressure ready return']],
+  'W-03': ['Local operator station', ['Station common feed', 'Start request', 'Operational stop request']]
+};
+const wireReport = engine.wireList(wiredProject);
+if (!wireReport.valid) throw new Error(wireReport.errors.join(' '));
+const wiresById = new Map(wiredProject.objects.filter(object => object.kind === 'wire').map(object => [object.id, object]));
+const partsById = new Map(wiredProject.objects.filter(object => object.componentId).map(object => [object.id, object]));
+const cableColumns = [105, 185, 440, 720];
+function cableEndLabel(row) {
+  const wireObject = wiresById.get(row.wireId);
+  const attachment = wireObject.pinAttachments?.start;
+  const part = partsById.get(attachment?.instanceId);
+  const terminalPin = part && engine.worldPins(part).find(point => point.id === attachment.pinId);
+  const sheet = wiredProject.sheets.find(sheet => sheet.id === row.sheetId);
+  if (!terminalPin && !wireObject.pinAttachments) return sheet.number + ' · ' + wireObject.potential + ' junction';
+  if (!terminalPin) throw new Error('Unresolved cable termination: ' + row.wireId);
+  return sheet.number + ' · ' + part.ref + ':' + terminalPin.number;
+}
+for (const [index, [cableId, [destination, functions]]] of Object.entries(cableDescriptions).entries()) {
+  const sheetId = 'pick-place-cable-' + cableId.toLowerCase();
+  project.sheets.push({ id: sheetId, number: 'A4/' + String(index + 8).padStart(3, '0'),
+    name: cableId + ' · ' + destination + ' cable schedule', projectSectionId: 'A4' });
+  const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
+  label('title', cableId + ' · ' + destination.toUpperCase(), 105, 105);
+  label('revision', 'Field cable terminations · Revision ' + project.revision, 105, 150);
+  ['Core', 'Function', 'Cabinet side', 'Field side'].forEach((heading, column) => label('heading-' + column, heading, cableColumns[column], 215));
+  functions.forEach((purpose, coreIndex) => {
+    const coreId = String(coreIndex + 1);
+    const rows = wireReport.rows.filter(row => row.cableId === cableId && row.coreId === coreId);
+    if (rows.length !== 2 || !rows[0].netId || rows[0].netId !== rows[1].netId) {
+      throw new Error('Cable core must connect both terminations: ' + cableId + '/' + coreId);
+    }
+    const cabinetEnd = rows.find(row => row.wireId.endsWith('-cabinet'));
+    const fieldEnd = rows.find(row => row.wireId.endsWith('-field'));
+    if (!cabinetEnd || !fieldEnd) throw new Error('Cable core needs a cabinet and field segment: ' + cableId + '/' + coreId);
+    [coreId, purpose, cableEndLabel(cabinetEnd), cableEndLabel(fieldEnd)].forEach((value, column) => {
+      label('core-' + coreId + '-' + column, value, cableColumns[column], 270 + coreIndex * 60);
+    });
+  });
+  label('scope', 'Cable type, conductor size and installed length are unassigned. Export the cable schedule after edits.', 105, 540);
 }
 
 const serialized = engine.serializeProject(project);
