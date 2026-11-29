@@ -3718,13 +3718,13 @@ test('multi-sheet project analysis isolates coincident geometry and rejects ambi
 });
 
 
-const starDeltaReferenceRevision = 'Opening set 9.20';
+const starDeltaReferenceRevision = 'Opening set 9.21';
 const starDeltaReferenceStatus = 'Authored opening set: A1/001–A1/102.';
 const starDeltaReferenceTopology = {
   sheetCount: 102,
-  componentCount: 69,
-  wireCount: 412,
-  crossSheetConnectionCount: 58,
+  componentCount: 70,
+  wireCount: 414,
+  crossSheetConnectionCount: 59,
   globalNetCount: 44,
   openEndpointCount: 0
 };
@@ -3750,8 +3750,8 @@ test('star–delta connected reference opening set preserves the starter and sou
     if (sheet.id !== 'ref-006') assert.ok(pageObjects.some(object => object.kind === 'text'), sheet.id + ' must contain editable text');
   }
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.openEndpointCount], [102,69,412,105,0]);
-  assert.deepEqual([report.crossSheetConnectionCount,report.globalNetCount,report.localOpenEndpointCount],[58,44,121]);
+  assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.openEndpointCount], [102,70,414,106,0]);
+  assert.deepEqual([report.crossSheetConnectionCount,report.globalNetCount,report.localOpenEndpointCount],[59,44,123]);
   assert.deepEqual(report.sheets.slice(0, 5).map(sheet => [sheet.analysis.componentCount, sheet.analysis.wireCount, sheet.analysis.netCount]), [
     [0,0,0],[0,0,0],[0,0,0],[0,0,0],[2,2,2]
   ]);
@@ -3801,12 +3801,12 @@ test('star–delta connected reference opening set preserves the starter and sou
   const bom = engine.billOfMaterials(project.objects);
   assert.equal(bom.valid, true, bom.errors.join(' '));
   assert.deepEqual(bom.rows.map(row => [row.partNumber,row.quantity]).sort((a,b)=>a[0].localeCompare(b[0])), [
-    ['2966171',1],['3210156',2],['3212144',48], ['3212147',2], ['3RP2576-2NW30',1], ['3RT2026-2KB40',3], ['3RU2126-4AB0',1],
+    ['2966171',1],['3210156',3],['3212144',48], ['3212147',2], ['3RP2576-2NW30',1], ['3RT2026-2KB40',3], ['3RU2126-4AB0',1],
     ['3RV2021-4AA10',1], ['6EP1332-5BA00',1], ['6ES7212-1AE40-0XB0',1], ['DRN132M4',1], ['IFB3004BBPKG/US-104',1], ['LC1D09BD',1], ['PN-400-SER14-MFRKG/US/ /V',1], ['XB5AA31',2], ['XB5AA42',2]
   ]);
   const reopened = engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid, true, reopened.errors.join(' '));
-  assert.deepEqual(engine.analyzeProject(reopened.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,2,1,1,1,3,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,1,1,6,1]);
+  assert.deepEqual(engine.analyzeProject(reopened.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,2,1,1,1,3,1,2,2,2,3,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,1,1,6,1]);
 });
 
 
@@ -3933,8 +3933,8 @@ test('A1/007 preserves the source-backed IFM sensor and Siemens PLC example with
   const project = parsed.project;
   const report = engine.analyzeProject(project);
   assert.equal(report.valid, true, report.errors.join(' '));
-  assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.crossSheetConnectionCount, report.openEndpointCount], [102,69,412,105,58,0]);
-  assert.deepEqual(report.sheets.slice(10,30).map(sheet => [sheet.analysis.componentCount,sheet.analysis.wireCount,sheet.analysis.netCount,sheet.analysis.openEndpointCount]), [[1,11,5,7],[2,11,3,5],[2,2,2,2],[1,3,1,3],[1,3,1,3],[1,3,1,3],[3,3,3,3],[1,3,1,3],[2,2,2,2],[2,4,2,4],[2,2,2,2],[1,7,3,5],[0,0,0,0],[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
+  assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.crossSheetConnectionCount, report.openEndpointCount], [102,70,414,106,59,0]);
+  assert.deepEqual(report.sheets.slice(10,30).map(sheet => [sheet.analysis.componentCount,sheet.analysis.wireCount,sheet.analysis.netCount,sheet.analysis.openEndpointCount]), [[1,11,5,7],[2,11,3,5],[2,2,2,2],[1,3,1,3],[1,3,1,3],[1,3,1,3],[3,3,3,3],[1,3,1,3],[2,2,2,2],[2,4,2,4],[2,2,2,2],[1,7,3,5],[1,2,1,2],[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
   assert.equal(report.globalNetCount,44);
   assertExampleWireAnchors(project);
   const cableRows=engine.cableScheduleCsv(project).split(/\r?\n/).filter(line=>line.startsWith('"W-B2",'));
@@ -3962,10 +3962,10 @@ test('A1/007 preserves the source-backed IFM sensor and Siemens PLC example with
   assert.equal(saved.valid, true, saved.errors.join(' '));
   const switchedContactorNet=report.globalNets.find(net=>net.pins.some(pin=>pin.sheetId==='ref-010'&&pin.ref==='K2'&&pin.number==='14'));
   assert.deepEqual(switchedContactorNet.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:13','ref-010:K2:14','ref-011:KM4:A1','ref-016:X18:1','ref-016:X18:2','ref-017:X53-3:1','ref-017:X53-3:2','ref-097:X55-1:1','ref-097:X55-1:2','ref-098:X56-2:1','ref-098:X56-2:2','ref-099:X57:1','ref-099:X57:2']);
-  assert.deepEqual(engine.analyzeProject(saved.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,2,1,1,1,3,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,1,1,6,1]);
+  assert.deepEqual(engine.analyzeProject(saved.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,2,1,1,1,3,1,2,2,2,3,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,1,1,6,1]);
   const relayNcInput=report.globalNets.find(net=>net.pins.some(pin=>pin.sheetId==='ref-010'&&pin.ref==='K2'&&pin.number==='12'));
   assert.deepEqual(relayNcInput.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:12','ref-010:K2:12','ref-015:X17:1','ref-015:X17:2','ref-017:X53-2:1','ref-017:X53-2:2']);
-  assert.deepEqual(engine.analyzeProject(saved.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,2,1,1,1,3,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,1,1,6,1]);
+  assert.deepEqual(engine.analyzeProject(saved.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,2,1,1,1,3,1,2,2,2,3,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,1,1,6,1]);
 });
 
 
@@ -3978,7 +3978,7 @@ test('A1/008 keeps explicit AC/PE/DC nets and visibly links SITOP outputs to the
   assert.equal(report.valid, true, report.errors.join(' '));
   const page = report.sheets.find(sheet => sheet.id === 'ref-008').analysis;
   assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount], [6,7,5,2]);
-  assert.deepEqual([report.crossSheetConnectionCount,report.localOpenEndpointCount,report.openEndpointCount],[58,121,0]);
+  assert.deepEqual([report.crossSheetConnectionCount,report.localOpenEndpointCount,report.openEndpointCount],[59,123,0]);
   const pinNet = (ref, number) => {
     const net = page.nets.find(item => item.pins.some(pin => pin.ref === ref && pin.number === number));
     assert.ok(net, `missing connected pin ${ref}:${number}`);
@@ -4154,7 +4154,7 @@ test('A1/014 wires source-backed KM4 NC auxiliary contact 21–22 to PLC DI a.4'
   assert.match(fs.readFileSync(path.join(__dirname,'docs','components','siemens-s7-1200-cpu-1212c.md'),'utf8'),/Table A-50.*X10:11.*DI a\.4/s);
   const reopened=engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid,true,reopened.errors.join(' '));
-  assert.deepEqual([engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[58,44,0]);
+  assert.deepEqual([engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[59,44,0]);
 });
 
 test('A1/015 routes the source-backed Phoenix Contact K2 NC output to PLC DI a.5', () => {
@@ -4179,7 +4179,7 @@ test('A1/015 routes the source-backed Phoenix Contact K2 NC output to PLC DI a.5
   assert.ok(routed.every(wire=>wire.x1===wire.x2||wire.y1===wire.y2),'A1/015 routes must stay orthogonal');
   const reopened=engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid,true,reopened.errors.join(' '));
-  assert.deepEqual([engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[58,44,0]);
+  assert.deepEqual([engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[59,44,0]);
 });
 
 test('A1/016 documents K2 NO output 14 on PLC DI a.6 without simulating the relay state', () => {
@@ -4206,7 +4206,7 @@ test('A1/016 documents K2 NO output 14 on PLC DI a.6 without simulating the rela
   assert.ok(routed.every(wire=>wire.x1===wire.x2||wire.y1===wire.y2),'A1/016 routes must stay orthogonal');
   const reopened=engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid,true,reopened.errors.join(' '));
-  assert.deepEqual([engine.analyzeProject(reopened.project).sheetCount,engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[102,58,44,0]);
+  assert.deepEqual([engine.analyzeProject(reopened.project).sheetCount,engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[102,59,44,0]);
 });
 
 test('A1/017 summarizes modeled PLC I/O allocations and the current I0.7 assignment', () => {
@@ -4305,7 +4305,7 @@ test('A1/020 documents CPU 1212C analog-input allocation without adding componen
   const page=report.sheets.find(sheet=>sheet.id==='ref-020').analysis;
   assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[2,4,2,4]);
   const analogSignal = report.globalNets.find(net => net.pins.some(pin => pin.ref === 'X20' && pin.sheetId === 'ref-020'));
-  assert.deepEqual(analogSignal.pins.map(pin => pin.ref + ':' + pin.number), ['A1:X11:2', 'X20:1', 'X20:2', 'X50-1:1', 'X50-1:2', 'B2:2', 'X49-3:1', 'X49-3:2']);
+  assert.deepEqual(analogSignal.pins.map(pin => pin.ref + ':' + pin.number), ['A1:X11:2', 'X20:1', 'X20:2', 'X50-1:1', 'X50-1:2', 'B2:2', 'X62:1', 'X62:2', 'X49-3:1', 'X49-3:2']);
   const texts=project.objects.filter(object=>object.sheetId==='ref-020'&&object.kind==='text').map(object=>object.text);
   for(const assignment of [
     /X11:1.*2M.*analog common.*not an analog input channel/,
@@ -4422,10 +4422,21 @@ test('A1/023 records conditional PN2070-to-CPU AI0 scaling without assigning dev
   const project=parsed.project,report=engine.analyzeProject(project),page=report.sheets.find(sheet=>sheet.id==='ref-023').analysis;
   assert.equal(report.valid,true,report.errors.join(' '));
   assert.equal(project.sheets.find(sheet=>sheet.id==='ref-023').number,'A1/023');
-  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.geometryErrorCount],[0,0,0,0]);
+  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.geometryErrorCount],[1,2,1,0]);
   const texts=project.objects.filter(object=>object.sheetId==='ref-023'&&object.kind==='text').map(object=>object.text);
   for(const required of ['0–10 V rated range','raw value 0–27648','ASP2 / AEP2','AI0raw / 27648','P = ASP2 + (AI0raw / 27648) × (AEP2 − ASP2)','10-bit resolution','no uncertainty budget','No active PLC block'])
     assert.ok(texts.some(text=>text.includes(required)),`Missing source-backed scaling boundary: ${required}`);
+  const findNet = (analysis, ref, number) => analysis.globalNets.find(net =>
+    net.pins.some(pin => pin.ref === ref && pin.number === number));
+  const closedSignal = findNet(report, 'B2', '2');
+  assert.ok(closedSignal);
+  assert.equal(closedSignal, findNet(report, 'A1', 'X11:2'));
+  const openProject = structuredClone(project);
+  openProject.objects.find(object => object.id === 'ai0-isolation-knife').properties.knifePosition = 'open';
+  const opened = engine.analyzeProject(openProject);
+  assert.equal(opened.valid, true);
+  assert.notEqual(findNet(opened, 'B2', '2'), findNet(opened, 'A1', 'X11:2'));
+  assert.equal(findNet(opened, 'B2', '3'), findNet(opened, 'A1', 'X11:1'));
   const source=fs.readFileSync(path.join(__dirname,'docs','components','siemens-s7-1200-cpu-1212c.md'),'utf8');
   assert.ok(source.includes('Table A-41')&&source.includes('0–27648'));
   const reopened=engine.parseProject(engine.serializeProject(project));
