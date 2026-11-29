@@ -1298,6 +1298,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await wiringPage.locator('#openFile').setInputFiles({
       name: 'Junction.adigun.json', mimeType: 'application/json', buffer: Buffer.from(junctionSave)
     });
+    await wiringPage.waitForFunction(() => document.querySelector('#toast').textContent.includes('Project Junction.adigun.json opened.'));
     await bendJunction.waitFor();
     assert.equal(await bendJunction.getAttribute('cx'), '280');
     assert.equal(await bendJunction.getAttribute('cy'), '200');
