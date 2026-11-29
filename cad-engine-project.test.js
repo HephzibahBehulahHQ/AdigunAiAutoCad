@@ -484,6 +484,11 @@ async function verifyPlcLoopback(page,address){
   await page.keyboard.press('ArrowDown');
   assert.notEqual(await wire.getAttribute('d'),before,'the wire follows the moved expansion input');
   const savedPath=await wire.getAttribute('d');
+  await page.getByRole('link',{name:'Back to Overview'}).click();
+  await page.waitForURL(address);
+  await page.getByRole('link',{name:'Launch Studio'}).click();
+  await page.waitForURL(address+'#studio');
+  assert.equal(await wire.getAttribute('d'),savedPath,'switching views preserves the unsaved route');
   await page.keyboard.press('Control+Shift+S');
   await page.waitForFunction(()=>window.__savedProjectWrites.length===1);
   const saved=await page.evaluate(()=>window.__savedProjectWrites[0]);
