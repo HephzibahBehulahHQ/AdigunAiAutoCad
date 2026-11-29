@@ -1322,6 +1322,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(await bendJunction.getAttribute('cy'), '200');
     await wiringPage.locator('#maximize').click();
     await terminal.dispatchEvent('click', { bubbles: true });
+    await wiringPage.locator('#drawing').focus();
     const compactZoom = Number.parseInt(await wiringPage.locator('#zoomValue').innerText(), 10);
     const position = () => terminal.evaluate(node => ({
       x: node.transform.baseVal.consolidate().matrix.e,
@@ -1334,7 +1335,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     const nominalScale = secondNudge.scale * 100 / compactZoom;
     assert.ok(Math.abs((firstNudge.x - secondNudge.x) * nominalScale - 20) < 0.01,
       JSON.stringify({ firstNudge, secondNudge, compactZoom, grid: await wiringPage.locator('#gridSpacing').textContent(),
-        focus: await wiringPage.evaluate(() => document.activeElement.id), selected: await terminal.getAttribute('class') }));
+        focus: await wiringPage.evaluate(() => document.activeElement.id), selected: await terminal.getAttribute('class'),
+        toast: await wiringPage.locator('#toast').textContent() }));
     assert.ok(Math.abs(secondNudge.x * nominalScale / 20 - Math.round(secondNudge.x * nominalScale / 20)) < 0.001);
     await wiringPage.close({ runBeforeUnload: false });
 
