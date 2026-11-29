@@ -186,6 +186,7 @@ Open this project as an editable copy from **Project Explorer → List**. This i
 - A1/097 exposes the switched KM4 coil feed and return at X55-1 and X55-2.
 - A1/098 exposes K2 contact common and switched output at X56-1 and X56-2.
 - A1/099 places X57 between the K2 normally open output and KM4. Opening it leaves DI a.6 on the K2 side.
+- A1/100 places X58 between DQ a.0 and K2 A1. K2 A2 remains wired when it opens.
 - A1/021 exposes OUT2 and analog common at X50-1 and X50-2. A1/022 models B2 OUT2 to AI0 and B2 L− to CPU 2M / X15 0 V DC
 - A1/023 PN2070 / CPU 1212C AI0 scaling reference; Siemens rated raw range and conditional formula, with device endpoints unassigned
 - A1/024 PN2070 B2 current allocation versus the exact SITOP PSU100C rating, with total-load and supply-adequacy limits stated X51-1 and X51-2 provide access to B2 L+ and L−.
