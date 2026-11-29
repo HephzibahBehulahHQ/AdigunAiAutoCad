@@ -16,6 +16,8 @@ const gripperStatus = 'pick-place-gripper-valve-status';
 const slideStatus = 'pick-place-slide-valve-status';
 const valveStatusTest = 'pick-place-remote-status-test';
 const valveStatusFeed = 'pick-place-remote-status-feed';
+const cpuSupplyIndicator = 'pick-place-cpu-supply-indicator';
+const outputSupplyIndicator = 'pick-place-output-supply-indicator';
 const vacuum = 'pick-place-vacuum-pilot';
 const release = 'pick-place-release-pilot';
 const confirmation = 'pick-place-vacuum-confirmation';
@@ -42,7 +44,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.32',
+  revision: '1.33',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -78,6 +80,8 @@ const project = {
     { id: slideStatus, number: 'A2/030', name: 'Remote slide valve status input', projectSectionId: 'A2' },
     { id: valveStatusTest, number: 'A2/031', name: 'Remote valve status disconnects and test points', projectSectionId: 'A2' },
     { id: valveStatusFeed, number: 'A2/032', name: 'Remote valve status feed disconnects', projectSectionId: 'A2' },
+    { id: cpuSupplyIndicator, number: 'A2/033', name: 'CPU supply voltage indicator', projectSectionId: 'A2' },
+    { id: outputSupplyIndicator, number: 'A2/034', name: 'Output group supply voltage indicator', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -171,6 +175,21 @@ connectSheets('cpu-feed', '+24 V DC',
 connectSheets('cpu-return-test', '0 V',
   cabinetPort(zero.ref, { x: 455, y: 280 }, 215, 370, 'left', [{ x: 455, y: 370 }]),
   fieldPort(cpuSupply, cpuReturnTest.ref, pin(cpuReturnTest, '1'), 215, 420, 'left'));
+for (const [sheet, ref, marking, feedTerminal, returnTerminal] of [
+  [cpuSupplyIndicator, 'H3', 'CPU supply voltage', cpuTest, cpuReturnTest],
+  [outputSupplyIndicator, 'H4', 'Output group supply voltage', outputTest, outputCommonTest]
+]) {
+  const lamp = device(sheet, ref, 'schneider-electric-xb5avb3', 565, 345, { marking });
+  const supplyPin = pin(feedTerminal, '2');
+  const lampFeed = pin(lamp, 'X1');
+  const lampReturn = pin(lamp, 'X2');
+  connectSheets(lamp.id + '-supply', '+24 V DC',
+    { ...fieldPort(feedTerminal.sheetId, feedTerminal.ref, supplyPin, 960, 190, 'right'), bends: [{ x: supplyPin.x, y: 190 }] },
+    fieldPort(sheet, ref, lampFeed, 215, lampFeed.y, 'left'));
+  connectSheets(lamp.id + '-return', '0 V',
+    fieldPort(returnTerminal.sheetId, returnTerminal.ref, pin(returnTerminal, '2'), 960, returnTerminal.y, 'right'),
+    fieldPort(sheet, ref, lampReturn, 960, lampReturn.y, 'right'));
+}
 const sensorDisconnect = device(sensorTest, 'X26', 'phoenix-contact-3210156', 440, 290,
   { terminalStrip: 'XT12', position: '1', marking: 'Position sensor feed disconnect', knifePosition: 'closed' });
 const sensorTestFeed = terminal(sensorTest, 'X27', 710, 290, 'XT12', '2', 'Switched position sensor feed');
@@ -502,7 +521,9 @@ for (const [sheetId, title, text] of [
   [gripperStatus, 'REMOTE GRIPPER VALVE STATUS · XT24', 'W-08 carries a contact feed and DI a.6 return. The external contact and its feedback meaning remain unassigned.'],
   [slideStatus, 'REMOTE SLIDE VALVE STATUS · XT25', 'W-09 carries a contact feed and DI a.7 return. The external contact and its feedback meaning remain unassigned.'],
   [valveStatusTest, 'REMOTE VALVE STATUS TEST ACCESS · XT26', 'X70 and X72 isolate the two PLC status inputs independently. X71 and X73 expose the field-side returns.'],
-  [valveStatusFeed, 'REMOTE VALVE STATUS FEED DISCONNECTS · XT27', 'X74 opens the W-08 feed and X75 opens the W-09 feed. Both PLC return paths remain wired.']
+  [valveStatusFeed, 'REMOTE VALVE STATUS FEED DISCONNECTS · XT27', 'X74 opens the W-08 feed and X75 opens the W-09 feed. Both PLC return paths remain wired.'],
+  [cpuSupplyIndicator, 'CPU SUPPLY VOLTAGE INDICATOR · H3', 'H3 is wired across the CPU-side feed and return downstream of X44.'],
+  [outputSupplyIndicator, 'OUTPUT GROUP SUPPLY VOLTAGE INDICATOR · H4', 'H4 is wired across the output supply and common downstream of X41.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -722,13 +743,13 @@ for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
 
 const panelLayouts = [
   ['cabinet', 'Control cabinet mounting zones', [
-    ['Supply and incoming power', ['PS1', 'XT9', 'XT10']],
+    ['Supply and voltage indicators', ['PS1', 'XT9', 'XT10', 'H3', 'H4']],
     ['PLC and control distribution', ['A1', 'XT1', 'XT12', 'XT17', 'XT19']],
     ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
     ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18', 'XT20', 'XT26']],
-    ['Local indicators and field terminations', ['H1', 'H2', 'XT21', 'XT27']]
+    ['PLC-controlled indicators and field terminals', ['H1', 'H2', 'XT21', 'XT27']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
     ['Local operator station', ['S1', 'S2']],
