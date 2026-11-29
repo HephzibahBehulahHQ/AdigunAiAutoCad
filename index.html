@@ -359,12 +359,26 @@
     if(!border)return;
     for(const [attribute,value] of [['x',margins.left],['y',margins.top],['width',width-margins.left-margins.right],['height',height-margins.top-margins.bottom]])border.setAttribute(attribute,value);
   }
-  function snapInterval(){return currentDraftingSheet()?.snapIntervalMm??2.5;}
+  const compactSnapIntervals=new Map();
+  function savedSnapInterval(){return currentDraftingSheet()?.snapIntervalMm??2.5;}
+  function compactSnapInterval(){
+    if(!workspace.classList.contains('maximized'))return null;
+    const key=JSON.stringify([state.projectModel?.id,state.sheet]);
+    if(!compactSnapIntervals.has(key)){
+      const nominalScale=Math.abs(userDrawings.getScreenCTM()?.a||0)*100/state.zoom;
+      if(!(nominalScale>0))return null;
+      compactSnapIntervals.set(key,20/nominalScale);
+    }
+    return compactSnapIntervals.get(key);
+  }
+  function snapInterval(){return compactSnapInterval()??savedSnapInterval();}
+  function gridSnapEnabled(){return workspace.classList.contains('maximized')||state.snap;}
   function displayUnit(){return currentDraftingSheet()?.displayUnits==='in'?'in':'mm';}
   function displayUnitScale(){return displayUnit()==='in'?25.4:1;}
   function updateDraftingGrid(view,sheet){
     const transform=state.drawingTransform||{scale:1,x:0,y:0};
-    const base=(sheet?.gridIntervalMm??10)*transform.scale;
+    const compactInterval=compactSnapInterval();
+    const base=(compactInterval?compactInterval/2:sheet?.gridIntervalMm??10)*transform.scale;
     const pixel=view.w/Math.max(1,drawing.clientWidth);
     const major=2*base*2**Math.max(0,Math.floor(Math.log2(12*pixel/base)));
     const minor=major/2;
@@ -387,7 +401,8 @@
     majorLine.setAttribute('d','M'+major+' 0H0V'+major);
     majorLine.setAttribute('stroke',dark?'#394b5c':'#ccd8e4');
     majorLine.setAttribute('stroke-width',pixel);
-    $('#gridSpacing').textContent='Grid: '+(sheet?.gridIntervalMm??10)+' mm · Snap: '+snapInterval()+' mm';
+    $('#gridSpacing').textContent=compactInterval?'Snap: '+Number(compactInterval.toFixed(3))+' mm · 20 px at 100%'
+      :'Grid: '+(sheet?.gridIntervalMm??10)+' mm · Snap: '+savedSnapInterval()+' mm';
   }
   function renderDraftingRulers(view){
     if(printingSheet||!drawing.clientWidth){draftingRulers.replaceChildren();return;}
@@ -543,7 +558,7 @@
     block.innerHTML='<div class="inspector-title">Drafting settings</div>'
       +'<label class="property-row"><span>Display units</span><select aria-label="Display units" data-drafting-units><option value="mm">Millimetres</option><option value="in"'+(displayUnit()==='in'?' selected':'')+'>Inches</option></select></label>'
       +'<label class="property-row"><span>Grid interval (mm)</span><input type="number" step="any" data-drafting-interval="gridIntervalMm" value="'+(sheet.gridIntervalMm??10)+'"></label>'
-      +'<label class="property-row"><span>Snap interval (mm)</span><input type="number" step="any" data-drafting-interval="snapIntervalMm" value="'+snapInterval()+'"></label>'
+      +'<label class="property-row"><span>Snap interval (mm)</span><input type="number" step="any" data-drafting-interval="snapIntervalMm" value="'+savedSnapInterval()+'"></label>'
       +'<div class="inspector-title">Guides</div><div class="property-row"><select aria-label="Guide axis" data-guide-axis><option value="x">Vertical · X</option><option value="y">Horizontal · Y</option></select>'
       +'<input type="number" step="any" aria-label="New guide position (mm)" data-new-guide-position value="0"><button type="button" data-add-guide>Add guide</button></div>'+guideRows
       +customPaper+'<div class="inspector-title">Paper margins</div>'+marginFields;
@@ -857,6 +872,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function applyProjectDrawingTransform(forceFit){const sheet=state.projectModel&&state.projectModel.sheets.find(function(item){return item.id===state.sheet;});if(!sheet||!sheet.drawingFitToPage){const scale=window.AdigunCADEngine.projectSheetDrawingScaleFactor(sheet);state.drawingTransform={scale,x:0,y:0};if(scale===1)userDrawings.removeAttribute('transform');else userDrawings.setAttribute('transform',`scale(${scale})`);return;}let transform=sheet.drawingTransform;if(forceFit||!transform||![transform.scale,transform.x,transform.y].every(Number.isFinite)||transform.scale<=0){const bounds=state.objects.map(objectBounds).filter(Boolean).reduce(function(result,item){return result?{left:Math.min(result.left,item.left),top:Math.min(result.top,item.top),right:Math.max(result.right,item.right),bottom:Math.max(result.bottom,item.bottom)}:item;},null);if(!bounds){state.drawingTransform={scale:1,x:0,y:0};userDrawings.removeAttribute('transform');return;}const page=activeCanvasSize();transform=window.AdigunCADEngine.fitDrawingToPage(bounds,page.width,page.height,10,projectTitleBlockHeight(page.height));sheet.drawingTransform=transform;}state.drawingTransform=transform;userDrawings.setAttribute('transform',`matrix(${transform.scale} 0 0 ${transform.scale} ${transform.x} ${transform.y})`);}
   function snapObjectPoint(point){
     const grid=snapInterval(),snap={};
+    if(compactSnapInterval())return {x:Math.round(point.x/grid)*grid,y:Math.round(point.y/grid)*grid};
     const radius=state.osnap?7/Math.abs(userDrawings.getScreenCTM()?.a||1):0;
     const guides=currentDraftingSheet()?.guides||[];
     for(const axis of ['x','y']){
@@ -2280,7 +2296,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         if(point[axis]<=Math.min(a[axis],b[axis])||point[axis]>=Math.max(a[axis],b[axis]))continue;
         const offset=vertical?Math.abs(point.x-a.x):Math.abs(point.y-a.y);
         if(offset>=distance)continue;
-        const snapped=state.snap?Math.round(point[axis]/snapInterval())*snapInterval():point[axis];
+        const snapped=gridSnapEnabled()?Math.round(point[axis]/snapInterval())*snapInterval():point[axis];
         const position=snapped>Math.min(a[axis],b[axis])&&snapped<Math.max(a[axis],b[axis])?snapped:point[axis];
         const x=vertical?a.x:position,y=vertical?position:a.y;
         distance=offset;
@@ -2697,6 +2713,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   }
   function toggleCompactCanvas(){
     const compact=workspace.classList.toggle('maximized');
+    compactSnapIntervals.clear();
     $('#maximize').setAttribute('aria-pressed',String(compact));
     studioComponentDock.hidden=!compact;
     compactUtilities.hidden=!compact;
@@ -2705,6 +2722,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     for(const [button,slot] of compactActions){
       if(compact)compactUtilities.append(button);else slot.after(button);
     }
+    applyView();
+    syncDraftToolButtons();
   }
   const compactUtilities=document.createElement('div');
   compactUtilities.id='compactUtilities';
@@ -3147,7 +3166,10 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   }
   const draftToolsByStrip={
     upperDraftTools:[
-      ['snap','Snap to grid','M4 4h16v16H4zM4 12h16M12 4v16',()=>toggleDraftOption('snap','Grid snap'),()=>state.snap],
+      ['snap','Snap to grid','M4 4h16v16H4zM4 12h16M12 4v16',()=>{
+        if(workspace.classList.contains('maximized'))notify('Compact Canvas uses fixed grid snapping.');
+        else toggleDraftOption('snap','Grid snap');
+      },gridSnapEnabled],
       ['osnap','Snap to terminals','M3 12h6m6 0h6M12 3v6m0 6v6M9 9h6v6H9z',()=>toggleDraftOption('osnap','Terminal snap'),()=>state.osnap],
       ['ortho','Ortho lock','M5 4v15h15M8 12h4v4',()=>toggleDraftOption('ortho','Ortho lock'),()=>state.ortho],
       ['fit-selection','Fit selection','M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M9 9h6v6H9z',()=>fitDraftingView('selection')],
