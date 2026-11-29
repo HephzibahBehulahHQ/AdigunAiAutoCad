@@ -109,7 +109,7 @@ Use **Print project set** in the command palette to print every sheet in project
 - `cloudflare/` and `supabase/migrations/` provide the optional account and Adigun BOT deployment. The static editor can run without those services.
 - `docs/reports/` contains generated component and project validation data. `docs/specs/` records the workspace requirements and verified behavior.
 
-Serve the repository root over HTTP with a static server for local browsing. Cloudflare Workers serves the production editor and its account and BOT endpoints. GitHub Pages publishes the static runtime file set. The published file set and validation commands are in [the Pages workflow](.github/workflows/deploy-pages.yml).
+Serve the repository root over HTTP with a static server for local browsing. Cloudflare Workers serves the production editor and its account and BOT endpoints. The static Pages workflow runs while the repository is public. The public build file set and validation commands are in [the Pages workflow](.github/workflows/deploy-pages.yml).
 
 Run these checks with Node.js 24.
 
