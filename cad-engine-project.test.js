@@ -2125,6 +2125,22 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
         await copyPage.locator('#userDrawings [data-object="field-indicator-h1"]').dispatchEvent('click', { bubbles: true });
         assert.match(await copyPage.locator('#inspectorContent').innerText(), /XB5AVB3.*24 V AC\/DC/s);
       }
+      if (entry.id === 'pneumatic-pick-place') {
+        const traceIndicators = async () => {
+          await copyPage.locator('#projectTree [data-sheet="pick-place-control-supply"]').click();
+          await copyPage.locator('#userDrawings [data-object="ps1"]').dispatchEvent('click', { bubbles: true });
+          const trace = copyPage.locator('[data-trace-supply="ps1"]');
+          await trace.click();
+          assert.equal(await trace.getAttribute('aria-pressed'), 'true');
+          const result = await trace.locator('..').locator('output').textContent();
+          return result.split('Indicators across supply: ')[1]?.split(', ').sort();
+        };
+        assert.deepEqual(await traceIndicators(), ['H3', 'H4', 'H5', 'H6']);
+        await copyPage.locator('#projectTree [data-sheet="pick-place-sensor-test-access"]').click();
+        await copyPage.locator('#userDrawings [data-object="x26"]').dispatchEvent('click', { bubbles: true });
+        await copyPage.getByLabel('Knife position', { exact: true }).selectOption('open');
+        assert.deepEqual(await traceIndicators(), ['H3', 'H4', 'H5']);
+      }
       await copyPage.close({ runBeforeUnload: false });
     }
     await examplePage.getByRole('listitem', { name: 'Open Star-delta 102-sheet reference package as an editable copy' }).click();
