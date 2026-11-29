@@ -2322,6 +2322,10 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(engine.cableScheduleCsv(project).trim().split('\r\n').length, 23);
   const scheduleRows = project.objects.filter(object => object.sheetId === 'marshalling-cable-schedule' && object.id.includes('-W-'));
   assert.equal(scheduleRows.length, 11);
+  const terminalIndexRows = project.objects.filter(object => /^marshalling-terminal-index-\d+-x\d+$/.test(object.id));
+  assert.equal(terminalIndexRows.length, 46);
+  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 46);
+  assert.ok(terminalIndexRows.some(object => object.text.startsWith('XT15:3 | X46 | A2/015 |')));
   const assignments = project.objects.filter(object => object.sheetId === 'marshalling-io-schedule');
   assert.equal(assignments.filter(object => /^marshalling-io-schedule-a1-x\d+-\d+$/.test(object.id)).length, 5);
   assert.ok(assignments.some(object => object.id.startsWith('marshalling-io-schedule-a1-x11-2-pins-') && object.text.includes('A2/005 B2:2')));
