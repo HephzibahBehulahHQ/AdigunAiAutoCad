@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.22",
+  "revision": "1.23",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -150,6 +150,12 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "pick-place-operator-station-disconnects",
+      "number": "A2/022",
+      "name": "Operator station cable disconnects",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "pick-place-layout-cabinet",
       "number": "A3/001",
       "name": "Control cabinet mounting zones",
@@ -260,7 +266,7 @@
     {
       "id": "pick-place-terminal-index-7",
       "number": "A4/017",
-      "name": "Terminal strip index · XT19:1 to XT19:2",
+      "name": "Terminal strip index · XT19:1 to XT20:3",
       "projectSectionId": "A4"
     },
     {
@@ -4197,7 +4203,25 @@
       "sheetId": "pick-place-local-operator-station"
     },
     {
-      "id": "operator-station-feed-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x51",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X51",
+      "x": 530,
+      "y": 235,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT20",
+        "position": "1",
+        "marking": "Operator station common feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-operator-station-disconnects"
+    },
+    {
+      "id": "operator-station-feed-source-cabinet",
       "sheetId": "pick-place-plc",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -4208,7 +4232,49 @@
       "x1": 960,
       "y1": 215,
       "x2": 1020,
-      "y2": 215,
+      "y2": 215
+    },
+    {
+      "id": "operator-station-feed-source-field",
+      "sheetId": "pick-place-operator-station-disconnects",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 495,
+      "y": 235,
+      "x1": 495,
+      "y1": 235,
+      "x2": 215,
+      "y2": 235,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x51",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "operator-station-feed-cabinet",
+      "sheetId": "pick-place-operator-station-disconnects",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 565,
+      "y": 235,
+      "x1": 565,
+      "y1": 235,
+      "x2": 960,
+      "y2": 235,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x51",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
       "cableId": "W-03",
       "coreId": "1"
     },
@@ -4277,7 +4343,25 @@
       }
     },
     {
-      "id": "s1-operator-input-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x52",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X52",
+      "x": 530,
+      "y": 355,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT20",
+        "position": "2",
+        "marking": "S1 start request to DI a.4",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-operator-station-disconnects"
+    },
+    {
+      "id": "s1-operator-input-plc-cabinet",
       "sheetId": "pick-place-plc",
       "kind": "wire",
       "potential": "S1 start request to DI a.4",
@@ -4303,6 +4387,48 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-11"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "s1-operator-input-plc-field",
+      "sheetId": "pick-place-operator-station-disconnects",
+      "kind": "wire",
+      "potential": "S1 start request to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 495,
+      "y": 355,
+      "x1": 495,
+      "y1": 355,
+      "x2": 215,
+      "y2": 355,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x52",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "s1-operator-input-cabinet",
+      "sheetId": "pick-place-operator-station-disconnects",
+      "kind": "wire",
+      "potential": "S1 start request to DI a.4",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 565,
+      "y": 355,
+      "x1": 565,
+      "y1": 355,
+      "x2": 960,
+      "y2": 355,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x52",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -4333,7 +4459,25 @@
       "coreId": "2"
     },
     {
-      "id": "s2-operator-input-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x53",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X53",
+      "x": 530,
+      "y": 475,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT20",
+        "position": "3",
+        "marking": "S2 stop request to DI a.5",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-operator-station-disconnects"
+    },
+    {
+      "id": "s2-operator-input-plc-cabinet",
       "sheetId": "pick-place-plc",
       "kind": "wire",
       "potential": "S2 stop request to DI a.5",
@@ -4359,6 +4503,48 @@
         "start": {
           "instanceId": "a1",
           "pinId": "x10-12"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "s2-operator-input-plc-field",
+      "sheetId": "pick-place-operator-station-disconnects",
+      "kind": "wire",
+      "potential": "S2 stop request to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 495,
+      "y": 475,
+      "x1": 495,
+      "y1": 475,
+      "x2": 215,
+      "y2": 475,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x53",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "s2-operator-input-cabinet",
+      "sheetId": "pick-place-operator-station-disconnects",
+      "kind": "wire",
+      "potential": "S2 stop request to DI a.5",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 565,
+      "y": 475,
+      "x1": 565,
+      "y1": 475,
+      "x2": 960,
+      "y2": 475,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x53",
+          "pinId": "level-1-right"
         },
         "end": null
       },
@@ -4725,6 +4911,22 @@
       "text": "X49 opens the B1 signal to DI a.0. X50 opens the B2 signal to DI a.1. Both sensors retain their feed and return."
     },
     {
+      "id": "pick-place-operator-station-disconnects-note-0",
+      "sheetId": "pick-place-operator-station-disconnects",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "OPERATOR STATION CABLE DISCONNECTS · XT20"
+    },
+    {
+      "id": "pick-place-operator-station-disconnects-note-1",
+      "sheetId": "pick-place-operator-station-disconnects",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "X51 opens the common feed. X52 and X53 open the start and operational stop returns independently."
+    },
+    {
       "id": "plc-io-title",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
@@ -4736,7 +4938,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.22",
+      "text": "A1 hardware channel connections · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -4944,7 +5146,7 @@
       "id": "plc-io-row-4-pins-0",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A2/013 S1:14",
+      "text": "A2/013 S1:14 · A2/022 X52:1 · A2/022 X52:2",
       "x": 640,
       "y": 379
     },
@@ -4976,7 +5178,7 @@
       "id": "plc-io-row-5-pins-0",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A2/013 S2:22",
+      "text": "A2/013 S2:22 · A2/022 X53:1 · A2/022 X53:2",
       "x": 640,
       "y": 416
     },
@@ -5160,7 +5362,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.22",
+      "text": "Expected CAD continuity · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -5296,7 +5498,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.22",
+      "text": "Expected CAD continuity · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -5432,7 +5634,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.22",
+      "text": "Expected CAD continuity · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -5568,7 +5770,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.22",
+      "text": "Expected CAD continuity · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -5704,7 +5906,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.22",
+      "text": "Expected CAD continuity · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -5840,7 +6042,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.22",
+      "text": "Expected CAD continuity · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -5976,7 +6178,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.22",
+      "text": "Expected CAD continuity · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -6176,7 +6378,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.22",
+      "text": "Field cable terminations · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -6296,7 +6498,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.22",
+      "text": "Field cable terminations · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -6416,7 +6618,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.22",
+      "text": "Field cable terminations · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -6472,7 +6674,7 @@
       "id": "pick-place-cable-w-03-core-1-2",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "A2/001 · +24 V DC junction",
+      "text": "A2/022 · X51:2",
       "x": 440,
       "y": 270
     },
@@ -6504,7 +6706,7 @@
       "id": "pick-place-cable-w-03-core-2-2",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "A2/001 · A1:X10:11",
+      "text": "A2/022 · X52:2",
       "x": 440,
       "y": 330
     },
@@ -6536,7 +6738,7 @@
       "id": "pick-place-cable-w-03-core-3-2",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "A2/001 · A1:X10:12",
+      "text": "A2/022 · X53:2",
       "x": 440,
       "y": 390
     },
@@ -6568,7 +6770,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.22",
+      "text": "Saved wiring · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -6848,7 +7050,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.22",
+      "text": "Saved wiring · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -7128,7 +7330,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.22",
+      "text": "Saved wiring · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -7408,7 +7610,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.22",
+      "text": "Saved wiring · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -7688,7 +7890,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.22",
+      "text": "Saved wiring · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -7968,7 +8170,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.22",
+      "text": "Saved wiring · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -8240,7 +8442,7 @@
       "id": "pick-place-terminal-index-7-title",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "TERMINAL STRIP INDEX · XT19:1 to XT19:2",
+      "text": "TERMINAL STRIP INDEX · XT19:1 to XT20:3",
       "x": 105,
       "y": 105
     },
@@ -8248,7 +8450,7 @@
       "id": "pick-place-terminal-index-7-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Saved wiring · Revision 1.22",
+      "text": "Saved wiring · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -8315,6 +8517,102 @@
       "text": "Pin 1 · global-net-15 / Pin 2 · global-net-15",
       "x": 235,
       "y": 266
+    },
+    {
+      "id": "pick-place-terminal-index-7-X51-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "XT20:1",
+      "x": 105,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-7-X51-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "A2/022 · X51 · 3210156",
+      "x": 235,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-7-X51-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "Operator station common feed",
+      "x": 530,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-7-X51-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 314
+    },
+    {
+      "id": "pick-place-terminal-index-7-X52-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "XT20:2",
+      "x": 105,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-7-X52-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "A2/022 · X52 · 3210156",
+      "x": 235,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-7-X52-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "S1 start request to DI a.4",
+      "x": 530,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-7-X52-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "Pin 1 · global-net-9 / Pin 2 · global-net-9",
+      "x": 235,
+      "y": 362
+    },
+    {
+      "id": "pick-place-terminal-index-7-X53-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "XT20:3",
+      "x": 105,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-7-X53-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "A2/022 · X53 · 3210156",
+      "x": 235,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-7-X53-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "S2 stop request to DI a.5",
+      "x": 530,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-7-X53-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "Pin 1 · global-net-10 / Pin 2 · global-net-10",
+      "x": 235,
+      "y": 410
     },
     {
       "id": "pick-place-terminal-index-7-scope",
@@ -9133,6 +9431,34 @@
       "y": 521
     },
     {
+      "id": "pick-place-layout-cabinet-XT20",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 900,
+      "y": 476,
+      "x2": 984,
+      "y2": 537,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT20-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT20",
+      "x": 907,
+      "y": 499
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT20-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/022",
+      "x": 907,
+      "y": 521
+    },
+    {
       "id": "pick-place-layout-field-title",
       "kind": "text",
       "sheetId": "pick-place-layout-field",
@@ -9456,7 +9782,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.22",
+      "text": "Design reference · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -9520,7 +9846,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.22",
+      "text": "Drawing register · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -9861,6 +10187,22 @@
       "y": 640
     },
     {
+      "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/022",
+      "x": 105,
+      "y": 662
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Operator station cable disconnects",
+      "x": 215,
+      "y": 662
+    },
+    {
       "id": "pick-place-document-index-title",
       "kind": "text",
       "sheetId": "pick-place-document-index",
@@ -9872,7 +10214,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.22",
+      "text": "Drawing register · Revision 1.23",
       "x": 105,
       "y": 150
     },
@@ -10176,7 +10518,7 @@
       "id": "pick-place-document-index-pick-place-terminal-index-7-name",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Terminal strip index · XT19:1 to XT19:2",
+      "text": "Terminal strip index · XT19:1 to XT20:3",
       "x": 215,
       "y": 596
     },
@@ -11607,15 +11949,47 @@
       ]
     },
     {
-      "id": "operator-station-feed",
+      "id": "operator-station-feed-source",
       "name": "+24 V DC",
       "endpoints": [
         {
           "sheetId": "pick-place-plc",
-          "wireId": "operator-station-feed-cabinet",
+          "wireId": "operator-station-feed-source-cabinet",
           "point": {
             "x": 1020,
             "y": 215
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-operator-station-disconnects",
+            "targetRef": "X51"
+          }
+        },
+        {
+          "sheetId": "pick-place-operator-station-disconnects",
+          "wireId": "operator-station-feed-source-field",
+          "point": {
+            "x": 215,
+            "y": 235
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operator-station-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-operator-station-disconnects",
+          "wireId": "operator-station-feed-cabinet",
+          "point": {
+            "x": 960,
+            "y": 235
           },
           "connector": {
             "direction": "right",
@@ -11632,8 +12006,40 @@
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "pick-place-operator-station-disconnects",
+            "targetRef": "X51"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s1-operator-input-plc",
+      "name": "S1 start request to DI a.4",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "s1-operator-input-plc-cabinet",
+          "point": {
+            "x": 215,
+            "y": 520
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-operator-station-disconnects",
+            "targetRef": "X52"
+          }
+        },
+        {
+          "sheetId": "pick-place-operator-station-disconnects",
+          "wireId": "s1-operator-input-plc-field",
+          "point": {
+            "x": 215,
+            "y": 355
+          },
+          "connector": {
+            "direction": "left",
             "targetSheetId": "pick-place-plc",
-            "targetRef": "X1"
+            "targetRef": "A1"
           }
         }
       ]
@@ -11643,14 +12049,14 @@
       "name": "S1 start request to DI a.4",
       "endpoints": [
         {
-          "sheetId": "pick-place-plc",
+          "sheetId": "pick-place-operator-station-disconnects",
           "wireId": "s1-operator-input-cabinet",
           "point": {
-            "x": 215,
-            "y": 520
+            "x": 960,
+            "y": 355
           },
           "connector": {
-            "direction": "left",
+            "direction": "right",
             "targetSheetId": "pick-place-local-operator-station",
             "targetRef": "S1"
           }
@@ -11664,6 +12070,38 @@
           },
           "connector": {
             "direction": "right",
+            "targetSheetId": "pick-place-operator-station-disconnects",
+            "targetRef": "X52"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2-operator-input-plc",
+      "name": "S2 stop request to DI a.5",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "s2-operator-input-plc-cabinet",
+          "point": {
+            "x": 215,
+            "y": 555
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-operator-station-disconnects",
+            "targetRef": "X53"
+          }
+        },
+        {
+          "sheetId": "pick-place-operator-station-disconnects",
+          "wireId": "s2-operator-input-plc-field",
+          "point": {
+            "x": 215,
+            "y": 475
+          },
+          "connector": {
+            "direction": "left",
             "targetSheetId": "pick-place-plc",
             "targetRef": "A1"
           }
@@ -11675,14 +12113,14 @@
       "name": "S2 stop request to DI a.5",
       "endpoints": [
         {
-          "sheetId": "pick-place-plc",
+          "sheetId": "pick-place-operator-station-disconnects",
           "wireId": "s2-operator-input-cabinet",
           "point": {
-            "x": 215,
-            "y": 555
+            "x": 960,
+            "y": 475
           },
           "connector": {
-            "direction": "left",
+            "direction": "right",
             "targetSheetId": "pick-place-local-operator-station",
             "targetRef": "S2"
           }
@@ -11696,8 +12134,8 @@
           },
           "connector": {
             "direction": "right",
-            "targetSheetId": "pick-place-plc",
-            "targetRef": "A1"
+            "targetSheetId": "pick-place-operator-station-disconnects",
+            "targetRef": "X53"
           }
         }
       ]

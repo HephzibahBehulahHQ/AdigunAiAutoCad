@@ -27,11 +27,12 @@ const outputSupply = 'pick-place-output-supply-disconnect';
 const cpuSupply = 'pick-place-cpu-supply-disconnect';
 const switchSupply = 'pick-place-field-switch-supply';
 const positionSignal = 'pick-place-position-signal-disconnects';
+const stationTest = 'pick-place-operator-station-disconnects';
 const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.22',
+  revision: '1.23',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -56,6 +57,7 @@ const project = {
     { id: cpuSupply, number: 'A2/019', name: 'PLC CPU supply disconnect and test access', projectSectionId: 'A2' },
     { id: switchSupply, number: 'A2/020', name: 'Field switch supply disconnects', projectSectionId: 'A2' },
     { id: positionSignal, number: 'A2/021', name: 'Slide position signal disconnects', projectSectionId: 'A2' },
+    { id: stationTest, number: 'A2/022', name: 'Operator station cable disconnects', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -337,20 +339,30 @@ for (const [sheet, entry, first, second] of [
 const start = device(station, 'S1', 'schneider-electric-xb5aa31', 605, 270, { marking: 'Local start request' });
 const stop = device(station, 'S2', 'schneider-electric-xb5aa42', 605, 410, { marking: 'Local operational stop' });
 const stationFeed = { x: 390, y: 270 };
-connectSheets('operator-station-feed', '+24 V DC',
+const stationDisconnect = device(stationTest, 'X51', 'phoenix-contact-3210156', 530, 235,
+  { terminalStrip: 'XT20', position: '1', marking: 'Operator station common feed', knifePosition: 'closed' });
+connectSheets('operator-station-feed-source', '+24 V DC',
   cabinetPort('X1', { x: 960, y: 215 }, 1020, 215, 'right'),
+  fieldPort(stationTest, stationDisconnect.ref, pin(stationDisconnect, '1'), 215, 235, 'left'));
+connectSheets('operator-station-feed', '+24 V DC',
+  fieldPort(stationTest, stationDisconnect.ref, pin(stationDisconnect, '2'), 960, 235, 'right'),
   fieldPort(station, start.ref, stationFeed, 215, 270, 'left'),
   { cableId: 'W-03', coreId: '1' });
 wire(station, 'start-switch-feed', '+24 V DC', stationFeed, pin(start, '13'));
 wire(station, 'stop-switch-feed', '+24 V DC', stationFeed, pin(stop, '21'), [{ x: 390, y: 410 }]);
-for (const [button, terminalNumber, contact, signal, coreId, elbow, edgeY] of [
-  [start, 'X10:11', '14', 'S1 start request to DI a.4', '2', 595, 520],
-  [stop, 'X10:12', '22', 'S2 stop request to DI a.5', '3', 598, 555]
+for (const [button, terminalNumber, contact, signal, coreId, elbow, edgeY, ref, y] of [
+  [start, 'X10:11', '14', 'S1 start request to DI a.4', '2', 595, 520, 'X52', 355],
+  [stop, 'X10:12', '22', 'S2 stop request to DI a.5', '3', 598, 555, 'X53', 475]
 ]) {
   const input = pin(plc, terminalNumber);
   const terminal = pin(button, contact);
-  connectSheets(button.id + '-operator-input', signal,
+  const disconnect = device(stationTest, ref, 'phoenix-contact-3210156', 530, y,
+    { terminalStrip: 'XT20', position: coreId, marking: signal, knifePosition: 'closed' });
+  connectSheets(button.id + '-operator-input-plc', signal,
     cabinetPort('A1', input, 215, edgeY, 'left', [{ x: elbow, y: input.y }, { x: elbow, y: edgeY }]),
+    fieldPort(stationTest, ref, pin(disconnect, '1'), 215, y, 'left'));
+  connectSheets(button.id + '-operator-input', signal,
+    fieldPort(stationTest, ref, pin(disconnect, '2'), 960, y, 'right'),
     fieldPort(station, button.ref, terminal, 960, terminal.y, 'right'),
     { cableId: 'W-03', coreId });
 }
@@ -376,7 +388,8 @@ for (const [sheetId, title, text] of [
   [outputSupply, 'PLC OUTPUT GROUP SUPPLY · XT16', 'X41 opens the output-group +24 V supply. X42 and X43 expose the downstream feed and return. CPU power remains connected.'],
   [cpuSupply, 'PLC CPU SUPPLY · XT17', 'X44 opens CPU supply at X10:1. X45 and X46 expose the CPU-side feed and return. The separate output group feed remains connected.'],
   [switchSupply, 'FIELD SWITCH SUPPLY DISCONNECTS · XT18', 'X47 opens W-01 core 1 and X48 opens W-02 core 1. Each feedback return remains wired to its PLC input.'],
-  [positionSignal, 'SLIDE POSITION SIGNAL DISCONNECTS · XT19', 'X49 opens the B1 signal to DI a.0. X50 opens the B2 signal to DI a.1. Both sensors retain their feed and return.']
+  [positionSignal, 'SLIDE POSITION SIGNAL DISCONNECTS · XT19', 'X49 opens the B1 signal to DI a.0. X50 opens the B2 signal to DI a.1. Both sensors retain their feed and return.'],
+  [stationTest, 'OPERATOR STATION CABLE DISCONNECTS · XT20', 'X51 opens the common feed. X52 and X53 open the start and operational stop returns independently.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -554,7 +567,7 @@ const panelLayouts = [
     ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
-    ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18']]
+    ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18', 'XT20']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
     ['Local operator station', ['S1', 'S2']],
