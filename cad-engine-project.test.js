@@ -1327,6 +1327,14 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await touchPin(2, 1).tap();
     assert.equal(await touchWires.count(), 2, 'touch taps finish a second wire with manual bends');
     assert.equal(await touchWires.nth(1).getAttribute('d'), 'M270 100L285 100L285 165L285 185L325 185L325 100L350 100');
+    await touchPin(2, 2).tap();
+    await tapDrawingPoint(410, 245);
+    const openPreview = await touchPage.locator('[data-wire-preview]').getAttribute('d');
+    await touchPage.keyboard.press('Space');
+    await touchPage.keyboard.press('Enter');
+    assert.equal(await touchWires.count(), 3);
+    assert.equal((await touchWires.nth(2).getAttribute('d')).replace(/(L[^L]+)\1$/, '$1'),
+      openPreview.replace(/(L[^L]+)\1$/, '$1'), 'Enter commits the previously placed open route');
     await touchPage.getByRole('button', { name: 'Insert Phoenix Contact PT 2,5-PE terminal' }).tap();
     await tapDrawingPoint(235, 245);
     const placedEarth = touchPage.locator('#userDrawings [data-object].selected-object');
