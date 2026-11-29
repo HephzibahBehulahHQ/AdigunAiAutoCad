@@ -25,11 +25,12 @@ const gripperTest = 'pick-place-gripper-command-test';
 const feedbackTest = 'pick-place-pressure-feedback-test';
 const outputSupply = 'pick-place-output-supply-disconnect';
 const cpuSupply = 'pick-place-cpu-supply-disconnect';
+const switchSupply = 'pick-place-field-switch-supply';
 const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.20',
+  revision: '1.21',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -52,6 +53,7 @@ const project = {
     { id: feedbackTest, number: 'A2/017', name: 'Vacuum and air-pressure feedback test terminals', projectSectionId: 'A2' },
     { id: outputSupply, number: 'A2/018', name: 'PLC output group supply disconnect and test access', projectSectionId: 'A2' },
     { id: cpuSupply, number: 'A2/019', name: 'PLC CPU supply disconnect and test access', projectSectionId: 'A2' },
+    { id: switchSupply, number: 'A2/020', name: 'Field switch supply disconnects', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -177,17 +179,23 @@ for (const [probe, terminalNumber, y, bendX, signal] of [
 
 const vacuumFeed = terminal(confirmation, 'X7', 470, 265, 'XT4', '1', 'Feed to external vacuum switch');
 const vacuumReturn = terminal(confirmation, 'X8', 470, 390, 'XT4', '2', 'Vacuum-achieved contact return');
-connectSheets('vacuum-switch-feed', '+24 V DC',
-  cabinetPort('X1', { x: 270, y: 234 }, 215, 190, 'left', [{ x: 270, y: 190 }]),
-  fieldPort(confirmation, vacuumFeed.ref, pin(vacuumFeed, '1'), 215, 265, 'left'),
-  { cableId: 'W-01', coreId: '1' });
 
 const airFeed = terminal(airPressure, 'X9', 470, 265, 'XT5', '1', 'Feed to external air-pressure switch');
 const airReturn = terminal(airPressure, 'X10', 470, 390, 'XT5', '2', 'Air-pressure-ready contact return');
-connectSheets('air-switch-feed', '+24 V DC',
-  cabinetPort('X1', { x: 960, y: 185 }, 1020, 185, 'right'),
-  fieldPort(airPressure, airFeed.ref, pin(airFeed, '1'), 215, 265, 'left'),
-  { cableId: 'W-02', coreId: '1' });
+for (const [target, id, purpose, cableId, ref, position, y, source] of [
+  [vacuumFeed, 'vacuum-switch-feed', 'Vacuum switch supply', 'W-01', 'X47', '1', 265,
+    cabinetPort(plus.ref, { x: 270, y: 234 }, 215, 190, 'left', [{ x: 270, y: 190 }])],
+  [airFeed, 'air-switch-feed', 'Air-pressure switch supply', 'W-02', 'X48', '2', 425,
+    cabinetPort(plus.ref, { x: 960, y: 185 }, 1020, 185, 'right')]
+]) {
+  const disconnect = device(switchSupply, ref, 'phoenix-contact-3210156', 530, y,
+    { terminalStrip: 'XT18', position, marking: purpose, knifePosition: 'closed' });
+  connectSheets(id + '-source', '+24 V DC', source,
+    fieldPort(switchSupply, ref, pin(disconnect, '1'), 215, y, 'left'));
+  connectSheets(id, '+24 V DC', fieldPort(switchSupply, ref, pin(disconnect, '2'), 960, y, 'right'),
+    fieldPort(target.sheetId, target.ref, pin(target, '1'), 215, target.y, 'left'),
+    { cableId, coreId: '1' });
+}
 for (const [contact, id, signal, input, elbow, edgeY, cableId, disconnectRef, testRef, y, position] of [
   [vacuumReturn, 'vacuum-confirmation', 'Vacuum achieved to DI a.2', 'X10:9', 585, 452, 'W-01', 'X37', 'X39', 255, 1],
   [airReturn, 'air-pressure-confirmation', 'Air pressure ready to DI a.3', 'X10:10', 593, 486, 'W-02', 'X38', 'X40', 425, 3]
@@ -359,7 +367,8 @@ for (const [sheetId, title, text] of [
   [gripperTest, 'VACUUM AND RELEASE COMMAND TEST ACCESS · XT14', 'X33 opens the K1 vacuum command and X34 opens the K2 release command. X35 and X36 expose the corresponding relay-side signals.'],
   [feedbackTest, 'VACUUM AND AIR-PRESSURE FEEDBACK TEST ACCESS · XT15', 'X37 and X38 separate DI a.2 and DI a.3 from the field returns at X39 and X40. Both field switch feeds stay connected.'],
   [outputSupply, 'PLC OUTPUT GROUP SUPPLY · XT16', 'X41 opens the output-group +24 V supply. X42 and X43 expose the downstream feed and return. CPU power remains connected.'],
-  [cpuSupply, 'PLC CPU SUPPLY · XT17', 'X44 opens CPU supply at X10:1. X45 and X46 expose the CPU-side feed and return. The separate output group feed remains connected.']
+  [cpuSupply, 'PLC CPU SUPPLY · XT17', 'X44 opens CPU supply at X10:1. X45 and X46 expose the CPU-side feed and return. The separate output group feed remains connected.'],
+  [switchSupply, 'FIELD SWITCH SUPPLY DISCONNECTS · XT18', 'X47 opens W-01 core 1 and X48 opens W-02 core 1. Each feedback return remains wired to its PLC input.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -537,7 +546,7 @@ const panelLayouts = [
     ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
-    ['Feedback and output supply test access', ['XT15', 'XT16']]
+    ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
     ['Local operator station', ['S1', 'S2']],
