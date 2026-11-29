@@ -32,7 +32,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.23',
+  revision: '1.24',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -442,6 +442,31 @@ const commissioningCases = [
   ['X41', 'PLC output group supply', 'PS1:+', 'X42:1', 'A1:X12:1', 'PS1:+', 'A1:X10:1', [
     ['Field switch feed', 'PS1:+', 'X9:1', true],
     ['Output group common', 'X43:1', 'A1:X12:2', true]
+  ]],
+  ['X44', 'PLC CPU supply', 'PS1:+', 'X45:1', 'A1:X10:1', 'PS1:+', 'A1:X12:1', [
+    ['CPU return', 'X46:1', 'A1:X10:2', true],
+    ['Field switch feed', 'PS1:+', 'X9:1', true]
+  ]],
+  ['X47', 'Vacuum switch supply', 'PS1:+', 'X47:2', 'X7:1', 'PS1:+', 'X9:1', [
+    ['Vacuum feedback return', 'X8:1', 'A1:X10:9', true]
+  ]],
+  ['X48', 'Air-pressure switch supply', 'PS1:+', 'X48:2', 'X9:1', 'PS1:+', 'X7:1', [
+    ['Air-pressure feedback return', 'X10:1', 'A1:X10:10', true]
+  ]],
+  ['X49', 'Retracted position signal', 'B1:4', 'X49:2', 'A1:X10:7', 'B2:4', 'A1:X10:8', [
+    ['Retracted sensor feed', 'PS1:+', 'B1:1', true], ['Retracted sensor return', 'PS1:-', 'B1:3', true]
+  ]],
+  ['X50', 'Extended position signal', 'B2:4', 'X50:2', 'A1:X10:8', 'B1:4', 'A1:X10:7', [
+    ['Extended sensor feed', 'PS1:+', 'B2:1', true], ['Extended sensor return', 'PS1:-', 'B2:3', true]
+  ]],
+  ['X51', 'Operator station common feed', 'PS1:+', 'X51:2', 'S1:13', 'A1:X10:11', 'S1:14', [
+    ['Stop request return', 'A1:X10:12', 'S2:22', true], ['Common feed at both switches', 'S1:13', 'S2:21', true]
+  ]],
+  ['X52', 'Operator station Start request', 'A1:X10:11', 'X52:2', 'S1:14', 'A1:X10:12', 'S2:22', [
+    ['Start switch common feed', 'PS1:+', 'S1:13', true]
+  ]],
+  ['X53', 'Operator station Stop request', 'A1:X10:12', 'X53:2', 'S2:22', 'A1:X10:11', 'S1:14', [
+    ['Stop switch common feed', 'PS1:+', 'S2:21', true]
   ]]
 ];
 function pinNetIndex(model) {
@@ -455,7 +480,7 @@ const wiredProject = JSON.parse(engine.serializeProject(project));
 const closedNets = pinNetIndex(wiredProject);
 for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPlcPin, otherFieldPin, extraChecks = []]] of commissioningCases.entries()) {
   const sheetId = 'pick-place-commission-' + disconnect.toLowerCase();
-  const sheetNumber = disconnect === 'X41' ? 18 : index + 2;
+  const sheetNumber = index < 6 ? index + 2 : index + 12;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: functionName + ' continuity checks', projectSectionId: 'A4' });
   const opened = structuredClone(wiredProject);
@@ -630,7 +655,7 @@ for (const [indexSheet, sections] of [[electricalIndex, ['A2']], [documentIndex,
   addFrontMatterText(indexSheet, 'revision', 'Drawing register · Revision ' + project.revision, 105, 150);
   const entries = project.sheets.filter(sheet => sections.includes(sheet.projectSectionId));
   for (const [index, sheet] of entries.entries()) {
-    const y = 200 + index * 22;
+    const y = 200 + index * Math.min(22, 408 / Math.max(1, entries.length - 1));
     addFrontMatterText(indexSheet, sheet.id + '-number', sheet.number, 105, y);
     addFrontMatterText(indexSheet, sheet.id + '-name', sheet.name, 215, y);
   }
