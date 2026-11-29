@@ -62,6 +62,9 @@ test('individually snapped terminals retain unique IDs and remain on the grid th
   const { symbol } = engine.component(instance.componentId);
   instance.symbolScale = engine.readableSymbolScale(symbol, 0.25, 80);
   instance.pinGridInterval = 80;
+  const layout = engine.componentTerminalLayout(instance, symbol);
+  assert.equal(engine.componentTerminalLayout({ ...instance, x: 160, rotation: 90 }, symbol), layout);
+  assert.notEqual(engine.componentTerminalLayout({ ...instance, symbolScale: instance.symbolScale / 2 }, symbol), layout);
   for (const rotation of [0, 90, 180, 270]) {
     instance.rotation = rotation;
     const pins = engine.worldPins(instance);
