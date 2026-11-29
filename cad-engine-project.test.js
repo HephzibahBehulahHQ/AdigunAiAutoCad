@@ -1940,6 +1940,11 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(await knifePosition.inputValue(), 'open');
     await disconnectPage.locator('[data-action="undo"]').click();
     await disconnectGlyph.locator('path[d="M-12 0L12 0"]').waitFor({ state: 'attached' });
+    await disconnectGlyph.dispatchEvent('dblclick', { bubbles: true });
+    await disconnectPage.keyboard.press('Escape');
+    assert.equal(await popup.isVisible(), false);
+    assert.match(await disconnectGlyph.getAttribute('class'), /selected-object/);
+    assert.equal(await disconnectPage.evaluate(() => document.activeElement.id), 'drawing');
     await disconnectPage.close({ runBeforeUnload: false });
 
     const examplePage = await context.newPage();
