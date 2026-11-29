@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.11",
+  "revision": "1.12",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -69,6 +69,12 @@
       "id": "marshalling-cpu-supply-test",
       "number": "A2/011",
       "name": "XT11 CPU supply voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-indicator-test",
+      "number": "A2/012",
+      "name": "XT12 field indicator voltage test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -2747,7 +2753,14 @@
           "instanceId": "h1",
           "pinId": "x1"
         }
-      }
+      },
+      "bends": [
+        {
+          "x": 475,
+          "y": 330,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "lamp-return-1",
@@ -2771,7 +2784,14 @@
           "instanceId": "x28",
           "pinId": "level-1-left"
         }
-      }
+      },
+      "bends": [
+        {
+          "x": 750,
+          "y": 330,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "w04-core-1-source-1",
@@ -3241,6 +3261,138 @@
       }
     },
     {
+      "id": "indicator-output-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 475,
+      "y": 330,
+      "x1": 475,
+      "y1": 330,
+      "x2": 475,
+      "y2": 435,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "indicator-output-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 475,
+      "y": 435,
+      "x1": 475,
+      "y1": 435,
+      "x2": 260,
+      "y2": 435,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x37",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X37",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT12",
+        "position": "1",
+        "marking": "H1 switched output",
+        "comment": ""
+      },
+      "sheetId": "marshalling-indicator-test"
+    },
+    {
+      "id": "indicator-output-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x37",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "indicator-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 750,
+      "y": 330,
+      "x1": 750,
+      "y1": 330,
+      "x2": 750,
+      "y2": 435,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "indicator-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 750,
+      "y": 435,
+      "x1": 750,
+      "y1": 435,
+      "x2": 960,
+      "y2": 435,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x38",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X38",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT12",
+        "position": "2",
+        "marking": "H1 control 0 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-indicator-test"
+    },
+    {
+      "id": "indicator-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x38",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "marshalling-cabinet-title",
       "sheetId": "marshalling-cabinet",
       "kind": "text",
@@ -3499,6 +3651,30 @@
     {
       "id": "marshalling-cpu-supply-test-scope",
       "sheetId": "marshalling-cpu-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-indicator-test-title",
+      "sheetId": "marshalling-indicator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT12 · FIELD INDICATOR VOLTAGE TEST"
+    },
+    {
+      "id": "marshalling-indicator-test-note",
+      "sheetId": "marshalling-indicator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X37 follows the DQ a.0 signal at H1:X1. X38 follows the 0 V return at H1:X2."
+    },
+    {
+      "id": "marshalling-indicator-test-scope",
+      "sheetId": "marshalling-indicator-test",
       "kind": "text",
       "x": 105,
       "y": 602,
@@ -3782,7 +3958,7 @@
       "kind": "text",
       "x": 135,
       "y": 605,
-      "text": "A2/006 X27:2"
+      "text": "A2/006 X27:2 · A2/012 X37:1 · A2/012 X37:2"
     },
     {
       "id": "marshalling-io-schedule-scope",
@@ -4526,6 +4702,70 @@
             "direction": "left",
             "targetSheetId": "marshalling-cabinet",
             "targetRef": "X4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-output-test",
+      "name": "H1 switched output",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "indicator-output-test-branch-2",
+          "point": {
+            "x": 260,
+            "y": 435
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-indicator-test",
+            "targetRef": "X37"
+          }
+        },
+        {
+          "sheetId": "marshalling-indicator-test",
+          "wireId": "indicator-output-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "H1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-return-test",
+      "name": "H1 control 0 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "indicator-return-test-branch-2",
+          "point": {
+            "x": 960,
+            "y": 435
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-indicator-test",
+            "targetRef": "X38"
+          }
+        },
+        {
+          "sheetId": "marshalling-indicator-test",
+          "wireId": "indicator-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "H1"
           }
         }
       ]

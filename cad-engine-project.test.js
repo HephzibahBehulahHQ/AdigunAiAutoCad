@@ -2283,7 +2283,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
     assert.ok(net.pins.some(pin => pin.ref === 'A1' && pin.number === terminal));
     const sheets = ['marshalling-cabinet', 'marshalling-field'];
     if (terminal === 'X10:4') sheets.push('marshalling-operator-station');
-    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test');
+    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test', 'marshalling-indicator-test');
     assert.deepEqual([...net.sheetIds].sort(), sheets.sort());
   }
   const start = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'S1' && pin.number === '14'));
@@ -2310,7 +2310,9 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(unused, undefined);
   const lampOutput = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'H1' && pin.number === 'X1'));
   assert.deepEqual(lampOutput.pins.map(pin => pin.ref + ':' + pin.number).sort(),
-    ['A1:X12:3', 'H1:X1', 'X25:1', 'X25:2', 'X27:1', 'X27:2']);
+    ['A1:X12:3', 'H1:X1', 'X25:1', 'X25:2', 'X27:1', 'X27:2', 'X37:1', 'X37:2']);
+  assert.ok(reference.pins.some(pin => pin.ref === 'X38' && pin.sheetId === 'marshalling-indicator-test'));
+  assert.notEqual(lampOutput.id, reference.id);
   assert.ok(feed.pins.some(pin => pin.ref === 'A1' && pin.number === 'X12:1'));
   assert.ok(reference.pins.some(pin => pin.ref === 'A1' && pin.number === 'X12:2'));
   assert.ok(reference.pins.some(pin => pin.ref === 'H1' && pin.number === 'X2'));
