@@ -1286,7 +1286,7 @@
       "briefId": "44",
       "role": "standalone-example",
       "path": "examples/real-projects/terminal-marshalling.adigun.json",
-      "revision": "1.4",
+      "revision": "1.5",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1303,8 +1303,8 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 94,
-        "additionalConnectedSheetsRequired": 64,
+        "additionalAuthoredSheetsRequired": 93,
+        "additionalConnectedSheetsRequired": 63,
         "sheetIdsWithoutElectricalConnectivity": []
       },
       "wirePreview": {
@@ -1312,34 +1312,34 @@
         "sheetName": "Controller and XT1 terminals",
         "segments": "33,7,47,7 47,7,47,13 47,13,51,13 33,12,42,12 42,12,42,15 42,15,51,15 15,18,33,18 33,18,33,19 33,19,51,19 15,21,33,21 33,21,33,20 33,20,51,20 49,15,49,20 49,20,49,22 49,22,51,22 15,30,36,30 36,30,36,24 36,24,51,24 8,18,0,18 8,21,0,21 8,30,0,30 30,18,30,14 30,14,15,14 15,34,39,34 39,34,39,26 39,26,51,26 15,38,41,38 41,38,41,27 41,27,51,27 8,14,0,14 8,34,0,34 8,38,0,38 8,55,0,55 38,7,38,0 38,0,84,0 84,0,84,5 84,5,84,7 84,7,85,7 36,12,36,3 36,3,81,3 81,3,81,10 81,10,85,10 81,10,81,12 81,12,81,13 81,13,77,13 77,15,85,15 92,7,100,7 92,10,100,10 92,15,100,15 84,5,83,5 83,5,83,25 83,25,77,25 81,12,81,22 81,22,81,26 81,26,77,26 81,22,85,22 77,28,85,28 92,28,100,28 92,22,100,22"
       },
-      "topologySha256": "121b31092248170205796eacdd510629021c198829440ddc258b67396b059c54",
-      "electricalStructureSha256": "fd350563796b9a79a663d81035cd77ab3ccd0c84bd65f1c85539f84908d8deaf",
+      "topologySha256": "a5d5187b921adbf9f6ef7b1a4ed3f26990c5f1f00532bbadfe049399a220565d",
+      "electricalStructureSha256": "a0edaea9aa7175ff07bc5dd653d2f7a05be2d214e241d55f7823c7c66142113a",
       "csvSha256": {
-        "bom": "7f6e4384c456cfb293ce23383892c341962f1321c2911a75affdce0611d4a6c8",
-        "wires": "c1ccb48125e0f2592d45cc5e81b09d5fd9ed5d9d9662dfd934545adecdcecad5",
-        "terminals": "fa11ec3df32c3354f6f4a61c89bcc5f44296ad945f4ec8a791907d997b19a7d2",
+        "bom": "a7627579ddefa5067955a446d125058025430d30f5d48eb43766fde40a0cab61",
+        "wires": "e9656413d1e6f296ea8dd701dca825e6c99fb5ae43b1bbae8ad9b12ff036b96d",
+        "terminals": "ab4e7848b21f24419d5fb4b37a535a22b3bb1a08be08f4f845b6f78c2ef529c9",
         "plcIo": "1027f0e985eae584630547e3b948828e72593c761a2702de12e2b2d5dab8be49",
         "cables": "671db0469d70751819c20ac4ce60e1262af8c05a17f8b2019cf972cc573b4c00",
-        "devices": "e9eb0369d7829f31afc6d525781ce2612cf8943d763184fdb65294d0f717cec4",
-        "sheets": "22b6f50a7a6416d4cef57eb33fea8c336e30f5616293395d854f9d1d69c0da42"
+        "devices": "44e88b0cb5b18d7c4d300e2886604d4e2f1f0890bdc1e1b327e161f6dd4e943c",
+        "sheets": "f7c73cf943bdd57d9124ddd5b303116b4a0a801091c62a5de7d91c04ceec4f02"
       },
       "metrics": {
-        "sheetCount": 6,
-        "authoredSheetCount": 6,
-        "connectedSheetCount": 6,
-        "contentObjectCount": 158,
+        "sheetCount": 7,
+        "authoredSheetCount": 7,
+        "connectedSheetCount": 7,
+        "contentObjectCount": 167,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 34,
-        "wireCount": 102,
-        "netCount": 23,
+        "componentCount": 36,
+        "wireCount": 106,
+        "netCount": 24,
         "globalNetCount": 9,
-        "crossSheetConnectionCount": 14,
+        "crossSheetConnectionCount": 15,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 9,
-        "wireListRowCount": 102,
-        "terminalListRowCount": 60
+        "wireListRowCount": 106,
+        "terminalListRowCount": 64
       },
       "errors": []
     },
