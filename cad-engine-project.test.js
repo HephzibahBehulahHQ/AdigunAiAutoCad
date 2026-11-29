@@ -789,6 +789,12 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       nodes.map(node => node.dataset.previewDevice)), ['A1', 'A2', 'A3', 'PS1']);
     assert.deepEqual(await overviewDrawing.locator('.preview-wire').evaluateAll(nodes =>
       nodes.map(node => node.dataset.previewWire)), ['loopback-di', 'loopback-cpu']);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.deepEqual(await overviewDrawing.locator('.preview-wire').first().evaluate(node => {
+      const style = getComputedStyle(node);
+      return [style.animationName, style.strokeDasharray, style.strokeWidth];
+    }), ['none', 'none', '5px']);
+    await page.emulateMedia({ reducedMotion: null });
     assert.match(await page.locator('#overviewNet').innerText(), /A3 · X10:4 · DQ a\.0 · 6ES7222-1BH32-0XB0/);
     const hiddenWiresPage = await browser.newPage();
     await hiddenWiresPage.route('**/s7-1200-io-loopback.adigun.json', async route => {
