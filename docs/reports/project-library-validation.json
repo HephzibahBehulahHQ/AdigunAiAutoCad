@@ -1489,7 +1489,7 @@
       "briefId": "34",
       "role": "standalone-example",
       "path": "examples/real-projects/pneumatic-pick-place.adigun.json",
-      "revision": "1.14",
+      "revision": "1.15",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1506,7 +1506,7 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 73,
+        "additionalAuthoredSheetsRequired": 68,
         "additionalConnectedSheetsRequired": 53,
         "sheetIdsWithoutElectricalConnectivity": [
           "pick-place-plc-io-schedule",
@@ -1518,7 +1518,12 @@
           "pick-place-commission-x38",
           "pick-place-cable-w-01",
           "pick-place-cable-w-02",
-          "pick-place-cable-w-03"
+          "pick-place-cable-w-03",
+          "pick-place-terminal-index-1",
+          "pick-place-terminal-index-2",
+          "pick-place-terminal-index-3",
+          "pick-place-terminal-index-4",
+          "pick-place-terminal-index-5"
         ]
       },
       "wirePreview": {
@@ -1535,13 +1540,13 @@
         "plcIo": "341e940557accf997431bf0c6b5a35f03fc60b8912366d0d2ff7c3772690f692",
         "cables": "fced13a82e1bb425ae26ba41ed4167df874e0b8396bb3b462af8ec3e560a7ef8",
         "devices": "10ce82804b8d85f66532dc6574c2525c304eed7a089d104a1532f6af9740eb5f",
-        "sheets": "cc468ce470d9690c92b84f793f0d82239c0e4b302feb95f9ed5a24746fbd0ecb"
+        "sheets": "6780f5570774aea06162c9978bcb70449ca9ef1fb69d2e3c53b4c30e543cdfd1"
       },
       "metrics": {
-        "sheetCount": 27,
-        "authoredSheetCount": 27,
+        "sheetCount": 32,
+        "authoredSheetCount": 32,
         "connectedSheetCount": 17,
-        "contentObjectCount": 401,
+        "contentObjectCount": 576,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 52,
