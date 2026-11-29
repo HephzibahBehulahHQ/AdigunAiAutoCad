@@ -1852,7 +1852,15 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     const disconnectPage = await context.newPage();
     await disconnectPage.goto(new URL('?example=relay-test-bench', address).href);
     const disconnectGlyph = disconnectPage.locator('#userDrawings [data-object="x14"]');
-    await disconnectGlyph.dispatchEvent('dblclick', { bubbles: true });
+    const drawingEdge = await disconnectPage.locator('#drawing').boundingBox();
+    await disconnectGlyph.dispatchEvent('dblclick', {
+      bubbles: true, clientX: drawingEdge.x + drawingEdge.width - 2, clientY: drawingEdge.y + drawingEdge.height - 2
+    });
+    const popup = disconnectPage.locator('#rightPanel.context-inspector.open');
+    const popupBounds = await popup.boundingBox();
+    assert.ok(popupBounds.x + popupBounds.width <= drawingEdge.x + drawingEdge.width);
+    assert.ok(popupBounds.y + popupBounds.height <= drawingEdge.y + drawingEdge.height);
+    assert.equal(await popup.locator('[data-component-property="ref"]').evaluate(node => node === document.activeElement), true);
     const knifePosition = disconnectPage.getByLabel('Knife position', { exact: true });
     assert.equal(await knifePosition.inputValue(), 'closed');
     const initialSymbolTransform = await disconnectGlyph.getAttribute('transform');
