@@ -4253,6 +4253,38 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     if (pending) applyPending();
     return events;
   }
+  function relayCircuitTimeline(circuit, instanceId, transitions) {
+    const objects = Array.isArray(circuit) ? circuit : circuit.objects;
+    const instance = objects.find(object => object.id === instanceId && object.kind === 'component-instance');
+    if (!instance) throw new Error('Select a relay in the active circuit.');
+    const timeline = relayContactTimeline(instance, transitions);
+    const analysis = Array.isArray(circuit) ? analyze(objects) : analyzeProject(circuit);
+    if (analysis.errors.length) throw new Error(analysis.errors.join(' '));
+    const nets = analysis.globalNets || analysis.nets;
+    const pinNets = new Map();
+    const sheetId = instance.sheetId || circuit.sheets?.[0]?.id;
+    for (const net of nets) {
+      for (const pin of net.pins) {
+        if (analysis.globalNets ? pin.sheetId === sheetId && pin.ref === instance.ref : pin.instanceId === instanceId) {
+          pinNets.set(pin.pinId, net.id);
+        }
+      }
+    }
+    const netWires = new Map(nets.map(net => [net.id, net.wireIds]));
+    return timeline.map(event => {
+      const groups = new Map();
+      for (const pair of event.connections) {
+        const endpoints = pair.map(pinId => pinNets.get(pinId) || pinId);
+        const joined = new Set(endpoints.flatMap(id => [...(groups.get(id) || [id])]));
+        for (const id of joined) groups.set(id, joined);
+      }
+      const paths = event.connections.map(pair => {
+        const group = groups.get(pinNets.get(pair[0]) || pair[0]);
+        return { pins: pair, wireIds: [...new Set([...group].flatMap(id => netWires.get(id) || []))].sort() };
+      });
+      return { ...event, paths };
+    });
+  }
   function validateProject(project) {
     const errors = [];
     if (!project || typeof project !== 'object') return { valid: false, errors: ['Project must be a JSON object.'] };
@@ -5304,6 +5336,7 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     catalogItem: catalogItem,
     createInstance: createInstance,
     relayContactTimeline: relayContactTimeline,
+    relayCircuitTimeline: relayCircuitTimeline,
     relayTimingProfile: relayTimingProfile,
     createPanelEnvelope: createPanelEnvelope,
     createProjectModel: createProjectModel,
