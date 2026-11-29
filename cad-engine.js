@@ -4143,6 +4143,9 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       errors.push('Component symbol scale must be between 0.25 and 4.');
     }
     if (instance.mirrorX !== undefined && typeof instance.mirrorX !== 'boolean') errors.push('Component mirror must be a boolean.');
+    if (instance.plcScenario !== undefined && !validPlcScenario(def, instance.plcScenario)) {
+      errors.push('Saved PLC test scenario is invalid.');
+    }
     if (![0, 90, 180, 270].includes(instance.rotation)) errors.push('Component rotation must be 0, 90, 180, or 270 degrees.');
     if (typeof instance.id !== 'string' || !instance.id || instance.id.length > 100) errors.push('Component instance ID is invalid.');
     if (typeof instance.ref !== 'string' || !instance.ref.trim() || instance.ref.length > 32) errors.push('Component reference is invalid.');
@@ -4166,6 +4169,17 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       });
     }
     return { valid: errors.length === 0, errors: errors, definition: def };
+  }
+
+  function validPlcScenario(definition, scenario) {
+    if (definition?.id !== 'siemens-6es7212-1ae40-0xb0' || !scenario || typeof scenario !== 'object') return false;
+    const { output, input, secondInput, operator, durationMs, scanMs, delayMs, secondDurationMs, seriesResistanceOhms } = scenario;
+    const channel = (terminal, type) => definition.symbol.pins.some(pin => pin.localNumber === terminal && plcChannelType(pin) === type);
+    return channel(output, 'DQ') && (input === '' || channel(input, 'DI'))
+      && (secondInput === '' || input !== '' && secondInput !== input && channel(secondInput, 'DI'))
+      && ['and', 'or'].includes(operator) && [durationMs, scanMs, secondDurationMs].every(value => finite(value) && value > 0)
+      && finite(delayMs) && delayMs >= 0
+      && (seriesResistanceOhms === null || finite(seriesResistanceOhms) && seriesResistanceOhms >= 0);
   }
 
   function moveInstance(instance, x, y) {

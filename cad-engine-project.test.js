@@ -3197,6 +3197,15 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.deepEqual(andResult.relays[0].timeline.map(event=>event.timeMs),[0,25,38]);
   const orResult=engine.plcDigitalRule(project,'a1',{...twoInputScenario,operator:'or'});
   assert.deepEqual(orResult.outputTransitions,[{timeMs:10,energized:true},{timeMs:40,energized:false}]);
+  const scenarioProject=structuredClone(project);
+  const savedCpu=scenarioProject.objects.find(object=>object.id==='a1');
+  savedCpu.plcScenario={output:'X12:3',input:'X10:7',secondInput:'X10:8',operator:'and',
+    durationMs:20,scanMs:10,delayMs:10,secondDurationMs:20,seriesResistanceOhms:50};
+  const reopenedScenario=engine.parseProject(engine.serializeProject(scenarioProject));
+  assert.equal(reopenedScenario.valid,true);
+  assert.deepEqual(reopenedScenario.project.objects.find(object=>object.id==='a1').plcScenario,savedCpu.plcScenario);
+  savedCpu.plcScenario.secondInput=savedCpu.plcScenario.input;
+  assert.equal(engine.validateInstance(savedCpu).valid,false);
   const report = engine.analyzeProject(project);
   assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [100, 116, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();

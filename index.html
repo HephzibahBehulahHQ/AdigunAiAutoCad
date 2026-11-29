@@ -2119,7 +2119,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         +'<button type="button" class="command-item" data-test-relay="'+escapeHtml(obj.id)+'">Run coil pulse</button><output aria-live="polite" style="white-space:pre-line"></output><div data-relay-steps></div></div>':'')
       +(window.AdigunCADEngine.dcSupplyProfile(def)?'<div class="inspector-block"><button type="button" class="command-item" data-trace-supply="'+escapeHtml(obj.id)+'" aria-pressed="false">Trace ideal DC output</button><output aria-live="polite"></output></div>':'')
       +(state.projectModel&&def.id==='siemens-6es7212-1ae40-0xb0'
-        ?'<div class="inspector-block" data-plc-pulse><label class="property-row"><span>Test output</span><select>'
+        ?'<div class="inspector-block" data-plc-pulse><label class="property-row"><span>Test output</span><select data-plc-output>'
           +def.symbol.pins.filter(pin=>/^DQ /.test(pin.name)).map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join('')
           +'</select></label><label class="property-row"><span>Pulse trigger</span><select data-plc-input><option value="">Manual output</option>'
           +inputOptions
@@ -2130,7 +2130,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
           +'<label class="property-row"><span>Second input delay (ms)</span><input data-plc-delay type="number" min="0" step="any" value="10"></label>'
           +'<label class="property-row"><span>Second pulse duration (ms)</span><input data-plc-duration-two type="number" min="0.001" step="any" value="20"></label></details>'
           +'<details><summary>Relay load estimate</summary><label class="property-row"><span>Total series resistance (Ω)</span><input data-plc-series-resistance type="number" min="0" step="any" placeholder="Optional"></label></details>'
-          +'<button type="button" class="command-item" data-run-plc-pulse="'+escapeHtml(obj.id)+'">Run output pulse</button><output aria-live="polite" style="white-space:pre-line"></output></div>':'')
+          +'<button type="button" class="command-item" data-run-plc-pulse="'+escapeHtml(obj.id)+'">Run output pulse</button>'
+          +'<button type="button" class="command-item" data-save-plc-scenario="'+escapeHtml(obj.id)+'"'+(obj.locked?' disabled':'')+'>Save test scenario</button><output aria-live="polite" style="white-space:pre-line"></output></div>':'')
       +drawingAppearanceFields(obj)
     
       +'<div class="property-row"><span>Part number</span><strong>'+escapeHtml(def.manufacturerPartNumber)+'</strong></div>'
@@ -2147,6 +2148,15 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       +(source?'<a class="component-source" href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">Manufacturer source · '+escapeHtml(source.retrievedAt)+'</a>':'')
       +'<p class="notice component-specs">'+escapeHtml(def.family==='user-authored'?'Project-defined geometry and terminal anchors.':[def.symbol.numberingNote,behaviorNote,'Manufacturer ratings remain read-only.'].filter(Boolean).join(' '))+'</p>'
       +'<button class="command-item" data-delete-object="'+escapeHtml(obj.id)+'"><span>⌫</span><span>Remove verified component</span><kbd>Delete</kbd></button>';
+    const plcBlock=host.querySelector('[data-plc-pulse]');
+    if(plcBlock&&obj.plcScenario){
+      for(const [name,field] of Object.entries(plcScenarioFields(plcBlock)))field.value=obj.plcScenario[name]??'';
+    }
+  }
+  function plcScenarioFields(block){
+    const names={output:'output',input:'input',secondInput:'input-two',operator:'operator',
+      durationMs:'duration',scanMs:'scan',delayMs:'delay',secondDurationMs:'duration-two',seriesResistanceOhms:'series-resistance'};
+    return Object.fromEntries(Object.entries(names).map(([key,attribute])=>[key,block.querySelector('[data-plc-'+attribute+']')]));
   }
   let activeComponentEdit=null;
   $('#inspectorContent').addEventListener('change',function(event){
@@ -2223,6 +2233,26 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
 
   let drawStart=null,freehandPoints=null,placementPreview=null,objectDrag=null,resizeDrag=null,selectionBox=null;
   $('#inspectorContent').addEventListener('click',event=>{
+    const saveScenario=event.target.closest('[data-save-plc-scenario]');
+    if(saveScenario){
+      const object=state.objects.find(item=>item.id===saveScenario.dataset.savePlcScenario);
+      if(!object||object.locked)return;
+      const block=saveScenario.closest('[data-plc-pulse]');
+      const output=block.querySelector('output');
+      const fields=plcScenarioFields(block);
+      const scenario=Object.fromEntries(Object.entries(fields).map(([name,field])=>[
+        name, field.type==='number'?(field.value===''?null:field.valueAsNumber):field.value
+      ]));
+      const validation=window.AdigunCADEngine.validateInstance({...object,plcScenario:scenario});
+      if(!validation.valid){output.textContent=validation.errors.join(' ');return;}
+      if(JSON.stringify(object.plcScenario)!==JSON.stringify(scenario)){
+        pushUndo();
+        object.plcScenario=scenario;
+        persist();
+      }
+      output.textContent='Test scenario saved with '+object.ref+'.';
+      return;
+    }
     const plc=event.target.closest('[data-run-plc-pulse]');
     if(plc){
       const block=plc.closest('[data-plc-pulse]');
