@@ -2505,6 +2505,9 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const elbow=bends?.length?{x:end.x,y:previous.y}:{x:previous.x,y:end.y};
     return [...(bends||[]),elbow];
   }
+  function draftedWire(start,end,bends){
+    return {x1:start.x,y1:start.y,x2:end.x,y2:end.y,bends:draftWireBends(start,end,bends)};
+  }
   function previewWire(start,end,color,bends){
     if(!wirePreview?.isConnected){
       wirePreview=document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -2515,7 +2518,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       userDrawings.append(wirePreview);
     }
     wirePreview.setAttribute('stroke',color);
-    wirePreview.setAttribute('d',wirePath({x1:start.x,y1:start.y,x2:end.x,y2:end.y,bends:start===wireStart?draftWireBends(start,end,bends):bends}));
+    wirePreview.setAttribute('d',wirePath(start===wireStart?draftedWire(start,end,bends):{x1:start.x,y1:start.y,x2:end.x,y2:end.y,bends}));
   }
   function previewWireReroute(wire,point){
     const bends=point?[...wireBends,point]:wireBends;
@@ -2570,6 +2573,9 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     }else if(clicked&&wireStart.fromPin&&!terminal&&!junction){
       const previous=wireBends.at(-1)||wireStart;
       if(Math.hypot(end.x-previous.x,end.y-previous.y)<1e-7)return;
+      const route=window.AdigunCADEngine.wireRoutePoints(draftedWire(wireStart,end,wireBends));
+      const elbow=route.at(-2);
+      if(previous.x!==end.x&&previous.y!==end.y&&elbow.x===previous.x)wireBends.push(elbow);
       wireBends.push(end);
       previewWire(wireStart,end,state.strokeColor,wireBends);
       notify('Bend added. Click another bend or a terminal. Enter finishes an open end.');

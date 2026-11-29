@@ -1200,7 +1200,11 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.notEqual(await elbowPreview.getAttribute('d'), defaultRoute, 'Space switches the preview elbow');
     await wiringPage.keyboard.press('Space');
     assert.equal(await elbowPreview.getAttribute('d'), defaultRoute);
+    await wiringPage.keyboard.press('Space');
+    const chosenRoute = await elbowPreview.getAttribute('d');
     await clickDrawingPoint(250, 165);
+    assert.ok((await elbowPreview.getAttribute('d')).startsWith(chosenRoute), 'placing a bend preserves the visible elbow');
+    await wiringPage.keyboard.press('Space');
     await clickDrawingPoint(380, 190);
     const manualEndClick = await terminalClickPoint(terminalIds[2], 2);
     await wiringPage.mouse.click(manualEndClick.x, manualEndClick.y);
@@ -1214,7 +1218,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     const manualSaved = engine.parseProject(await wiringPage.evaluate(() => window.__savedProjectWrites[0]));
     assert.equal(manualSaved.valid, true, manualSaved.errors.join(' '));
     const manualWire = manualSaved.project.objects.find(object => object.kind === 'wire' && object.id !== wireId);
-    assert.deepEqual(manualWire.bends, [{ x: 250, y: 165 }, { x: 380, y: 190 }]);
+    const originalManualStart = engine.worldPins(unusedTerminal).find(item => item.number === '2');
+    assert.deepEqual(manualWire.bends, [
+      { x: originalManualStart.x, y: 165 }, { x: 250, y: 165 }, { x: 250, y: 190 }, { x: 380, y: 190 }
+    ]);
     const [manualStart, manualEnd] = terminalIds.slice(1).map(id => {
       const component = manualSaved.project.objects.find(object => object.id === id);
       return engine.worldPins(component).find(item => item.number === '2');
