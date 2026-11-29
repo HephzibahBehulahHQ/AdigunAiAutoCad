@@ -3140,6 +3140,16 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   execFileSync(process.execPath, [path.join(__dirname, 'scripts/author-water-treatment-dosing.js')]);
   const file = path.join(__dirname, 'examples/real-projects/water-treatment-dosing.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
+  const relayTrace = engine.relayCircuitTimeline(project, 'k1', [
+    { timeMs: 0, energized: true }, { timeMs: 20, energized: false }
+  ]);
+  assert.deepEqual(relayTrace.map(event => event.timeMs), [0, 5, 28]);
+  const tracedWires = event => new Set(event.paths.flatMap(path => path.wireIds));
+  assert.ok(tracedWires(relayTrace[0]).has('dosing-enable-interface:dosing-contact-common'));
+  assert.equal(tracedWires(relayTrace[0]).has('dosing-enable-interface:dosing-contact-no'), false);
+  assert.ok(tracedWires(relayTrace[1]).has('dosing-enable-interface:dosing-contact-no'));
+  assert.ok(tracedWires(relayTrace[1]).has('dosing-enable-interface-field-test:dosing-enable-interface-field-test-x114-field'));
+  assert.equal(tracedWires(relayTrace[2]).has('dosing-enable-interface:dosing-contact-no'), false);
   const report = engine.analyzeProject(project);
   assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [100, 116, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();

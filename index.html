@@ -137,6 +137,7 @@
     #studioContinuity[hidden]{display:none}
     #studioContinuity output{font:11px system-ui,sans-serif;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #userDrawings [data-continuity-net]{stroke:#078589;filter:drop-shadow(0 0 2px #5eead466)}
+    #userDrawings [data-relay-trace]{stroke:#a24f05;filter:drop-shadow(0 0 2px #ffaf55)}
   }
   #rightPanel.context-inspector.open{position:fixed;inset:auto;left:var(--inspector-x);top:var(--inspector-y);width:min(320px,calc(100vw - 16px));max-height:min(360px,calc(100vh - 16px));z-index:45;box-shadow:0 12px 35px #0009;border:1px solid #39556c;border-radius:10px;overflow:auto}
   #rightPanel.context-inspector:not(.drafting-settings) #inspectorContent>.inspector-block:not(#selectionDetails){display:none}
@@ -2111,7 +2112,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const timing=window.AdigunCADEngine.relayTimingProfile(def);
     host.innerHTML='<div class="inspector-title">'+(def.family==='user-authored'?'Project symbol · ':'Verified component · ')+escapeHtml(def.model)+'</div>'
       +(timing?'<div class="inspector-block" data-relay-timing><label class="property-row"><span>Ideal coil pulse (ms)</span><input type="number" min="0.001" step="any" value="'+(timing.responseMs+timing.releaseMs+1)+'"></label>'
-        +'<button type="button" class="command-item" data-test-relay="'+escapeHtml(obj.id)+'">Run coil pulse</button><output aria-live="polite" style="white-space:pre-line"></output></div>':'')
+        +'<button type="button" class="command-item" data-test-relay="'+escapeHtml(obj.id)+'">Run coil pulse</button><output aria-live="polite" style="white-space:pre-line"></output><div data-relay-steps></div></div>':'')
       +drawingAppearanceFields(obj)
     
       +'<div class="property-row"><span>Part number</span><strong>'+escapeHtml(def.manufacturerPartNumber)+'</strong></div>'
@@ -2213,13 +2214,40 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     if(!duration.reportValidity()||!(duration.valueAsNumber>0))return;
     const engine=window.AdigunCADEngine;
     const pins=new Map(engine.worldPins(relay).map(pin=>[pin.id,pin.number]));
-    const timeline=engine.relayContactTimeline(relay,[
-      {timeMs:0,energized:true},{timeMs:duration.valueAsNumber,energized:false}
-    ]);
-    block.querySelector('output').textContent=timeline.map(({timeMs,connections})=>{
+    const output=block.querySelector('output');
+    const steps=block.querySelector('[data-relay-steps]');
+    steps.replaceChildren();
+    function highlight(ids){
+      for(const wire of userDrawings.querySelectorAll('path[data-object]')){
+        wire.toggleAttribute('data-relay-trace',ids.has(wire.dataset.object)||ids.has(state.sheet+':'+wire.dataset.object));
+      }
+    }
+    highlight(new Set());
+    let timeline;
+    try{
+      timeline=engine.relayCircuitTimeline(state.projectModel?electricalProject():state.objects,relay.id,[
+        {timeMs:0,energized:true},{timeMs:duration.valueAsNumber,energized:false}
+      ]);
+    }catch(error){output.textContent=error.message;return;}
+    output.textContent=timeline.map(({timeMs,connections})=>{
       const closed=connections.map(pair=>pair.map(id=>pins.get(id)).join('–')).join(', ');
       return timeMs+' ms · '+(closed?'Closed '+closed:'All contacts open');
     }).join('\n');
+    for(const event of timeline){
+      const ids=new Set(event.paths.flatMap(path=>path.wireIds));
+      if(!ids.size)continue;
+      const step=document.createElement('button');
+      step.className='command-item';
+      step.type='button';
+      step.textContent='Trace '+event.timeMs+' ms · '+ids.size+' wire segments';
+      step.setAttribute('aria-pressed','false');
+      step.addEventListener('click',()=>{
+        const active=step.getAttribute('aria-pressed')!=='true';
+        for(const item of steps.children)item.setAttribute('aria-pressed',String(active&&item===step));
+        highlight(active?ids:new Set());
+      });
+      steps.append(step);
+    }
   });
   let wirePinIndicator=null,wireReroute=null,regionExport=false,wireVerticalFirst=false;
   function showWirePin(pin){
@@ -2848,10 +2876,12 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       const report=linked?engine.analyzeProject(electricalProject()):engine.analyze(state.objects);
       const nets=linked?report.globalNets:report.nets;
       const selected=new Set(state.selectedObjectIds);
-      const wireIds=new Set((nets||[]).filter(net=>net.wireIds.some(id=>selected.has(id))
-        ||net.pins.some(pin=>selected.has(pin.instanceId))).flatMap(net=>net.wireIds));
+      const selectedRefs=new Set(state.objects.filter(object=>selected.has(object.id)&&object.kind==='component-instance').map(object=>object.ref));
+      const selectedWireIds=linked?new Set([...selected].map(id=>state.sheet+':'+id)):selected;
+      const wireIds=new Set((nets||[]).filter(net=>net.wireIds.some(id=>selectedWireIds.has(id))
+        ||net.pins.some(pin=>linked?pin.sheetId===state.sheet&&selectedRefs.has(pin.ref):selected.has(pin.instanceId))).flatMap(net=>net.wireIds));
       for(const wire of userDrawings.querySelectorAll('path[data-object]')){
-        wire.toggleAttribute('data-continuity-net',wireIds.has(wire.dataset.object));
+        wire.toggleAttribute('data-continuity-net',wireIds.has(linked?state.sheet+':'+wire.dataset.object:wire.dataset.object));
       }
       continuityOutput.textContent=report.errors.length?'Review wiring':(nets?.length||0)+' nets · '+report.openEndpointCount+' open';
     });
