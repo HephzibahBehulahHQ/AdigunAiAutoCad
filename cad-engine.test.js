@@ -6295,6 +6295,11 @@ test('the project-library manifest and generated validation report match the cur
   const previewSegments = relay.wirePreview.segments.split(' ').map(segment => segment.split(',').map(Number));
   assert.equal(previewSegments.length, 12);
   assert.ok(previewSegments.every(segment => segment.length === 4 && segment.every(coordinate => coordinate >= 0 && coordinate <= 100)));
+  const sensor = report.projects.find(project => project.id === 'ifm-sensor-plc-input');
+  const sensorSegments = sensor.wirePreview.segments.split(' ').map(segment => segment.split(',').map(Number));
+  assert.ok(sensorSegments.some(segment => segment.join(',') === '49,9,28,9'));
+  assert.ok(sensorSegments.some(segment => segment.join(',') === '28,9,28,6'));
+  assert.ok(sensorSegments.every(([x1, y1, x2, y2]) => (x1 === x2) !== (y1 === y2)));
   assert.ok(relay.metrics.authoredSheetCount > relay.metrics.connectedSheetCount);
   assert.equal(relay.releaseScale.qualified, false);
   assert.equal(relay.releaseScale.additionalAuthoredSheetsRequired, 28);
