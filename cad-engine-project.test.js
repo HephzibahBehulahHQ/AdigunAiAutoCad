@@ -1321,7 +1321,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(await bendJunction.getAttribute('cx'), '280');
     assert.equal(await bendJunction.getAttribute('cy'), '200');
     await wiringPage.locator('#maximize').click();
-    await terminal.dispatchEvent('click', { bubbles: true });
+    await pin(terminalIds[0], 1).click();
     await wiringPage.locator('#drawing').focus();
     const compactZoom = Number.parseInt(await wiringPage.locator('#zoomValue').innerText(), 10);
     const position = () => terminal.evaluate(node => ({
