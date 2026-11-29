@@ -22,11 +22,12 @@ const station = 'pick-place-local-operator-station';
 const sensorTest = 'pick-place-sensor-test-access';
 const motionTest = 'pick-place-motion-command-test';
 const gripperTest = 'pick-place-gripper-command-test';
+const feedbackTest = 'pick-place-pressure-feedback-test';
 const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.11',
+  revision: '1.12',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -46,6 +47,7 @@ const project = {
     { id: sensorTest, number: 'A2/014', name: 'Position sensor feed disconnect and test terminals', projectSectionId: 'A2' },
     { id: motionTest, number: 'A2/015', name: 'Slide command disconnect and test terminals', projectSectionId: 'A2' },
     { id: gripperTest, number: 'A2/016', name: 'Vacuum and release command disconnect and test terminals', projectSectionId: 'A2' },
+    { id: feedbackTest, number: 'A2/017', name: 'Vacuum and air-pressure feedback test terminals', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -146,10 +148,6 @@ connectSheets('vacuum-switch-feed', '+24 V DC',
   cabinetPort('X1', { x: 270, y: 234 }, 215, 190, 'left', [{ x: 270, y: 190 }]),
   fieldPort(confirmation, vacuumFeed.ref, pin(vacuumFeed, '1'), 215, 265, 'left'),
   { cableId: 'W-01', coreId: '1' });
-connectSheets('vacuum-confirmation', 'XT4 vacuum achieved to DI a.2',
-  cabinetPort('A1', pin(plc, 'X10:9'), 215, 452, 'left', [{ x: 585, y: 378 }, { x: 585, y: 452 }]),
-  fieldPort(confirmation, vacuumReturn.ref, pin(vacuumReturn, '1'), 215, 390, 'left'),
-  { cableId: 'W-01', coreId: '2' });
 
 const airFeed = terminal(airPressure, 'X9', 470, 265, 'XT5', '1', 'Feed to external air-pressure switch');
 const airReturn = terminal(airPressure, 'X10', 470, 390, 'XT5', '2', 'Air-pressure-ready contact return');
@@ -157,10 +155,23 @@ connectSheets('air-switch-feed', '+24 V DC',
   cabinetPort('X1', { x: 960, y: 185 }, 1020, 185, 'right'),
   fieldPort(airPressure, airFeed.ref, pin(airFeed, '1'), 215, 265, 'left'),
   { cableId: 'W-02', coreId: '1' });
-connectSheets('air-pressure-confirmation', 'XT5 air pressure ready to DI a.3',
-  cabinetPort('A1', pin(plc, 'X10:10'), 215, 486, 'left', [{ x: 593, y: 396 }, { x: 593, y: 486 }]),
-  fieldPort(airPressure, airReturn.ref, pin(airReturn, '1'), 215, 390, 'left'),
-  { cableId: 'W-02', coreId: '2' });
+for (const [contact, id, signal, input, elbow, edgeY, cableId, disconnectRef, testRef, y, position] of [
+  [vacuumReturn, 'vacuum-confirmation', 'Vacuum achieved to DI a.2', 'X10:9', 585, 452, 'W-01', 'X37', 'X39', 255, 1],
+  [airReturn, 'air-pressure-confirmation', 'Air pressure ready to DI a.3', 'X10:10', 593, 486, 'W-02', 'X38', 'X40', 425, 3]
+]) {
+  const disconnect = device(feedbackTest, disconnectRef, 'phoenix-contact-3210156', 440, y,
+    { terminalStrip: 'XT15', position: String(position), marking: signal, knifePosition: 'closed' });
+  const test = terminal(feedbackTest, testRef, 710, y, 'XT15', String(position + 1), 'Field-side ' + signal);
+  const channel = pin(plc, input);
+  connectSheets(id + '-plc', signal,
+    cabinetPort('A1', channel, 215, edgeY, 'left', [{ x: elbow, y: channel.y }, { x: elbow, y: edgeY }]),
+    fieldPort(feedbackTest, disconnect.ref, pin(disconnect, '1'), 215, y, 'left'));
+  wire(feedbackTest, id + '-test', signal, pin(disconnect, '2'), pin(test, '1'));
+  connectSheets(id, signal,
+    fieldPort(feedbackTest, test.ref, pin(test, '2'), 960, y, 'right'),
+    fieldPort(contact.sheetId, contact.ref, pin(contact, '1'), 215, contact.y, 'left'),
+    { cableId, coreId: '2' });
+}
 
 const commandAccess = new Map([
   [extend, motionTest, 'XT13', 'X29', 'X31', 'Extend', 255, '1', '2'],
@@ -312,7 +323,8 @@ for (const [sheetId, title, text] of [
   [station, 'LOCAL START AND OPERATIONAL STOP · S1 AND S2', 'W-03 carries the feed and both request inputs. S1 closes DI a.4 and S2 opens DI a.5 when pressed. Emergency-stop functions remain outside this drawing.'],
   [sensorTest, 'POSITION SENSOR FEED TEST ACCESS · XT12', 'X26 disconnects the B1 and B2 feed. X27 and X28 expose the downstream +24 V and 0 V reference. Test equipment and procedures remain unassigned.'],
   [motionTest, 'SLIDE COMMAND TEST ACCESS · XT13', 'X29 and X30 open the respective extend and retract coil commands. X31 and X32 expose the downstream signals. Physical energy isolation remains outside this drawing.'],
-  [gripperTest, 'VACUUM AND RELEASE COMMAND TEST ACCESS · XT14', 'X33 opens the K1 vacuum command and X34 opens the K2 release command. X35 and X36 expose the corresponding relay-side signals.']
+  [gripperTest, 'VACUUM AND RELEASE COMMAND TEST ACCESS · XT14', 'X33 opens the K1 vacuum command and X34 opens the K2 release command. X35 and X36 expose the corresponding relay-side signals.'],
+  [feedbackTest, 'VACUUM AND AIR-PRESSURE FEEDBACK TEST ACCESS · XT15', 'X37 and X38 separate DI a.2 and DI a.3 from the field returns at X39 and X40. Both field switch feeds stay connected.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label

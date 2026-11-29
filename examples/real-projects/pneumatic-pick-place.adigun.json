@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.11",
+  "revision": "1.12",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -99,6 +99,12 @@
       "id": "pick-place-gripper-command-test",
       "number": "A2/016",
       "name": "Vacuum and release command disconnect and test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-pressure-feedback-test",
+      "number": "A2/017",
+      "name": "Vacuum and air-pressure feedback test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -857,62 +863,6 @@
       "coreId": "1"
     },
     {
-      "id": "vacuum-confirmation-cabinet",
-      "sheetId": "pick-place-plc",
-      "kind": "wire",
-      "potential": "XT4 vacuum achieved to DI a.2",
-      "stroke": "#38734b",
-      "strokeWidth": 1.5,
-      "x": 600,
-      "y": 378,
-      "x1": 600,
-      "y1": 378,
-      "x2": 215,
-      "y2": 452,
-      "bends": [
-        {
-          "x": 585,
-          "y": 378
-        },
-        {
-          "x": 585,
-          "y": 452
-        }
-      ],
-      "pinAttachments": {
-        "start": {
-          "instanceId": "a1",
-          "pinId": "x10-9"
-        },
-        "end": null
-      },
-      "cableId": "W-01",
-      "coreId": "2"
-    },
-    {
-      "id": "vacuum-confirmation-field",
-      "sheetId": "pick-place-vacuum-confirmation",
-      "kind": "wire",
-      "potential": "XT4 vacuum achieved to DI a.2",
-      "stroke": "#38734b",
-      "strokeWidth": 1.5,
-      "x": 435,
-      "y": 390,
-      "x1": 435,
-      "y1": 390,
-      "x2": 215,
-      "y2": 390,
-      "pinAttachments": {
-        "start": {
-          "instanceId": "x8",
-          "pinId": "level-1-left"
-        },
-        "end": null
-      },
-      "cableId": "W-01",
-      "coreId": "2"
-    },
-    {
       "schemaVersion": 1,
       "kind": "component-instance",
       "id": "x9",
@@ -986,10 +936,202 @@
       "coreId": "1"
     },
     {
-      "id": "air-pressure-confirmation-cabinet",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x37",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X37",
+      "x": 440,
+      "y": 255,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "1",
+        "marking": "Vacuum achieved to DI a.2",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-pressure-feedback-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x39",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X39",
+      "x": 710,
+      "y": 255,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "2",
+        "marking": "Field-side Vacuum achieved to DI a.2",
+        "comment": ""
+      },
+      "sheetId": "pick-place-pressure-feedback-test"
+    },
+    {
+      "id": "vacuum-confirmation-plc-cabinet",
       "sheetId": "pick-place-plc",
       "kind": "wire",
-      "potential": "XT5 air pressure ready to DI a.3",
+      "potential": "Vacuum achieved to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 600,
+      "y": 378,
+      "x1": 600,
+      "y1": 378,
+      "x2": 215,
+      "y2": 452,
+      "bends": [
+        {
+          "x": 585,
+          "y": 378
+        },
+        {
+          "x": 585,
+          "y": 452
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-9"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "vacuum-confirmation-plc-field",
+      "sheetId": "pick-place-pressure-feedback-test",
+      "kind": "wire",
+      "potential": "Vacuum achieved to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 405,
+      "y": 255,
+      "x1": 405,
+      "y1": 255,
+      "x2": 215,
+      "y2": 255,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x37",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "vacuum-confirmation-test",
+      "sheetId": "pick-place-pressure-feedback-test",
+      "kind": "wire",
+      "potential": "Vacuum achieved to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 475,
+      "y": 255,
+      "x1": 475,
+      "y1": 255,
+      "x2": 675,
+      "y2": 255,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x37",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x39",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "vacuum-confirmation-cabinet",
+      "sheetId": "pick-place-pressure-feedback-test",
+      "kind": "wire",
+      "potential": "Vacuum achieved to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 745,
+      "y": 255,
+      "x1": 745,
+      "y1": 255,
+      "x2": 960,
+      "y2": 255,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x39",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "2"
+    },
+    {
+      "id": "vacuum-confirmation-field",
+      "sheetId": "pick-place-vacuum-confirmation",
+      "kind": "wire",
+      "potential": "Vacuum achieved to DI a.2",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 390,
+      "x1": 435,
+      "y1": 390,
+      "x2": 215,
+      "y2": 390,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x8",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x38",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X38",
+      "x": 440,
+      "y": 425,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "3",
+        "marking": "Air pressure ready to DI a.3",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-pressure-feedback-test"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x40",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X40",
+      "x": 710,
+      "y": 425,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "4",
+        "marking": "Field-side Air pressure ready to DI a.3",
+        "comment": ""
+      },
+      "sheetId": "pick-place-pressure-feedback-test"
+    },
+    {
+      "id": "air-pressure-confirmation-plc-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "Air pressure ready to DI a.3",
       "stroke": "#38734b",
       "strokeWidth": 1.5,
       "x": 600,
@@ -1014,6 +1156,72 @@
           "pinId": "x10-10"
         },
         "end": null
+      }
+    },
+    {
+      "id": "air-pressure-confirmation-plc-field",
+      "sheetId": "pick-place-pressure-feedback-test",
+      "kind": "wire",
+      "potential": "Air pressure ready to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 405,
+      "y": 425,
+      "x1": 405,
+      "y1": 425,
+      "x2": 215,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x38",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "air-pressure-confirmation-test",
+      "sheetId": "pick-place-pressure-feedback-test",
+      "kind": "wire",
+      "potential": "Air pressure ready to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 475,
+      "y": 425,
+      "x1": 475,
+      "y1": 425,
+      "x2": 675,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x38",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x40",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "air-pressure-confirmation-cabinet",
+      "sheetId": "pick-place-pressure-feedback-test",
+      "kind": "wire",
+      "potential": "Air pressure ready to DI a.3",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 745,
+      "y": 425,
+      "x1": 745,
+      "y1": 425,
+      "x2": 960,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x40",
+          "pinId": "level-1-right"
+        },
+        "end": null
       },
       "cableId": "W-02",
       "coreId": "2"
@@ -1022,7 +1230,7 @@
       "id": "air-pressure-confirmation-field",
       "sheetId": "pick-place-air-pressure-confirmation",
       "kind": "wire",
-      "potential": "XT5 air pressure ready to DI a.3",
+      "potential": "Air pressure ready to DI a.3",
       "stroke": "#38734b",
       "strokeWidth": 1.5,
       "x": 435,
@@ -3661,6 +3869,22 @@
       "text": "X33 opens the K1 vacuum command and X34 opens the K2 release command. X35 and X36 expose the corresponding relay-side signals."
     },
     {
+      "id": "pick-place-pressure-feedback-test-note-0",
+      "sheetId": "pick-place-pressure-feedback-test",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "VACUUM AND AIR-PRESSURE FEEDBACK TEST ACCESS · XT15"
+    },
+    {
+      "id": "pick-place-pressure-feedback-test-note-1",
+      "sheetId": "pick-place-pressure-feedback-test",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "X37 and X38 separate DI a.2 and DI a.3 from the field returns at X39 and X40. Both field switch feeds stay connected."
+    },
+    {
       "id": "plc-io-title",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
@@ -3672,7 +3896,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.11",
+      "text": "A1 hardware channel connections · Revision 1.12",
       "x": 105,
       "y": 150
     },
@@ -3800,9 +4024,17 @@
       "id": "plc-io-row-2-pins-0",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A2/005 X8:1 · A2/005 X8:2",
+      "text": "A2/005 X8:1 · A2/005 X8:2 · A2/017 X37:1",
       "x": 640,
       "y": 305
+    },
+    {
+      "id": "plc-io-row-2-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "A2/017 X37:2 · A2/017 X39:1 · A2/017 X39:2",
+      "x": 640,
+      "y": 321
     },
     {
       "id": "plc-io-row-3-0",
@@ -3832,9 +4064,17 @@
       "id": "plc-io-row-3-pins-0",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A2/006 X10:1 · A2/006 X10:2",
+      "text": "A2/006 X10:1 · A2/006 X10:2 · A2/017 X38:1",
       "x": 640,
       "y": 342
+    },
+    {
+      "id": "plc-io-row-3-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "A2/017 X38:2 · A2/017 X40:1 · A2/017 X40:2",
+      "x": 640,
+      "y": 358
     },
     {
       "id": "plc-io-row-4-0",
@@ -4295,38 +4535,6 @@
       ]
     },
     {
-      "id": "vacuum-confirmation",
-      "name": "XT4 vacuum achieved to DI a.2",
-      "endpoints": [
-        {
-          "sheetId": "pick-place-plc",
-          "wireId": "vacuum-confirmation-cabinet",
-          "point": {
-            "x": 215,
-            "y": 452
-          },
-          "connector": {
-            "direction": "left",
-            "targetSheetId": "pick-place-vacuum-confirmation",
-            "targetRef": "X8"
-          }
-        },
-        {
-          "sheetId": "pick-place-vacuum-confirmation",
-          "wireId": "vacuum-confirmation-field",
-          "point": {
-            "x": 215,
-            "y": 390
-          },
-          "connector": {
-            "direction": "left",
-            "targetSheetId": "pick-place-plc",
-            "targetRef": "A1"
-          }
-        }
-      ]
-    },
-    {
       "id": "air-switch-feed",
       "name": "+24 V DC",
       "endpoints": [
@@ -4359,18 +4567,114 @@
       ]
     },
     {
-      "id": "air-pressure-confirmation",
-      "name": "XT5 air pressure ready to DI a.3",
+      "id": "vacuum-confirmation-plc",
+      "name": "Vacuum achieved to DI a.2",
       "endpoints": [
         {
           "sheetId": "pick-place-plc",
-          "wireId": "air-pressure-confirmation-cabinet",
+          "wireId": "vacuum-confirmation-plc-cabinet",
+          "point": {
+            "x": 215,
+            "y": 452
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-pressure-feedback-test",
+            "targetRef": "X37"
+          }
+        },
+        {
+          "sheetId": "pick-place-pressure-feedback-test",
+          "wireId": "vacuum-confirmation-plc-field",
+          "point": {
+            "x": 215,
+            "y": 255
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vacuum-confirmation",
+      "name": "Vacuum achieved to DI a.2",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-pressure-feedback-test",
+          "wireId": "vacuum-confirmation-cabinet",
+          "point": {
+            "x": 960,
+            "y": 255
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-vacuum-confirmation",
+            "targetRef": "X8"
+          }
+        },
+        {
+          "sheetId": "pick-place-vacuum-confirmation",
+          "wireId": "vacuum-confirmation-field",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-pressure-feedback-test",
+            "targetRef": "X39"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-pressure-confirmation-plc",
+      "name": "Air pressure ready to DI a.3",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "air-pressure-confirmation-plc-cabinet",
           "point": {
             "x": 215,
             "y": 486
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "pick-place-pressure-feedback-test",
+            "targetRef": "X38"
+          }
+        },
+        {
+          "sheetId": "pick-place-pressure-feedback-test",
+          "wireId": "air-pressure-confirmation-plc-field",
+          "point": {
+            "x": 215,
+            "y": 425
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-pressure-confirmation",
+      "name": "Air pressure ready to DI a.3",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-pressure-feedback-test",
+          "wireId": "air-pressure-confirmation-cabinet",
+          "point": {
+            "x": 960,
+            "y": 425
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "pick-place-air-pressure-confirmation",
             "targetRef": "X10"
           }
@@ -4384,8 +4688,8 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "pick-place-plc",
-            "targetRef": "A1"
+            "targetSheetId": "pick-place-pressure-feedback-test",
+            "targetRef": "X40"
           }
         }
       ]
