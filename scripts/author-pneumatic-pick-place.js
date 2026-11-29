@@ -34,7 +34,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.25',
+  revision: '1.26',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -657,16 +657,32 @@ for (const [index, [id, title, zones, scope]] of panelLayouts.entries()) {
   }
 }
 
+const bom = engine.billOfMaterials(wiredProject.objects);
+if (!bom.valid) throw new Error(bom.errors.join(' '));
+const bomSheet = { id: 'pick-place-bill-of-materials', number: 'A4/027', name: 'Modeled hardware bill of materials', projectSectionId: 'A4' };
+project.sheets.push(bomSheet);
+addDrawingText(bomSheet, 'title', 'MODELED HARDWARE BILL OF MATERIALS', 105, 105);
+addDrawingText(bomSheet, 'revision', 'Saved drawing · Revision ' + project.revision, 105, 150);
+const bomColumns = [105, 165, 355, 635];
+['Qty', 'Manufacturer', 'Catalog part number', 'Model'].forEach((heading, index) =>
+  addDrawingText(bomSheet, 'heading-' + index, heading, bomColumns[index], 200));
+for (const [index, row] of bom.rows.entries()) {
+  const y = 235 + index * 34;
+  [String(row.quantity), row.manufacturer, row.partNumber, row.model].forEach((value, column) =>
+    addDrawingText(bomSheet, row.componentId + '-' + column, value, bomColumns[column], y));
+}
+addDrawingText(bomSheet, 'scope', 'Counts cover schematic instances. Cable hardware, enclosure and pneumatic components remain unassigned.', 105, 610);
+
 project.sheets.sort((a, b) => a.number.localeCompare(b.number));
 const overview = { id: 'pick-place-overview', number: 'A1/001', name: 'Project overview and design boundary', projectSectionId: 'A1' };
 const electricalIndex = { id: 'pick-place-electrical-index', number: 'A1/002', name: 'Electrical drawing index', projectSectionId: 'A1' };
 const documentIndex = { id: 'pick-place-document-index', number: 'A1/003', name: 'Layout and documentation index', projectSectionId: 'A1' };
 project.sheets.unshift(overview, electricalIndex, documentIndex);
-function addFrontMatterText(sheet, id, text, x, y) {
+function addDrawingText(sheet, id, text, x, y) {
   project.objects.push({ id: sheet.id + '-' + id, kind: 'text', sheetId: sheet.id, text, x, y });
 }
-addFrontMatterText(overview, 'title', project.project.toUpperCase(), 105, 105);
-addFrontMatterText(overview, 'revision', 'Design reference · Revision ' + project.revision, 105, 150);
+addDrawingText(overview, 'title', project.project.toUpperCase(), 105, 105);
+addDrawingText(overview, 'revision', 'Design reference · Revision ' + project.revision, 105, 150);
 const overviewNotes = [
   'PS1 supplies the 24 V DC control circuit. A1 reads position, feedback and operator requests.',
   'K1–K4 provide isolated dry-contact pilot requests. K5 and K6 inhibit the opposite slide command.',
@@ -675,15 +691,15 @@ const overviewNotes = [
   'PLC sequencing, valve hardware, protective device selection and field dimensions are unassigned.',
   'The operational stop is a PLC request. Safety functions and field acceptance are outside this design.'
 ];
-overviewNotes.forEach((note, index) => addFrontMatterText(overview, 'note-' + index, note, 105, 215 + index * 49));
+overviewNotes.forEach((note, index) => addDrawingText(overview, 'note-' + index, note, 105, 215 + index * 49));
 for (const [indexSheet, sections] of [[electricalIndex, ['A2']], [documentIndex, ['A3', 'A4']]]) {
-  addFrontMatterText(indexSheet, 'title', indexSheet.name.toUpperCase(), 105, 105);
-  addFrontMatterText(indexSheet, 'revision', 'Drawing register · Revision ' + project.revision, 105, 150);
+  addDrawingText(indexSheet, 'title', indexSheet.name.toUpperCase(), 105, 105);
+  addDrawingText(indexSheet, 'revision', 'Drawing register · Revision ' + project.revision, 105, 150);
   const entries = project.sheets.filter(sheet => sections.includes(sheet.projectSectionId));
   for (const [index, sheet] of entries.entries()) {
     const y = 200 + index * Math.min(22, 408 / Math.max(1, entries.length - 1));
-    addFrontMatterText(indexSheet, sheet.id + '-number', sheet.number, 105, y);
-    addFrontMatterText(indexSheet, sheet.id + '-name', sheet.name, 215, y);
+    addDrawingText(indexSheet, sheet.id + '-number', sheet.number, 105, y);
+    addDrawingText(indexSheet, sheet.id + '-name', sheet.name, 215, y);
   }
 }
 

@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.25",
+  "revision": "1.26",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -333,6 +333,12 @@
       "id": "pick-place-commission-x53",
       "number": "A4/026",
       "name": "Operator station Stop request continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-bill-of-materials",
+      "number": "A4/027",
+      "name": "Modeled hardware bill of materials",
       "projectSectionId": "A4"
     }
   ],
@@ -5234,7 +5240,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.25",
+      "text": "A1 hardware channel connections · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -5722,7 +5728,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -5858,7 +5864,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -5994,7 +6000,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -6130,7 +6136,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -6266,7 +6272,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -6402,7 +6408,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -6538,7 +6544,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -6738,7 +6744,7 @@
       "id": "pick-place-commission-x44-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x44",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -6938,7 +6944,7 @@
       "id": "pick-place-commission-x47-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x47",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -7106,7 +7112,7 @@
       "id": "pick-place-commission-x48-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x48",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -7274,7 +7280,7 @@
       "id": "pick-place-commission-x49-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x49",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -7474,7 +7480,7 @@
       "id": "pick-place-commission-x50-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x50",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -7674,7 +7680,7 @@
       "id": "pick-place-commission-x51-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x51",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -7874,7 +7880,7 @@
       "id": "pick-place-commission-x52-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x52",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -8042,7 +8048,7 @@
       "id": "pick-place-commission-x53-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x53",
-      "text": "Expected CAD continuity · Revision 1.25",
+      "text": "Expected CAD continuity · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -8210,7 +8216,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.25",
+      "text": "Field cable terminations · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -8330,7 +8336,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.25",
+      "text": "Field cable terminations · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -8450,7 +8456,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.25",
+      "text": "Field cable terminations · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -8602,7 +8608,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.25",
+      "text": "Saved wiring · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -8882,7 +8888,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.25",
+      "text": "Saved wiring · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -9162,7 +9168,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.25",
+      "text": "Saved wiring · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -9442,7 +9448,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.25",
+      "text": "Saved wiring · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -9722,7 +9728,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.25",
+      "text": "Saved wiring · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -10002,7 +10008,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.25",
+      "text": "Saved wiring · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -10282,7 +10288,7 @@
       "id": "pick-place-terminal-index-7-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Saved wiring · Revision 1.25",
+      "text": "Saved wiring · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -11679,6 +11685,382 @@
       "y": 521
     },
     {
+      "id": "pick-place-bill-of-materials-title",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "MODELED HARDWARE BILL OF MATERIALS",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-bill-of-materials-revision",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Saved drawing · Revision 1.26",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-bill-of-materials-heading-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Qty",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-bill-of-materials-heading-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Manufacturer",
+      "x": 165,
+      "y": 200
+    },
+    {
+      "id": "pick-place-bill-of-materials-heading-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Catalog part number",
+      "x": 355,
+      "y": 200
+    },
+    {
+      "id": "pick-place-bill-of-materials-heading-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Model",
+      "x": 635,
+      "y": 200
+    },
+    {
+      "id": "pick-place-bill-of-materials-ifm-ifs204-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "2",
+      "x": 105,
+      "y": 235
+    },
+    {
+      "id": "pick-place-bill-of-materials-ifm-ifs204-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "ifm",
+      "x": 165,
+      "y": 235
+    },
+    {
+      "id": "pick-place-bill-of-materials-ifm-ifs204-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "IFB3004BBPKG/US-104",
+      "x": 355,
+      "y": 235
+    },
+    {
+      "id": "pick-place-bill-of-materials-ifm-ifs204-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "IFS204",
+      "x": 635,
+      "y": 235
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-2966171-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "6",
+      "x": 105,
+      "y": 269
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-2966171-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Phoenix Contact",
+      "x": 165,
+      "y": 269
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-2966171-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "2966171",
+      "x": 355,
+      "y": 269
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-2966171-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "PLC-RSC- 24DC/21",
+      "x": 635,
+      "y": 269
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3209510-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "30",
+      "x": 105,
+      "y": 303
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3209510-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Phoenix Contact",
+      "x": 165,
+      "y": 303
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3209510-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "3209510",
+      "x": 355,
+      "y": 303
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3209510-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "PT 2,5",
+      "x": 635,
+      "y": 303
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3209536-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "7",
+      "x": 105,
+      "y": 337
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3209536-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Phoenix Contact",
+      "x": 165,
+      "y": 337
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3209536-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "3209536",
+      "x": 355,
+      "y": 337
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3209536-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "PT 2,5-PE",
+      "x": 635,
+      "y": 337
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3210156-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "16",
+      "x": 105,
+      "y": 371
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3210156-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Phoenix Contact",
+      "x": 165,
+      "y": 371
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3210156-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "3210156",
+      "x": 355,
+      "y": 371
+    },
+    {
+      "id": "pick-place-bill-of-materials-phoenix-contact-3210156-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "PT 2,5-MT",
+      "x": 635,
+      "y": 371
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5aa31-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "1",
+      "x": 105,
+      "y": 405
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5aa31-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Schneider Electric",
+      "x": 165,
+      "y": 405
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5aa31-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "XB5AA31",
+      "x": 355,
+      "y": 405
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5aa31-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Harmony XB5 XB5AA31",
+      "x": 635,
+      "y": 405
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5aa42-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "1",
+      "x": 105,
+      "y": 439
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5aa42-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Schneider Electric",
+      "x": 165,
+      "y": 439
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5aa42-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "XB5AA42",
+      "x": 355,
+      "y": 439
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5aa42-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Harmony XB5 XB5AA42",
+      "x": 635,
+      "y": 439
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "2",
+      "x": 105,
+      "y": 473
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Schneider Electric",
+      "x": 165,
+      "y": 473
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "XB5AVB3",
+      "x": 355,
+      "y": 473
+    },
+    {
+      "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Harmony XB5 XB5AVB3",
+      "x": 635,
+      "y": 473
+    },
+    {
+      "id": "pick-place-bill-of-materials-siemens-6es7212-1ae40-0xb0-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "1",
+      "x": 105,
+      "y": 507
+    },
+    {
+      "id": "pick-place-bill-of-materials-siemens-6es7212-1ae40-0xb0-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Siemens",
+      "x": 165,
+      "y": 507
+    },
+    {
+      "id": "pick-place-bill-of-materials-siemens-6es7212-1ae40-0xb0-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "6ES7212-1AE40-0XB0",
+      "x": 355,
+      "y": 507
+    },
+    {
+      "id": "pick-place-bill-of-materials-siemens-6es7212-1ae40-0xb0-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "SIMATIC S7-1200 CPU 1212C DC/DC/DC",
+      "x": 635,
+      "y": 507
+    },
+    {
+      "id": "pick-place-bill-of-materials-siemens-sitop-psu100c-6ep1332-5ba00-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "1",
+      "x": 105,
+      "y": 541
+    },
+    {
+      "id": "pick-place-bill-of-materials-siemens-sitop-psu100c-6ep1332-5ba00-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Siemens",
+      "x": 165,
+      "y": 541
+    },
+    {
+      "id": "pick-place-bill-of-materials-siemens-sitop-psu100c-6ep1332-5ba00-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "6EP1332-5BA00",
+      "x": 355,
+      "y": 541
+    },
+    {
+      "id": "pick-place-bill-of-materials-siemens-sitop-psu100c-6ep1332-5ba00-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "SITOP PSU100C · 24 V/2.5 A",
+      "x": 635,
+      "y": 541
+    },
+    {
+      "id": "pick-place-bill-of-materials-scope",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Counts cover schematic instances. Cable hardware, enclosure and pneumatic components remain unassigned.",
+      "x": 105,
+      "y": 610
+    },
+    {
       "id": "pick-place-overview-title",
       "kind": "text",
       "sheetId": "pick-place-overview",
@@ -11690,7 +12072,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.25",
+      "text": "Design reference · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -11754,7 +12136,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.25",
+      "text": "Drawing register · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -12154,7 +12536,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.25",
+      "text": "Drawing register · Revision 1.26",
       "x": 105,
       "y": 150
     },
@@ -12180,7 +12562,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A3/002",
       "x": 105,
-      "y": 215.11111111111111
+      "y": 214.57142857142858
     },
     {
       "id": "pick-place-document-index-pick-place-layout-field-name",
@@ -12188,7 +12570,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Field equipment and connection zones",
       "x": 215,
-      "y": 215.11111111111111
+      "y": 214.57142857142858
     },
     {
       "id": "pick-place-document-index-pick-place-plc-io-schedule-number",
@@ -12196,7 +12578,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/001",
       "x": 105,
-      "y": 230.22222222222223
+      "y": 229.14285714285714
     },
     {
       "id": "pick-place-document-index-pick-place-plc-io-schedule-name",
@@ -12204,7 +12586,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Wired PLC I/O schedule",
       "x": 215,
-      "y": 230.22222222222223
+      "y": 229.14285714285714
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x33-number",
@@ -12212,7 +12594,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/002",
       "x": 105,
-      "y": 245.33333333333331
+      "y": 243.71428571428572
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x33-name",
@@ -12220,7 +12602,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Vacuum command continuity checks",
       "x": 215,
-      "y": 245.33333333333331
+      "y": 243.71428571428572
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x34-number",
@@ -12228,7 +12610,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/003",
       "x": 105,
-      "y": 260.44444444444446
+      "y": 258.2857142857143
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x34-name",
@@ -12236,7 +12618,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Release command continuity checks",
       "x": 215,
-      "y": 260.44444444444446
+      "y": 258.2857142857143
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x29-number",
@@ -12244,7 +12626,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/004",
       "x": 105,
-      "y": 275.55555555555554
+      "y": 272.8571428571429
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x29-name",
@@ -12252,7 +12634,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Slide extend command continuity checks",
       "x": 215,
-      "y": 275.55555555555554
+      "y": 272.8571428571429
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x30-number",
@@ -12260,7 +12642,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/005",
       "x": 105,
-      "y": 290.66666666666663
+      "y": 287.42857142857144
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x30-name",
@@ -12268,7 +12650,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Slide retract command continuity checks",
       "x": 215,
-      "y": 290.66666666666663
+      "y": 287.42857142857144
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x37-number",
@@ -12276,7 +12658,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/006",
       "x": 105,
-      "y": 305.77777777777777
+      "y": 302
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x37-name",
@@ -12284,7 +12666,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Vacuum achieved feedback continuity checks",
       "x": 215,
-      "y": 305.77777777777777
+      "y": 302
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x38-number",
@@ -12292,7 +12674,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/007",
       "x": 105,
-      "y": 320.8888888888889
+      "y": 316.57142857142856
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x38-name",
@@ -12300,7 +12682,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Air pressure ready feedback continuity checks",
       "x": 215,
-      "y": 320.8888888888889
+      "y": 316.57142857142856
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-01-number",
@@ -12308,7 +12690,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/008",
       "x": 105,
-      "y": 336
+      "y": 331.1428571428571
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-01-name",
@@ -12316,7 +12698,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-01 · Vacuum switch cable schedule",
       "x": 215,
-      "y": 336
+      "y": 331.1428571428571
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-02-number",
@@ -12324,7 +12706,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/009",
       "x": 105,
-      "y": 351.1111111111111
+      "y": 345.7142857142857
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-02-name",
@@ -12332,7 +12714,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-02 · Air-pressure switch cable schedule",
       "x": 215,
-      "y": 351.1111111111111
+      "y": 345.7142857142857
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-03-number",
@@ -12340,7 +12722,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/010",
       "x": 105,
-      "y": 366.22222222222223
+      "y": 360.2857142857143
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-03-name",
@@ -12348,7 +12730,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-03 · Local operator station cable schedule",
       "x": 215,
-      "y": 366.22222222222223
+      "y": 360.2857142857143
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-1-number",
@@ -12356,7 +12738,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/011",
       "x": 105,
-      "y": 381.3333333333333
+      "y": 374.8571428571429
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-1-name",
@@ -12364,7 +12746,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT1:1 to XT4:2",
       "x": 215,
-      "y": 381.3333333333333
+      "y": 374.8571428571429
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-2-number",
@@ -12372,7 +12754,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/012",
       "x": 105,
-      "y": 396.44444444444446
+      "y": 389.42857142857144
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-2-name",
@@ -12380,7 +12762,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT5:1 to XT8:2",
       "x": 215,
-      "y": 396.44444444444446
+      "y": 389.42857142857144
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-3-number",
@@ -12388,7 +12770,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/013",
       "x": 105,
-      "y": 411.55555555555554
+      "y": 404
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-3-name",
@@ -12396,7 +12778,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT9:1 to XT11:2",
       "x": 215,
-      "y": 411.55555555555554
+      "y": 404
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-4-number",
@@ -12404,7 +12786,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/014",
       "x": 105,
-      "y": 426.66666666666663
+      "y": 418.57142857142856
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-4-name",
@@ -12412,7 +12794,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT11:3 to XT13:4",
       "x": 215,
-      "y": 426.66666666666663
+      "y": 418.57142857142856
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-5-number",
@@ -12420,7 +12802,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/015",
       "x": 105,
-      "y": 441.77777777777777
+      "y": 433.1428571428571
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-5-name",
@@ -12428,7 +12810,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT14:1 to XT15:4",
       "x": 215,
-      "y": 441.77777777777777
+      "y": 433.1428571428571
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-6-number",
@@ -12436,7 +12818,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/016",
       "x": 105,
-      "y": 456.88888888888886
+      "y": 447.7142857142857
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-6-name",
@@ -12444,7 +12826,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT16:1 to XT18:2",
       "x": 215,
-      "y": 456.88888888888886
+      "y": 447.7142857142857
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-7-number",
@@ -12452,7 +12834,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/017",
       "x": 105,
-      "y": 472
+      "y": 462.2857142857143
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-7-name",
@@ -12460,7 +12842,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT19:1 to XT20:3",
       "x": 215,
-      "y": 472
+      "y": 462.2857142857143
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x41-number",
@@ -12468,7 +12850,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/018",
       "x": 105,
-      "y": 487.1111111111111
+      "y": 476.85714285714283
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x41-name",
@@ -12476,7 +12858,7 @@
       "sheetId": "pick-place-document-index",
       "text": "PLC output group supply continuity checks",
       "x": 215,
-      "y": 487.1111111111111
+      "y": 476.85714285714283
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x44-number",
@@ -12484,7 +12866,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/019",
       "x": 105,
-      "y": 502.22222222222223
+      "y": 491.42857142857144
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x44-name",
@@ -12492,7 +12874,7 @@
       "sheetId": "pick-place-document-index",
       "text": "PLC CPU supply continuity checks",
       "x": 215,
-      "y": 502.22222222222223
+      "y": 491.42857142857144
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x47-number",
@@ -12500,7 +12882,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/020",
       "x": 105,
-      "y": 517.3333333333333
+      "y": 506
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x47-name",
@@ -12508,7 +12890,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Vacuum switch supply continuity checks",
       "x": 215,
-      "y": 517.3333333333333
+      "y": 506
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x48-number",
@@ -12516,7 +12898,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/021",
       "x": 105,
-      "y": 532.4444444444445
+      "y": 520.5714285714286
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x48-name",
@@ -12524,7 +12906,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Air-pressure switch supply continuity checks",
       "x": 215,
-      "y": 532.4444444444445
+      "y": 520.5714285714286
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x49-number",
@@ -12532,7 +12914,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/022",
       "x": 105,
-      "y": 547.5555555555555
+      "y": 535.1428571428571
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x49-name",
@@ -12540,7 +12922,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Retracted position signal continuity checks",
       "x": 215,
-      "y": 547.5555555555555
+      "y": 535.1428571428571
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x50-number",
@@ -12548,7 +12930,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/023",
       "x": 105,
-      "y": 562.6666666666666
+      "y": 549.7142857142858
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x50-name",
@@ -12556,7 +12938,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Extended position signal continuity checks",
       "x": 215,
-      "y": 562.6666666666666
+      "y": 549.7142857142858
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x51-number",
@@ -12564,7 +12946,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/024",
       "x": 105,
-      "y": 577.7777777777778
+      "y": 564.2857142857142
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x51-name",
@@ -12572,7 +12954,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Operator station common feed continuity checks",
       "x": 215,
-      "y": 577.7777777777778
+      "y": 564.2857142857142
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x52-number",
@@ -12580,7 +12962,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/025",
       "x": 105,
-      "y": 592.8888888888889
+      "y": 578.8571428571429
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x52-name",
@@ -12588,7 +12970,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Operator station Start request continuity checks",
       "x": 215,
-      "y": 592.8888888888889
+      "y": 578.8571428571429
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x53-number",
@@ -12596,13 +12978,29 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/026",
       "x": 105,
-      "y": 608
+      "y": 593.4285714285714
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x53-name",
       "kind": "text",
       "sheetId": "pick-place-document-index",
       "text": "Operator station Stop request continuity checks",
+      "x": 215,
+      "y": 593.4285714285714
+    },
+    {
+      "id": "pick-place-document-index-pick-place-bill-of-materials-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/027",
+      "x": 105,
+      "y": 608
+    },
+    {
+      "id": "pick-place-document-index-pick-place-bill-of-materials-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Modeled hardware bill of materials",
       "x": 215,
       "y": 608
     }
