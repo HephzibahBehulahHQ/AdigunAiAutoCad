@@ -24,11 +24,12 @@ const motionTest = 'pick-place-motion-command-test';
 const gripperTest = 'pick-place-gripper-command-test';
 const feedbackTest = 'pick-place-pressure-feedback-test';
 const outputSupply = 'pick-place-output-supply-disconnect';
+const cpuSupply = 'pick-place-cpu-supply-disconnect';
 const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.19',
+  revision: '1.20',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -50,6 +51,7 @@ const project = {
     { id: gripperTest, number: 'A2/016', name: 'Vacuum and release command disconnect and test terminals', projectSectionId: 'A2' },
     { id: feedbackTest, number: 'A2/017', name: 'Vacuum and air-pressure feedback test terminals', projectSectionId: 'A2' },
     { id: outputSupply, number: 'A2/018', name: 'PLC output group supply disconnect and test access', projectSectionId: 'A2' },
+    { id: cpuSupply, number: 'A2/019', name: 'PLC CPU supply disconnect and test access', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -102,7 +104,7 @@ const zero = terminal(cabinet, 'X2', 355, 280, 'XT1', '2', 'PS1 control return')
 const b1 = device(sensors, 'B1', 'ifm-ifs204', 630, 290, { marking: 'Slide retracted' });
 const b2 = device(sensors, 'B2', 'ifm-ifs204', 630, 435, { marking: 'Slide extended' });
 
-wire(cabinet, 'cpu-feed', '+24 V DC', pin(plus, '2'), pin(plc, 'X10:1'));
+wire(cabinet, 'control-feed-trunk', '+24 V DC', pin(plus, '2'), { x: 465, y: 234 });
 wire(cabinet, 'cpu-return', '0 V', pin(zero, '2'), pin(plc, 'X10:2'), [{ x: 455, y: 280 }, { x: 455, y: 252 }]);
 wire(cabinet, 'di-common', '0 V', { x: 510, y: 252 }, pin(plc, 'X10:6'), [{ x: 510, y: 324 }]);
 wire(cabinet, 'dq-common', '0 V', { x: 455, y: 280 }, pin(plc, 'X12:2'),
@@ -127,6 +129,22 @@ connectSheets('dq-feed', '+24 V DC', cabinetPort(plc.ref, dqFeedPin, 1020, dqFee
 connectSheets('dq-return-test', '0 V',
   cabinetPort('X2', { x: 935, y: 602 }, 1020, 602, 'right'),
   fieldPort(outputSupply, outputCommonTest.ref, pin(outputCommonTest, '1'), 215, 420, 'left'));
+
+const cpuDisconnect = device(cpuSupply, 'X44', 'phoenix-contact-3210156', 440, 270,
+  { terminalStrip: 'XT17', position: '1', marking: 'CPU supply feed disconnect', knifePosition: 'closed' });
+const cpuTest = terminal(cpuSupply, 'X45', 710, 270, 'XT17', '2', 'CPU downstream supply test');
+const cpuReturnTest = terminal(cpuSupply, 'X46', 710, 420, 'XT17', '3', 'CPU return test');
+connectSheets('cpu-feed-source', '+24 V DC',
+  cabinetPort(plus.ref, { x: 465, y: 234 }, 215, 165, 'left', [{ x: 465, y: 165 }]),
+  fieldPort(cpuSupply, cpuDisconnect.ref, pin(cpuDisconnect, '1'), 215, 270, 'left'));
+wire(cpuSupply, 'cpu-feed-test', '+24 V DC', pin(cpuDisconnect, '2'), pin(cpuTest, '1'));
+const cpuFeedPin = pin(plc, 'X10:1');
+connectSheets('cpu-feed', '+24 V DC',
+  cabinetPort(plc.ref, cpuFeedPin, 215, 336, 'left', [{ x: 560, y: cpuFeedPin.y }, { x: 560, y: 336 }]),
+  fieldPort(cpuSupply, cpuTest.ref, pin(cpuTest, '2'), 960, 270, 'right'));
+connectSheets('cpu-return-test', '0 V',
+  cabinetPort(zero.ref, { x: 455, y: 280 }, 215, 370, 'left', [{ x: 455, y: 370 }]),
+  fieldPort(cpuSupply, cpuReturnTest.ref, pin(cpuReturnTest, '1'), 215, 420, 'left'));
 const sensorDisconnect = device(sensorTest, 'X26', 'phoenix-contact-3210156', 440, 290,
   { terminalStrip: 'XT12', position: '1', marking: 'Position sensor feed disconnect', knifePosition: 'closed' });
 const sensorTestFeed = terminal(sensorTest, 'X27', 710, 290, 'XT12', '2', 'Switched position sensor feed');
@@ -340,7 +358,8 @@ for (const [sheetId, title, text] of [
   [motionTest, 'SLIDE COMMAND TEST ACCESS · XT13', 'X29 and X30 open the respective extend and retract coil commands. X31 and X32 expose the downstream signals. Physical energy isolation remains outside this drawing.'],
   [gripperTest, 'VACUUM AND RELEASE COMMAND TEST ACCESS · XT14', 'X33 opens the K1 vacuum command and X34 opens the K2 release command. X35 and X36 expose the corresponding relay-side signals.'],
   [feedbackTest, 'VACUUM AND AIR-PRESSURE FEEDBACK TEST ACCESS · XT15', 'X37 and X38 separate DI a.2 and DI a.3 from the field returns at X39 and X40. Both field switch feeds stay connected.'],
-  [outputSupply, 'PLC OUTPUT GROUP SUPPLY · XT16', 'X41 opens the output-group +24 V supply. X42 and X43 expose the downstream feed and return. CPU power remains connected.']
+  [outputSupply, 'PLC OUTPUT GROUP SUPPLY · XT16', 'X41 opens the output-group +24 V supply. X42 and X43 expose the downstream feed and return. CPU power remains connected.'],
+  [cpuSupply, 'PLC CPU SUPPLY · XT17', 'X44 opens CPU supply at X10:1. X45 and X46 expose the CPU-side feed and return. The separate output group feed remains connected.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -514,7 +533,7 @@ for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
 const panelLayouts = [
   ['cabinet', 'Control cabinet mounting zones', [
     ['Supply and incoming power', ['PS1', 'XT9', 'XT10']],
-    ['PLC and control distribution', ['A1', 'XT1', 'XT12']],
+    ['PLC and control distribution', ['A1', 'XT1', 'XT12', 'XT17']],
     ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],

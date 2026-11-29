@@ -3500,15 +3500,25 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const file = path.join(__dirname, 'examples/real-projects/pneumatic-pick-place.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [40, 40, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [41, 43, 0, 0]);
   const supplyCommissioning = project.sheets.find(sheet => sheet.id === 'pick-place-commission-x41');
+  const cpuIsolated = structuredClone(project);
+  cpuIsolated.objects.find(object => object.ref === 'X44').properties.knifePosition = 'open';
+  const isolatedCpuNets = engine.analyzeProject(cpuIsolated).globalNets;
+  const netFor = (ref, number) => isolatedCpuNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+  assert.ok(netFor('A1', 'X10:1'));
+  assert.equal(netFor('A1', 'X10:1'), netFor('X45', '1'));
+  assert.notEqual(netFor('A1', 'X10:1'), netFor('PS1', '+'));
+  assert.equal(netFor('PS1', '+'), netFor('A1', 'X12:1'));
+  assert.equal(netFor('PS1', '+'), netFor('X9', '1'));
+  assert.equal(netFor('A1', 'X10:2'), netFor('X46', '1'));
   assert.equal(supplyCommissioning.number, 'A4/017');
   const openResults = project.objects.filter(object => object.sheetId === supplyCommissioning.id && /-result-\d-open$/.test(object.id));
   assert.deepEqual(openResults.map(object => object.text), ['Separated', 'Connected', 'Connected', 'Connected', 'Connected']);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
-    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X41:2,X42:1,X42:2,X7:1,X7:2,X9:1,X9:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2', 'A1:X10:11,S1:14', 'A1:X10:12,S2:22',
-    'A1:X10:2,A1:X10:6,A1:X12:2,B1:3,B2:3,K1:A2,K2:A2,K3:A2,K4:A2,K5:A2,K6:A2,PS1:-,X28:1,X28:2,X2:1,X2:2,X43:1,X43:2',
+    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X41:2,X42:1,X42:2,X44:1,X44:2,X45:1,X45:2,X7:1,X7:2,X9:1,X9:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2', 'A1:X10:11,S1:14', 'A1:X10:12,S2:22',
+    'A1:X10:2,A1:X10:6,A1:X12:2,B1:3,B2:3,K1:A2,K2:A2,K3:A2,K4:A2,K5:A2,K6:A2,PS1:-,X28:1,X28:2,X2:1,X2:2,X43:1,X43:2,X46:1,X46:2',
     'A1:X10:7,B1:4', 'A1:X10:8,B2:4', 'A1:X10:9,X37:1,X37:2,X39:1,X39:2,X8:1,X8:2', 'A1:X12:3,K1:A1,X33:1,X33:2,X35:1,X35:2', 'A1:X12:4,K2:A1,X34:1,X34:2,X36:1,X36:2', 'A1:X12:5,K3:A1,K5:A1,X29:1,X29:2,X31:1,X31:2', 'A1:X12:6,K4:A1,K6:A1,X30:1,X30:2,X32:1,X32:2',
     'K1:11,X3:1,X3:2', 'K1:14,X4:1,X4:2', 'K2:11,X5:1,X5:2', 'K2:14,X6:1,X6:2',
     'K3:11,X11:1,X11:2', 'K3:14,K6:11,X12:1,X12:2', 'K4:11,X13:1,X13:2', 'K4:14,K5:11,X14:1,X14:2', 'K5:12,X15:1,X15:2', 'K6:12,X16:1,X16:2', 'PS1:L,X17:1,X17:2', 'PS1:N,X18:1,X18:2', 'PS1:PE,X19:1,X19:2,X20:1,X20:2,X21:1,X21:2,X22:1,X22:2,X23:1,X23:2,X24:1,X24:2,X25:1,X25:2'
@@ -3519,7 +3529,7 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   assert.ok(openedNets.includes('B1:1,B2:1,X26:2,X27:1,X27:2'));
   assert.ok(openedNets.some(net => net.includes('PS1:+') && net.includes('A1:X12:1') && net.includes('X26:1') && !net.includes('B1:1')));
   for (const [ref, upstream, downstream, other] of [
-    ['X41', 'A1:X10:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X7:1,X7:2,X9:1,X9:2', 'A1:X12:1,X41:2,X42:1,X42:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2'],
+    ['X41', 'A1:X10:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X44:1,X44:2,X45:1,X45:2,X7:1,X7:2,X9:1,X9:2', 'A1:X12:1,X41:2,X42:1,X42:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2'],
     ['X37', 'A1:X10:9,X37:1', 'X37:2,X39:1,X39:2,X8:1,X8:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2'],
     ['X38', 'A1:X10:10,X38:1', 'X10:1,X10:2,X38:2,X40:1,X40:2', 'A1:X10:9,X37:1,X37:2,X39:1,X39:2,X8:1,X8:2'],
     ['X33', 'A1:X12:3,X33:1', 'K1:A1,X33:2,X35:1,X35:2', 'A1:X12:4,K2:A1,X34:1,X34:2,X36:1,X36:2'],
@@ -3626,7 +3636,7 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [100, 116, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
-    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X100:1,X100:2,X105:1,X105:2,X106:1,X106:2,X107:1,X107:2,X109:1,X109:2,X111:1,X111:2,X121:1,X121:2,X123:1,X123:2,X125:1,X125:2,X127:1,X127:2,X129:1,X129:2,X131:1,X131:2,X133:1,X133:2,X135:1,X135:2,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X55:1,X55:2,X56:1,X56:2,X57:1,X57:2,X58:1,X58:2,X59:1,X59:2,X5:1,X5:2,X60:1,X60:2,X61:1,X61:2,X62:1,X62:2,X63:1,X63:2,X64:1,X64:2,X65:1,X65:2,X66:1,X66:2,X67:1,X67:2,X68:1,X68:2,X69:1,X69:2,X70:1,X70:2,X7:1,X7:2,X99:1,X99:2,X9:1,X9:2',
+    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,X100:1,X100:2,X105:1,X105:2,X106:1,X106:2,X107:1,X107:2,X109:1,X109:2,X111:1,X111:2,X121:1,X121:2,X123:1,X123:2,X125:1,X125:2,X127:1,X127:2,X129:1,X129:2,X131:1,X131:2,X133:1,X133:2,X135:1,X135:2,X17:1,X17:2,X19:1,X19:2,X1:1,X1:2,X31:1,X31:2,X32:1,X32:2,X39:1,X39:2,X41:1,X41:2,X43:1,X43:2,X46:1,X46:2,X55:1,X55:2,X56:1,X56:2,X57:1,X57:2,X58:1,X58:2,X59:1,X59:2,X5:1,X5:2,X60:1,X60:2,X61:1,X61:2,X62:1,X62:2,X63:1,X63:2,X64:1,X64:2,X65:1,X65:2,X66:1,X66:2,X67:1,X67:2,X68:1,X68:2,X69:1,X69:2,X70:1,X70:2,X7:1,X7:2,X99:1,X99:2,X9:1,X9:2',
     'A1:X10:10,X128:1,X128:2,X18:1,X18:2,X77:1,X77:2,X78:1,X78:2', 'A1:X10:11,X130:1,X130:2,X20:1,X20:2,X79:1,X79:2,X80:1,X80:2', 'A1:X10:12,X132:1,X132:2,X40:1,X40:2,X81:1,X81:2,X82:1,X82:2', 'A1:X10:13,X134:1,X134:2,X42:1,X42:2,X83:1,X83:2,X84:1,X84:2',
     'A1:X10:14,X136:1,X136:2,X44:1,X44:2,X85:1,X85:2,X86:1,X86:2',
     'A1:X10:2,A1:X10:6,A1:X11:1,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,K1:A2,K2:A2,K3:A2,K4:A2,PS1:-,X108:1,X108:2,X110:1,X110:2,X112:1,X112:2,X138:1,X138:2,X140:1,X140:2,X142:1,X142:2,X144:1,X144:2,X26:1,X26:2,X2:1,X2:2,X46:1,X46:2,X52:1,X52:2,X54:1,X54:2',

@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.19",
+  "revision": "1.20",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -132,6 +132,12 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "pick-place-cpu-supply-disconnect",
+      "number": "A2/019",
+      "name": "PLC CPU supply disconnect and test access",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "pick-place-layout-cabinet",
       "number": "A3/001",
       "name": "Control cabinet mounting zones",
@@ -236,7 +242,7 @@
     {
       "id": "pick-place-terminal-index-6",
       "number": "A4/016",
-      "name": "Terminal strip index · XT16:1 to XT16:3",
+      "name": "Terminal strip index · XT16:1 to XT17:3",
       "projectSectionId": "A4"
     },
     {
@@ -332,7 +338,7 @@
       "sheetId": "pick-place-position-sensors"
     },
     {
-      "id": "cpu-feed",
+      "id": "control-feed-trunk",
       "sheetId": "pick-place-plc",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -342,17 +348,14 @@
       "y": 234,
       "x1": 390,
       "y1": 234,
-      "x2": 600,
+      "x2": 465,
       "y2": 234,
       "pinAttachments": {
         "start": {
           "instanceId": "x1",
           "pinId": "level-1-right"
         },
-        "end": {
-          "instanceId": "a1",
-          "pinId": "x10-1"
-        }
+        "end": null
       }
     },
     {
@@ -654,6 +657,216 @@
       "pinAttachments": {
         "start": {
           "instanceId": "x43",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x44",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X44",
+      "x": 440,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "1",
+        "marking": "CPU supply feed disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-cpu-supply-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x45",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X45",
+      "x": 710,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "2",
+        "marking": "CPU downstream supply test",
+        "comment": ""
+      },
+      "sheetId": "pick-place-cpu-supply-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x46",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X46",
+      "x": 710,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "3",
+        "marking": "CPU return test",
+        "comment": ""
+      },
+      "sheetId": "pick-place-cpu-supply-disconnect"
+    },
+    {
+      "id": "cpu-feed-source-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 465,
+      "y": 234,
+      "x1": 465,
+      "y1": 234,
+      "x2": 215,
+      "y2": 165,
+      "bends": [
+        {
+          "x": 465,
+          "y": 165
+        }
+      ]
+    },
+    {
+      "id": "cpu-feed-source-field",
+      "sheetId": "pick-place-cpu-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 405,
+      "y": 270,
+      "x1": 405,
+      "y1": 270,
+      "x2": 215,
+      "y2": 270,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x44",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "cpu-feed-test",
+      "sheetId": "pick-place-cpu-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 475,
+      "y": 270,
+      "x1": 475,
+      "y1": 270,
+      "x2": 675,
+      "y2": 270,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x44",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x45",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "cpu-feed-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 600,
+      "y": 234,
+      "x1": 600,
+      "y1": 234,
+      "x2": 215,
+      "y2": 336,
+      "bends": [
+        {
+          "x": 560,
+          "y": 234
+        },
+        {
+          "x": 560,
+          "y": 336
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "cpu-feed-field",
+      "sheetId": "pick-place-cpu-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 745,
+      "y": 270,
+      "x1": 745,
+      "y1": 270,
+      "x2": 960,
+      "y2": 270,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x45",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "cpu-return-test-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 455,
+      "y": 280,
+      "x1": 455,
+      "y1": 280,
+      "x2": 215,
+      "y2": 370,
+      "bends": [
+        {
+          "x": 455,
+          "y": 370
+        }
+      ]
+    },
+    {
+      "id": "cpu-return-test-field",
+      "sheetId": "pick-place-cpu-supply-disconnect",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 420,
+      "x1": 675,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x46",
           "pinId": "level-1-left"
         },
         "end": null
@@ -4206,6 +4419,22 @@
       "text": "X41 opens the output-group +24 V supply. X42 and X43 expose the downstream feed and return. CPU power remains connected."
     },
     {
+      "id": "pick-place-cpu-supply-disconnect-note-0",
+      "sheetId": "pick-place-cpu-supply-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "PLC CPU SUPPLY · XT17"
+    },
+    {
+      "id": "pick-place-cpu-supply-disconnect-note-1",
+      "sheetId": "pick-place-cpu-supply-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "X44 opens CPU supply at X10:1. X45 and X46 expose the CPU-side feed and return. The separate output group feed remains connected."
+    },
+    {
       "id": "plc-io-title",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
@@ -4217,7 +4446,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.19",
+      "text": "A1 hardware channel connections · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -4641,7 +4870,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.19",
+      "text": "Expected CAD continuity · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -4777,7 +5006,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.19",
+      "text": "Expected CAD continuity · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -4913,7 +5142,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.19",
+      "text": "Expected CAD continuity · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -5049,7 +5278,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.19",
+      "text": "Expected CAD continuity · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -5185,7 +5414,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.19",
+      "text": "Expected CAD continuity · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -5321,7 +5550,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.19",
+      "text": "Expected CAD continuity · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -5457,7 +5686,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.19",
+      "text": "Expected CAD continuity · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -5657,7 +5886,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.19",
+      "text": "Field cable terminations · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -5777,7 +6006,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.19",
+      "text": "Field cable terminations · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -5897,7 +6126,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.19",
+      "text": "Field cable terminations · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -6049,7 +6278,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.19",
+      "text": "Saved wiring · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -6329,7 +6558,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.19",
+      "text": "Saved wiring · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -6609,7 +6838,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.19",
+      "text": "Saved wiring · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -6889,7 +7118,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.19",
+      "text": "Saved wiring · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -7169,7 +7398,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.19",
+      "text": "Saved wiring · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -7441,7 +7670,7 @@
       "id": "pick-place-terminal-index-6-title",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "TERMINAL STRIP INDEX · XT16:1 to XT16:3",
+      "text": "TERMINAL STRIP INDEX · XT16:1 to XT17:3",
       "x": 105,
       "y": 105
     },
@@ -7449,7 +7678,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.19",
+      "text": "Saved wiring · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -7548,6 +7777,102 @@
       "text": "Pin 1 · global-net-4 / Pin 2 · global-net-4",
       "x": 235,
       "y": 314
+    },
+    {
+      "id": "pick-place-terminal-index-6-X44-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "XT17:1",
+      "x": 105,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-6-X44-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "A2/019 · X44 · 3210156",
+      "x": 235,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-6-X44-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "CPU supply feed disconnect",
+      "x": 530,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-6-X44-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 362
+    },
+    {
+      "id": "pick-place-terminal-index-6-X45-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "XT17:2",
+      "x": 105,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-6-X45-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "A2/019 · X45 · 3209510",
+      "x": 235,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-6-X45-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "CPU downstream supply test",
+      "x": 530,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-6-X45-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 410
+    },
+    {
+      "id": "pick-place-terminal-index-6-X46-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "XT17:3",
+      "x": 105,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-6-X46-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "A2/019 · X46 · 3209510",
+      "x": 235,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-6-X46-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "CPU return test",
+      "x": 530,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-6-X46-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Pin 1 · global-net-4 / Pin 2 · global-net-4",
+      "x": 235,
+      "y": 458
     },
     {
       "id": "pick-place-terminal-index-6-scope",
@@ -7779,6 +8104,34 @@
       "sheetId": "pick-place-layout-cabinet",
       "text": "A2/014",
       "x": 816,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT17",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 900,
+      "y": 190,
+      "x2": 984,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT17-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT17",
+      "x": 907,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT17-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/019",
+      "x": 907,
       "y": 235
     },
     {
@@ -8605,7 +8958,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.19",
+      "text": "Design reference · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -8669,7 +9022,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.19",
+      "text": "Drawing register · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -8962,6 +9315,22 @@
       "y": 574
     },
     {
+      "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/019",
+      "x": 105,
+      "y": 596
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "PLC CPU supply disconnect and test access",
+      "x": 215,
+      "y": 596
+    },
+    {
       "id": "pick-place-document-index-title",
       "kind": "text",
       "sheetId": "pick-place-document-index",
@@ -8973,7 +9342,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.19",
+      "text": "Drawing register · Revision 1.20",
       "x": 105,
       "y": 150
     },
@@ -9261,7 +9630,7 @@
       "id": "pick-place-document-index-pick-place-terminal-index-6-name",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Terminal strip index · XT16:1 to XT16:3",
+      "text": "Terminal strip index · XT16:1 to XT17:3",
       "x": 215,
       "y": 574
     },
@@ -9367,6 +9736,102 @@
         {
           "sheetId": "pick-place-output-supply-disconnect",
           "wireId": "dq-return-test-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "X2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-feed-source",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "cpu-feed-source-cabinet",
+          "point": {
+            "x": 215,
+            "y": 165
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-cpu-supply-disconnect",
+            "targetRef": "X44"
+          }
+        },
+        {
+          "sheetId": "pick-place-cpu-supply-disconnect",
+          "wireId": "cpu-feed-source-field",
+          "point": {
+            "x": 215,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "cpu-feed-cabinet",
+          "point": {
+            "x": 215,
+            "y": 336
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-cpu-supply-disconnect",
+            "targetRef": "X45"
+          }
+        },
+        {
+          "sheetId": "pick-place-cpu-supply-disconnect",
+          "wireId": "cpu-feed-field",
+          "point": {
+            "x": 960,
+            "y": 270
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-return-test",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "cpu-return-test-cabinet",
+          "point": {
+            "x": 215,
+            "y": 370
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-cpu-supply-disconnect",
+            "targetRef": "X46"
+          }
+        },
+        {
+          "sheetId": "pick-place-cpu-supply-disconnect",
+          "wireId": "cpu-return-test-field",
           "point": {
             "x": 215,
             "y": 420
