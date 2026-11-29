@@ -4,6 +4,8 @@ Browser-based electrical CAD for drafting, wiring, and documenting native multi-
 
 [Open Studio](https://adigunaiautocad.hephzibahbehulah.com/#studio) · [Example library](examples/real-projects/README.md) · [Workspace help](docs/HELP.md)
 
+Studio opens on the compact drafting canvas. Pick a part from the bottom dock, then click the canvas to place it. The layout toggle opens the full workspace for the project tree, searchable library, and detailed properties. Double-click a placed part in either layout to edit it beside the cursor.
+
 ## Production baseline
 
 | Metric | Current value |

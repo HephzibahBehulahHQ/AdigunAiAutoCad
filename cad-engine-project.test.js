@@ -301,7 +301,7 @@ test('canvas audit reflects the current local Save As and reopen limits', () => 
 });
 
 async function verifySidebarLayout(page, address) {
-  await page.goto(address+'#studio');
+  await page.goto(address+'?layout=full#studio');
   await page.locator('#editableExampleProjects [data-example-project]').first().waitFor();
   for (const [width, height] of [[1440, 900], [850, 620], [641, 560], [430, 730]]) {
     await page.setViewportSize({ width, height });
@@ -342,7 +342,7 @@ async function verifySidebarLayout(page, address) {
 
 async function verifyDraftShortcuts(page,address){
   await page.setViewportSize({width:1920,height:950});
-  await page.goto(address+'#studio');
+  await page.goto(address+'?layout=full#studio');
   page.setDefaultTimeout(8000);
   const model=engine.createProjectModel('shortcut-project','Drafting shortcuts');
   const sheet=engine.addProjectSheet(model,'A2','Drafting checks','shortcut-sheet');
@@ -500,6 +500,7 @@ async function verifyPlcLoopback(page,address){
   const previewRoute=await previewWire.getAttribute('d');
   await page.getByRole('link',{name:'Open editable drawing'}).click();
   await page.waitForURL(address+'?example=s7-1200-io-loopback&sheet=plc-loopback#studio');
+  await page.getByRole('button',{name:'Open full workspace'}).click();
   const module=page.locator('#userDrawings [data-object="s7-1200-io-loopback-a2"]');
   const wire=page.locator('#userDrawings [data-object="loopback-di"]');
   await module.waitFor();
@@ -599,6 +600,12 @@ async function verifyPlcLoopback(page,address){
 async function verifyToolbar(toolbarPage, address) {
   toolbarPage.setDefaultTimeout(8000);
   await toolbarPage.goto(address+'#studio');
+  const layoutToggle = toolbarPage.getByRole('button', { name: 'Open full workspace' });
+  await layoutToggle.waitFor();
+  assert.equal(await toolbarPage.locator('#sidepanel').isVisible(), false);
+  const dockIcon = await toolbarPage.locator('#studioComponentDock svg').first().boundingBox();
+  assert.ok(dockIcon.width >= 24 && dockIcon.height >= 24, 'quick dock glyph is readable');
+  await layoutToggle.click();
   const top = toolbarPage.getByRole('toolbar', { name: 'Drawing commands' });
   const tool = name => top.getByRole('button', { name, exact: true });
   const moduleAction = async (module, action) => {
@@ -878,6 +885,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await page.waitForURL(address);
     await page.goBack();
     await page.waitForURL(address+'#studio');
+    await page.getByRole('button', { name: 'Open full workspace' }).click();
     assert.equal(await page.locator('#projectTree').isVisible(), false, 'the clean workspace shows the project catalogue view');
     assert.equal(await page.locator('#sheetTabs .document-tab[data-sheet]').count(), 0);
     await page.locator('#editableExampleProjects [data-example-project]').first().waitFor();
@@ -929,7 +937,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await verifyDraftShortcuts(await context.newPage(), address);
     await verifyPlcLoopback(await context.newPage(), address);
     const continuationPage = await context.newPage();
-    await continuationPage.goto(address+'?example=sitop-24v-dc-distribution&sheet=supply');
+    await continuationPage.goto(address+'?example=sitop-24v-dc-distribution&sheet=supply&layout=full');
     const supplyMarker = continuationPage.getByRole('link',{name:/ · 0 V DC$/}).first();
     await supplyMarker.focus();
     await continuationPage.keyboard.press('Enter');
@@ -1075,7 +1083,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await page.close();
 
     const reopenedPage = await context.newPage();
-    await reopenedPage.goto(address+'#studio');
+    await reopenedPage.goto(address+'?layout=full#studio');
     assert.match(await reopenedPage.locator('#projectTree').innerText(), /No project open/);
     await reopenedPage.locator('#openFile').setInputFiles({
       name: 'Browser-local-save-test.adigun.json',
@@ -1092,7 +1100,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await reopenedPage.close({ runBeforeUnload: false });
 
     const wiringPage = await context.newPage();
-    await wiringPage.goto(address+'#studio');
+    await wiringPage.goto(address+'?layout=full#studio');
     await wiringPage.getByRole('button', { name: 'New project' }).click();
     await wiringPage.locator('#newProjectName').fill('Component wiring workflow');
     await wiringPage.locator('#createProject').click();
@@ -1423,6 +1431,14 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       });
     });
     assert.equal(placedPins.length, 2);
+    const spanAt100 = Math.hypot(placedPins[0][0] - placedPins[1][0], placedPins[0][1] - placedPins[1][1]) * nominalScale;
+    assert.ok(spanAt100 >= 96, 'a newly placed two-terminal part spans at least 96 px at 100%');
+    const hoverPin = await drawingScreenPoint(...placedPins[1]);
+    await wiringPage.mouse.move(hoverPin.x, hoverPin.y + 12);
+    const hoverRing = wiringPage.locator('[data-wire-pin-target="connection-2"]');
+    await hoverRing.waitFor();
+    const ringSize = await hoverRing.boundingBox();
+    assert.ok(Math.abs(ringSize.width - 18) < 0.25, 'the snap ring remains 18 CSS pixels across');
     for (const coordinate of placedPins.flat()) {
       const gridCoordinate = coordinate * nominalScale / 20;
       assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001,
@@ -1487,7 +1503,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
-    await panelPage.goto(address+'#studio');
+    await panelPage.goto(address+'?layout=full#studio');
     await panelPage.getByRole('button', { name: 'New project' }).click();
     await panelPage.locator('#createProject').click();
     await panelPage.getByRole('button', { name: 'Add sheet to A2' }).click();
@@ -1522,7 +1538,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
 
     const touchContext = await browser.newContext({ hasTouch: true, viewport: { width: 1024, height: 768 } });
     const touchPage = await touchContext.newPage();
-    await touchPage.goto(address+'#studio');
+    await touchPage.goto(address+'?layout=full#studio');
     await touchPage.getByRole('button', { name: 'New project' }).tap();
     await touchPage.locator('#createProject').tap();
     await touchPage.getByRole('button', { name: 'Add sheet to A2' }).tap();
@@ -1569,7 +1585,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await touchContext.close();
 
     const freeDraftingPage = await context.newPage();
-    await freeDraftingPage.goto(address+'#studio');
+    await freeDraftingPage.goto(address+'?layout=full#studio');
     await freeDraftingPage.getByRole('button', { name: 'New project' }).click();
     await freeDraftingPage.locator('#createProject').click();
     await freeDraftingPage.getByRole('button', { name: 'Add sheet to A2' }).click();
@@ -1761,7 +1777,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await freeDraftingPage.close({ runBeforeUnload: false });
 
     const symbolPage = await context.newPage();
-    await symbolPage.goto(address+'#studio');
+    await symbolPage.goto(address+'?layout=full#studio');
     await symbolPage.getByRole('button', { name: 'New project' }).click();
     await symbolPage.locator('#createProject').click();
     await symbolPage.getByRole('button', { name: 'Add sheet to A2' }).click();
@@ -1804,7 +1820,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await symbolPage.close({ runBeforeUnload: false });
 
     const dxfPage = await context.newPage();
-    await dxfPage.goto(address+'#studio');
+    await dxfPage.goto(address+'?layout=full#studio');
     await dxfPage.locator('#openFile').setInputFiles({
       name: 'Drawing-outline.dxf', mimeType: 'application/dxf', buffer: Buffer.from(sampleDxf)
     });
@@ -1830,7 +1846,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.deepEqual([beforeLargeEdit.sheetCount, beforeLargeEdit.componentCount, beforeLargeEdit.wireCount,
       beforeLargeEdit.crossSheetConnectionCount, beforeLargeEdit.openEndpointCount], [10, 250, 1290, 45, 0]);
     const largePage = await context.newPage();
-    await largePage.goto(address+'#studio');
+    await largePage.goto(address+'?layout=full#studio');
     const openLargeDrawing = text => largePage.locator('#openFile').setInputFiles({
       name: 'Large-drawing-regression.adigun.json', mimeType: 'application/json', buffer: Buffer.from(text)
     });
@@ -1873,7 +1889,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
 
     const denseDrawing = makeLargeDrawingFixture(1, 50);
     const densePage = await context.newPage();
-    await densePage.goto(address+'#studio');
+    await densePage.goto(address+'?layout=full#studio');
     const importStarted = performance.now();
     await densePage.locator('#openFile').setInputFiles({
       name: 'Dense-sheet.adigun.json', mimeType: 'application/json', buffer: Buffer.from(engine.serializeProject(denseDrawing))
@@ -1930,6 +1946,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     exampleLink.searchParams.set('example', 'terminal-marshalling');
     exampleLink.searchParams.set('sheet', 'marshalling-analog-pressure');
     await linkedExample.goto(exampleLink.href);
+    await linkedExample.getByRole('button', { name: 'Open full workspace' }).click();
     await linkedExample.locator('#sheetTabs [data-sheet="marshalling-analog-pressure"][aria-selected="true"]').waitFor();
     await linkedExample.locator('#userDrawings [data-object="b2"]').waitFor();
     assert.match(await linkedExample.locator('#projectTree').innerText(), /Copy of Controller-to-field terminal marshalling/);
@@ -1941,10 +1958,12 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await context.clearPermissions();
     exampleLink.searchParams.set('sheet', 'missing-sheet');
     await linkedExample.goto(exampleLink.href);
+    await linkedExample.getByRole('button', { name: 'Open full workspace' }).click();
     await linkedExample.getByText(/Example link could not be opened: The linked sheet/).first().waitFor();
     assert.equal(await linkedExample.locator('#sheetTabs .document-tab[data-sheet]').count(), 0);
     exampleLink.searchParams.set('sheet', 'marshalling-analog-pressure');
     await linkedExample.goto(exampleLink.href);
+    await linkedExample.getByRole('button', { name: 'Open full workspace' }).click();
     const feedSegment = linkedExample.locator('#userDrawings [data-object="transducer-feed-1"]');
     const returnSegment = linkedExample.locator('#userDrawings [data-object="transducer-return-1"]');
     await feedSegment.waitFor({ state: 'attached' });
@@ -2018,7 +2037,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await disconnectPage.close({ runBeforeUnload: false });
 
     const examplePage = await context.newPage();
-    await examplePage.goto(address+'#studio');
+    await examplePage.goto(address+'?layout=full#studio');
     const originalExample = await examplePage.evaluate(async () => fetch('examples/real-projects/siemens-sew-star-delta-reference.adigun.json').then(response => response.text()));
     await examplePage.locator('#editableExampleProjects [data-example-project]').first().waitFor({ timeout: 5000 }).catch(async () => {
       throw new Error('Project Explorer example catalog did not load: ' + await examplePage.locator('#editableExampleProjects').innerText());
@@ -2065,7 +2084,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
         : source.objects.find(object => object.kind === 'component-instance');
       const sheetId = component.sheetId || source.sheets[0].id;
       const copyPage = await context.newPage();
-      await copyPage.goto(address+'#studio');
+      await copyPage.goto(address+'?layout=full#studio');
       await copyPage.locator('[data-example-project="' + entry.id + '"]').click();
       await copyPage.locator('#projectTree [data-section-row]').first().waitFor({ timeout: 5000 });
       assert.equal(await copyPage.locator('#projectTree [data-section-row]').count(), 4, entry.title + ' opens with the A1–A4 project sections');
@@ -2294,7 +2313,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
 
     const breakerId = sourceProject.objects.find(object => object.ref === 'Q1').id;
     const offlineLibraryPage = await context.newPage();
-    await offlineLibraryPage.goto(address+'#studio');
+    await offlineLibraryPage.goto(address+'?layout=full#studio');
     await offlineLibraryPage.waitForFunction(() => !!navigator.serviceWorker.controller);
     shellOutage = true;
     try {
@@ -2318,7 +2337,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     }
 
     const reopenedExample = await context.newPage();
-    await reopenedExample.goto(address+'#studio');
+    await reopenedExample.goto(address+'?layout=full#studio');
     await reopenedExample.locator('#openFile').setInputFiles({
       name: 'Editable-star-delta-browser-copy.adigun.json',
       mimeType: 'application/json',
