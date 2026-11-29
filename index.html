@@ -2416,6 +2416,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     wireClick=null;
     wireBends=[];
     wireVerticalFirst=false;
+    lastWirePointerEvent=null;
+    lastWirePointerPoint=null;
     wireReconnection=null;
     if(wirePreview)wirePreview.remove();
     wirePreview=null;
@@ -2565,11 +2567,12 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const terminal=clicked?click.pin||wirePinPoint(event):wirePinPoint(event);
     const point=svgPoint(event);
     const junction=wireStart&&wireJunctionTarget(point);
-    const end=terminal||junction||snapDrawingPoint(point);
+    const end=terminal||junction||snapObjectPoint(point);
     if(!wireStart){
       const start=clicked&&terminal?terminal:origin;
       wireStart={...start,fromPin:Boolean(start.attachment)};
       if(clicked){
+        lastWirePointerPoint=wireStart;
         drawing.focus({preventScroll:true});
         showWirePin(wireStart);
         notify(wireStart.fromPin?'Click a terminal to connect, or click the sheet to add a bend.':'Click another point to finish the wire.');
@@ -2582,6 +2585,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       const elbow=route.at(-2);
       if(previous.x!==end.x&&previous.y!==end.y&&elbow.x===previous.x)wireBends.push(elbow);
       wireBends.push(end);
+      lastWirePointerPoint=end;
       previewWire(wireStart,end,state.strokeColor,wireBends);
       notify('Bend added. Click another bend or a terminal. Enter finishes an open end.');
       return;

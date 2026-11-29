@@ -1331,6 +1331,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await tapDrawingPoint(260, 245);
     const openPreview = await touchPage.locator('[data-wire-preview]').getAttribute('d');
     await touchPage.keyboard.press('Space');
+    assert.equal(await touchPage.locator('[data-wire-preview]').getAttribute('d'), openPreview,
+      'switching elbows before the next touch does not redraw the placed leg');
     await touchPage.keyboard.press('Enter');
     assert.equal(await touchWires.count(), 3);
     assert.equal((await touchWires.nth(2).getAttribute('d')).replace(/(L[^L]+)\1$/, '$1'),
