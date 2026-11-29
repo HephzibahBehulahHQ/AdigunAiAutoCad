@@ -2951,7 +2951,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   shortcutHelp.setAttribute('aria-labelledby','studioShortcutTitle');
   shortcutHelp.innerHTML='<form method="dialog"><strong id="studioShortcutTitle">Studio shortcuts</strong><button class="tool" aria-label="Close Studio help">×</button></form>'
     +'<dl><dt>F</dt><dd>Fit drawing</dd><dt>Middle drag</dt><dd>Pan</dd><dt>Wheel</dt><dd>Zoom around the cursor</dd>'
-    +'<dt>W</dt><dd>Draw wire. Click a terminal, then another terminal, bend, or wire.</dd><dt>Space</dt><dd>Switch wire elbow while routing</dd>'
+    +'<dt>W</dt><dd>Draw wire. Start at a terminal. Click the canvas to keep the previewed bend, or click a terminal or wire to connect.</dd><dt>Space</dt><dd>Switch the preview elbow while routing</dd><dt>Enter</dt><dd>Finish an open wire at the last placed bend</dd>'
     +'<dt>R</dt><dd>Rotate one selected object 90°</dd><dt>X / Y</dt><dd>Mirror a component or supported shape</dd>'
     +'<dt>Ctrl+D</dt><dd>Duplicate selection</dd><dt>Ctrl+Z / Ctrl+Y</dt><dd>Undo / redo</dd></dl>';
   app.append(shortcutHelp);
