@@ -2318,6 +2318,10 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(engine.cableScheduleCsv(project).trim().split('\r\n').length, 23);
   const scheduleRows = project.objects.filter(object => object.sheetId === 'marshalling-cable-schedule' && object.id.includes('-W-'));
   assert.equal(scheduleRows.length, 11);
+  const assignments = project.objects.filter(object => object.sheetId === 'marshalling-io-schedule');
+  assert.equal(assignments.filter(object => /^marshalling-io-schedule-a1-x\d+-\d+$/.test(object.id)).length, 5);
+  assert.ok(assignments.some(object => object.id.startsWith('marshalling-io-schedule-a1-x11-2-pins-') && object.text.includes('A2/005 B2:2')));
+  assert.ok(assignments.some(object => object.id.startsWith('marshalling-io-schedule-a1-x12-3-pins-') && object.text.includes('A2/006 H1:X1')));
   assert.ok(scheduleRows.some(object => object.text === 'W-04:1 | H1 switched output | A2/001 X25:2 | A2/006 X27:1'));
   const openedProject = structuredClone(project);
   openedProject.objects.find(object => object.ref === 'X31').properties.knifePosition = 'open';

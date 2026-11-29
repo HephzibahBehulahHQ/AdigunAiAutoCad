@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.8",
+  "revision": "1.9",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -63,6 +63,12 @@
       "id": "marshalling-cable-schedule",
       "number": "A4/001",
       "name": "Field cable core terminations",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-io-schedule",
+      "number": "A4/002",
+      "name": "PLC I/O and connected terminals",
       "projectSectionId": "A4"
     }
   ],
@@ -3289,6 +3295,142 @@
       "x": 105,
       "y": 690,
       "text": "Export the Cable Schedule after editing to get the current cable assignments."
+    },
+    {
+      "id": "marshalling-io-schedule-title",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "WIRED PLC CHANNELS AND CONNECTED TERMINALS"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-7",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 146,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X10:7 | DI a.0"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-7-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 171,
+      "text": "A2/001 X2:1 · A2/001 X2:2 · A2/002 B1:4 · A2/002 X6:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-7-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 196,
+      "text": "A2/002 X6:2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-8",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 242,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X10:8 | DI a.1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-8-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 267,
+      "text": "A2/001 X8:1 · A2/001 X8:2 · A2/003 S1:14 · A2/003 X11:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-8-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 292,
+      "text": "A2/003 X11:2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-9",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 338,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X10:9 | DI a.2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-9-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 363,
+      "text": "A2/001 X9:1 · A2/001 X9:2 · A2/003 S2:22 · A2/003 X12:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-9-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 388,
+      "text": "A2/003 X12:2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x11-2",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 434,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X11:2 | AI 0"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x11-2-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 459,
+      "text": "A2/001 X21:1 · A2/001 X21:2 · A2/005 B2:2 · A2/005 X24:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x11-2-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 484,
+      "text": "A2/005 X24:2 · A2/009 X32:1 · A2/009 X32:2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x12-3",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 530,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X12:3 | DQ a.0"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x12-3-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 555,
+      "text": "A2/001 X25:1 · A2/001 X25:2 · A2/006 H1:X1 · A2/006 X27:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x12-3-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 580,
+      "text": "A2/006 X27:2"
+    },
+    {
+      "id": "marshalling-io-schedule-scope",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 626,
+      "text": "Export the PLC I/O list after editing to get the current channel assignments."
     }
   ],
   "crossSheetConnections": [
