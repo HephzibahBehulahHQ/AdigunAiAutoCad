@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.15",
+  "revision": "1.16",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -106,6 +106,18 @@
       "number": "A2/017",
       "name": "Vacuum and air-pressure feedback test terminals",
       "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-layout-cabinet",
+      "number": "A3/001",
+      "name": "Control cabinet mounting zones",
+      "projectSectionId": "A3"
+    },
+    {
+      "id": "pick-place-layout-field",
+      "number": "A3/002",
+      "name": "Field equipment and connection zones",
+      "projectSectionId": "A3"
     },
     {
       "id": "pick-place-plc-io-schedule",
@@ -3980,7 +3992,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.15",
+      "text": "A1 hardware channel connections · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -4404,7 +4416,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.15",
+      "text": "Expected CAD continuity · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -4540,7 +4552,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.15",
+      "text": "Expected CAD continuity · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -4676,7 +4688,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.15",
+      "text": "Expected CAD continuity · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -4812,7 +4824,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.15",
+      "text": "Expected CAD continuity · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -4948,7 +4960,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.15",
+      "text": "Expected CAD continuity · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -5084,7 +5096,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.15",
+      "text": "Expected CAD continuity · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -5220,7 +5232,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.15",
+      "text": "Field cable terminations · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -5340,7 +5352,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.15",
+      "text": "Field cable terminations · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -5460,7 +5472,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.15",
+      "text": "Field cable terminations · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -5612,7 +5624,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.15",
+      "text": "Saved wiring · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -5892,7 +5904,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.15",
+      "text": "Saved wiring · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -6172,7 +6184,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.15",
+      "text": "Saved wiring · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -6452,7 +6464,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.15",
+      "text": "Saved wiring · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -6732,7 +6744,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.15",
+      "text": "Saved wiring · Revision 1.16",
       "x": 105,
       "y": 150
     },
@@ -6999,6 +7011,1014 @@
       "text": "Export the terminal list after wiring edits to see current net members.",
       "x": 105,
       "y": 610
+    },
+    {
+      "id": "pick-place-layout-cabinet-title",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "CONTROL CABINET MOUNTING ZONES · NOT TO SCALE",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-layout-cabinet-scope",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.",
+      "x": 105,
+      "y": 600
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-0",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 105,
+      "y": 148,
+      "x2": 580,
+      "y2": 272,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-title-0",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "Supply and incoming power",
+      "x": 117,
+      "y": 172
+    },
+    {
+      "id": "pick-place-layout-cabinet-PS1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 117,
+      "y": 190,
+      "x2": 201,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-PS1-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "PS1",
+      "x": 124,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-cabinet-PS1-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/010",
+      "x": 124,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT9",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 208,
+      "y": 190,
+      "x2": 292,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT9-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT9",
+      "x": 215,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT9-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/010",
+      "x": 215,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT10",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 299,
+      "y": 190,
+      "x2": 383,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT10-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT10",
+      "x": 306,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT10-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/011",
+      "x": 306,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 615,
+      "y": 148,
+      "x2": 1090,
+      "y2": 272,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-title-1",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "PLC and control distribution",
+      "x": 627,
+      "y": 172
+    },
+    {
+      "id": "pick-place-layout-cabinet-A1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 627,
+      "y": 190,
+      "x2": 711,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-A1-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A1",
+      "x": 634,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-cabinet-A1-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/001",
+      "x": 634,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 718,
+      "y": 190,
+      "x2": 802,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT1-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT1",
+      "x": 725,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT1-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/001",
+      "x": 725,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT12",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 809,
+      "y": 190,
+      "x2": 893,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT12-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT12",
+      "x": 816,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT12-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/014",
+      "x": 816,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-2",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 105,
+      "y": 291,
+      "x2": 580,
+      "y2": 415,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-title-2",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "Gripper interface and test access",
+      "x": 117,
+      "y": 315
+    },
+    {
+      "id": "pick-place-layout-cabinet-K1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 117,
+      "y": 333,
+      "x2": 201,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-K1-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "K1",
+      "x": 124,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-K1-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/003",
+      "x": 124,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-K2",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 208,
+      "y": 333,
+      "x2": 292,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-K2-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "K2",
+      "x": 215,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-K2-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/004",
+      "x": 215,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT2",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 299,
+      "y": 333,
+      "x2": 383,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT2-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT2",
+      "x": 306,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT2-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/003",
+      "x": 306,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT3",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 390,
+      "y": 333,
+      "x2": 474,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT3-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT3",
+      "x": 397,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT3-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/004",
+      "x": 397,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT14",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 481,
+      "y": 333,
+      "x2": 565,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT14-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT14",
+      "x": 488,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT14-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/016",
+      "x": 488,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-3",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 615,
+      "y": 291,
+      "x2": 1090,
+      "y2": 415,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-title-3",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "Slide interface and inhibit relays",
+      "x": 627,
+      "y": 315
+    },
+    {
+      "id": "pick-place-layout-cabinet-K3",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 627,
+      "y": 333,
+      "x2": 711,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-K3-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "K3",
+      "x": 634,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-K3-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/007",
+      "x": 634,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-K4",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 718,
+      "y": 333,
+      "x2": 802,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-K4-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "K4",
+      "x": 725,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-K4-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/008",
+      "x": 725,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-K5",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 809,
+      "y": 333,
+      "x2": 893,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-K5-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "K5",
+      "x": 816,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-K5-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/009",
+      "x": 816,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-K6",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 900,
+      "y": 333,
+      "x2": 984,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-K6-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "K6",
+      "x": 907,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-K6-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/009",
+      "x": 907,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT8",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 991,
+      "y": 333,
+      "x2": 1075,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT8-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT8",
+      "x": 998,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT8-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/009",
+      "x": 998,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-4",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 105,
+      "y": 434,
+      "x2": 580,
+      "y2": 558,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-title-4",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "Slide command access",
+      "x": 117,
+      "y": 458
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT6",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 117,
+      "y": 476,
+      "x2": 201,
+      "y2": 537,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT6-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT6",
+      "x": 124,
+      "y": 499
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT6-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/007",
+      "x": 124,
+      "y": 521
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT7",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 208,
+      "y": 476,
+      "x2": 292,
+      "y2": 537,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT7-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT7",
+      "x": 215,
+      "y": 499
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT7-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/008",
+      "x": 215,
+      "y": 521
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT13",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 299,
+      "y": 476,
+      "x2": 383,
+      "y2": 537,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT13-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT13",
+      "x": 306,
+      "y": 499
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT13-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/015",
+      "x": 306,
+      "y": 521
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-5",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 615,
+      "y": 434,
+      "x2": 1090,
+      "y2": 558,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-title-5",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "Feedback test access",
+      "x": 627,
+      "y": 458
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT15",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 627,
+      "y": 476,
+      "x2": 711,
+      "y2": 537,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT15-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT15",
+      "x": 634,
+      "y": 499
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT15-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/017",
+      "x": 634,
+      "y": 521
+    },
+    {
+      "id": "pick-place-layout-field-title",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "FIELD EQUIPMENT AND CONNECTION ZONES · NOT TO SCALE",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-layout-field-scope",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "Conceptual field locations. Cable routes, final mounting and valve hardware are unassigned.",
+      "x": 105,
+      "y": 600
+    },
+    {
+      "id": "pick-place-layout-field-zone-0",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 105,
+      "y": 148,
+      "x2": 580,
+      "y2": 272,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-zone-title-0",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "Local operator station",
+      "x": 117,
+      "y": 172
+    },
+    {
+      "id": "pick-place-layout-field-S1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 117,
+      "y": 190,
+      "x2": 201,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-S1-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "S1",
+      "x": 124,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-field-S1-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/013",
+      "x": 124,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-field-S2",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 208,
+      "y": 190,
+      "x2": 292,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-S2-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "S2",
+      "x": 215,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-field-S2-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/013",
+      "x": 215,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-field-zone-1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 615,
+      "y": 148,
+      "x2": 1090,
+      "y2": 272,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-zone-title-1",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "Slide position sensors",
+      "x": 627,
+      "y": 172
+    },
+    {
+      "id": "pick-place-layout-field-B1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 627,
+      "y": 190,
+      "x2": 711,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-B1-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "B1",
+      "x": 634,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-field-B1-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/002",
+      "x": 634,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-field-B2",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 718,
+      "y": 190,
+      "x2": 802,
+      "y2": 251,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-B2-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "B2",
+      "x": 725,
+      "y": 213
+    },
+    {
+      "id": "pick-place-layout-field-B2-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/002",
+      "x": 725,
+      "y": 235
+    },
+    {
+      "id": "pick-place-layout-field-zone-2",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 105,
+      "y": 291,
+      "x2": 580,
+      "y2": 415,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-zone-title-2",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "Vacuum switch interface",
+      "x": 117,
+      "y": 315
+    },
+    {
+      "id": "pick-place-layout-field-XT4",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 117,
+      "y": 333,
+      "x2": 201,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-XT4-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "XT4",
+      "x": 124,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-field-XT4-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/005",
+      "x": 124,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-field-zone-3",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 615,
+      "y": 291,
+      "x2": 1090,
+      "y2": 415,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-zone-title-3",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "Air-pressure switch interface",
+      "x": 627,
+      "y": 315
+    },
+    {
+      "id": "pick-place-layout-field-XT5",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 627,
+      "y": 333,
+      "x2": 711,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-XT5-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "XT5",
+      "x": 634,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-field-XT5-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/006",
+      "x": 634,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-field-zone-4",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 105,
+      "y": 434,
+      "x2": 580,
+      "y2": 558,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-zone-title-4",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "Remote bonding terminal boundary",
+      "x": 117,
+      "y": 458
+    },
+    {
+      "id": "pick-place-layout-field-XT11",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 117,
+      "y": 476,
+      "x2": 201,
+      "y2": 537,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-XT11-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "XT11",
+      "x": 124,
+      "y": 499
+    },
+    {
+      "id": "pick-place-layout-field-XT11-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/012",
+      "x": 124,
+      "y": 521
     }
   ],
   "crossSheetConnections": [
