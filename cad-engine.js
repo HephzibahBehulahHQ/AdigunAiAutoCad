@@ -4203,6 +4203,56 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       };
     });
   }
+  function relayTimingProfile(definition) {
+    const { changeoverContact, changeoverContacts, normallyOpenContacts } = definition?.electricalFunctions || {};
+    const contacts = changeoverContacts || normallyOpenContacts || (changeoverContact ? [changeoverContact] : []);
+    const response = definition?.specifications?.responseTime;
+    const release = definition?.specifications?.releaseTime;
+    if (!contacts.length || contacts.some(contact => !Array.isArray(contact.deenergizedConnections) || !Array.isArray(contact.energizedConnections))
+      || response?.unit !== 'ms' || release?.unit !== 'ms' || !finite(response.value) || !finite(release.value)
+      || response.value < 0 || release.value < 0) {
+      return null;
+    }
+    return { contacts, responseMs: response.value, releaseMs: release.value };
+  }
+  function relayContactTimeline(instance, transitions) {
+    const validation = validateInstance(instance);
+    if (!validation.valid) throw new Error(validation.errors.join(' '));
+    const profile = relayTimingProfile(validation.definition);
+    if (!profile) throw new Error('This relay has no supported monostable timing model.');
+    const { contacts, responseMs, releaseMs } = profile;
+    if (!Array.isArray(transitions)) throw new TypeError('Coil transitions must be an array.');
+    let energized = false, command = false, pending = null, lastTime = -1;
+    const events = [];
+    function addState(timeMs) {
+      events.push({
+        timeMs, energized,
+        connections: clone(contacts.flatMap(contact => energized ? contact.energizedConnections : contact.deenergizedConnections))
+      });
+    }
+    function applyPending() {
+      energized = pending.energized;
+      addState(pending.timeMs);
+      pending = null;
+    }
+    addState(0);
+    for (const transition of transitions) {
+      if (!finite(transition?.timeMs) || transition.timeMs < 0 || transition.timeMs <= lastTime
+        || typeof transition.energized !== 'boolean') {
+        throw new TypeError('Coil transitions need strictly increasing nonnegative times and Boolean states.');
+      }
+      lastTime = transition.timeMs;
+      if (pending && pending.timeMs <= lastTime) applyPending();
+      if (transition.energized === command) continue;
+      command = transition.energized;
+      pending = command === energized ? null : {
+        energized: command,
+        timeMs: lastTime + (command ? responseMs : releaseMs)
+      };
+    }
+    if (pending) applyPending();
+    return events;
+  }
   function validateProject(project) {
     const errors = [];
     if (!project || typeof project !== 'object') return { valid: false, errors: ['Project must be a JSON object.'] };
@@ -5253,6 +5303,8 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     catalog: catalog,
     catalogItem: catalogItem,
     createInstance: createInstance,
+    relayContactTimeline: relayContactTimeline,
+    relayTimingProfile: relayTimingProfile,
     createPanelEnvelope: createPanelEnvelope,
     createProjectModel: createProjectModel,
     copyExampleProject: copyExampleProject,

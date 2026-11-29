@@ -2801,6 +2801,30 @@ test('Phoenix Contact relay definition records source-backed terminals, switchin
   ]);
 });
 
+test('relay contact timeline applies sourced response and release delays', () => {
+  const relay = engine.createInstance(relayId, 580, 415, 'K1');
+  const original = structuredClone(relay);
+  const timeline = engine.relayContactTimeline(relay, [
+    { timeMs: 0, energized: true },
+    { timeMs: 2, energized: false },
+    { timeMs: 10, energized: true },
+    { timeMs: 25, energized: false },
+    { timeMs: 30, energized: true },
+    { timeMs: 40, energized: false }
+  ]);
+  assert.deepEqual(timeline, [
+    { timeMs: 0, energized: false, connections: [['contact-11', 'contact-12']] },
+    { timeMs: 15, energized: true, connections: [['contact-11', 'contact-14']] },
+    { timeMs: 48, energized: false, connections: [['contact-11', 'contact-12']] }
+  ]);
+  assert.deepEqual(relay, original);
+  assert.throws(() => engine.relayContactTimeline(relay, [
+    { timeMs: 5, energized: true }, { timeMs: 5, energized: false }
+  ]), /strictly increasing/);
+  const terminal = engine.createInstance('phoenix-contact-3212144', 0, 0, 'X1');
+  assert.throws(() => engine.relayContactTimeline(terminal, []), /no supported monostable timing model/);
+});
+
 test('real relay pins connect to wires without falsely joining the coil and changeover contacts', () => {
   const relay = engine.createInstance(relayId, 580, 415, 'K1');
   const points = engine.worldPins(relay);
