@@ -1430,21 +1430,10 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   let placementSymbolScale=1;
   function compactPlacementScale(item){
     if(!workspace.classList.contains('maximized'))return 1;
-    const symbol=window.AdigunCADEngine.component(item.componentId,item.customSymbol)?.symbol;
+    const engine=window.AdigunCADEngine;
+    const symbol=engine.component(item.componentId,item.customSymbol)?.symbol;
     const pixelsPerUnit=Math.abs(userDrawings.getScreenCTM()?.a||0)*100/state.zoom;
-    if(!symbol||!pixelsPerUnit)return 1;
-    const distances=[];
-    for(const [index,pin] of symbol.pins.entries()){
-      for(const other of symbol.pins.slice(index+1)){
-        const distance=Math.hypot(pin.x-other.x,pin.y-other.y);
-        if(distance>0)distances.push(distance);
-      }
-    }
-    let scale=1;
-    if(symbol.pins.length===2&&distances.length){
-      scale=Math.max(96/distances[0],120/Math.max(symbol.width,symbol.height,...distances))/pixelsPerUnit;
-    }else if(distances.length)scale=20/Math.min(...distances)/pixelsPerUnit;
-    return Math.max(1,Math.min(4,Math.ceil(scale*1000)/1000));
+    return engine.readableSymbolScale(symbol,pixelsPerUnit);
   }
   function insertCatalogSymbol(id,quick=false){
     const item=catalogItemById(id);
@@ -1758,7 +1747,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const handle=resizeCornerPoint(objectBounds(object),corner);
     const dx=handle.x-object.x,dy=handle.y-object.y;
     const projection=((point.x-object.x)*dx+(point.y-object.y)*dy)/(dx*dx+dy*dy);
-    const scale=Math.round(Math.max(0.25,Math.min(4,(object.symbolScale??1)*projection))*1000)/1000;
+    const scale=Math.round(Math.max(0.25,Math.min(window.AdigunCADEngine.maxSymbolScale,(object.symbolScale??1)*projection))*1000)/1000;
     if(!Number.isFinite(scale)||scale===(object.symbolScale??1))return false;
     setSymbolScale(object,scale);
     return true;
@@ -2143,7 +2132,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       +specRows
       +'<div class="property-row"><span>External terminals</span><strong>'+escapeHtml(def.symbol.pins.length+' · '+pinSummary)+'</strong></div>'
       +'<label class="property-row"><span>Rotation</span><select data-symbol-rotation="'+escapeHtml(obj.id)+'"'+(obj.locked?' disabled':'')+'>'+[0,90,180,270].map(degrees=>'<option value="'+degrees+'"'+(obj.rotation===degrees?' selected':'')+'>'+degrees+'°</option>').join('')+'</select></label>'
-      +'<label class="property-row"><span>Symbol scale</span><input type="number" min="0.25" max="4" step="0.05" data-symbol-scale="'+escapeHtml(obj.id)+'" value="'+(obj.symbolScale??1)+'"'+(obj.locked?' disabled':'')+'></label>'
+      +'<label class="property-row"><span>Symbol scale</span><input type="number" min="0.25" max="'+window.AdigunCADEngine.maxSymbolScale+'" step="0.05" data-symbol-scale="'+escapeHtml(obj.id)+'" value="'+(obj.symbolScale??1)+'"'+(obj.locked?' disabled':'')+'></label>'
       +'<div class="property-row"><span>Symbol size (mm)</span><strong>'+Number((def.symbol.width*(obj.symbolScale??1)).toFixed(2))+' × '+Number((def.symbol.height*(obj.symbolScale??1)).toFixed(2))+'</strong></div>'
       +'<label class="property-row"><span>X (mm)</span><input type="number" step="2.5" data-object-coordinate="x" data-object-id="'+escapeHtml(obj.id)+'" value="'+escapeHtml(obj.x)+'"></label>'
       +'<label class="property-row"><span>Y (mm)</span><input type="number" step="2.5" data-object-coordinate="y" data-object-id="'+escapeHtml(obj.id)+'" value="'+escapeHtml(obj.y)+'"></label>'
@@ -2184,9 +2173,9 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const object=state.objects.find(item=>item.id===field.dataset.symbolScale);
     if(!object||object.locked)return;
     const current=object.symbolScale??1,scale=field.valueAsNumber;
-    if(!Number.isFinite(scale)||scale<0.25||scale>4){
+    if(!Number.isFinite(scale)||scale<0.25||scale>window.AdigunCADEngine.maxSymbolScale){
       field.value=current;
-      notify('Symbol scale must be between 0.25 and 4.');
+      notify('Symbol scale must be between 0.25 and '+window.AdigunCADEngine.maxSymbolScale+'.');
       return;
     }
     if(scale===current)return;

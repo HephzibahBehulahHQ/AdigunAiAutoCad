@@ -9,6 +9,23 @@ require('./cad-engine.js');
 
 const engine = globalThis.AdigunCADEngine;
 
+test('native catalog symbols meet compact placement targets at a quarter pixel per drawing unit', () => {
+  const pixelsPerUnit = 0.25;
+  for (const item of engine.catalog()) {
+    const { symbol } = engine.component(item.id);
+    if (symbol.pins.length < 2) continue;
+    const distances = symbol.pins.flatMap((pin, index) => symbol.pins.slice(index + 1)
+      .map(other => Math.hypot(pin.x - other.x, pin.y - other.y)));
+    const screenScale = engine.readableSymbolScale(symbol, pixelsPerUnit) * pixelsPerUnit;
+    assert.ok(Math.min(...distances) * screenScale >= (symbol.pins.length === 2 ? 96 : 20), item.id);
+    if (symbol.pins.length === 2) assert.ok(Math.max(symbol.width, symbol.height, ...distances) * screenScale >= 120, item.id);
+  }
+  const instance = engine.createInstance('phoenix-contact-3212144', 0, 0, 'X1');
+  instance.symbolScale = engine.readableSymbolScale(engine.component(instance.componentId).symbol, pixelsPerUnit);
+  assert.ok(instance.symbolScale > 4);
+  assert.equal(engine.validateInstance(instance).valid, true);
+});
+
 test('library preview skips hidden wires and respects explicit wire layers', () => {
   const { buildWirePreview } = require('./scripts/project-library-validation.js');
   const wire = (sheetId, fields = {}) => ({ kind: 'wire', sheetId, x1: 0, y1: 0, x2: 100, y2: 0, ...fields });
