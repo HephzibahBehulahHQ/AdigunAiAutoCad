@@ -19,6 +19,8 @@ const valveStatusFeed = 'pick-place-remote-status-feed';
 const cpuSupplyIndicator = 'pick-place-cpu-supply-indicator';
 const outputSupplyIndicator = 'pick-place-output-supply-indicator';
 const sensorSupplyIndicators = 'pick-place-sensor-supply-indicators';
+const stationEarth = 'pick-place-operator-station-earth';
+const gripperEarth = 'pick-place-gripper-enclosure-earth';
 const vacuum = 'pick-place-vacuum-pilot';
 const release = 'pick-place-release-pilot';
 const confirmation = 'pick-place-vacuum-confirmation';
@@ -45,7 +47,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.34',
+  revision: '1.35',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -84,6 +86,8 @@ const project = {
     { id: cpuSupplyIndicator, number: 'A2/033', name: 'CPU supply voltage indicator', projectSectionId: 'A2' },
     { id: outputSupplyIndicator, number: 'A2/034', name: 'Output group supply voltage indicator', projectSectionId: 'A2' },
     { id: sensorSupplyIndicators, number: 'A2/035', name: 'Slide sensor supply diagnostic indicators', projectSectionId: 'A2' },
+    { id: stationEarth, number: 'A2/036', name: 'Operator station protective-earth boundary', projectSectionId: 'A2' },
+    { id: gripperEarth, number: 'A2/037', name: 'Gripper enclosure protective-earth boundary', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -450,6 +454,15 @@ connectSheets('cabinet-earth-inlet', 'PE',
 connectSheets('remote-earth-feed', 'PE',
   fieldPort(cabinetEarth, fieldExit.ref, pin(fieldExit, '2'), 960, 425, 'right'),
   fieldPort(fieldEarth, fieldEntry.ref, pin(fieldEntry, '1'), 215, 300, 'left'));
+for (const [sheet, id, source, ref, strip, marking] of [
+  [stationEarth, 'station-earth', cabinetBond, 'X76', 'XT28', 'Operator station enclosure PE'],
+  [gripperEarth, 'gripper-earth', valveBond, 'X77', 'XT29', 'Remote gripper enclosure PE']
+]) {
+  const boundary = device(sheet, ref, 'phoenix-contact-3209536', 565, 325,
+    { terminalStrip: strip, position: '1', marking });
+  connectSheets(id, 'PE', fieldPort(source.sheetId, source.ref, pin(source, '2'), 960, source.y, 'right'),
+    fieldPort(sheet, ref, pin(boundary, '1'), 215, boundary.y, 'left'));
+}
 for (const [sheet, entry, first, second] of [
   [cabinetEarth, earthEntry, cabinetBond, fieldExit],
   [fieldEarth, fieldEntry, valveBond, slideBond]
@@ -543,7 +556,9 @@ for (const [sheetId, title, text] of [
   [valveStatusFeed, 'REMOTE VALVE STATUS FEED DISCONNECTS · XT27', 'X74 opens the W-08 feed and X75 opens the W-09 feed. Both PLC return paths remain wired.'],
   [cpuSupplyIndicator, 'CPU SUPPLY VOLTAGE INDICATOR · H3', 'H3 is wired across the CPU-side feed and return downstream of X44.'],
   [outputSupplyIndicator, 'OUTPUT GROUP SUPPLY VOLTAGE INDICATOR · H4', 'H4 is wired across the output supply and common downstream of X41.'],
-  [sensorSupplyIndicators, 'SLIDE SENSOR SUPPLY DIAGNOSTICS · H5 AND H6', 'H5 indicates the incoming feed and H6 the switched feed. Both lamps use the XT12 sensor return reference.']
+  [sensorSupplyIndicators, 'SLIDE SENSOR SUPPLY DIAGNOSTICS · H5 AND H6', 'H5 indicates the incoming feed and H6 the switched feed. Both lamps use the XT12 sensor return reference.'],
+  [stationEarth, 'OPERATOR STATION PROTECTIVE EARTH · XT28', 'X76 continues incoming PE from XT10. The physical bond and conductor size are unassigned.'],
+  [gripperEarth, 'GRIPPER ENCLOSURE PROTECTIVE EARTH · XT29', 'X77 continues incoming PE from XT11. The physical bond and conductor size are unassigned.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -772,11 +787,11 @@ const panelLayouts = [
     ['PLC-controlled indicators and field terminals', ['H1', 'H2', 'XT21', 'XT27']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
-    ['Local operator station', ['S1', 'S2']],
+    ['Local operator station', ['S1', 'S2', 'XT28']],
     ['Slide position sensors', ['B1', 'B2']],
     ['Vacuum switch interface', ['XT4']],
     ['Air-pressure switch interface', ['XT5']],
-    ['Remote bonding and valve terminals', ['XT11', 'XT22', 'XT23']],
+    ['Remote bonding and valve terminals', ['XT11', 'XT22', 'XT23', 'XT29']],
     ['Remote valve status terminals', ['XT24', 'XT25']]
   ], 'Conceptual field locations. Cable routes, final mounting and valve hardware are unassigned.']
 ];
