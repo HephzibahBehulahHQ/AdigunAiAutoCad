@@ -28,7 +28,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.18',
+  revision: '1.19',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -389,7 +389,11 @@ const commissioningCases = [
   ['X29', 'Slide extend command', 'A1:X12:5', 'X31:1', 'K3:A1', 'A1:X12:6', 'K4:A1'],
   ['X30', 'Slide retract command', 'A1:X12:6', 'X32:1', 'K4:A1', 'A1:X12:5', 'K3:A1'],
   ['X37', 'Vacuum achieved feedback', 'A1:X10:9', 'X39:1', 'X8:1', 'A1:X10:10', 'X10:1'],
-  ['X38', 'Air pressure ready feedback', 'A1:X10:10', 'X40:1', 'X10:1', 'A1:X10:9', 'X8:1']
+  ['X38', 'Air pressure ready feedback', 'A1:X10:10', 'X40:1', 'X10:1', 'A1:X10:9', 'X8:1'],
+  ['X41', 'PLC output group supply', 'PS1:+', 'X42:1', 'A1:X12:1', 'PS1:+', 'A1:X10:1', [
+    ['Field switch feed', 'PS1:+', 'X9:1', true],
+    ['Output group common', 'X43:1', 'A1:X12:2', true]
+  ]]
 ];
 function pinNetIndex(model) {
   const analysis = engine.analyzeProject(model);
@@ -400,9 +404,10 @@ function pinNetIndex(model) {
 }
 const wiredProject = JSON.parse(engine.serializeProject(project));
 const closedNets = pinNetIndex(wiredProject);
-for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPlcPin, otherFieldPin]] of commissioningCases.entries()) {
+for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPlcPin, otherFieldPin, extraChecks = []]] of commissioningCases.entries()) {
   const sheetId = 'pick-place-commission-' + disconnect.toLowerCase();
-  project.sheets.push({ id: sheetId, number: 'A4/' + String(index + 2).padStart(3, '0'),
+  const sheetNumber = disconnect === 'X41' ? 17 : index + 2;
+  project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: functionName + ' continuity checks', projectSectionId: 'A4' });
   const opened = structuredClone(wiredProject);
   opened.objects.find(object => object.ref === disconnect).properties.knifePosition = 'open';
@@ -413,12 +418,13 @@ for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPl
   label('open', disconnect + ' open', 705, 205);
   label('closed', 'All disconnects closed', 480, 205);
   const checks = [
-    ['PLC to test point', plcPin, testPin, false],
-    ['Test point to field pin', testPin, fieldPin, true],
-    ['Other channel to field pin', otherPlcPin, otherFieldPin, true]
+    ['Upstream signal or supply to test point', plcPin, testPin, false],
+    ['Test point to downstream pin', testPin, fieldPin, true],
+    ['Independent circuit continuity', otherPlcPin, otherFieldPin, true],
+    ...extraChecks
   ];
   checks.forEach(([description, from, to, expectedOpen], row) => {
-    const y = 250 + row * 75;
+    const y = 250 + row * 60;
     label('check-' + row, description, 105, y);
     label('pins-' + row, from + ' ↔ ' + to, 105, y + 24);
     for (const [state, nets, x, expected] of [['closed', closedNets, 480, true], ['open', openNets, 705, expectedOpen]]) {
@@ -427,7 +433,7 @@ for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPl
       label('result-' + row + '-' + state, connected ? 'Connected' : 'Separated', x, y);
     }
   });
-  label('scope', 'The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.', 105, 540);
+  label('scope', 'The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.', 105, 570);
 }
 
 const cableDescriptions = {
@@ -551,6 +557,7 @@ for (const [index, [id, title, zones, scope]] of panelLayouts.entries()) {
   }
 }
 
+project.sheets.sort((a, b) => a.number.localeCompare(b.number));
 const overview = { id: 'pick-place-overview', number: 'A1/001', name: 'Project overview and design boundary', projectSectionId: 'A1' };
 const electricalIndex = { id: 'pick-place-electrical-index', number: 'A1/002', name: 'Electrical drawing index', projectSectionId: 'A1' };
 const documentIndex = { id: 'pick-place-document-index', number: 'A1/003', name: 'Layout and documentation index', projectSectionId: 'A1' };
@@ -574,7 +581,7 @@ for (const [indexSheet, sections] of [[electricalIndex, ['A2']], [documentIndex,
   addFrontMatterText(indexSheet, 'revision', 'Drawing register · Revision ' + project.revision, 105, 150);
   const entries = project.sheets.filter(sheet => sections.includes(sheet.projectSectionId));
   for (const [index, sheet] of entries.entries()) {
-    const y = 200 + index * 23;
+    const y = 200 + index * 22;
     addFrontMatterText(indexSheet, sheet.id + '-number', sheet.number, 105, y);
     addFrontMatterText(indexSheet, sheet.id + '-name', sheet.name, 215, y);
   }
