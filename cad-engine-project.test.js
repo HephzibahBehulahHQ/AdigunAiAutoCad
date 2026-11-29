@@ -1624,8 +1624,21 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await tapDrawingPoint(325, 185);
     await touchPin(2, 1).tap();
     assert.equal(await touchWires.count(), 2, 'touch taps finish a second wire with manual bends');
-    assert.equal(await touchWires.nth(1).getAttribute('d'), 'M270 100L285 100L285 165L285 185L325 185L325 100L350 100');
-    await tapDrawingPoint(270, 100);
+    const pinInDrawing = pin => pin.evaluate(marker => {
+      const transform = marker.ownerSVGElement.querySelector('#userDrawings').getScreenCTM().inverse().multiply(marker.getScreenCTM());
+      const point = new DOMPoint(marker.cx.baseVal.value, marker.cy.baseVal.value).matrixTransform(transform);
+      return { x: point.x, y: point.y };
+    });
+    const route = await touchWires.nth(1).evaluate(wire => {
+      const start = wire.getPointAtLength(0), end = wire.getPointAtLength(wire.getTotalLength());
+      return { start: { x: start.x, y: start.y }, end: { x: end.x, y: end.y }, path: wire.getAttribute('d') };
+    });
+    const expectedStart = await pinInDrawing(touchPin(1, 2));
+    const expectedEnd = await pinInDrawing(touchPin(2, 1));
+    assert.ok(Math.hypot(route.start.x - expectedStart.x, route.start.y - expectedStart.y) < 0.01);
+    assert.ok(Math.hypot(route.end.x - expectedEnd.x, route.end.y - expectedEnd.y) < 0.01);
+    assert.match(route.path, /L285 100L285 165L285 185L325 185L325 100/);
+    await touchPin(1, 2).tap();
     await tapDrawingPoint(260, 245);
     const openPreview = await touchPage.locator('[data-wire-preview]').getAttribute('d');
     await touchPage.keyboard.press('Space');
