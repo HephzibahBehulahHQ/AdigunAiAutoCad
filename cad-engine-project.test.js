@@ -1386,6 +1386,19 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await xInput.fill(String(enteredX));
     await xInput.press('Tab');
     assert.ok(Math.abs(Number(await xInput.inputValue()) - (oldX + interval)) < 0.001);
+    const savedCompactGrid = await wiringPage.locator('#gridSpacing').textContent();
+    await wiringPage.keyboard.press('Control+Shift+s');
+    await wiringPage.waitForFunction(() => window.__savedProjectWrites.length === 4);
+    const compactSave = await wiringPage.evaluate(() => window.__savedProjectWrites.at(-1));
+    const compactProject = engine.parseProject(compactSave);
+    assert.equal(compactProject.valid, true, compactProject.errors.join(' '));
+    assert.ok(Math.abs(compactProject.project.sheets.find(sheet => sheet.id === compactProject.project.activeSheet).compactSnapIntervalMm - interval) < 0.001);
+    await wiringPage.setViewportSize({ width: 1000, height: 760 });
+    await wiringPage.locator('#openFile').setInputFiles({
+      name: 'Compact grid.adigun.json', mimeType: 'application/json', buffer: Buffer.from(compactSave)
+    });
+    await wiringPage.waitForFunction(() => document.querySelector('#toast').textContent.includes('Project Compact grid.adigun.json opened.'));
+    assert.equal(await wiringPage.locator('#gridSpacing').textContent(), savedCompactGrid);
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();

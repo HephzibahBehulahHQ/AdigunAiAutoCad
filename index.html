@@ -373,11 +373,16 @@
   function savedSnapInterval(){return currentDraftingSheet()?.snapIntervalMm??2.5;}
   function compactSnapInterval(){
     if(!workspace.classList.contains('maximized'))return null;
+    const sheet=currentDraftingSheet();
+    if(sheet?.compactSnapIntervalMm>0)return sheet.compactSnapIntervalMm;
     const key=JSON.stringify([state.projectModel?.id,state.sheet]);
     if(!compactSnapIntervals.has(key)){
+      const existing=state.objects.find(object=>object.kind==='component-instance'&&object.pinGridInterval>0)?.pinGridInterval;
       const nominalScale=Math.abs(userDrawings.getScreenCTM()?.a||0)*100/state.zoom;
-      if(!(nominalScale>0))return null;
-      compactSnapIntervals.set(key,20/nominalScale);
+      const interval=existing||(nominalScale>0?20/nominalScale:null);
+      if(!interval)return null;
+      compactSnapIntervals.set(key,interval);
+      if(sheet&&interval>=0.001&&interval<=10000)sheet.compactSnapIntervalMm=interval;
     }
     return compactSnapIntervals.get(key);
   }
@@ -429,7 +434,7 @@
     majorLine.setAttribute('d','M'+major+' 0H0V'+major);
     majorLine.setAttribute('stroke',dark?'#394b5c':'#ccd8e4');
     majorLine.setAttribute('stroke-width',pixel);
-    $('#gridSpacing').textContent=compactInterval?'Snap: '+Number(compactInterval.toFixed(3))+' mm · 20 px at 100%'
+    $('#gridSpacing').textContent=compactInterval?'Compact snap: '+Number(compactInterval.toFixed(3))+' mm'
       :'Grid: '+(sheet?.gridIntervalMm??10)+' mm · Snap: '+savedSnapInterval()+' mm';
   }
   function renderDraftingRulers(view){
@@ -784,7 +789,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     if(state.projectModel){
       copy=engine.addProjectSheet(state.projectModel,source.sectionId,name,copyId);
       const fields=['paperSize','orientation','paperWidthMm','paperHeightMm','paperMargins','showPrintFrame',
-        'drawingFitToPage','drawingTransform','gridIntervalMm','snapIntervalMm','displayUnits','guides','scale','description','scope','notes'];
+        'drawingFitToPage','drawingTransform','gridIntervalMm','snapIntervalMm','compactSnapIntervalMm','displayUnits','guides','scale','description','scope','notes'];
       for(const field of fields)if(source[field]!==undefined)copy[field]=JSON.parse(JSON.stringify(source[field]));
       engine.moveProjectSheet(state.projectModel,copyId,source.sectionId,source.sectionOrder);
       state.sheets=state.projectModel.sheets;
