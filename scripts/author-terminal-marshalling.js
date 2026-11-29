@@ -24,7 +24,7 @@ const proximityTest = 'marshalling-proximity-test';
 const transmitterTest = 'marshalling-transmitter-test';
 const indicatorDisconnect = 'marshalling-indicator-disconnect';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.18',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.19',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -361,10 +361,10 @@ for (const [page, first, last] of [[3, 0, 2], [4, 3, 8], [5, 9, 16]]) {
   label('scope', 715, 'Export the Terminal List after editing for current positions and pin connectivity.');
 }
 const continuity = 'marshalling-isolation-continuity';
-project.sheets.push({ id: continuity, number: 'A4/006', name: 'X31 and X32 continuity checks', projectSectionId: 'A4' });
+project.sheets.push({ id: continuity, number: 'A4/006', name: 'X31, X32 and X47 continuity checks', projectSectionId: 'A4' });
 const continuityText = (id, y, text) =>
   project.objects.push({ id: continuity + '-' + id, sheetId: continuity, kind: 'text', x: 105, y, text });
-continuityText('title', 96, 'CPU SUPPLY AND PRESSURE SIGNAL CONTINUITY');
+continuityText('title', 96, 'CPU SUPPLY, PRESSURE SIGNAL AND INDICATOR CONTINUITY');
 continuityText('columns', 144, 'Terminal pair | Knife closed | Knife open');
 const pinNet = (analysis, ref, number) => analysis.globalNets.find(net =>
   net.pins.some(pin => pin.ref === ref && pin.number === number));
@@ -375,6 +375,9 @@ for (const [ref, label, pairs] of [
   ]],
   ['X32', 'Pressure signal disconnect', [
     ['X46', '1', 'X33', '1', false], ['X33', '1', 'A1', 'X11:2', true], ['X34', '1', 'A1', 'X11:1', true]
+  ]],
+  ['X47', 'Field indicator command disconnect', [
+    ['A1', 'X12:3', 'X37', '1', false], ['X37', '1', 'H1', 'X1', true], ['X38', '1', 'H1', 'X2', true]
   ]]
 ]) {
   const openProject = structuredClone(wiredProject);
@@ -382,7 +385,7 @@ for (const [ref, label, pairs] of [
   const openReport = engine.analyzeProject(openProject);
   if (!openReport.valid || openReport.openEndpointCount) throw Error('Invalid isolation case for ' + ref);
   continuityText(ref + '-title', checkY, ref + ' · ' + label);
-  checkY += 38;
+  checkY += 32;
   for (const [from, fromPin, to, toPin, shouldStayConnected] of pairs) {
     const closedFrom = pinNet(report, from, fromPin), closedTo = pinNet(report, to, toPin);
     const openFrom = pinNet(openReport, from, fromPin), openTo = pinNet(openReport, to, toPin);
@@ -391,9 +394,9 @@ for (const [ref, label, pairs] of [
     }
     continuityText(ref + '-' + from, checkY, from + ':' + fromPin + ' to ' + to + ':' + toPin
       + ' | Connected | ' + (openFrom === openTo ? 'Connected' : 'Separated'));
-    checkY += 40;
+    checkY += 32;
   }
-  checkY += 35;
+  checkY += 24;
 }
 continuityText('scope', checkY, 'Expected connectivity from the CAD model. Field measurement results are unassigned.');
 const serialized = engine.serializeProject(project);

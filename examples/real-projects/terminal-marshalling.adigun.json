@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.18",
+  "revision": "1.19",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -134,7 +134,7 @@
     {
       "id": "marshalling-isolation-continuity",
       "number": "A4/006",
-      "name": "X31 and X32 continuity checks",
+      "name": "X31, X32 and X47 continuity checks",
       "projectSectionId": "A4"
     }
   ],
@@ -5236,7 +5236,7 @@
       "kind": "text",
       "x": 105,
       "y": 96,
-      "text": "CPU SUPPLY AND PRESSURE SIGNAL CONTINUITY"
+      "text": "CPU SUPPLY, PRESSURE SIGNAL AND INDICATOR CONTINUITY"
     },
     {
       "id": "marshalling-isolation-continuity-columns",
@@ -5259,7 +5259,7 @@
       "sheetId": "marshalling-isolation-continuity",
       "kind": "text",
       "x": 105,
-      "y": 232,
+      "y": 226,
       "text": "X3:2 to X35:1 | Connected | Separated"
     },
     {
@@ -5267,7 +5267,7 @@
       "sheetId": "marshalling-isolation-continuity",
       "kind": "text",
       "x": 105,
-      "y": 272,
+      "y": 258,
       "text": "X35:1 to A1:X10:1 | Connected | Connected"
     },
     {
@@ -5275,7 +5275,7 @@
       "sheetId": "marshalling-isolation-continuity",
       "kind": "text",
       "x": 105,
-      "y": 312,
+      "y": 290,
       "text": "X36:1 to A1:X10:2 | Connected | Connected"
     },
     {
@@ -5283,7 +5283,7 @@
       "sheetId": "marshalling-isolation-continuity",
       "kind": "text",
       "x": 105,
-      "y": 387,
+      "y": 346,
       "text": "X32 · Pressure signal disconnect"
     },
     {
@@ -5291,7 +5291,7 @@
       "sheetId": "marshalling-isolation-continuity",
       "kind": "text",
       "x": 105,
-      "y": 425,
+      "y": 378,
       "text": "X46:1 to X33:1 | Connected | Separated"
     },
     {
@@ -5299,7 +5299,7 @@
       "sheetId": "marshalling-isolation-continuity",
       "kind": "text",
       "x": 105,
-      "y": 465,
+      "y": 410,
       "text": "X33:1 to A1:X11:2 | Connected | Connected"
     },
     {
@@ -5307,15 +5307,47 @@
       "sheetId": "marshalling-isolation-continuity",
       "kind": "text",
       "x": 105,
-      "y": 505,
+      "y": 442,
       "text": "X34:1 to A1:X11:1 | Connected | Connected"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X47-title",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 498,
+      "text": "X47 · Field indicator command disconnect"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X47-A1",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 530,
+      "text": "A1:X12:3 to X37:1 | Connected | Separated"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X47-X37",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 562,
+      "text": "X37:1 to H1:X1 | Connected | Connected"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X47-X38",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 594,
+      "text": "X38:1 to H1:X2 | Connected | Connected"
     },
     {
       "id": "marshalling-isolation-continuity-scope",
       "sheetId": "marshalling-isolation-continuity",
       "kind": "text",
       "x": 105,
-      "y": 580,
+      "y": 650,
       "text": "Expected connectivity from the CAD model. Field measurement results are unassigned."
     }
   ],
