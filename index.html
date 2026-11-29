@@ -116,7 +116,7 @@
     #app:has(.workspace.maximized) .toolbar{position:absolute;inset:34px 0 auto;z-index:44;height:36px;display:none}
     #app:has(.workspace.maximized.tools-open) .toolbar{display:flex}
     .workspace.maximized .editor{grid-template-rows:minmax(0,1fr)}
-    .workspace.maximized .canvas-stage{grid-row:1;grid-template-columns:minmax(0,1fr);padding:0}
+    .workspace.maximized .canvas-stage,.workspace.maximized.inspector-open .canvas-stage{grid-row:1;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:0}
     .workspace.maximized .drawing-wrap{width:100%;height:100%;aspect-ratio:auto;max-width:none;box-shadow:none}
     .workspace.maximized .editor-tabs{position:absolute;z-index:40;left:8px;bottom:8px;width:min(28vw,320px);height:30px;border:1px solid #39556c;border-radius:8px}
     #app:has(.workspace.maximized) .canvas-status{position:fixed;z-index:41;top:43px;left:10px;height:auto;padding:0;background:none;border:0;pointer-events:none;overflow:visible}
@@ -130,6 +130,7 @@
     #studioComponentDock svg{width:19px;height:19px}
     #studioComponentDock[hidden]{display:none}
     .workspace.maximized #rightPanel.context-inspector.open{display:flex}
+    .workspace.maximized #rightPanel.open:not(.context-inspector){display:none}
     #compactUtilities{display:flex;align-items:center;gap:3px}
     #compactUtilities[hidden]{display:none}
   }
@@ -1400,12 +1401,32 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       marker.append(title);
     }
   }
+  let placementSymbolScale=1;
+  function compactPlacementScale(item){
+    if(!workspace.classList.contains('maximized'))return 1;
+    const symbol=window.AdigunCADEngine.component(item.componentId,item.customSymbol)?.symbol;
+    const pixelsPerUnit=Math.abs(userDrawings.getScreenCTM()?.a||0)*100/state.zoom;
+    if(!symbol||!pixelsPerUnit)return 1;
+    const distances=[];
+    for(const [index,pin] of symbol.pins.entries()){
+      for(const other of symbol.pins.slice(index+1)){
+        const distance=Math.hypot(pin.x-other.x,pin.y-other.y);
+        if(distance>0)distances.push(distance);
+      }
+    }
+    let scale=1;
+    if(symbol.pins.length===2&&distances.length){
+      scale=Math.max(96/distances[0],120/Math.max(symbol.width,symbol.height,...distances))/pixelsPerUnit;
+    }else if(distances.length)scale=20/Math.min(...distances)/pixelsPerUnit;
+    return Math.max(1,Math.min(4,Math.ceil(scale*1000)/1000));
+  }
   function insertCatalogSymbol(id,quick=false){
     const item=catalogItemById(id);
     if(!item)return;
     if(placementPreview){placementPreview.remove();placementPreview=null;}
     state.pendingComponentId=id;
     state.pendingPanelEnvelope=false;
+    placementSymbolScale=compactPlacementScale(item);
     setTool('component-placement');
     if(quick&&state.sheet){
       const point=findQuickInsertPoint(item);
@@ -1419,7 +1440,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     if(viewport.width<=48||viewport.height<=48)return null;
     const topLeft=svgPoint({clientX:viewport.left+30,clientY:viewport.top+30});
     const bottomRight=svgPoint({clientX:viewport.right-12,clientY:viewport.bottom-12});
-    const symbol={componentId:item.componentId,customSymbol:item.customSymbol,ref:nextComponentReference(item.tag),x:0,y:0,rotation:0};
+    const symbol={componentId:item.componentId,customSymbol:item.customSymbol,ref:nextComponentReference(item.tag),x:0,y:0,rotation:0,symbolScale:placementSymbolScale};
     const footprint=componentBounds(symbol);
     if(!footprint)return null;
     const occupied=state.objects.filter(object=>object.kind==='component-instance'||object.physicalRepresentationId).map(objectBounds);
@@ -1462,21 +1483,21 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         placementPreview.setAttribute('fill','none');
         placementPreview.setAttribute('transform','translate('+location.x+' '+location.y+')');
       }else{
-        placementPreview=buildCatalogGlyph({id:'placement-preview',x:location.x,y:location.y,ref:nextComponentReference(item.tag)},item,'#164eac',1.8);
+        placementPreview=buildCatalogGlyph({id:'placement-preview',x:location.x,y:location.y,ref:nextComponentReference(item.tag),symbolScale:placementSymbolScale},item,'#164eac',1.8);
       }
       placementPreview.removeAttribute('data-object');
       placementPreview.setAttribute('data-component-preview','');
       placementPreview.setAttribute('opacity','0.55');
       placementPreview.setAttribute('pointer-events','none');
       userDrawings.append(placementPreview);
-    }else placementPreview.setAttribute('transform','translate('+location.x+' '+location.y+')');
+    }else placementPreview.setAttribute('transform','translate('+location.x+' '+location.y+') scale('+(state.pendingPanelEnvelope?1:placementSymbolScale)+')');
     const conflict=componentPlacementConflict(item,location);
     placementPreview.setAttribute('stroke',conflict?'#b42318':'#164eac');
     placementPreview.dataset.placementBlocked=String(Boolean(conflict));
   }
   function componentPlacementConflict(item,point){
     const envelope=pendingPanelEnvelope(item,'placement-preview',point);
-    const bounds=objectBounds(envelope||{kind:'component-instance',componentId:item.componentId,customSymbol:item.customSymbol,ref:nextComponentReference(item.tag),x:point.x,y:point.y,rotation:0});
+    const bounds=objectBounds(envelope||{kind:'component-instance',componentId:item.componentId,customSymbol:item.customSymbol,ref:nextComponentReference(item.tag),x:point.x,y:point.y,rotation:0,symbolScale:placementSymbolScale});
     return state.objects.find(function(object){
       if(object.kind!=='component-instance'&&!object.physicalRepresentationId)return false;
       return componentBoundsOverlap(bounds,objectBounds(object));
@@ -1540,6 +1561,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     pushUndo();
     const envelope=pendingPanelEnvelope(item,crypto.randomUUID(),location);
     const instance=envelope||window.AdigunCADEngine.createInstance(item.componentId,location.x,location.y,ref,item.customSymbol);
+    if(!envelope&&placementSymbolScale!==1)instance.symbolScale=placementSymbolScale;
     state.pendingPanelEnvelope=false;
     state.objects.push(instance);
     state.tool='select';
