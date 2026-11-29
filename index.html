@@ -136,6 +136,8 @@
     #studioContinuity{position:fixed;right:84px;bottom:12px;z-index:43;display:flex;align-items:center;gap:4px;max-width:46vw;padding:4px;border:1px solid #39556c;border-radius:9px;background:#101a29ed;color:#e4f1f7}
     #studioContinuity[hidden]{display:none}
     #studioContinuity output{font:11px system-ui,sans-serif;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    @media(min-width:1101px){#studioContinuity{max-width:min(46vw,calc(50vw - 184px))}}
+    @media(max-width:1100px){#studioComponentDock{bottom:66px}}
     #userDrawings [data-continuity-net]{stroke:#078589;filter:drop-shadow(0 0 2px #5eead466)}
     #userDrawings [data-relay-trace]{stroke:#a24f05;filter:drop-shadow(0 0 2px #ffaf55)}
     #userDrawings [data-dc-trace="positive"]{stroke:#bf301c}

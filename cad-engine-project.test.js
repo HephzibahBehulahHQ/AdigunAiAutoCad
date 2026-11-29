@@ -622,6 +622,17 @@ async function verifyToolbar(toolbarPage, address) {
   await toolbarPage.keyboard.press('Escape');
   await toolbarPage.locator('#maximize').click();
   assert.equal(await toolbarPage.locator('#workspace').evaluate(node => node.classList.contains('maximized')), true);
+  const standardViewport = toolbarPage.viewportSize();
+  for (const viewport of [{ width: 1400, height: 900 }, { width: 600, height: 800 }]) {
+    await toolbarPage.setViewportSize(viewport);
+    const dock = await toolbarPage.locator('#studioComponentDock').boundingBox();
+    const simulation = await toolbarPage.locator('#studioContinuity').boundingBox();
+    assert.ok(dock && simulation);
+    assert.ok(dock.height <= 76);
+    assert.ok(dock.x + dock.width <= simulation.x || dock.y + dock.height <= simulation.y,
+      'the component dock and simulation controls do not overlap at ' + viewport.width + 'px');
+  }
+  await toolbarPage.setViewportSize(standardViewport);
   await toolbarPage.locator('#maximize').click();
 
   await moduleAction('Automation', 'Browse PLC Components');
@@ -1109,6 +1120,13 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     };
     await wiringPage.getByRole('button', { name: 'Draw wire' }).click();
     const startClick = await terminalClickPoint(terminalIds[0], 2);
+    const pinTarget = wiringPage.locator('[data-wire-pin-target]');
+    await wiringPage.mouse.move(startClick.x, startClick.y + 8);
+    assert.equal(await pinTarget.count(), 0, '16 px is outside the desktop terminal snap radius');
+    await wiringPage.mouse.move(startClick.x, startClick.y + 5);
+    assert.equal(await pinTarget.getAttribute('data-wire-pin-target'), 'connection-2');
+    const snapRingRadius = await pinTarget.evaluate(node => node.r.baseVal.value * Math.abs(node.getScreenCTM().a));
+    assert.ok(Math.abs(snapRingRadius - 9) < 0.1, 'the snap ring has a 9 px radius');
     await wiringPage.mouse.move(startClick.x, startClick.y);
     await wiringPage.mouse.down();
     await wiringPage.mouse.move(startClick.x, startClick.y + 4);
