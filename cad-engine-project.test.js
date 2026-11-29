@@ -1341,11 +1341,23 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await wiringPage.keyboard.press('Control+d');
     const duplicate = wiringPage.locator('#userDrawings [data-object^="obj-paste-"].selected-object');
     await duplicate.waitFor();
-    const duplicateOrigin = await duplicate.evaluate(node => {
+    const duplicatePosition = () => duplicate.evaluate(node => {
       const { e, f } = node.transform.baseVal.consolidate().matrix;
       return [e, f];
     });
+    const duplicateOrigin = await duplicatePosition();
     for (const coordinate of duplicateOrigin) {
+      const gridCoordinate = coordinate * nominalScale / 20;
+      assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001);
+    }
+    const dragOrigin = await drawingScreenPoint(...duplicateOrigin);
+    await wiringPage.mouse.move(dragOrigin.x, dragOrigin.y);
+    await wiringPage.mouse.down();
+    await wiringPage.mouse.move(dragOrigin.x + 36, dragOrigin.y + 57, { steps: 5 });
+    await wiringPage.mouse.up();
+    const draggedOrigin = await duplicatePosition();
+    assert.notDeepEqual(draggedOrigin, duplicateOrigin);
+    for (const coordinate of draggedOrigin) {
       const gridCoordinate = coordinate * nominalScale / 20;
       assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001);
     }
