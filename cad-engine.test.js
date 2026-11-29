@@ -43,6 +43,20 @@ test('compact placement aligns centered two-terminal symbols without reducing th
   }
 });
 
+test('compact placement aligns compatible multi-pin footprints at a uniform scale', () => {
+  for (const componentId of ['ifm-ifs204', 'siemens-sitop-psu100c-6ep1332-5ba00', 'sew-eurodrive-drn132m4']) {
+    const instance = engine.createInstance(componentId, 40, 60, 'X1');
+    const { symbol } = engine.component(componentId);
+    instance.symbolScale = engine.readableSymbolScale(symbol, 1, 20);
+    const pins = engine.worldPins(instance);
+    assert.equal(pins.length, symbol.pins.length);
+    for (const pin of pins) {
+      for (const coordinate of [pin.x, pin.y]) assert.ok(Math.abs(coordinate / 20 - Math.round(coordinate / 20)) < 1e-8);
+    }
+    assert.equal(engine.validateInstance(instance).valid, true);
+  }
+});
+
 test('library preview skips hidden wires and respects explicit wire layers', () => {
   const { buildWirePreview } = require('./scripts/project-library-validation.js');
   const wire = (sheetId, fields = {}) => ({ kind: 'wire', sheetId, x1: 0, y1: 0, x2: 100, y2: 0, ...fields });
