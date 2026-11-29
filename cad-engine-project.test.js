@@ -1260,6 +1260,14 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.deepEqual(reroutedWire.pinAttachments, manualWire.pinAttachments);
     assert.deepEqual(engine.analyzeProject(reroutedProject.project).globalNets, engine.analyzeProject(manualSaved.project).globalNets);
     if (process.env.CAD_SCREENSHOT_DIR) await wiringPage.screenshot({ path: path.join(process.env.CAD_SCREENSHOT_DIR, 'connected-terminals.png') });
+    await wiringPage.getByRole('button', { name: 'Draw wire' }).click();
+    const dragStart = await terminalClickPoint(terminalIds[1], 1);
+    const dragEnd = await drawingScreenPoint(315, 200);
+    await wiringPage.mouse.move(dragStart.x, dragStart.y);
+    await wiringPage.mouse.down();
+    await wiringPage.mouse.move(dragEnd.x, dragEnd.y, { steps: 8 });
+    await wiringPage.mouse.up();
+    assert.equal(await wiringPage.locator('#userDrawings [data-wire-junction]').count(), 1);
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();

@@ -871,7 +871,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     if(event!==lastWirePointerEvent){
       lastWirePointerEvent=event;
       const point=svgPoint(event);
-      lastWirePointerPoint=wirePinPoint(event)||(wireStart&&wireJunctionTarget(point))||snapObjectPoint(point);
+      lastWirePointerPoint=wirePinPoint(event)||((wireStart||state.tool==='wire'&&drawStart)&&wireJunctionTarget(point))||snapObjectPoint(point);
     }
     return lastWirePointerPoint;
   }
@@ -2566,7 +2566,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const clicked=click&&Math.hypot(event.clientX-click.x,event.clientY-click.y)<(event.pointerType==='touch'?10:6);
     const terminal=clicked?click.pin||wirePinPoint(event):wirePinPoint(event);
     const point=svgPoint(event);
-    const junction=wireStart&&wireJunctionTarget(point);
+    const junction=(wireStart||!clicked)&&wireJunctionTarget(point);
     const end=terminal||junction||snapObjectPoint(point);
     if(!wireStart){
       const start=clicked&&terminal?terminal:origin;
