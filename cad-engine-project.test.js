@@ -2341,7 +2341,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   for (const [net, terminal] of nets.map((net, index) => [net, ['X10:4', 'X10:5', 'X10:7'][index]])) {
     assert.ok(net.pins.some(pin => pin.ref === 'A1' && pin.number === terminal));
     const sheets = ['marshalling-cabinet', 'marshalling-field', 'marshalling-proximity-test'];
-    if (terminal === 'X10:4') sheets.push('marshalling-operator-station');
+    if (terminal === 'X10:4') sheets.push('marshalling-operator-station', 'marshalling-operator-test');
     if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test', 'marshalling-indicator-test', 'marshalling-transmitter-test');
     assert.deepEqual([...net.sheetIds].sort(), sheets.sort());
   }
@@ -2350,6 +2350,10 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
     nets.map(net => net.id));
   const stop = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'S2' && pin.number === '22'));
   assert.notEqual(start.id, stop.id);
+  const operatorFeed = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'X48'));
+  assert.equal(operatorFeed, nets[0]);
+  assert.ok(operatorFeed.pins.some(pin => pin.ref === 'S1' && pin.number === '13'));
+  assert.ok(operatorFeed.pins.some(pin => pin.ref === 'S2' && pin.number === '21'));
   assert.deepEqual(start.pins.map(pin => pin.ref + ':' + pin.number).sort(), ['A1:X10:8', 'S1:14', 'X11:1', 'X11:2', 'X39:1', 'X39:2', 'X8:1', 'X8:2']);
   assert.deepEqual(stop.pins.map(pin => pin.ref + ':' + pin.number).sort(), ['A1:X10:9', 'S2:22', 'X12:1', 'X12:2', 'X40:1', 'X40:2', 'X9:1', 'X9:2']);
   const pe = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'X13'));
@@ -2382,8 +2386,8 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   const scheduleRows = project.objects.filter(object => object.sheetId === 'marshalling-cable-schedule' && object.id.includes('-W-'));
   assert.equal(scheduleRows.length, 11);
   const terminalIndexRows = project.objects.filter(object => /^marshalling-terminal-index-\d+-x\d+$/.test(object.id));
-  assert.equal(terminalIndexRows.length, 47);
-  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 47);
+  assert.equal(terminalIndexRows.length, 48);
+  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 48);
   assert.ok(terminalIndexRows.some(object => object.text.startsWith('XT15:3 | X46 | A2/015 |')));
   const assignments = project.objects.filter(object => object.sheetId === 'marshalling-io-schedule');
   assert.equal(assignments.filter(object => /^marshalling-io-schedule-a1-x\d+-\d+$/.test(object.id)).length, 5);

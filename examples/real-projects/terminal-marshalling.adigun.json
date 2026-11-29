@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.19",
+  "revision": "1.20",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -1260,7 +1260,14 @@
           "pinId": "level-1-right"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 380,
+          "y": 250,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "station-feed-trunk-2",
@@ -3707,6 +3714,72 @@
       }
     },
     {
+      "id": "operator-feed-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 380,
+      "y": 250,
+      "x1": 380,
+      "y1": 250,
+      "x2": 380,
+      "y2": 200,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "operator-feed-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 380,
+      "y": 200,
+      "x1": 380,
+      "y1": 200,
+      "x2": 215,
+      "y2": 200,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x48",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X48",
+      "x": 560,
+      "y": 230,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT13",
+        "position": "3",
+        "marking": "Operator station common feed",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-test"
+    },
+    {
+      "id": "operator-feed-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-test",
+      "x": 525,
+      "y": 230,
+      "x1": 525,
+      "y1": 230,
+      "x2": 240,
+      "y2": 230,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x48",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "proximity-feed-test-branch-1",
       "kind": "wire",
       "sheetId": "marshalling-field",
@@ -4404,7 +4477,7 @@
       "kind": "text",
       "x": 105,
       "y": 565,
-      "text": "X39 follows the Start contact to DI a.1. X40 follows the operational Stop contact to DI a.2."
+      "text": "X48 traces the common feed. X39 traces Start to DI a.1 and X40 traces operational Stop to DI a.2."
     },
     {
       "id": "marshalling-operator-test-scope",
@@ -5167,11 +5240,19 @@
       "text": "XT13:2 | X40 | A2/013 | 3209510 | Operational stop request to DI a.2"
     },
     {
-      "id": "marshalling-terminal-index-5-x41",
+      "id": "marshalling-terminal-index-5-x48",
       "sheetId": "marshalling-terminal-index-5",
       "kind": "text",
       "x": 105,
       "y": 417,
+      "text": "XT13:3 | X48 | A2/013 | 3209510 | Operator station common feed"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x41",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 445,
       "text": "XT14:1 | X41 | A2/014 | 3209510 | B1 sensor +24 V"
     },
     {
@@ -5179,7 +5260,7 @@
       "sheetId": "marshalling-terminal-index-5",
       "kind": "text",
       "x": 105,
-      "y": 445,
+      "y": 473,
       "text": "XT14:2 | X42 | A2/014 | 3209510 | B1 sensor return"
     },
     {
@@ -5187,7 +5268,7 @@
       "sheetId": "marshalling-terminal-index-5",
       "kind": "text",
       "x": 105,
-      "y": 473,
+      "y": 501,
       "text": "XT14:3 | X43 | A2/014 | 3209510 | B1 output to DI a.0"
     },
     {
@@ -5195,7 +5276,7 @@
       "sheetId": "marshalling-terminal-index-5",
       "kind": "text",
       "x": 105,
-      "y": 501,
+      "y": 529,
       "text": "XT15:1 | X44 | A2/015 | 3209510 | B2 supply"
     },
     {
@@ -5203,7 +5284,7 @@
       "sheetId": "marshalling-terminal-index-5",
       "kind": "text",
       "x": 105,
-      "y": 529,
+      "y": 557,
       "text": "XT15:2 | X45 | A2/015 | 3209510 | B2 return"
     },
     {
@@ -5211,7 +5292,7 @@
       "sheetId": "marshalling-terminal-index-5",
       "kind": "text",
       "x": 105,
-      "y": 557,
+      "y": 585,
       "text": "XT15:3 | X46 | A2/015 | 3209510 | B2 OUT2 before X32"
     },
     {
@@ -5219,7 +5300,7 @@
       "sheetId": "marshalling-terminal-index-5",
       "kind": "text",
       "x": 105,
-      "y": 585,
+      "y": 613,
       "text": "XT16:1 | X47 | A2/016 | 3210156 | H1 command disconnect"
     },
     {
@@ -6276,6 +6357,38 @@
             "direction": "left",
             "targetSheetId": "marshalling-operator-station",
             "targetRef": "S2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operator-feed-test",
+      "name": "Operator station common feed",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "operator-feed-test-branch-2",
+          "point": {
+            "x": 215,
+            "y": 200
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-test",
+            "targetRef": "X48"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-test",
+          "wireId": "operator-feed-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 230
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "X10"
           }
         }
       ]
