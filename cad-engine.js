@@ -4175,6 +4175,9 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     if (instance.symbolScale !== undefined && (!finite(instance.symbolScale) || instance.symbolScale < 0.25 || instance.symbolScale > MAX_SYMBOL_SCALE)) {
       errors.push('Component symbol scale must be between 0.25 and ' + MAX_SYMBOL_SCALE + '.');
     }
+    if (instance.pinGridInterval !== undefined && (!finite(instance.pinGridInterval) || instance.pinGridInterval <= EPSILON)) {
+      errors.push('Component pin grid interval must be a positive drawing distance.');
+    }
     if (instance.mirrorX !== undefined && typeof instance.mirrorX !== 'boolean') errors.push('Component mirror must be a boolean.');
     if (instance.plcScenario !== undefined && !validPlcScenario(def, instance.plcScenario)) {
       errors.push('Saved PLC test scenario is invalid.');
@@ -4247,15 +4250,36 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     const scale = instance.symbolScale ?? 1;
     const cos = Math.cos(angle) * scale, sin = Math.sin(angle) * scale;
     const mirror = instance.mirrorX ? -1 : 1;
-    return result.definition.symbol.pins.map(function (pin) {
+    return componentTerminalLayout(instance, result.definition.symbol).map(function ({pin, x, y}) {
       return {
         id: pin.id,
         number: pin.localNumber,
         name: pin.name,
         electricalType: pin.electricalType,
-        x: instance.x + pin.x * cos * mirror - pin.y * sin,
-        y: instance.y + pin.x * sin * mirror + pin.y * cos
+        x: instance.x + x * cos * mirror - y * sin,
+        y: instance.y + x * sin * mirror + y * cos
       };
+    });
+  }
+  function componentTerminalLayout(instance, symbol) {
+    const pins = symbol.pins;
+    const grid = instance.pinGridInterval;
+    if (!(grid > 0)) return pins.map(pin => ({ pin, x: pin.x, y: pin.y }));
+    const localGrid = grid / (instance.symbolScale ?? 1);
+    const used = new Set();
+    return pins.map(pin => {
+      const column = Math.round(pin.x / localGrid), row = Math.round(pin.y / localGrid);
+      for (let ring = 0; ; ring++) {
+        for (let y = -ring; y <= ring; y++) {
+          for (let x = -ring; x <= ring; x++) {
+            if (Math.max(Math.abs(x), Math.abs(y)) !== ring) continue;
+            const key = (column + x) + ',' + (row + y);
+            if (used.has(key)) continue;
+            used.add(key);
+            return { pin, x: (column + x) * localGrid, y: (row + y) * localGrid };
+          }
+        }
+      }
     });
   }
   function relayTimingProfile(definition) {
@@ -5575,6 +5599,7 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     rotateInstance: rotateInstance,
     validateInstance: validateInstance,
     worldPins: worldPins,
+    componentTerminalLayout,
     validateProject: validateProject,
     serializeProject: serializeProject,
     parseProject: parseProject,

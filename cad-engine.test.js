@@ -57,6 +57,28 @@ test('compact placement aligns compatible multi-pin footprints at a uniform scal
   }
 });
 
+test('individually snapped terminals retain unique IDs and remain on the grid through turns', () => {
+  const instance = engine.createInstance('siemens-6es7212-1ae40-0xb0', 80, 160, 'A1');
+  const { symbol } = engine.component(instance.componentId);
+  instance.symbolScale = engine.readableSymbolScale(symbol, 0.25, 80);
+  instance.pinGridInterval = 80;
+  for (const rotation of [0, 90, 180, 270]) {
+    instance.rotation = rotation;
+    const pins = engine.worldPins(instance);
+    assert.deepEqual(pins.map(pin => pin.id), symbol.pins.map(pin => pin.id));
+    const coordinates = pins.map(pin => [pin.x / 80, pin.y / 80]);
+    assert.ok(coordinates.flat().every(value => Math.abs(value - Math.round(value)) < 1e-8));
+    assert.equal(new Set(coordinates.map(point => point.map(Math.round).join(','))).size, pins.length);
+  }
+  instance.sheetId = 'compact-pins';
+  const project = engine.parseProject(engine.serializeProject({
+    project: 'Compact pin fixture', activeSheet: instance.sheetId,
+    sheets: [{ id: instance.sheetId, name: 'Pin grid' }], objects: [instance]
+  }));
+  assert.equal(project.valid, true, project.errors.join(' '));
+  assert.deepEqual(engine.worldPins(project.project.objects[0]), engine.worldPins(instance));
+});
+
 test('library preview skips hidden wires and respects explicit wire layers', () => {
   const { buildWirePreview } = require('./scripts/project-library-validation.js');
   const wire = (sheetId, fields = {}) => ({ kind: 'wire', sheetId, x1: 0, y1: 0, x2: 100, y2: 0, ...fields });

@@ -149,6 +149,18 @@
         }
         addLayer();
         for (const [ax, ay, bx, by] of segments) writer.addLine(toDxf(ax, ay), toDxf(bx, by), options);
+        if (object.pinGridInterval) {
+          for (const { pin, x: pinX, y: pinY } of engine.componentTerminalLayout(object, component.symbol)) {
+            if (Math.abs(pinX - pin.x) > 1e-7) {
+              writer.addLine(toDxf(pin.x, pin.y), toDxf(pinX, pin.y), options);
+              entities += 1;
+            }
+            if (Math.abs(pinY - pin.y) > 1e-7) {
+              writer.addLine(toDxf(pinX, pin.y), toDxf(pinX, pinY), options);
+              entities += 1;
+            }
+          }
+        }
         for (const [cx, cy, radius] of circles) writer.addCircle(toDxf(cx, cy), radius * scale, options);
         entities += segments.length + circles.length;
         continue;
