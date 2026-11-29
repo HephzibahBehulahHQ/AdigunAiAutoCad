@@ -1853,13 +1853,17 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       }
       await copyPage.close({ runBeforeUnload: false });
     }
-    await examplePage.getByRole('listitem', { name: 'Open Star-delta 101-sheet reference package as an editable copy' }).click();
+    await examplePage.getByRole('listitem', { name: 'Open Star-delta 102-sheet reference package as an editable copy' }).click();
     const componentId = 'cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0';
     await examplePage.locator('#projectTree [data-sheet="ref-006"]').waitFor();
     assert.equal(await examplePage.locator('#projectTree [data-section-row]').count(), 4, 'example copy keeps the A1–A4 section structure');
     await examplePage.locator('#projectTree [data-sheet="ref-101"]').click();
     await examplePage.locator('#userDrawings [data-object="m1-lead-w2"]').waitFor();
     assert.equal(await examplePage.locator('#userDrawings .cross-sheet-connector').count(), 6);
+    await examplePage.locator('#projectTree [data-sheet="ref-102"]').click();
+    await examplePage.locator('#userDrawings [data-object="m1-pe-terminal"]').waitFor();
+    await examplePage.locator('#userDrawings .cross-sheet-connector path').first().click();
+    await examplePage.locator('#userDrawings [data-object="cmp-7ca12a53-015f-42b0-9c52-0012b810dd21"].selected-object').waitFor();
     await examplePage.locator('#projectTree [data-sheet="ref-007"]').click();
     const offPageConnector = examplePage.locator('#userDrawings .cross-sheet-connector').first();
     await offPageConnector.waitFor();
@@ -2811,7 +2815,7 @@ test('SITOP distribution keeps both terminal branches on separate supply and ret
 test('multi-sheet reference examples classify overview, circuits, installation, and reports by section', () => {
   const cases = [
     { file: 'siemens-schneider-sew-dol-reference.adigun.json', counts: { A1: 6, A2: 19, A3: 5, A4: 70 }, sections: { 'dol-reference-001': 'A2', 'dol-reference-002': 'A1', 'dol-reference-021': 'A3', 'dol-reference-panel-layout': 'A3', 'dol-reference-024': 'A4', 'dol-reference-095': 'A2', 'dol-reference-096': 'A2', 'dol-reference-097': 'A2', 'dol-reference-098': 'A2', 'dol-reference-099': 'A2' } },
-    { file: 'siemens-sew-star-delta-reference.adigun.json', counts: { A1: 5, A2: 20, A3: 4, A4: 72 }, sections: { 'ref-001': 'A1', 'ref-006': 'A2', 'ref-040': 'A3', 'ref-025': 'A4' } }
+    { file: 'siemens-sew-star-delta-reference.adigun.json', counts: { A1: 5, A2: 21, A3: 4, A4: 72 }, sections: { 'ref-001': 'A1', 'ref-006': 'A2', 'ref-040': 'A3', 'ref-025': 'A4' } }
   ];
   for (const [index, item] of cases.entries()) {
     const file = path.join(__dirname, 'examples/real-projects', item.file);
@@ -2955,11 +2959,11 @@ test('source-backed examples open as isolated native projects and retain editabl
   assert.equal(firstCopy.id, 'example-copy-one');
   assert.equal(firstCopy.project, 'Editable star-delta design');
   assert.notEqual(firstCopy.id, secondCopy.id);
-  assert.equal(firstCopy.sheets.length, 101);
+  assert.equal(firstCopy.sheets.length, 102);
   assert.notEqual(firstCopy.sheets, secondCopy.sheets);
   assert.notEqual(firstCopy.objects, secondCopy.objects);
-  assert.equal(firstCopy.objects.filter(object => object.kind === 'component-instance').length, 66);
-  assert.equal(firstCopy.objects.filter(object => object.kind === 'wire').length, 406);
+  assert.equal(firstCopy.objects.filter(object => object.kind === 'component-instance').length, 67);
+  assert.equal(firstCopy.objects.filter(object => object.kind === 'wire').length, 408);
   const nets = engine.analyzeProject(firstCopy).globalNets;
   const net = (ref, number) => nets.find(item => item.pins.some(pin => pin.ref === ref && pin.number === number));
   assert.ok(net('X50-1', '1'));
@@ -3049,7 +3053,7 @@ test('source-backed examples open as isolated native projects and retain editabl
   const restored = reopened.project;
   assert.equal(restored.project, 'Editable star-delta design');
   assert.ok(restored.projectModel);
-  assert.equal(restored.sheets.length, 101);
+  assert.equal(restored.sheets.length, 102);
   assert.equal(restored.objects.find(object => object.id === q1.id).ref, 'Q1_EDIT');
   assert.equal(restored.objects.find(object => object.id === q1.id).properties.overloadSettingA, 12);
   assert.equal(restored.objects.find(object => object.id === q1.id).stroke, '#22d3ee');
