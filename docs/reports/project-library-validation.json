@@ -1489,7 +1489,7 @@
       "briefId": "34",
       "role": "standalone-example",
       "path": "examples/real-projects/pneumatic-pick-place.adigun.json",
-      "revision": "1.18",
+      "revision": "1.19",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1506,7 +1506,7 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 61,
+        "additionalAuthoredSheetsRequired": 60,
         "additionalConnectedSheetsRequired": 52,
         "sheetIdsWithoutElectricalConnectivity": [
           "pick-place-overview",
@@ -1529,7 +1529,8 @@
           "pick-place-terminal-index-3",
           "pick-place-terminal-index-4",
           "pick-place-terminal-index-5",
-          "pick-place-terminal-index-6"
+          "pick-place-terminal-index-6",
+          "pick-place-commission-x41"
         ]
       },
       "wirePreview": {
@@ -1546,13 +1547,13 @@
         "plcIo": "341e940557accf997431bf0c6b5a35f03fc60b8912366d0d2ff7c3772690f692",
         "cables": "c9d012be88d435caef853ecc6479c3d679e80063037029a784db54188f0c86be",
         "devices": "a1bf19da42983454a7138f26817cf0742d24acfc1655166fdfd397fe0b347c7e",
-        "sheets": "ef10e99c65898344c89d9e508051329d0757a8e34d816272d1ee46afb7ff62cc"
+        "sheets": "14e385432e87840ca398b15e38d5ff67ef5544ce420cf811370c8984386a69a3"
       },
       "metrics": {
-        "sheetCount": 39,
-        "authoredSheetCount": 39,
+        "sheetCount": 40,
+        "authoredSheetCount": 40,
         "connectedSheetCount": 18,
-        "contentObjectCount": 758,
+        "contentObjectCount": 785,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 55,

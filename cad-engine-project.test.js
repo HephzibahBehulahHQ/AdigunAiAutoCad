@@ -3500,7 +3500,11 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const file = path.join(__dirname, 'examples/real-projects/pneumatic-pick-place.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [39, 40, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [40, 40, 0, 0]);
+  const supplyCommissioning = project.sheets.find(sheet => sheet.id === 'pick-place-commission-x41');
+  assert.equal(supplyCommissioning.number, 'A4/017');
+  const openResults = project.objects.filter(object => object.sheetId === supplyCommissioning.id && /-result-\d-open$/.test(object.id));
+  assert.deepEqual(openResults.map(object => object.text), ['Separated', 'Connected', 'Connected', 'Connected', 'Connected']);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
     'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X41:2,X42:1,X42:2,X7:1,X7:2,X9:1,X9:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2', 'A1:X10:11,S1:14', 'A1:X10:12,S2:22',
