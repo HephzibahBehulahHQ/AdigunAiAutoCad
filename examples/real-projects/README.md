@@ -12,7 +12,7 @@ Select a wire to edit its **Cable ID** and **Core ID** in Properties. **Electric
 
 ## Published catalog
 
-The catalog contains **14 editable projects** and **754 sheets**. The formal release gate qualifies **1 of 50 briefs**.
+The catalog contains **14 editable projects** and **754 sheets**, including **285 electrically connected sheets**. The formal release gate qualifies **1 of 50 briefs**.
 
 | Project | Sheets | Electrically connected | Brief |
 | --- | ---: | ---: | --- |

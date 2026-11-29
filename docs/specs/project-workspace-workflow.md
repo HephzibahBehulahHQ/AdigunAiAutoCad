@@ -4,6 +4,8 @@ This document specifies expected behavior. See [verified workflows and known lim
 
 This product-local specification translates the supplied AdigunEplanAI workflow reference into AdigunAiAutoCad's existing document model and interface. The EplanAI repository is reference-only; this file and all implementation changes belong to AdigunAiAutoCad.
 
+The overview opens Studio in the same tab. Compact Canvas is the default drafting layout. The full workspace exposes Project Explorer, Symbols / Macros, and detailed Properties.
+
 ## Required behavior
 
 - A fresh visit, reload, or browser-tab return starts with an empty canvas, no active project, and no open drawing tabs. It must not restore a prior in-memory project. Saved project files remain available for explicit opening.

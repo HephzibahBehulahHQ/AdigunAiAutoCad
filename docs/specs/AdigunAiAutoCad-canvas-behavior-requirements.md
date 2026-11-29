@@ -4,6 +4,8 @@ This document specifies expected behavior. See [verified workflows and known lim
 
 Continue your existing work on **AdigunAiAutoCad**. Apply the following requirements to its project structure, sidebar, drawing sheets and canvas. These instructions guide the current implementation; preserve completed work and existing engineering functionality.
 
+The compact Studio layout fills the viewport and must leave at least 90% of it open with transient controls closed. Both layouts target readable newly placed symbols at 100% zoom, including at least 96 CSS pixels between standard two-terminal anchors and at least 20 CSS pixels between adjacent multi-pin anchors. Verify the real canvas geometry, terminal hit targets, and wire attachments in Chromium.
+
 **1. Inspect the current implementation first**
 
 Read the repository’s current instructions, master plan, project model, persistence logic and approved interface requirements. Identify what already works, preserve it, and implement the missing behaviour through the existing interface. Do not restart the application or replace its shell.

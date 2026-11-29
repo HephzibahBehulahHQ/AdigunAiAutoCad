@@ -4,7 +4,7 @@ Browser-based electrical CAD for drafting, wiring, and documenting native multi-
 
 [Open Studio](https://adigunaiautocad.hephzibahbehulah.com/#studio) · [Example library](examples/real-projects/README.md) · [Workspace help](docs/HELP.md)
 
-Studio opens on the compact drafting canvas. Pick a part from the bottom dock, then click the canvas to place it. The layout toggle opens the full workspace for the project tree, searchable library, and detailed properties. Double-click a placed part in either layout to edit it beside the cursor.
+Studio opens in Compact Canvas at `/#studio`. The overview at `/` and Studio switch in the same tab. The bottom dock places four common symbols. Open the full workspace for Project Explorer, Symbols / Macros, and the complete Properties panel. Both layouts use readable sizing for newly placed symbols at 100% zoom. Double-click a part for contextual instance properties.
 
 ## Production baseline
 
@@ -12,6 +12,7 @@ Studio opens on the compact drafting canvas. Pick a part from the bottom dock, t
 | --- | ---: |
 | Published native projects | 14 |
 | Published editable sheets | 754 |
+| Sheets with connected electrical schematics | 285 |
 | Distinct topologies with at least 100 authored sheets | 6 |
 | Source-backed manufacturer order codes | 10,016 |
 | Schematic symbol families | 40 |
@@ -53,7 +54,7 @@ Set each paper margin independently in Properties. Margins position the print fr
 
 For a custom sheet, choose **Custom** in the **Paper size** field in Properties, then set the width and height in millimetres. Print and frame SVG export use the saved dimensions.
 
-Open **Symbol Library**, pick a component to see its terminals in **Properties**, then click its position on the sheet. The placed component is selected and its instance properties are ready to edit. A click on a placed component opens its properties as well. Turn off **Snap** for unrestricted movement. Click a pin marker to attach a wire exactly there, or enable **Object Snap** to attach when clicking near a pin.
+Open **Symbol Library**, pick a component to see its terminals in **Properties**, then click its position on the sheet. The placed component is selected and its instance properties are ready to edit. A click on a placed component opens its properties as well. In the full workspace, turn off **Snap** for unrestricted movement. Compact Canvas uses its engineering grid. Click a pin marker to attach a wire exactly there, or enable **Object Snap** to attach when clicking near a pin.
 
 Click **Project Explorer** or **Symbol Library** on the left rail to open or close that panel. The double-chevron button collapses the whole sidebar and restores the previous panel selection when reopened. In the library, filter **All parts** by category or type, browse **Common parts** for 100 representative manufacturer parts, or open **Project symbols** for definitions saved in your project.
 
@@ -77,7 +78,7 @@ To author a reusable symbol, select unrotated lines, rectangles, or circles and 
 
 Use **Wire** to click two pin anchors for an automatic orthogonal route. To draw your own route, click the first pin, click the sheet to place bends, then click the destination pin. Press **Space** while routing to switch the preview elbow. Each click keeps the elbow you see. Press **Enter** to finish at the last placed bend with an open end, or **Esc** to cancel. In **Select** mode, select a wire to change its color or use **Reconnect start** / **Reconnect end** to attach to a terminal, join another wire, or leave an open endpoint. Moving either component keeps its wire endpoint attached and leaves the manual bends in place.
 
-Drag a selected catalog symbol's corner handle or edit **Symbol scale** in Properties to resize it proportionally. Attached wires follow the pins, and the editor rejects edits that introduce a component overlap. The manufacturer's dimensions remain available separately in Properties.
+New catalog symbols use an ergonomic drawing size in both layouts. Existing drawings use the symbol scale saved in each instance. Drag a selected symbol's corner handle or edit **Symbol scale** in Properties to resize it proportionally. Attached wires follow the pins, and the editor rejects edits that introduce a component overlap. The manufacturer's dimensions remain available separately in Properties.
 
 To redraw a wire between its existing terminals, select the wire and choose **Reroute wire** in Properties. Click the drawing to set replacement bends, then press **Enter** or choose **Apply wire route**. Applying without bends restores the automatic route. Press **Esc** to cancel.
 
@@ -104,11 +105,11 @@ Use **Print project set** in the command palette to print every sheet in project
 ## Repository and verification
 
 - `index.html`, `cad-engine.js`, `terminal-catalog.js`, `cad-dxf.js`, and `service-worker.js` provide the static editor and offline support.
-- `examples/real-projects/` contains the native example projects and their release brief manifest. `scripts/` includes deterministic authoring, catalog extraction, validation, and deployment staging.
+- `examples/real-projects/` contains the native example projects and their release brief manifest. `scripts/` includes deterministic authoring, report generation, validation, and deployment staging.
 - `cloudflare/` and `supabase/migrations/` provide the optional account and Adigun BOT deployment. The static editor can run without those services.
 - `docs/reports/` contains generated component and project validation data. `docs/specs/` records the workspace requirements and verified behavior.
 
-Serve the repository root over HTTP with a static server for local browsing. GitHub Pages publishes an explicit set of runtime files. The published file set and validation commands are in [the Pages workflow](.github/workflows/deploy-pages.yml).
+Serve the repository root over HTTP with a static server for local browsing. Cloudflare Workers serves the production editor and its account and BOT endpoints. The static Pages workflow runs while the repository is public. The public build file set and validation commands are in [the Pages workflow](.github/workflows/deploy-pages.yml).
 
 Run these checks with Node.js 24.
 
