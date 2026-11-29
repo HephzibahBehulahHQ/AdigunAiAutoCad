@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.39",
+  "revision": "1.40",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -309,6 +309,12 @@
       "id": "pick-place-retract-coil-disconnect",
       "number": "A2/048",
       "name": "Slide retract winding disconnect and test point",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-valve-supply-indicators",
+      "number": "A2/049",
+      "name": "Valve power diagnostic indicators",
       "projectSectionId": "A2"
     },
     {
@@ -6759,6 +6765,221 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h7",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H7",
+      "x": 560,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "marking": "PS2 output before X83",
+        "comment": ""
+      },
+      "sheetId": "pick-place-valve-supply-indicators"
+    },
+    {
+      "id": "h7-valve-indicator-feed-cabinet",
+      "sheetId": "pick-place-valve-power-disconnect",
+      "kind": "wire",
+      "potential": "Valve +24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 405,
+      "y": 265,
+      "x1": 405,
+      "y1": 265,
+      "x2": 960,
+      "y2": 185,
+      "bends": [
+        {
+          "x": 405,
+          "y": 185
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x83",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h7-valve-indicator-feed-field",
+      "sheetId": "pick-place-valve-supply-indicators",
+      "kind": "wire",
+      "potential": "Valve +24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 533,
+      "y": 265,
+      "x1": 533,
+      "y1": 265,
+      "x2": 215,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h7",
+          "pinId": "x1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h7-valve-indicator-return",
+      "sheetId": "pick-place-valve-supply-indicators",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 587,
+      "y": 265,
+      "x1": 587,
+      "y1": 265,
+      "x2": 800,
+      "y2": 265,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h7",
+          "pinId": "x2"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h8",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H8",
+      "x": 560,
+      "y": 425,
+      "rotation": 0,
+      "properties": {
+        "marking": "Valve distribution after X83",
+        "comment": ""
+      },
+      "sheetId": "pick-place-valve-supply-indicators"
+    },
+    {
+      "id": "h8-valve-indicator-feed-cabinet",
+      "sheetId": "pick-place-valve-power-disconnect",
+      "kind": "wire",
+      "potential": "Valve +24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 745,
+      "y": 265,
+      "x1": 745,
+      "y1": 265,
+      "x2": 960,
+      "y2": 350,
+      "bends": [
+        {
+          "x": 745,
+          "y": 350
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x84",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h8-valve-indicator-feed-field",
+      "sheetId": "pick-place-valve-supply-indicators",
+      "kind": "wire",
+      "potential": "Valve +24 V DC",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 533,
+      "y": 425,
+      "x1": 533,
+      "y1": 425,
+      "x2": 215,
+      "y2": 425,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h8",
+          "pinId": "x1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h8-valve-indicator-return",
+      "sheetId": "pick-place-valve-supply-indicators",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 587,
+      "y": 425,
+      "x1": 587,
+      "y1": 425,
+      "x2": 800,
+      "y2": 265,
+      "bends": [
+        {
+          "x": 800,
+          "y": 425
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h8",
+          "pinId": "x2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "valve-indicator-common-cabinet",
+      "sheetId": "pick-place-valve-power-disconnect",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 745,
+      "y": 425,
+      "x1": 745,
+      "y1": 425,
+      "x2": 960,
+      "y2": 510,
+      "bends": [
+        {
+          "x": 745,
+          "y": 510
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x85",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "valve-indicator-common-field",
+      "sheetId": "pick-place-valve-supply-indicators",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 800,
+      "y": 265,
+      "x1": 800,
+      "y1": 265,
+      "x2": 960,
+      "y2": 265
+    },
+    {
       "id": "valve-feed-bus",
       "sheetId": "pick-place-valve-power-boundary",
       "kind": "wire",
@@ -9331,6 +9552,22 @@
       "text": "X83 opens the valve supply feed. X84 and X85 expose the distribution-side feed and return."
     },
     {
+      "id": "pick-place-valve-supply-indicators-note-0",
+      "sheetId": "pick-place-valve-supply-indicators",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "VALVE POWER DIAGNOSTICS · H7 AND H8"
+    },
+    {
+      "id": "pick-place-valve-supply-indicators-note-1",
+      "sheetId": "pick-place-valve-supply-indicators",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "H7 indicates PS2 output before X83. H8 indicates the valve feed after X83. Both use the separate valve return."
+    },
+    {
       "id": "pick-place-vacuum-coil-note-0",
       "sheetId": "pick-place-vacuum-coil",
       "kind": "text",
@@ -9470,7 +9707,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.39",
+      "text": "A1 hardware channel connections · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -10038,7 +10275,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -10174,7 +10411,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -10310,7 +10547,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -10446,7 +10683,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -10582,7 +10819,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -10718,7 +10955,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -10854,7 +11091,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -11054,7 +11291,7 @@
       "id": "pick-place-commission-x44-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x44",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -11254,7 +11491,7 @@
       "id": "pick-place-commission-x47-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x47",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -11422,7 +11659,7 @@
       "id": "pick-place-commission-x48-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x48",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -11590,7 +11827,7 @@
       "id": "pick-place-commission-x49-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x49",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -11790,7 +12027,7 @@
       "id": "pick-place-commission-x50-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x50",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -11990,7 +12227,7 @@
       "id": "pick-place-commission-x51-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x51",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -12190,7 +12427,7 @@
       "id": "pick-place-commission-x52-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x52",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -12358,7 +12595,7 @@
       "id": "pick-place-commission-x53-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x53",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -12526,7 +12763,7 @@
       "id": "pick-place-commission-x70-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x70",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -12694,7 +12931,7 @@
       "id": "pick-place-commission-x72-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x72",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -12862,7 +13099,7 @@
       "id": "pick-place-commission-x74-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x74",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -13030,7 +13267,7 @@
       "id": "pick-place-commission-x75-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x75",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -13198,7 +13435,7 @@
       "id": "pick-place-commission-x83-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x83",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -13398,7 +13635,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -13518,7 +13755,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -13638,7 +13875,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -13790,7 +14027,7 @@
       "id": "pick-place-cable-w-04-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-04",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -13942,7 +14179,7 @@
       "id": "pick-place-cable-w-05-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-05",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -14094,7 +14331,7 @@
       "id": "pick-place-cable-w-06-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-06",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -14278,7 +14515,7 @@
       "id": "pick-place-cable-w-07-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-07",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -14462,7 +14699,7 @@
       "id": "pick-place-cable-w-08-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-08",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -14582,7 +14819,7 @@
       "id": "pick-place-cable-w-09-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-09",
-      "text": "Field cable terminations · Revision 1.39",
+      "text": "Field cable terminations · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -14702,7 +14939,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -14982,7 +15219,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -15262,7 +15499,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -15542,7 +15779,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -15822,7 +16059,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -16102,7 +16339,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -16382,7 +16619,7 @@
       "id": "pick-place-terminal-index-7-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -16662,7 +16899,7 @@
       "id": "pick-place-terminal-index-8-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-8",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -16942,7 +17179,7 @@
       "id": "pick-place-terminal-index-9-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-9",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -17222,7 +17459,7 @@
       "id": "pick-place-terminal-index-10-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-10",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -17502,7 +17739,7 @@
       "id": "pick-place-terminal-index-11-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-11",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -17782,7 +18019,7 @@
       "id": "pick-place-terminal-index-12-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-12",
-      "text": "Saved wiring · Revision 1.39",
+      "text": "Saved wiring · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -19434,7 +19671,7 @@
       "id": "pick-place-layout-field-zone-title-3",
       "kind": "text",
       "sheetId": "pick-place-layout-field",
-      "text": "Air-pressure switch interface",
+      "text": "Air-pressure switch and valve indicators",
       "x": 627,
       "y": 315
     },
@@ -19464,6 +19701,62 @@
       "sheetId": "pick-place-layout-field",
       "text": "A2/006",
       "x": 634,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-field-H7",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 718,
+      "y": 333,
+      "x2": 802,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-H7-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "H7",
+      "x": 725,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-field-H7-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/049",
+      "x": 725,
+      "y": 378
+    },
+    {
+      "id": "pick-place-layout-field-H8",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-field",
+      "x": 809,
+      "y": 333,
+      "x2": 893,
+      "y2": 394,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-field-H8-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "H8",
+      "x": 816,
+      "y": 356
+    },
+    {
+      "id": "pick-place-layout-field-H8-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-field",
+      "text": "A2/049",
+      "x": 816,
       "y": 378
     },
     {
@@ -19798,7 +20091,7 @@
       "id": "pick-place-bill-of-materials-revision",
       "kind": "text",
       "sheetId": "pick-place-bill-of-materials",
-      "text": "Saved drawing · Revision 1.39",
+      "text": "Saved drawing · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -20094,7 +20387,7 @@
       "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-0",
       "kind": "text",
       "sheetId": "pick-place-bill-of-materials",
-      "text": "6",
+      "text": "8",
       "x": 105,
       "y": 507
     },
@@ -20206,7 +20499,7 @@
       "id": "pick-place-relay-check-gripper-revision",
       "kind": "text",
       "sheetId": "pick-place-relay-check-gripper",
-      "text": "Expected contact continuity · Revision 1.39",
+      "text": "Expected contact continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -20310,7 +20603,7 @@
       "id": "pick-place-relay-check-slide-request-revision",
       "kind": "text",
       "sheetId": "pick-place-relay-check-slide-request",
-      "text": "Expected contact continuity · Revision 1.39",
+      "text": "Expected contact continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -20414,7 +20707,7 @@
       "id": "pick-place-relay-check-slide-inhibit-revision",
       "kind": "text",
       "sheetId": "pick-place-relay-check-slide-inhibit",
-      "text": "Expected contact continuity · Revision 1.39",
+      "text": "Expected contact continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -20518,7 +20811,7 @@
       "id": "pick-place-winding-isolation-0-revision",
       "kind": "text",
       "sheetId": "pick-place-winding-isolation-0",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -20590,7 +20883,7 @@
       "id": "pick-place-winding-isolation-1-revision",
       "kind": "text",
       "sheetId": "pick-place-winding-isolation-1",
-      "text": "Expected CAD continuity · Revision 1.39",
+      "text": "Expected CAD continuity · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -20662,7 +20955,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.39",
+      "text": "Design reference · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -20726,7 +21019,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.39",
+      "text": "Drawing register · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -20752,7 +21045,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/002",
       "x": 105,
-      "y": 208.68085106382978
+      "y": 208.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-sensors-name",
@@ -20760,7 +21053,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide sensor supply marshalling",
       "x": 215,
-      "y": 208.68085106382978
+      "y": 208.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-pilot-number",
@@ -20768,7 +21061,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/003",
       "x": 105,
-      "y": 217.36170212765958
+      "y": 217
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-pilot-name",
@@ -20776,7 +21069,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum pilot interface",
       "x": 215,
-      "y": 217.36170212765958
+      "y": 217
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-pilot-number",
@@ -20784,7 +21077,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/004",
       "x": 105,
-      "y": 226.04255319148936
+      "y": 225.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-pilot-name",
@@ -20792,7 +21085,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Release pilot interface",
       "x": 215,
-      "y": 226.04255319148936
+      "y": 225.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-number",
@@ -20800,7 +21093,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/005",
       "x": 105,
-      "y": 234.72340425531914
+      "y": 234
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-name",
@@ -20808,7 +21101,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum achieved switch interface",
       "x": 215,
-      "y": 234.72340425531914
+      "y": 234
     },
     {
       "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-number",
@@ -20816,7 +21109,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/006",
       "x": 105,
-      "y": 243.40425531914894
+      "y": 242.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-name",
@@ -20824,7 +21117,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Compressed-air pressure switch interface",
       "x": 215,
-      "y": 243.40425531914894
+      "y": 242.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-extend-number",
@@ -20832,7 +21125,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/007",
       "x": 105,
-      "y": 252.08510638297872
+      "y": 251
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-extend-name",
@@ -20840,7 +21133,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide extend pilot interface",
       "x": 215,
-      "y": 252.08510638297872
+      "y": 251
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-retract-number",
@@ -20848,7 +21141,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/008",
       "x": 105,
-      "y": 260.7659574468085
+      "y": 259.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-retract-name",
@@ -20856,7 +21149,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide retract pilot interface",
       "x": 215,
-      "y": 260.7659574468085
+      "y": 259.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-interlock-number",
@@ -20864,7 +21157,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/009",
       "x": 105,
-      "y": 269.4468085106383
+      "y": 268
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-interlock-name",
@@ -20872,7 +21165,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Opposite-command slide inhibit",
       "x": 215,
-      "y": 269.4468085106383
+      "y": 268
     },
     {
       "id": "pick-place-electrical-index-pick-place-control-supply-number",
@@ -20880,7 +21173,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/010",
       "x": 105,
-      "y": 278.1276595744681
+      "y": 276.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-control-supply-name",
@@ -20888,7 +21181,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PS1 control supply and AC inlet",
       "x": 215,
-      "y": 278.1276595744681
+      "y": 276.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-number",
@@ -20896,7 +21189,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/011",
       "x": 105,
-      "y": 286.8085106382979
+      "y": 285
     },
     {
       "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-name",
@@ -20904,7 +21197,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Cabinet protective-earth distribution",
       "x": 215,
-      "y": 286.8085106382979
+      "y": 285
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-protective-earth-number",
@@ -20912,7 +21205,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/012",
       "x": 105,
-      "y": 295.48936170212767
+      "y": 293.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-protective-earth-name",
@@ -20920,7 +21213,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote valve and slide frame PE terminals",
       "x": 215,
-      "y": 295.48936170212767
+      "y": 293.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-local-operator-station-number",
@@ -20928,7 +21221,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/013",
       "x": 105,
-      "y": 304.17021276595744
+      "y": 302
     },
     {
       "id": "pick-place-electrical-index-pick-place-local-operator-station-name",
@@ -20936,7 +21229,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Local start and operational stop station",
       "x": 215,
-      "y": 304.17021276595744
+      "y": 302
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-test-access-number",
@@ -20944,7 +21237,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/014",
       "x": 105,
-      "y": 312.8510638297872
+      "y": 310.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-test-access-name",
@@ -20952,7 +21245,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Position sensor feed disconnect and test terminals",
       "x": 215,
-      "y": 312.8510638297872
+      "y": 310.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-motion-command-test-number",
@@ -20960,7 +21253,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/015",
       "x": 105,
-      "y": 321.531914893617
+      "y": 319
     },
     {
       "id": "pick-place-electrical-index-pick-place-motion-command-test-name",
@@ -20968,7 +21261,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide command disconnect and test terminals",
       "x": 215,
-      "y": 321.531914893617
+      "y": 319
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-command-test-number",
@@ -20976,7 +21269,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/016",
       "x": 105,
-      "y": 330.2127659574468
+      "y": 327.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-command-test-name",
@@ -20984,7 +21277,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum and release command disconnect and test terminals",
       "x": 215,
-      "y": 330.2127659574468
+      "y": 327.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-number",
@@ -20992,7 +21285,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/017",
       "x": 105,
-      "y": 338.89361702127655
+      "y": 336
     },
     {
       "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-name",
@@ -21000,7 +21293,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum and air-pressure feedback test terminals",
       "x": 215,
-      "y": 338.89361702127655
+      "y": 336
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-number",
@@ -21008,7 +21301,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/018",
       "x": 105,
-      "y": 347.57446808510633
+      "y": 344.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-name",
@@ -21016,7 +21309,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PLC output group supply disconnect and test access",
       "x": 215,
-      "y": 347.57446808510633
+      "y": 344.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-number",
@@ -21024,7 +21317,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/019",
       "x": 105,
-      "y": 356.25531914893617
+      "y": 353
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-name",
@@ -21032,7 +21325,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PLC CPU supply disconnect and test access",
       "x": 215,
-      "y": 356.25531914893617
+      "y": 353
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-switch-supply-number",
@@ -21040,7 +21333,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/020",
       "x": 105,
-      "y": 364.93617021276594
+      "y": 361.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-switch-supply-name",
@@ -21048,7 +21341,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Field switch supply disconnects",
       "x": 215,
-      "y": 364.93617021276594
+      "y": 361.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-signal-disconnects-number",
@@ -21056,7 +21349,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/021",
       "x": 105,
-      "y": 373.6170212765957
+      "y": 370
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-signal-disconnects-name",
@@ -21064,7 +21357,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide position signal disconnects",
       "x": 215,
-      "y": 373.6170212765957
+      "y": 370
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-number",
@@ -21072,7 +21365,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/022",
       "x": 105,
-      "y": 382.29787234042556
+      "y": 378.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-name",
@@ -21080,7 +21373,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Operator station cable disconnects",
       "x": 215,
-      "y": 382.29787234042556
+      "y": 378.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-ready-indicator-number",
@@ -21088,7 +21381,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/023",
       "x": 105,
-      "y": 390.97872340425533
+      "y": 387
     },
     {
       "id": "pick-place-electrical-index-pick-place-ready-indicator-name",
@@ -21096,7 +21389,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Local cycle-ready indicator",
       "x": 215,
-      "y": 390.97872340425533
+      "y": 387
     },
     {
       "id": "pick-place-electrical-index-pick-place-fault-indicator-number",
@@ -21104,7 +21397,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/024",
       "x": 105,
-      "y": 399.6595744680851
+      "y": 395.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-fault-indicator-name",
@@ -21112,7 +21405,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Local fault-request indicator",
       "x": 215,
-      "y": 399.6595744680851
+      "y": 395.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-retracted-sensor-number",
@@ -21120,7 +21413,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/025",
       "x": 105,
-      "y": 408.3404255319149
+      "y": 404
     },
     {
       "id": "pick-place-electrical-index-pick-place-retracted-sensor-name",
@@ -21128,7 +21421,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "B1 retracted sensor cable termination",
       "x": 215,
-      "y": 408.3404255319149
+      "y": 404
     },
     {
       "id": "pick-place-electrical-index-pick-place-extended-sensor-number",
@@ -21136,7 +21429,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/026",
       "x": 105,
-      "y": 417.02127659574467
+      "y": 412.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-extended-sensor-name",
@@ -21144,7 +21437,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "B2 extended sensor cable termination",
       "x": 215,
-      "y": 417.02127659574467
+      "y": 412.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-valve-interface-number",
@@ -21152,7 +21445,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/027",
       "x": 105,
-      "y": 425.70212765957444
+      "y": 421
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-valve-interface-name",
@@ -21160,7 +21453,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote gripper valve cable termination",
       "x": 215,
-      "y": 425.70212765957444
+      "y": 421
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-valve-interface-number",
@@ -21168,7 +21461,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/028",
       "x": 105,
-      "y": 434.3829787234042
+      "y": 429.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-valve-interface-name",
@@ -21176,7 +21469,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote slide valve cable termination",
       "x": 215,
-      "y": 434.3829787234042
+      "y": 429.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-valve-status-number",
@@ -21184,7 +21477,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/029",
       "x": 105,
-      "y": 443.063829787234
+      "y": 438
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-valve-status-name",
@@ -21192,7 +21485,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote gripper valve status input",
       "x": 215,
-      "y": 443.063829787234
+      "y": 438
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-valve-status-number",
@@ -21200,7 +21493,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/030",
       "x": 105,
-      "y": 451.7446808510638
+      "y": 446.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-valve-status-name",
@@ -21208,7 +21501,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote slide valve status input",
       "x": 215,
-      "y": 451.7446808510638
+      "y": 446.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-remote-status-test-number",
@@ -21216,7 +21509,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/031",
       "x": 105,
-      "y": 460.4255319148936
+      "y": 455
     },
     {
       "id": "pick-place-electrical-index-pick-place-remote-status-test-name",
@@ -21224,7 +21517,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote valve status disconnects and test points",
       "x": 215,
-      "y": 460.4255319148936
+      "y": 455
     },
     {
       "id": "pick-place-electrical-index-pick-place-remote-status-feed-number",
@@ -21232,7 +21525,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/032",
       "x": 105,
-      "y": 469.1063829787234
+      "y": 463.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-remote-status-feed-name",
@@ -21240,7 +21533,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote valve status feed disconnects",
       "x": 215,
-      "y": 469.1063829787234
+      "y": 463.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-indicator-number",
@@ -21248,7 +21541,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/033",
       "x": 105,
-      "y": 477.78723404255317
+      "y": 472
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-indicator-name",
@@ -21256,7 +21549,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "CPU supply voltage indicator",
       "x": 215,
-      "y": 477.78723404255317
+      "y": 472
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-indicator-number",
@@ -21264,7 +21557,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/034",
       "x": 105,
-      "y": 486.46808510638294
+      "y": 480.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-indicator-name",
@@ -21272,7 +21565,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Output group supply voltage indicator",
       "x": 215,
-      "y": 486.46808510638294
+      "y": 480.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-supply-indicators-number",
@@ -21280,7 +21573,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/035",
       "x": 105,
-      "y": 495.1489361702127
+      "y": 489
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-supply-indicators-name",
@@ -21288,7 +21581,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide sensor supply diagnostic indicators",
       "x": 215,
-      "y": 495.1489361702127
+      "y": 489
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-earth-number",
@@ -21296,7 +21589,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/036",
       "x": 105,
-      "y": 503.8297872340425
+      "y": 497.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-earth-name",
@@ -21304,7 +21597,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Operator station protective-earth boundary",
       "x": 215,
-      "y": 503.8297872340425
+      "y": 497.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-enclosure-earth-number",
@@ -21312,7 +21605,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/037",
       "x": 105,
-      "y": 512.5106382978723
+      "y": 506
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-enclosure-earth-name",
@@ -21320,7 +21613,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Gripper enclosure protective-earth boundary",
       "x": 215,
-      "y": 512.5106382978723
+      "y": 506
     },
     {
       "id": "pick-place-electrical-index-pick-place-valve-power-boundary-number",
@@ -21328,7 +21621,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/038",
       "x": 105,
-      "y": 521.1914893617021
+      "y": 514.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-valve-power-boundary-name",
@@ -21336,7 +21629,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "24 V valve power distribution",
       "x": 215,
-      "y": 521.1914893617021
+      "y": 514.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-coil-number",
@@ -21344,7 +21637,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/039",
       "x": 105,
-      "y": 529.8723404255319
+      "y": 523
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-coil-name",
@@ -21352,7 +21645,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum valve coil circuit",
       "x": 215,
-      "y": 529.8723404255319
+      "y": 523
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-coil-number",
@@ -21360,7 +21653,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/040",
       "x": 105,
-      "y": 538.5531914893617
+      "y": 531.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-coil-name",
@@ -21368,7 +21661,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Release valve coil circuit",
       "x": 215,
-      "y": 538.5531914893617
+      "y": 531.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-extend-coil-number",
@@ -21376,7 +21669,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/041",
       "x": 105,
-      "y": 547.2340425531914
+      "y": 540
     },
     {
       "id": "pick-place-electrical-index-pick-place-extend-coil-name",
@@ -21384,7 +21677,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide extend valve coil circuit",
       "x": 215,
-      "y": 547.2340425531914
+      "y": 540
     },
     {
       "id": "pick-place-electrical-index-pick-place-retract-coil-number",
@@ -21392,7 +21685,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/042",
       "x": 105,
-      "y": 555.9148936170212
+      "y": 548.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-retract-coil-name",
@@ -21400,7 +21693,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide retract valve coil circuit",
       "x": 215,
-      "y": 555.9148936170212
+      "y": 548.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-valve-supply-ps2-number",
@@ -21408,7 +21701,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/043",
       "x": 105,
-      "y": 564.5957446808511
+      "y": 557
     },
     {
       "id": "pick-place-electrical-index-pick-place-valve-supply-ps2-name",
@@ -21416,7 +21709,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PS2 valve power supply and AC inlet",
       "x": 215,
-      "y": 564.5957446808511
+      "y": 557
     },
     {
       "id": "pick-place-electrical-index-pick-place-valve-power-disconnect-number",
@@ -21424,7 +21717,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/044",
       "x": 105,
-      "y": 573.2765957446809
+      "y": 565.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-valve-power-disconnect-name",
@@ -21432,7 +21725,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Valve distribution disconnect and test access",
       "x": 215,
-      "y": 573.2765957446809
+      "y": 565.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-coil-disconnect-number",
@@ -21440,7 +21733,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/045",
       "x": 105,
-      "y": 581.9574468085107
+      "y": 574
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-coil-disconnect-name",
@@ -21448,7 +21741,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum winding disconnect and test point",
       "x": 215,
-      "y": 581.9574468085107
+      "y": 574
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-coil-disconnect-number",
@@ -21456,7 +21749,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/046",
       "x": 105,
-      "y": 590.6382978723404
+      "y": 582.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-coil-disconnect-name",
@@ -21464,7 +21757,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Release winding disconnect and test point",
       "x": 215,
-      "y": 590.6382978723404
+      "y": 582.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-extend-coil-disconnect-number",
@@ -21472,7 +21765,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/047",
       "x": 105,
-      "y": 599.3191489361702
+      "y": 591
     },
     {
       "id": "pick-place-electrical-index-pick-place-extend-coil-disconnect-name",
@@ -21480,7 +21773,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide extend winding disconnect and test point",
       "x": 215,
-      "y": 599.3191489361702
+      "y": 591
     },
     {
       "id": "pick-place-electrical-index-pick-place-retract-coil-disconnect-number",
@@ -21488,13 +21781,29 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/048",
       "x": 105,
-      "y": 608
+      "y": 599.5
     },
     {
       "id": "pick-place-electrical-index-pick-place-retract-coil-disconnect-name",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
       "text": "Slide retract winding disconnect and test point",
+      "x": 215,
+      "y": 599.5
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-valve-supply-indicators-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/049",
+      "x": 105,
+      "y": 608
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-valve-supply-indicators-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Valve power diagnostic indicators",
       "x": 215,
       "y": 608
     },
@@ -21510,7 +21819,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.39",
+      "text": "Drawing register · Revision 1.40",
       "x": 105,
       "y": 150
     },
@@ -24806,6 +25115,102 @@
           },
           "connector": {
             "direction": "left",
+            "targetSheetId": "pick-place-valve-power-disconnect",
+            "targetRef": "X85"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h7-valve-indicator-feed",
+      "name": "Valve +24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-valve-power-disconnect",
+          "wireId": "h7-valve-indicator-feed-cabinet",
+          "point": {
+            "x": 960,
+            "y": 185
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-valve-supply-indicators",
+            "targetRef": "H7"
+          }
+        },
+        {
+          "sheetId": "pick-place-valve-supply-indicators",
+          "wireId": "h7-valve-indicator-feed-field",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-valve-power-disconnect",
+            "targetRef": "X83"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h8-valve-indicator-feed",
+      "name": "Valve +24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-valve-power-disconnect",
+          "wireId": "h8-valve-indicator-feed-cabinet",
+          "point": {
+            "x": 960,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-valve-supply-indicators",
+            "targetRef": "H8"
+          }
+        },
+        {
+          "sheetId": "pick-place-valve-supply-indicators",
+          "wireId": "h8-valve-indicator-feed-field",
+          "point": {
+            "x": 215,
+            "y": 425
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-valve-power-disconnect",
+            "targetRef": "X84"
+          }
+        }
+      ]
+    },
+    {
+      "id": "valve-indicator-common",
+      "name": "Valve 0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-valve-power-disconnect",
+          "wireId": "valve-indicator-common-cabinet",
+          "point": {
+            "x": 960,
+            "y": 510
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-valve-supply-indicators",
+            "targetRef": "H7"
+          }
+        },
+        {
+          "sheetId": "pick-place-valve-supply-indicators",
+          "wireId": "valve-indicator-common-field",
+          "point": {
+            "x": 960,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
             "targetSheetId": "pick-place-valve-power-disconnect",
             "targetRef": "X85"
           }

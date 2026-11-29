@@ -24,6 +24,7 @@ const gripperEarth = 'pick-place-gripper-enclosure-earth';
 const valvePower = 'pick-place-valve-power-boundary';
 const valveSupply = 'pick-place-valve-supply-ps2';
 const valveIsolation = 'pick-place-valve-power-disconnect';
+const valveSupplyIndicators = 'pick-place-valve-supply-indicators';
 const valveCoils = [
   ['pick-place-vacuum-coil', 'Vacuum', 'X58', 'X59'],
   ['pick-place-release-coil', 'Release', 'X60', 'X61'],
@@ -56,7 +57,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.39',
+  revision: '1.40',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -107,6 +108,7 @@ const project = {
       id: id + '-disconnect', number: 'A2/' + String(index + 45).padStart(3, '0'),
       name: name + ' winding disconnect and test point', projectSectionId: 'A2'
     })),
+    { id: valveSupplyIndicators, number: 'A2/049', name: 'Valve power diagnostic indicators', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -518,6 +520,25 @@ for (const [id, targetTerminal, output, potential, edgeY, inlet, testPoint] of [
     { ...fieldPort(valvePower, targetTerminal.ref, target, 215, edgeY, 'left'),
       bends: [{ x: target.x - 25, y: target.y }, { x: target.x - 25, y: edgeY }] });
 }
+const valveIndicatorCommon = { x: 800, y: 265 };
+for (const [ref, marking, terminal, pinNumber, y, exitY] of [
+  ['H7', 'PS2 output before X83', valveDisconnect, '1', 265, 185],
+  ['H8', 'Valve distribution after X83', valveFeedTest, '2', 425, 350]
+]) {
+  const lamp = device(valveSupplyIndicators, ref, 'schneider-electric-xb5avb3', 560, y, { marking });
+  const source = pin(terminal, pinNumber);
+  connectSheets(lamp.id + '-valve-indicator-feed', 'Valve +24 V DC',
+    { ...fieldPort(valveIsolation, terminal.ref, source, 960, exitY, 'right'), bends: [{ x: source.x, y: exitY }] },
+    fieldPort(valveSupplyIndicators, ref, pin(lamp, 'X1'), 215, y, 'left'));
+  wire(valveSupplyIndicators, lamp.id + '-valve-indicator-return', 'Valve 0 V', pin(lamp, 'X2'), valveIndicatorCommon,
+    y === valveIndicatorCommon.y ? undefined : [{ x: valveIndicatorCommon.x, y }]);
+}
+const valveIndicatorReturn = pin(valveReturnTest, '2');
+connectSheets('valve-indicator-common', 'Valve 0 V',
+  { ...fieldPort(valveIsolation, valveReturnTest.ref, valveIndicatorReturn, 960, 510, 'right'),
+    bends: [{ x: valveIndicatorReturn.x, y: 510 }] },
+  fieldPort(valveSupplyIndicators, 'H7', valveIndicatorCommon, 960, valveIndicatorCommon.y, 'right'));
+
 const valveFeedBus = { x: 475, y: 235 }, valveReturnBus = { x: 610, y: 360 };
 wire(valvePower, 'valve-feed-bus', 'Valve +24 V DC', valveFeedBus, { x: 475, y: 355 });
 wire(valvePower, 'valve-return-bus', 'Valve 0 V', valveReturnBus, { x: 610, y: 480 });
@@ -657,6 +678,7 @@ for (const [sheetId, title, text] of [
   [valvePower, 'VALVE POWER DISTRIBUTION · XT30', 'XT30 receives PS2 24 V DC for the valve coils. The DC supply and return remain separate from PS1.'],
   [valveSupply, 'VALVE POWER SUPPLY · PS2 AND XT31', 'XT31 shows the PS2 AC inlet and PE reference. Upstream protection, supply source, and conductor sizing remain unassigned.'],
   [valveIsolation, 'VALVE DISTRIBUTION TEST ACCESS · XT32', 'X83 opens the valve supply feed. X84 and X85 expose the distribution-side feed and return.'],
+  [valveSupplyIndicators, 'VALVE POWER DIAGNOSTICS · H7 AND H8', 'H7 indicates PS2 output before X83. H8 indicates the valve feed after X83. Both use the separate valve return.'],
   ...valveCoils.map(([sheet, name, , command], index) => [sheet, name.toUpperCase() + ' VALVE WINDING · Y' + (index + 1),
     command + ' carries the switched feed through XT' + (33 + index) + '. The winding returns to XT30 and its earth terminal connects to PE.']),
   ...valveCoils.map(([sheet, name], index) => [sheet + '-disconnect', name.toUpperCase() + ' WINDING TEST ACCESS · XT' + (33 + index),
@@ -895,7 +917,7 @@ const panelLayouts = [
     ['Local operator station', ['S1', 'S2', 'XT28']],
     ['Slide sensors and windings', ['B1', 'B2', 'Y3', 'Y4']],
     ['Vacuum switch and gripper windings', ['XT4', 'Y1', 'Y2']],
-    ['Air-pressure switch interface', ['XT5']],
+    ['Air-pressure switch and valve indicators', ['XT5', 'H7', 'H8']],
     ['Remote bonding and valve terminals', ['XT11', 'XT22', 'XT23', 'XT29', 'XT30']],
     ['Remote valve status and power supply', ['XT24', 'XT25', 'PS2', 'XT31', 'XT32']]
   ], 'Conceptual field locations. Cable routes, final mounting and valve hardware are unassigned.']
