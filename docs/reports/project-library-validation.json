@@ -1286,7 +1286,7 @@
       "briefId": "44",
       "role": "standalone-example",
       "path": "examples/real-projects/terminal-marshalling.adigun.json",
-      "revision": "1.18",
+      "revision": "1.19",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1328,13 +1328,13 @@
         "plcIo": "22a48b534e4ad24caed73fbfae7c568fbdb4718a29bcfad15f90f3166e65eeed",
         "cables": "2309285e296a0a42c35c5c905a51bdf33c3cfaf577e2001e8a20ce1bba649724",
         "devices": "03c4a6e259d4a119e05b05228a41a286a3b66938f243bf969fa42cbe81d3fff8",
-        "sheets": "718f234805f7df0f4c5df1cf730b9ea93e10c8fe1a805aaff84cbbc89a1056c1"
+        "sheets": "f8f43e984a539388433884cc8339f1167770d5c334d938f53c707d4636c3875a"
       },
       "metrics": {
         "sheetCount": 22,
         "authoredSheetCount": 22,
         "connectedSheetCount": 16,
-        "contentObjectCount": 364,
+        "contentObjectCount": 368,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 53,
