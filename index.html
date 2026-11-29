@@ -1018,10 +1018,15 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function updateObjectCoordinate(id,axis,value){
     const obj=state.objects.find(function(item){return item.id===id;});
     if(!obj||obj.locked||!['x','y'].includes(axis))return;
-    const next=Number(value);
-    if(!Number.isFinite(next))return;
+    const entered=Number(value);
+    if(!Number.isFinite(entered))return;
+    const interval=compactSnapInterval();
+    const next=interval?Math.round(entered/interval)*interval:entered;
     const current=Number(obj.kind==='wire'?obj[axis+'1']:obj[axis])||0,delta=next-current;
-    if(Math.abs(delta)<1e-9)return;
+    if(Math.abs(delta)<1e-9){
+      if(next!==entered)refreshSelectedProperties();
+      return;
+    }
     const snapshot=drawingHistoryEntry();translateObjectGeometry(obj,axis==='x'?delta:0,axis==='y'?delta:0);
     if(rejectNewComponentOverlap(snapshot,[id]))return;
     pushUndo(snapshot);renderObjects();persist();refreshSelectedProperties();notify('Object position updated.');
