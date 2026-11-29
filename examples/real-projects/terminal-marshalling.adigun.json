@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.10",
+  "revision": "1.11",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -63,6 +63,12 @@
       "id": "marshalling-ai0-test",
       "number": "A2/010",
       "name": "XT10 PLC-side AI0 voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-cpu-supply-test",
+      "number": "A2/011",
+      "name": "XT11 CPU supply voltage test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -314,7 +320,14 @@
           "pinId": "level-1-right"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 745,
+          "y": 350,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "external-return-1",
@@ -335,7 +348,14 @@
           "pinId": "level-1-right"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 545,
+          "y": 245,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "external-return-2",
@@ -3089,6 +3109,138 @@
       }
     },
     {
+      "id": "cpu-plus-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 745,
+      "y": 350,
+      "x1": 745,
+      "y1": 350,
+      "x2": 745,
+      "y2": 445,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "cpu-plus-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 745,
+      "y": 445,
+      "x1": 745,
+      "y1": 445,
+      "x2": 855,
+      "y2": 445,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x35",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X35",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT11",
+        "position": "1",
+        "marking": "CPU L+ after X31",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cpu-supply-test"
+    },
+    {
+      "id": "cpu-plus-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-supply-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x35",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "cpu-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 545,
+      "y": 245,
+      "x1": 545,
+      "y1": 245,
+      "x2": 545,
+      "y2": 220,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "cpu-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 545,
+      "y": 220,
+      "x1": 545,
+      "y1": 220,
+      "x2": 355,
+      "y2": 220,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x36",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X36",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT11",
+        "position": "2",
+        "marking": "CPU M / control 0 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cpu-supply-test"
+    },
+    {
+      "id": "cpu-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-supply-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x36",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "marshalling-cabinet-title",
       "sheetId": "marshalling-cabinet",
       "kind": "text",
@@ -3323,6 +3475,30 @@
     {
       "id": "marshalling-ai0-test-scope",
       "sheetId": "marshalling-ai0-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-cpu-supply-test-title",
+      "sheetId": "marshalling-cpu-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT11 · CPU SUPPLY VOLTAGE TEST"
+    },
+    {
+      "id": "marshalling-cpu-supply-test-note",
+      "sheetId": "marshalling-cpu-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X35 follows CPU L+ downstream of X31. X36 connects to CPU M and the control 0 V net."
+    },
+    {
+      "id": "marshalling-cpu-supply-test-scope",
+      "sheetId": "marshalling-cpu-supply-test",
       "kind": "text",
       "x": 105,
       "y": 602,
@@ -4286,6 +4462,70 @@
             "direction": "left",
             "targetSheetId": "marshalling-cabinet",
             "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-plus-test",
+      "name": "CPU L+ after X31",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cpu-disconnect",
+          "wireId": "cpu-plus-test-branch-2",
+          "point": {
+            "x": 855,
+            "y": 445
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cpu-supply-test",
+            "targetRef": "X35"
+          }
+        },
+        {
+          "sheetId": "marshalling-cpu-supply-test",
+          "wireId": "cpu-plus-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cpu-disconnect",
+            "targetRef": "X31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-return-test",
+      "name": "CPU M / control 0 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "cpu-return-test-branch-2",
+          "point": {
+            "x": 355,
+            "y": 220
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cpu-supply-test",
+            "targetRef": "X36"
+          }
+        },
+        {
+          "sheetId": "marshalling-cpu-supply-test",
+          "wireId": "cpu-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X4"
           }
         }
       ]

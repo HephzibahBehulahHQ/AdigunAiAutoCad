@@ -17,8 +17,9 @@ const cableSchedule = 'marshalling-cable-schedule';
 const cpuDisconnect = 'marshalling-cpu-disconnect';
 const pressureDisconnect = 'marshalling-pressure-disconnect';
 const pressureTest = 'marshalling-ai0-test';
+const cpuSupplyTest = 'marshalling-cpu-supply-test';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.10',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.11',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -31,7 +32,8 @@ const project = {
     { id: indicatorEarth, number: 'A2/007', name: 'XT7 indicator enclosure protective earth', projectSectionId: 'A2' },
     { id: cpuDisconnect, number: 'A2/008', name: 'XT8 CPU control-supply disconnect', projectSectionId: 'A2' },
     { id: pressureDisconnect, number: 'A2/009', name: 'XT9 pressure signal disconnect', projectSectionId: 'A2' },
-    { id: pressureTest, number: 'A2/010', name: 'XT10 PLC-side AI0 voltage test terminals', projectSectionId: 'A2' }
+    { id: pressureTest, number: 'A2/010', name: 'XT10 PLC-side AI0 voltage test terminals', projectSectionId: 'A2' },
+    { id: cpuSupplyTest, number: 'A2/011', name: 'XT11 CPU supply voltage test terminals', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -220,18 +222,20 @@ wire(protectiveEarth, 'pe-indicator-branch', 'PE', [point(490, 410), point(490, 
 connectTerminals('pe-indicator', 'Indicator enclosure protective conductor', 'PE',
   peIndicator, '2', indicatorPeBoundary, '1', null, 870, 260);
 
-for (const [key, ref, marking, potential, originSheet, hostId, junction, end, row, targetRef] of [
-  ['ai0-test', 'X33', 'AI0 after X32', pressureSignal, pressureDisconnect, 'pressure-signal-out-terminal-1', point(735, 350), point(845, 445), 320, 'X32'],
-  ['2m-test', 'X34', '2M analog common', sensorReturn, cabinet, 'pressure-reference-3', point(1000, 264), point(1160, 298), 410, 'A1']
+for (const [key, ref, testSheet, strip, position, marking, potential, originSheet, hostId, junction, end, row, targetRef] of [
+  ['ai0-test', 'X33', pressureTest, 'XT10', '1', 'AI0 after X32', pressureSignal, pressureDisconnect, 'pressure-signal-out-terminal-1', point(735, 350), point(845, 445), 320, 'X32'],
+  ['2m-test', 'X34', pressureTest, 'XT10', '2', '2M analog common', sensorReturn, cabinet, 'pressure-reference-3', point(1000, 264), point(1160, 298), 410, 'A1'],
+  ['cpu-plus-test', 'X35', cpuSupplyTest, 'XT11', '1', 'CPU L+ after X31', 'External +24 V', cpuDisconnect, 'cpu-feed-out-terminal-1', point(745, 350), point(855, 445), 320, 'X31'],
+  ['cpu-return-test', 'X36', cpuSupplyTest, 'XT11', '2', 'CPU M / control 0 V', sensorReturn, cabinet, 'external-return-1', point(545, 245), point(355, 220), 410, 'X4']
 ]) {
   const host = project.objects.find(object => object.id === hostId);
   host.bends = [{ ...junction, junction: true }];
   wire(originSheet, key + '-branch', potential, [junction, point(junction.x, end.y), end]);
-  const testPoint = terminal(pressureTest, ref, 560, row, 'XT10', ref === 'X33' ? '1' : '2', marking);
-  const landing = wire(pressureTest, key + '-landing', potential, [pin(testPoint, '1'), point(240, row)]);
+  const testPoint = terminal(testSheet, ref, 560, row, strip, position, marking);
+  const landing = wire(testSheet, key + '-landing', potential, [pin(testPoint, '1'), point(240, row)]);
   project.crossSheetConnections.push({ id: key, name: marking, endpoints: [
-    { sheetId: originSheet, wireId: key + '-branch-2', point: end, connector: { direction: 'right', targetSheetId: pressureTest, targetRef: ref } },
-    { sheetId: pressureTest, wireId: landing.id, point: point(240, row), connector: { direction: 'left', targetSheetId: originSheet, targetRef } }
+    { sheetId: originSheet, wireId: key + '-branch-2', point: end, connector: { direction: end.x > junction.x ? 'right' : 'left', targetSheetId: testSheet, targetRef: ref } },
+    { sheetId: testSheet, wireId: landing.id, point: point(240, row), connector: { direction: 'left', targetSheetId: originSheet, targetRef } }
   ] });
 }
 
@@ -245,7 +249,8 @@ for (const [sheetId, title, note] of [
   [indicatorEarth, 'XT7 · INDICATOR ENCLOSURE PE', 'X30 records the enclosure bonding boundary on the separate XT4 protective-earth net.'],
   [cpuDisconnect, 'XT8 · CPU CONTROL-SUPPLY DISCONNECT', 'Open X31 to separate CPU L+ from XT0. The pressure transmitter and DQ output-group feed retain continuity to XT0.'],
   [pressureDisconnect, 'XT9 · PRESSURE SIGNAL DISCONNECT', 'Open X32 to separate B2 OUT2 from AI0. B2 supply and analog common retain continuity.'],
-  [pressureTest, 'XT10 · PLC-SIDE AI0 VOLTAGE TEST', 'X33 follows AI0 downstream of X32. X34 provides the separate 2M reference.']
+  [pressureTest, 'XT10 · PLC-SIDE AI0 VOLTAGE TEST', 'X33 follows AI0 downstream of X32. X34 provides the separate 2M reference.'],
+  [cpuSupplyTest, 'XT11 · CPU SUPPLY VOLTAGE TEST', 'X35 follows CPU L+ downstream of X31. X36 connects to CPU M and the control 0 V net.']
 ]) {
   project.objects.push({ id: sheetId + '-title', sheetId, kind: 'text', x: 105, y: 97, text: title });
   project.objects.push({ id: sheetId + '-note', sheetId, kind: 'text', x: 105, y: 565, text: note });

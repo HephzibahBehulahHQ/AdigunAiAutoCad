@@ -2283,7 +2283,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
     assert.ok(net.pins.some(pin => pin.ref === 'A1' && pin.number === terminal));
     const sheets = ['marshalling-cabinet', 'marshalling-field'];
     if (terminal === 'X10:4') sheets.push('marshalling-operator-station');
-    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test');
+    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test');
     assert.deepEqual([...net.sheetIds].sort(), sheets.sort());
   }
   const start = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'S1' && pin.number === '14'));
@@ -2334,6 +2334,10 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   const fieldFeed = findNet(opened, 'B2', '1');
   assert.ok(isolatedCpu && fieldFeed);
   assert.notEqual(isolatedCpu, fieldFeed);
+  assert.equal(findNet(opened, 'X35', '1'), isolatedCpu);
+  assert.ok(findNet(opened, 'A1', 'X10:2'));
+  assert.equal(findNet(opened, 'X36', '1'), findNet(opened, 'A1', 'X10:2'));
+  assert.notEqual(findNet(opened, 'X36', '1'), isolatedCpu);
   assert.equal(fieldFeed, findNet(opened, 'A1', 'X12:1'));
   const signalIsolated = structuredClone(project);
   signalIsolated.objects.find(object => object.ref === 'X32').properties.knifePosition = 'open';
