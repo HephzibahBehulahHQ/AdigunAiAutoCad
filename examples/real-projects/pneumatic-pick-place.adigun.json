@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.13",
+  "revision": "1.14",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -147,6 +147,24 @@
       "id": "pick-place-commission-x38",
       "number": "A4/007",
       "name": "Air pressure ready feedback continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-cable-w-01",
+      "number": "A4/008",
+      "name": "W-01 · Vacuum switch cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-cable-w-02",
+      "number": "A4/009",
+      "name": "W-02 · Air-pressure switch cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-cable-w-03",
+      "number": "A4/010",
+      "name": "W-03 · Local operator station cable schedule",
       "projectSectionId": "A4"
     }
   ],
@@ -3932,7 +3950,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.13",
+      "text": "A1 hardware channel connections · Revision 1.14",
       "x": 105,
       "y": 150
     },
@@ -4356,7 +4374,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.13",
+      "text": "Expected CAD continuity · Revision 1.14",
       "x": 105,
       "y": 150
     },
@@ -4492,7 +4510,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.13",
+      "text": "Expected CAD continuity · Revision 1.14",
       "x": 105,
       "y": 150
     },
@@ -4628,7 +4646,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.13",
+      "text": "Expected CAD continuity · Revision 1.14",
       "x": 105,
       "y": 150
     },
@@ -4764,7 +4782,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.13",
+      "text": "Expected CAD continuity · Revision 1.14",
       "x": 105,
       "y": 150
     },
@@ -4900,7 +4918,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.13",
+      "text": "Expected CAD continuity · Revision 1.14",
       "x": 105,
       "y": 150
     },
@@ -5036,7 +5054,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.13",
+      "text": "Expected CAD continuity · Revision 1.14",
       "x": 105,
       "y": 150
     },
@@ -5157,6 +5175,398 @@
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
       "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-cable-w-01-title",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "W-01 · VACUUM SWITCH",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-cable-w-01-revision",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "Field cable terminations · Revision 1.14",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-cable-w-01-heading-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "Core",
+      "x": 105,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-01-heading-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "Function",
+      "x": 185,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-01-heading-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "Cabinet side",
+      "x": 440,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-01-heading-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "Field side",
+      "x": 720,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-01-core-1-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "1",
+      "x": 105,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-01-core-1-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "External switch feed",
+      "x": 185,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-01-core-1-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "A2/001 · +24 V DC junction",
+      "x": 440,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-01-core-1-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "A2/005 · X7:1",
+      "x": 720,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-01-core-2-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "2",
+      "x": 105,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-01-core-2-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "Vacuum achieved return",
+      "x": 185,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-01-core-2-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "A2/017 · X39:2",
+      "x": 440,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-01-core-2-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "A2/005 · X8:1",
+      "x": 720,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-01-scope",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-01",
+      "text": "Cable type, conductor size and installed length are unassigned. Export the cable schedule after edits.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-cable-w-02-title",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "W-02 · AIR-PRESSURE SWITCH",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-cable-w-02-revision",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "Field cable terminations · Revision 1.14",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-cable-w-02-heading-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "Core",
+      "x": 105,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-02-heading-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "Function",
+      "x": 185,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-02-heading-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "Cabinet side",
+      "x": 440,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-02-heading-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "Field side",
+      "x": 720,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-02-core-1-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "1",
+      "x": 105,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-02-core-1-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "External switch feed",
+      "x": 185,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-02-core-1-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "A2/001 · +24 V DC junction",
+      "x": 440,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-02-core-1-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "A2/006 · X9:1",
+      "x": 720,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-02-core-2-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "2",
+      "x": 105,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-02-core-2-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "Air pressure ready return",
+      "x": 185,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-02-core-2-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "A2/017 · X40:2",
+      "x": 440,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-02-core-2-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "A2/006 · X10:1",
+      "x": 720,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-02-scope",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-02",
+      "text": "Cable type, conductor size and installed length are unassigned. Export the cable schedule after edits.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-cable-w-03-title",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "W-03 · LOCAL OPERATOR STATION",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-cable-w-03-revision",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Field cable terminations · Revision 1.14",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-cable-w-03-heading-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Core",
+      "x": 105,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-03-heading-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Function",
+      "x": 185,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-03-heading-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Cabinet side",
+      "x": 440,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-03-heading-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Field side",
+      "x": 720,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-03-core-1-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "1",
+      "x": 105,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-03-core-1-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Station common feed",
+      "x": 185,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-03-core-1-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "A2/001 · +24 V DC junction",
+      "x": 440,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-03-core-1-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "A2/013 · +24 V DC junction",
+      "x": 720,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-03-core-2-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "2",
+      "x": 105,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-03-core-2-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Start request",
+      "x": 185,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-03-core-2-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "A2/001 · A1:X10:11",
+      "x": 440,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-03-core-2-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "A2/013 · S1:14",
+      "x": 720,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-03-core-3-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "3",
+      "x": 105,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-03-core-3-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Operational stop request",
+      "x": 185,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-03-core-3-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "A2/001 · A1:X10:12",
+      "x": 440,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-03-core-3-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "A2/013 · S2:22",
+      "x": 720,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-03-scope",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-03",
+      "text": "Cable type, conductor size and installed length are unassigned. Export the cable schedule after edits.",
       "x": 105,
       "y": 540
     }
