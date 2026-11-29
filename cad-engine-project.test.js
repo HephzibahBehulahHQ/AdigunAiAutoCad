@@ -597,6 +597,36 @@ async function verifyPlcLoopback(page,address){
   await page.close({runBeforeUnload:false});
 }
 
+async function verifyFullWorkspacePlacement(page, address) {
+  await page.goto(address+'#studio');
+  await page.getByRole('button', { name: 'Open full workspace' }).click();
+  const terminal = engine.catalogItem('phoenix-contact-3212144');
+  const relay = engine.catalog().find(item => engine.component(item.id).manufacturerPartNumber === '20.21.9.024.4000');
+  assert.ok(relay, 'the pictured Finder relay is in the catalog');
+  for (const [part, column] of [[terminal, 0.28], [relay, 0.72]]) {
+    await page.locator('#symbolSearch').fill(engine.component(part.id).manufacturerPartNumber);
+    await page.locator('#symbolList [data-insert="' + part.id + '"]').click();
+    const canvas = await page.locator('#drawing').boundingBox();
+    await page.mouse.click(canvas.x + canvas.width * column, canvas.y + canvas.height * 0.45);
+    const placed = page.locator('#userDrawings > .selected-object[data-object]');
+    await placed.waitFor();
+    const geometry = await placed.evaluate(node => {
+      const transform = node.getScreenCTM();
+      const pins = [...node.querySelectorAll('[data-component-pin]')].map(marker =>
+        new DOMPoint(marker.cx.baseVal.value, marker.cy.baseVal.value).matrixTransform(transform));
+      const distances = pins.flatMap((pin, index) => pins.slice(index + 1).map(other =>
+        Math.hypot(other.x - pin.x, other.y - pin.y)));
+      const labels = [...node.querySelectorAll('text')].map(label =>
+        Number.parseFloat(getComputedStyle(label).fontSize) * Math.abs(transform.a));
+      return { minPinSpan: Math.min(...distances), smallestLabel: Math.min(...labels) };
+    });
+    assert.equal(await page.locator('#zoomValue').textContent(), '100%');
+    assert.ok(geometry.minPinSpan >= (part === terminal ? 96 : 20), JSON.stringify(geometry));
+    assert.ok(geometry.smallestLabel >= 9, JSON.stringify(geometry));
+  }
+  await page.close({ runBeforeUnload: false });
+}
+
 async function verifyToolbar(toolbarPage, address) {
   toolbarPage.setDefaultTimeout(8000);
   await toolbarPage.goto(address+'#studio');
@@ -972,6 +1002,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await continuedWire.waitFor({state:'attached'});
     assert.equal(await continuedWire.evaluate(node=>getComputedStyle(node).display==='none'),false);
     await continuationPage.close({runBeforeUnload:false});
+    await verifyFullWorkspacePlacement(await context.newPage(), address);
     await verifyToolbar(await context.newPage(), address);
 
     await page.getByRole('button', { name: 'New project' }).click();

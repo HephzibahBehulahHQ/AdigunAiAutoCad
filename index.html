@@ -1540,8 +1540,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     }
   }
   let placementSymbolScale=1;
-  function compactPlacementScale(item){
-    if(!workspace.classList.contains('maximized'))return 1;
+  function readablePlacementScale(item){
     const engine=window.AdigunCADEngine;
     const symbol=engine.component(item.componentId,item.customSymbol)?.symbol;
     const pixelsPerUnit=Math.abs(userDrawings.getScreenCTM()?.a||0)*100/state.zoom;
@@ -1553,13 +1552,16 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     if(placementPreview){placementPreview.remove();placementPreview=null;}
     state.pendingComponentId=id;
     state.pendingPanelEnvelope=false;
-    placementSymbolScale=compactPlacementScale(item);
     setTool('component-placement');
+    const latchScale=()=>{placementSymbolScale=readablePlacementScale(item);};
+    latchScale();
     if(quick&&state.sheet){
       const point=findQuickInsertPoint(item);
       if(point&&finishComponentPlacement(point))return;
     }
     openInspector('Properties');
+    applyView();
+    latchScale();
     notify('Place '+item.name+' · move the pointer and click the sheet · Esc to cancel.');
   }
   function findQuickInsertPoint(item){
