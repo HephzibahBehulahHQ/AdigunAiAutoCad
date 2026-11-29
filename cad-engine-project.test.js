@@ -1362,7 +1362,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001);
     }
     await wiringPage.locator('#studioComponentDock button').first().click();
-    await clickDrawingPoint(240, 250);
+    await clickDrawingPoint(240, 220);
+    assert.match(await wiringPage.locator('#toast').innerText(), /placed with verified pins/);
     const placedPins = await wiringPage.locator('#userDrawings .selected-object [data-component-pin]').evaluateAll(nodes => {
       const drawingSpace = document.querySelector('#userDrawings').getScreenCTM().inverse();
       return nodes.map(node => {
@@ -1374,7 +1375,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(placedPins.length, 2);
     for (const coordinate of placedPins.flat()) {
       const gridCoordinate = coordinate * nominalScale / 20;
-      assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001);
+      assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001,
+        JSON.stringify({ placedPins, nominalScale, gridCoordinate }));
     }
     await wiringPage.close({ runBeforeUnload: false });
 
