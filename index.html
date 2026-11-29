@@ -3279,11 +3279,6 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     inspector.classList.toggle('context-inspector',Boolean(anchor));
     inspector.classList.add('open');
     workspace.classList.toggle('inspector-open',!anchor);
-    if(anchor){
-      const bounds=drawing.getBoundingClientRect();
-      inspector.style.setProperty('--inspector-x',Math.max(bounds.left+8,Math.min(anchor.clientX+12,bounds.right-inspector.offsetWidth-8))+'px');
-      inspector.style.setProperty('--inspector-y',Math.max(bounds.top+8,Math.min(anchor.clientY+12,bounds.bottom-inspector.offsetHeight-8))+'px');
-    }
     $$('[data-inspector]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inspector===name)));
     const panel=$('#inspectorContent');
     if(name==='Electrical checks'){
@@ -3361,6 +3356,14 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         +(envelope?'<label class="property-row"><span>Place panel outline ('+envelope.width+' × '+envelope.height+' mm)</span><input type="checkbox" data-place-panel-outline'+(state.pendingPanelEnvelope?' checked':'')+'></label>':'')
         +(state.pendingPanelEnvelope?'<p class="notice">Click the sheet to place the manufacturer-dimensioned outline.</p>':'<p class="notice">Place this component on the sheet to edit its instance properties.</p>');
     }else if(selected)showObject(selected);
+    if(anchor){
+      const bounds=drawing.getBoundingClientRect();
+      const right=Math.min(bounds.right,document.documentElement.clientWidth);
+      const bottom=Math.min(bounds.bottom,document.documentElement.clientHeight);
+      inspector.style.setProperty('--inspector-x',Math.max(8,Math.min(Math.max(bounds.left+8,anchor.clientX+12),right-inspector.offsetWidth-8))+'px');
+      inspector.style.setProperty('--inspector-y',Math.max(8,Math.min(Math.max(bounds.top+8,anchor.clientY+12),bottom-inspector.offsetHeight-8))+'px');
+      details.querySelector('[data-component-property="ref"]:enabled')?.focus({preventScroll:true});
+    }
   }
   function openSymbolPicker(){
     if(workspace.classList.contains('maximized'))toggleCompactCanvas();
