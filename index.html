@@ -135,6 +135,10 @@
   }
   #rightPanel.context-inspector.open{position:fixed;inset:auto;left:var(--inspector-x);top:var(--inspector-y);width:min(320px,calc(100vw - 16px));max-height:min(360px,calc(100vh - 16px));z-index:45;box-shadow:0 12px 35px #0009;border:1px solid #39556c;border-radius:10px;overflow:auto}
   #rightPanel.context-inspector:not(.drafting-settings) #inspectorContent>.inspector-block:not(#selectionDetails){display:none}
+  #studioShortcutHelp{width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:16px;border:1px solid #39556c;border-radius:12px;background:#101a29;color:#e4f1f7}
+  #studioShortcutHelp form{display:flex;align-items:center;justify-content:space-between}
+  #studioShortcutHelp dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin-bottom:0}
+  #studioShortcutHelp dd{margin:0}
   @media(max-width:840px){.overview-hero,.overview-cards{grid-template-columns:1fr}.studio-back span{display:none}}
   @media(prefers-reduced-motion:reduce){.preview-wire{animation:none}}
   @media print{#overview,.studio-back,#studioComponentDock,#compactUtilities{display:none!important}}
@@ -2693,6 +2697,24 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     compactTools.setAttribute('aria-expanded',String(workspace.classList.toggle('tools-open')));
   });
   compactUtilities.append(compactTools);
+  const shortcutHelp=document.createElement('dialog');
+  shortcutHelp.id='studioShortcutHelp';
+  shortcutHelp.setAttribute('aria-labelledby','studioShortcutTitle');
+  shortcutHelp.innerHTML='<form method="dialog"><strong id="studioShortcutTitle">Studio shortcuts</strong><button class="tool" aria-label="Close Studio help">×</button></form>'
+    +'<dl><dt>F</dt><dd>Fit drawing</dd><dt>Middle drag</dt><dd>Pan</dd><dt>Wheel</dt><dd>Zoom around the cursor</dd>'
+    +'<dt>W</dt><dd>Draw wire. Click a terminal, then another terminal, bend, or wire.</dd><dt>Space</dt><dd>Switch wire elbow while routing</dd>'
+    +'<dt>R</dt><dd>Rotate one selected object 90°</dd><dt>X / Y</dt><dd>Flip supported drawing shapes</dd>'
+    +'<dt>Ctrl+D</dt><dd>Duplicate selection</dd><dt>Ctrl+Z / Ctrl+Y</dt><dd>Undo / redo</dd></dl>';
+  app.append(shortcutHelp);
+  const helpButton=document.createElement('button');
+  helpButton.type='button';
+  helpButton.className='tool';
+  helpButton.title='Studio shortcuts';
+  helpButton.setAttribute('aria-label','Studio help');
+  helpButton.setAttribute('aria-haspopup','dialog');
+  helpButton.textContent='?';
+  helpButton.addEventListener('click',()=>shortcutHelp.showModal());
+  compactUtilities.append(helpButton);
   const compactActions=[$('.toolbar [data-action="fit"]'),$('.rail.left [data-action="settings"]')].map(button=>{
     const slot=document.createComment('Compact canvas control');
     button.before(slot);
@@ -3748,7 +3770,18 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   }
   $('#createProject').addEventListener('click',()=>{flushBrowserDraft();projectSaveHandle=null;const name=$('#newProjectName').value.trim().slice(0,80)||'New project';const id='project-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);state.projectModel=window.AdigunCADEngine.createProjectModel(id,name);renderSymbolSidebar($('#symbolSearch').value);state.layerVisibility={connections:true,devices:true,annotations:true};state.projectName=name;state.sheets=state.projectModel.sheets;state.crossSheetConnections=[];state.sheetLabels=Object.create(null);state.sheetObjects=Object.create(null);state.sheetViews=Object.create(null);state.sheet=null;state.objects=[];state.view={x:0,y:0,w:1200,h:760};state.selected=null;state.selectedObjectIds=[];state.undo=[];state.redo=[];wrap.classList.add('blank-start');renderObjects();renderCustomSheetNavigation();applyView();const designation=$('#sheetDesignation');if(designation)designation.textContent='';if($('#sheetDialog').open)$('#sheetDialog').close();if($('#newProjectDialog').open)$('#newProjectDialog').close();$('#rightPanelTitle').textContent='Project';renderProjectTitleBlock();renderProjectMetadataEditor();persist();notify(name+' created with empty A1–A4 sections. Add a sheet beside a section; select it to open it.');}); $('#openFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.name.toLowerCase().endsWith('.json')||f.type==='application/json'){try{const parsed=window.AdigunCADEngine.parseProject(await f.text());if(!parsed.valid){notify('Project not opened: '+parsed.errors.join(' '));e.target.value='';return;}openNativeProject(parsed.project,f.name);notify(`Project ${f.name} opened.`);}catch{notify('Project file could not be read.');}e.target.value='';return;}if(f.name.toLowerCase().endsWith('.dxf')){try{if(f.size>5_000_000)throw new Error('DXF exceeds the 5 MB local import limit.');const name=f.name.slice(0,-4).trim().slice(0,80)||'Imported DXF';const id='dxf-'+crypto.randomUUID();const result=window.AdigunDXF.importDrawing(await f.text(),name,id);openNativeProject(result.project,f.name);notify(result.unsupported.length?'DXF opened. Skipped: '+result.unsupported.join(', '):'DXF opened as editable drawing geometry.');}catch(error){notify('DXF not opened: '+error.message);}finally{e.target.value='';}return;}if(f.type!=='image/svg+xml'&&!f.name.toLowerCase().endsWith('.svg')){notify('Open accepts Adigun project JSON, SVG, or DXF drawings.');e.target.value='';return;}if(f.size>5_000_000){notify('SVG exceeds the 5 MB local import limit.');e.target.value='';return;}previewSvg(await f.text(),f.name);e.target.value='';});
   function handleDeleteShortcut(event){if(event.key!=='Delete'&&event.key!=='Backspace')return false;const editable=event.target&&event.target.closest&&event.target.closest('input,textarea,select,[contenteditable="true"]');if(editable)return false;const selectedIds=state.selectedObjectIds||[];if(!selectedIds.length&&!state.selected)return false;event.preventDefault();if(selectedIds.length>1)deleteSelection();else deleteObject(state.selected||selectedIds[0]);return true;}
-  document.addEventListener('keydown',e=>{if(app.hidden||e.defaultPrevented||e.isComposing||svgPreviewDialog.open)return;if(e.key==='Escape'&&state.pendingMoveObjectId){e.preventDefault();state.pendingMoveObjectId=null;notify('Move cancelled.');return;}if(e.key==='Escape'&&!moduleMenu.hidden){e.preventDefault();closeModuleMenu(true);return;}if(e.key==='Escape'&&objectDrag){e.preventDefault();restoreDrawingHistory(objectDrag.snapshot);objectDrag=null;renderObjects();refreshSelectedProperties();drawing.style.cursor='default';return;}if(e.key==='Enter'&&wireReroute&&!e.target.closest?.('input,textarea,button,select,[contenteditable]')){e.preventDefault();finishWireReroute();return;}if(e.key==='Enter'&&wireStart&&wireBends.length&&!e.target.closest?.('input,textarea,button,select,[contenteditable]')){e.preventDefault();finishWire(wireBends.at(-1),wireBends.slice(0,-1));return;}if(e.key==='Escape'&&guideDrag){e.preventDefault();guideDrag=null;applyView();return;}if(e.key==='Escape'&&regionExport){e.preventDefault();cancelRegionExport();return;}if(e.key==='Escape'&&(wireStart||wireReconnection||wireReroute||['wire','dimension'].includes(state.tool)&&drawStart)){e.preventDefault();drawStart=null;clearWireDraft();drawing.style.cursor=state.tool==='select'?'default':'crosshair';return;}if(e.key==='Escape'&&['trim','extend','junction','horizontal','vertical'].includes(state.tool)){e.preventDefault();drawStart=null;setTool('select');return;}if(e.key==='Escape'&&state.pendingComponentId){e.preventDefault();cancelComponentPlacement();return;}if(e.ctrlKey&&e.key.toLowerCase()==='k'){closeModuleMenu(false);e.preventDefault();createPalette();$('#commands').showModal();$('#commandSearch').focus();return;}if(e.key==='Escape'&&$('#commands').open){$('#commands').close();return;}if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveProjectAs();return;}if(e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveLocal();return;}if(e.ctrlKey&&e.key.toLowerCase()==='o'){e.preventDefault();$('#openFile').click();return;}if(e.ctrlKey&&e.key.toLowerCase()==='p'){e.preventDefault();printActiveSheet();return;}if(e.target?.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])'))return;if(e.ctrlKey&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}if((e.key==='Delete'||e.key==='Backspace')&&handleDeleteShortcut(e))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='f'||e.key==='F'){runAction('fit');return;}const key=e.key.toLowerCase(),tool={v:'select',w:'wire',s:'symbol',l:'line',r:'rect',c:'circle',t:'text'}[key];if(tool){e.preventDefault();tool==='symbol'?openSymbolPicker():setTool(tool);}});
+  document.addEventListener('keydown',e=>{if(app.hidden||e.defaultPrevented||e.isComposing||svgPreviewDialog.open||shortcutHelp.open)return;if(e.key==='Escape'&&state.pendingMoveObjectId){e.preventDefault();state.pendingMoveObjectId=null;notify('Move cancelled.');return;}if(e.key==='Escape'&&!moduleMenu.hidden){e.preventDefault();closeModuleMenu(true);return;}if(e.key==='Escape'&&objectDrag){e.preventDefault();restoreDrawingHistory(objectDrag.snapshot);objectDrag=null;renderObjects();refreshSelectedProperties();drawing.style.cursor='default';return;}if(e.key==='Enter'&&wireReroute&&!e.target.closest?.('input,textarea,button,select,[contenteditable]')){e.preventDefault();finishWireReroute();return;}if(e.key==='Enter'&&wireStart&&wireBends.length&&!e.target.closest?.('input,textarea,button,select,[contenteditable]')){e.preventDefault();finishWire(wireBends.at(-1),wireBends.slice(0,-1));return;}if(e.key==='Escape'&&guideDrag){e.preventDefault();guideDrag=null;applyView();return;}if(e.key==='Escape'&&regionExport){e.preventDefault();cancelRegionExport();return;}if(e.key==='Escape'&&(wireStart||wireReconnection||wireReroute||['wire','dimension'].includes(state.tool)&&drawStart)){e.preventDefault();drawStart=null;clearWireDraft();drawing.style.cursor=state.tool==='select'?'default':'crosshair';return;}if(e.key==='Escape'&&['trim','extend','junction','horizontal','vertical'].includes(state.tool)){e.preventDefault();drawStart=null;setTool('select');return;}if(e.key==='Escape'&&state.pendingComponentId){e.preventDefault();cancelComponentPlacement();return;}if(e.ctrlKey&&e.key.toLowerCase()==='k'){closeModuleMenu(false);e.preventDefault();createPalette();$('#commands').showModal();$('#commandSearch').focus();return;}if(e.key==='Escape'&&$('#commands').open){$('#commands').close();return;}if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveProjectAs();return;}if(e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();saveLocal();return;}if(e.ctrlKey&&e.key.toLowerCase()==='o'){e.preventDefault();$('#openFile').click();return;}if(e.ctrlKey&&e.key.toLowerCase()==='p'){e.preventDefault();printActiveSheet();return;}if(e.target?.closest('input,textarea,select,[contenteditable]:not([contenteditable=false])'))return;const shortcut=e.key.toLowerCase();
+    const command=e.ctrlKey||e.metaKey;
+    if(command&&shortcut==='z'){e.preventDefault();e.shiftKey?redo():undo();return;}
+    if(command&&shortcut==='y'){e.preventDefault();redo();return;}
+    if(command&&shortcut==='d'&&state.selected){e.preventDefault();duplicateObject(state.selected);return;}
+    if(!command&&!e.altKey&&state.tool==='select'&&state.selectedObjectIds.length===1){
+      const [id]=state.selectedObjectIds;
+      if(shortcut==='r'){e.preventDefault();rotateObject(id);return;}
+      if(['x','y'].includes(shortcut)&&state.objects.some(object=>object.id===id&&object.kind!=='component-instance')){
+        e.preventDefault();flipObject(id,shortcut);return;
+      }
+    }if((e.key==='Delete'||e.key==='Backspace')&&handleDeleteShortcut(e))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='f'||e.key==='F'){runAction('fit');return;}const key=e.key.toLowerCase(),tool={v:'select',w:'wire',s:'symbol',l:'line',r:'rect',c:'circle',t:'text'}[key];if(tool){e.preventDefault();tool==='symbol'?openSymbolPicker():setTool(tool);}});
   $$('[data-tree-view]').forEach(b=>b.addEventListener('click',()=>{setProjectExplorerView(b.dataset.treeView);if(b.dataset.treeView==='list')renderEditableExampleProjects($('#projectSearch').value);}));
   $$('[data-symbol-view]').forEach(button=>button.addEventListener('click',()=>{
     plcBrowsing=false;
@@ -3787,11 +3820,6 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   },true);
   document.addEventListener('keydown',event=>{
     if(app.hidden||event.defaultPrevented||event.target.closest?.('input,textarea,select,button,[contenteditable],dialog'))return;
-    if(event.code==='KeyF'&&!event.ctrlKey&&!event.metaKey&&!event.altKey){
-      event.preventDefault();
-      fitDraftingView('extents');
-      return;
-    }
     if(event.code!=='Space')return;
     event.preventDefault();
     if(wireStart&&state.tool==='wire'){
