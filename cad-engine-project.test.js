@@ -1423,6 +1423,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     });
     await wiringPage.waitForFunction(() => document.querySelector('#toast').textContent.includes('Project Compact grid.adigun.json opened.'));
     assert.equal(await wiringPage.locator('#gridSpacing').textContent(), savedCompactGrid);
+    const legacyWirePath = await reopenedWire.getAttribute('d');
     await pin(terminalIds[0], 1).click();
     await wiringPage.keyboard.press('Control+k');
     await wiringPage.getByRole('button', { name: 'Align component terminals to grid' }).click();
@@ -1438,6 +1439,25 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       assert.ok(Math.abs(coordinate / interval - Math.round(coordinate / interval)) < 0.001);
       assert.ok(Math.abs(coordinate - wireStartCoords[axis]) < 0.001);
     });
+    const alignedWirePath = await reopenedWire.getAttribute('d');
+    assert.notEqual(alignedWirePath, legacyWirePath, 'alignment changes the legacy wire geometry');
+    await wiringPage.keyboard.press('Control+z');
+    assert.equal(await reopenedWire.getAttribute('d'), legacyWirePath);
+    await wiringPage.keyboard.press('Control+y');
+    assert.equal(await reopenedWire.getAttribute('d'), alignedWirePath);
+    await wiringPage.keyboard.press('Control+Shift+s');
+    await wiringPage.waitForFunction(() => window.__savedProjectWrites.length === 5);
+    const alignedSave = await wiringPage.evaluate(() => window.__savedProjectWrites.at(-1));
+    const alignedProject = engine.parseProject(alignedSave);
+    assert.equal(alignedProject.valid, true, alignedProject.errors.join(' '));
+    assert.deepEqual(engine.analyzeProject(alignedProject.project).globalNets,
+      engine.analyzeProject(compactProject.project).globalNets,
+      'terminal alignment preserves every net member');
+    await wiringPage.locator('#openFile').setInputFiles({
+      name: 'Aligned grid.adigun.json', mimeType: 'application/json', buffer: Buffer.from(alignedSave)
+    });
+    await wiringPage.waitForFunction(() => document.querySelector('#toast').textContent.includes('Project Aligned grid.adigun.json opened.'));
+    assert.equal(await reopenedWire.getAttribute('d'), alignedWirePath);
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
