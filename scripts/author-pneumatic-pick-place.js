@@ -27,7 +27,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.14',
+  revision: '1.15',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -454,6 +454,37 @@ for (const [index, [cableId, [destination, functions]]] of Object.entries(cableD
     });
   });
   label('scope', 'Cable type, conductor size and installed length are unassigned. Export the cable schedule after edits.', 105, 540);
+}
+
+const terminalReport = engine.terminalList(wiredProject);
+if (!terminalReport.valid) throw new Error(terminalReport.errors.join(' '));
+const terminals = Object.values(Object.groupBy(terminalReport.rows, row => row.ref));
+const comparePosition = (a, b) => a.localeCompare(b, 'en', { numeric: true });
+terminals.sort(([a], [b]) => comparePosition(a.strip, b.strip) || comparePosition(a.position, b.position));
+const terminalPositions = terminals.map(([row]) => row.strip + ':' + row.position);
+if (terminals.some(([row]) => !row.strip || !row.position) || new Set(terminalPositions).size !== terminals.length) {
+  throw new Error('Each pneumatic terminal needs a unique strip position.');
+}
+const terminalsPerPage = 8;
+for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
+  const page = offset / terminalsPerPage;
+  const sheetId = 'pick-place-terminal-index-' + (page + 1);
+  const pageRows = terminals.slice(offset, offset + terminalsPerPage);
+  const range = terminalPositions[offset] + ' to ' + terminalPositions[offset + pageRows.length - 1];
+  project.sheets.push({ id: sheetId, number: 'A4/' + String(page + 11).padStart(3, '0'),
+    name: 'Terminal strip index · ' + range, projectSectionId: 'A4' });
+  const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
+  label('title', 'TERMINAL STRIP INDEX · ' + range, 105, 105);
+  label('revision', 'Saved wiring · Revision ' + project.revision, 105, 150);
+  for (const [index, rows] of pageRows.entries()) {
+    const [terminal] = rows;
+    const y = 200 + index * 48;
+    label(terminal.ref + '-position', terminal.strip + ':' + terminal.position, 105, y);
+    label(terminal.ref + '-drawing', terminal.sheet + ' · ' + terminal.ref + ' · ' + terminal.partNumber, 235, y);
+    label(terminal.ref + '-marking', terminal.marking, 530, y);
+    label(terminal.ref + '-nets', rows.map(row => 'Pin ' + row.pin + ' · ' + (row.netId || 'Unwired')).join(' / '), 235, y + 18);
+  }
+  label('scope', 'Export the terminal list after wiring edits to see current net members.', 105, 610);
 }
 
 const serialized = engine.serializeProject(project);

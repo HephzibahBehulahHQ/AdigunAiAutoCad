@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.14",
+  "revision": "1.15",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -165,6 +165,36 @@
       "id": "pick-place-cable-w-03",
       "number": "A4/010",
       "name": "W-03 · Local operator station cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-terminal-index-1",
+      "number": "A4/011",
+      "name": "Terminal strip index · XT1:1 to XT4:2",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-terminal-index-2",
+      "number": "A4/012",
+      "name": "Terminal strip index · XT5:1 to XT8:2",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-terminal-index-3",
+      "number": "A4/013",
+      "name": "Terminal strip index · XT9:1 to XT11:2",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-terminal-index-4",
+      "number": "A4/014",
+      "name": "Terminal strip index · XT11:3 to XT13:4",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-terminal-index-5",
+      "number": "A4/015",
+      "name": "Terminal strip index · XT14:1 to XT15:4",
       "projectSectionId": "A4"
     }
   ],
@@ -3950,7 +3980,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.14",
+      "text": "A1 hardware channel connections · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -4374,7 +4404,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.14",
+      "text": "Expected CAD continuity · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -4510,7 +4540,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.14",
+      "text": "Expected CAD continuity · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -4646,7 +4676,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.14",
+      "text": "Expected CAD continuity · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -4782,7 +4812,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.14",
+      "text": "Expected CAD continuity · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -4918,7 +4948,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.14",
+      "text": "Expected CAD continuity · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -5054,7 +5084,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.14",
+      "text": "Expected CAD continuity · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -5190,7 +5220,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.14",
+      "text": "Field cable terminations · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -5310,7 +5340,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.14",
+      "text": "Field cable terminations · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -5430,7 +5460,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.14",
+      "text": "Field cable terminations · Revision 1.15",
       "x": 105,
       "y": 150
     },
@@ -5569,6 +5599,1406 @@
       "text": "Cable type, conductor size and installed length are unassigned. Export the cable schedule after edits.",
       "x": 105,
       "y": 540
+    },
+    {
+      "id": "pick-place-terminal-index-1-title",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "TERMINAL STRIP INDEX · XT1:1 to XT4:2",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-terminal-index-1-revision",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Saved wiring · Revision 1.15",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-terminal-index-1-X1-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "XT1:1",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-1-X1-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "A2/001 · X1 · 3209510",
+      "x": 235,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-1-X1-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "PS1 control feed",
+      "x": 530,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-1-X1-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 218
+    },
+    {
+      "id": "pick-place-terminal-index-1-X2-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "XT1:2",
+      "x": 105,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-1-X2-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "A2/001 · X2 · 3209510",
+      "x": 235,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-1-X2-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "PS1 control return",
+      "x": 530,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-1-X2-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Pin 1 · global-net-4 / Pin 2 · global-net-4",
+      "x": 235,
+      "y": 266
+    },
+    {
+      "id": "pick-place-terminal-index-1-X3-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "XT2:1",
+      "x": 105,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-1-X3-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "A2/003 · X3 · 3209510",
+      "x": 235,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-1-X3-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Vacuum pilot external common",
+      "x": 530,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-1-X3-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Pin 1 · global-net-24 / Pin 2 · global-net-24",
+      "x": 235,
+      "y": 314
+    },
+    {
+      "id": "pick-place-terminal-index-1-X4-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "XT2:2",
+      "x": 105,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-1-X4-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "A2/003 · X4 · 3209510",
+      "x": 235,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-1-X4-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Vacuum pilot external command",
+      "x": 530,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-1-X4-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Pin 1 · global-net-25 / Pin 2 · global-net-25",
+      "x": 235,
+      "y": 362
+    },
+    {
+      "id": "pick-place-terminal-index-1-X5-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "XT3:1",
+      "x": 105,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-1-X5-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "A2/004 · X5 · 3209510",
+      "x": 235,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-1-X5-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Release pilot external common",
+      "x": 530,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-1-X5-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Pin 1 · global-net-16 / Pin 2 · global-net-16",
+      "x": 235,
+      "y": 410
+    },
+    {
+      "id": "pick-place-terminal-index-1-X6-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "XT3:2",
+      "x": 105,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-1-X6-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "A2/004 · X6 · 3209510",
+      "x": 235,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-1-X6-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Release pilot external command",
+      "x": 530,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-1-X6-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Pin 1 · global-net-17 / Pin 2 · global-net-17",
+      "x": 235,
+      "y": 458
+    },
+    {
+      "id": "pick-place-terminal-index-1-X7-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "XT4:1",
+      "x": 105,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-1-X7-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "A2/005 · X7 · 3209510",
+      "x": 235,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-1-X7-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Feed to external vacuum switch",
+      "x": 530,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-1-X7-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 506
+    },
+    {
+      "id": "pick-place-terminal-index-1-X8-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "XT4:2",
+      "x": 105,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-1-X8-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "A2/005 · X8 · 3209510",
+      "x": 235,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-1-X8-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Vacuum-achieved contact return",
+      "x": 530,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-1-X8-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
+      "x": 235,
+      "y": 554
+    },
+    {
+      "id": "pick-place-terminal-index-1-scope",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-1",
+      "text": "Export the terminal list after wiring edits to see current net members.",
+      "x": 105,
+      "y": 610
+    },
+    {
+      "id": "pick-place-terminal-index-2-title",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "TERMINAL STRIP INDEX · XT5:1 to XT8:2",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-terminal-index-2-revision",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Saved wiring · Revision 1.15",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-terminal-index-2-X9-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "XT5:1",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-2-X9-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "A2/006 · X9 · 3209510",
+      "x": 235,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-2-X9-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Feed to external air-pressure switch",
+      "x": 530,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-2-X9-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 218
+    },
+    {
+      "id": "pick-place-terminal-index-2-X10-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "XT5:2",
+      "x": 105,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-2-X10-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "A2/006 · X10 · 3209510",
+      "x": 235,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-2-X10-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Air-pressure-ready contact return",
+      "x": 530,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-2-X10-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Pin 1 · global-net-1 / Pin 2 · global-net-1",
+      "x": 235,
+      "y": 266
+    },
+    {
+      "id": "pick-place-terminal-index-2-X11-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "XT6:1",
+      "x": 105,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-2-X11-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "A2/007 · X11 · 3209510",
+      "x": 235,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-2-X11-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Slide extend pilot external common",
+      "x": 530,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-2-X11-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Pin 1 · global-net-18 / Pin 2 · global-net-18",
+      "x": 235,
+      "y": 314
+    },
+    {
+      "id": "pick-place-terminal-index-2-X12-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "XT6:2",
+      "x": 105,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-2-X12-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "A2/007 · X12 · 3209510",
+      "x": 235,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-2-X12-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Slide extend pilot external command",
+      "x": 530,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-2-X12-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Pin 1 · global-net-19 / Pin 2 · global-net-19",
+      "x": 235,
+      "y": 362
+    },
+    {
+      "id": "pick-place-terminal-index-2-X13-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "XT7:1",
+      "x": 105,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-2-X13-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "A2/008 · X13 · 3209510",
+      "x": 235,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-2-X13-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Slide retract pilot external common",
+      "x": 530,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-2-X13-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Pin 1 · global-net-23 / Pin 2 · global-net-23",
+      "x": 235,
+      "y": 410
+    },
+    {
+      "id": "pick-place-terminal-index-2-X14-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "XT7:2",
+      "x": 105,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-2-X14-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "A2/008 · X14 · 3209510",
+      "x": 235,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-2-X14-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Slide retract pilot external command",
+      "x": 530,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-2-X14-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Pin 1 · global-net-20 / Pin 2 · global-net-20",
+      "x": 235,
+      "y": 458
+    },
+    {
+      "id": "pick-place-terminal-index-2-X15-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "XT8:1",
+      "x": 105,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-2-X15-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "A2/009 · X15 · 3209510",
+      "x": 235,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-2-X15-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Retract pilot command",
+      "x": 530,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-2-X15-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Pin 1 · global-net-21 / Pin 2 · global-net-21",
+      "x": 235,
+      "y": 506
+    },
+    {
+      "id": "pick-place-terminal-index-2-X16-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "XT8:2",
+      "x": 105,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-2-X16-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "A2/009 · X16 · 3209510",
+      "x": 235,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-2-X16-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Extend pilot command",
+      "x": 530,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-2-X16-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Pin 1 · global-net-22 / Pin 2 · global-net-22",
+      "x": 235,
+      "y": 554
+    },
+    {
+      "id": "pick-place-terminal-index-2-scope",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-2",
+      "text": "Export the terminal list after wiring edits to see current net members.",
+      "x": 105,
+      "y": 610
+    },
+    {
+      "id": "pick-place-terminal-index-3-title",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "TERMINAL STRIP INDEX · XT9:1 to XT11:2",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-terminal-index-3-revision",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Saved wiring · Revision 1.15",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-terminal-index-3-X17-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "XT9:1",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-3-X17-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "A2/010 · X17 · 3209510",
+      "x": 235,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-3-X17-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Incoming L",
+      "x": 530,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-3-X17-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Pin 1 · global-net-5 / Pin 2 · global-net-5",
+      "x": 235,
+      "y": 218
+    },
+    {
+      "id": "pick-place-terminal-index-3-X18-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "XT9:2",
+      "x": 105,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-3-X18-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "A2/010 · X18 · 3209510",
+      "x": 235,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-3-X18-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Incoming N",
+      "x": 530,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-3-X18-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Pin 1 · global-net-6 / Pin 2 · global-net-6",
+      "x": 235,
+      "y": 266
+    },
+    {
+      "id": "pick-place-terminal-index-3-X19-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "XT9:3",
+      "x": 105,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-3-X19-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "A2/010 · X19 · 3209536",
+      "x": 235,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-3-X19-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Incoming PE",
+      "x": 530,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-3-X19-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Pin 1 · global-net-3 / Pin 2 · global-net-3",
+      "x": 235,
+      "y": 314
+    },
+    {
+      "id": "pick-place-terminal-index-3-X20-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "XT10:1",
+      "x": 105,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-3-X20-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "A2/011 · X20 · 3209536",
+      "x": 235,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-3-X20-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "PE from XT9",
+      "x": 530,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-3-X20-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Pin 1 · global-net-3 / Pin 2 · global-net-3",
+      "x": 235,
+      "y": 362
+    },
+    {
+      "id": "pick-place-terminal-index-3-X21-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "XT10:2",
+      "x": 105,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-3-X21-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "A2/011 · X21 · 3209536",
+      "x": 235,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-3-X21-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Controller enclosure PE boundary",
+      "x": 530,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-3-X21-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Pin 1 · global-net-3 / Pin 2 · global-net-3",
+      "x": 235,
+      "y": 410
+    },
+    {
+      "id": "pick-place-terminal-index-3-X22-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "XT10:3",
+      "x": 105,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-3-X22-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "A2/011 · X22 · 3209536",
+      "x": 235,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-3-X22-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "PE toward remote valve assembly",
+      "x": 530,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-3-X22-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Pin 1 · global-net-3 / Pin 2 · global-net-3",
+      "x": 235,
+      "y": 458
+    },
+    {
+      "id": "pick-place-terminal-index-3-X23-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "XT11:1",
+      "x": 105,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-3-X23-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "A2/012 · X23 · 3209536",
+      "x": 235,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-3-X23-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "PE from cabinet XT10",
+      "x": 530,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-3-X23-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Pin 1 · global-net-3 / Pin 2 · global-net-3",
+      "x": 235,
+      "y": 506
+    },
+    {
+      "id": "pick-place-terminal-index-3-X24-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "XT11:2",
+      "x": 105,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-3-X24-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "A2/012 · X24 · 3209536",
+      "x": 235,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-3-X24-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Valve enclosure PE boundary",
+      "x": 530,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-3-X24-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Pin 1 · global-net-3 / Pin 2 · global-net-3",
+      "x": 235,
+      "y": 554
+    },
+    {
+      "id": "pick-place-terminal-index-3-scope",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-3",
+      "text": "Export the terminal list after wiring edits to see current net members.",
+      "x": 105,
+      "y": 610
+    },
+    {
+      "id": "pick-place-terminal-index-4-title",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "TERMINAL STRIP INDEX · XT11:3 to XT13:4",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-terminal-index-4-revision",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Saved wiring · Revision 1.15",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-terminal-index-4-X25-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "XT11:3",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-4-X25-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "A2/012 · X25 · 3209536",
+      "x": 235,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-4-X25-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Slide frame PE boundary",
+      "x": 530,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-4-X25-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Pin 1 · global-net-3 / Pin 2 · global-net-3",
+      "x": 235,
+      "y": 218
+    },
+    {
+      "id": "pick-place-terminal-index-4-X26-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "XT12:1",
+      "x": 105,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-4-X26-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "A2/014 · X26 · 3210156",
+      "x": 235,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-4-X26-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Position sensor feed disconnect",
+      "x": 530,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-4-X26-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 266
+    },
+    {
+      "id": "pick-place-terminal-index-4-X27-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "XT12:2",
+      "x": 105,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-4-X27-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "A2/014 · X27 · 3209510",
+      "x": 235,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-4-X27-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Switched position sensor feed",
+      "x": 530,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-4-X27-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 314
+    },
+    {
+      "id": "pick-place-terminal-index-4-X28-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "XT12:3",
+      "x": 105,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-4-X28-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "A2/014 · X28 · 3209510",
+      "x": 235,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-4-X28-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Sensor 0 V test reference",
+      "x": 530,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-4-X28-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Pin 1 · global-net-4 / Pin 2 · global-net-4",
+      "x": 235,
+      "y": 362
+    },
+    {
+      "id": "pick-place-terminal-index-4-X29-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "XT13:1",
+      "x": 105,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-4-X29-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "A2/015 · X29 · 3210156",
+      "x": 235,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-4-X29-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Extend command disconnect",
+      "x": 530,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-4-X29-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Pin 1 · global-net-11 / Pin 2 · global-net-11",
+      "x": 235,
+      "y": 410
+    },
+    {
+      "id": "pick-place-terminal-index-4-X31-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "XT13:2",
+      "x": 105,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-4-X31-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "A2/015 · X31 · 3209510",
+      "x": 235,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-4-X31-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Extend downstream command test point",
+      "x": 530,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-4-X31-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Pin 1 · global-net-11 / Pin 2 · global-net-11",
+      "x": 235,
+      "y": 458
+    },
+    {
+      "id": "pick-place-terminal-index-4-X30-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "XT13:3",
+      "x": 105,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-4-X30-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "A2/015 · X30 · 3210156",
+      "x": 235,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-4-X30-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Retract command disconnect",
+      "x": 530,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-4-X30-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
+      "x": 235,
+      "y": 506
+    },
+    {
+      "id": "pick-place-terminal-index-4-X32-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "XT13:4",
+      "x": 105,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-4-X32-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "A2/015 · X32 · 3209510",
+      "x": 235,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-4-X32-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Retract downstream command test point",
+      "x": 530,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-4-X32-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
+      "x": 235,
+      "y": 554
+    },
+    {
+      "id": "pick-place-terminal-index-4-scope",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-4",
+      "text": "Export the terminal list after wiring edits to see current net members.",
+      "x": 105,
+      "y": 610
+    },
+    {
+      "id": "pick-place-terminal-index-5-title",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "TERMINAL STRIP INDEX · XT14:1 to XT15:4",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-terminal-index-5-revision",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Saved wiring · Revision 1.15",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-terminal-index-5-X33-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "XT14:1",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-5-X33-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "A2/016 · X33 · 3210156",
+      "x": 235,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-5-X33-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Vacuum command disconnect",
+      "x": 530,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-5-X33-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Pin 1 · global-net-7 / Pin 2 · global-net-7",
+      "x": 235,
+      "y": 218
+    },
+    {
+      "id": "pick-place-terminal-index-5-X35-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "XT14:2",
+      "x": 105,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-5-X35-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "A2/016 · X35 · 3209510",
+      "x": 235,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-5-X35-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Vacuum downstream command test point",
+      "x": 530,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-5-X35-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Pin 1 · global-net-7 / Pin 2 · global-net-7",
+      "x": 235,
+      "y": 266
+    },
+    {
+      "id": "pick-place-terminal-index-5-X34-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "XT14:3",
+      "x": 105,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-5-X34-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "A2/016 · X34 · 3210156",
+      "x": 235,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-5-X34-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Release command disconnect",
+      "x": 530,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-5-X34-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Pin 1 · global-net-8 / Pin 2 · global-net-8",
+      "x": 235,
+      "y": 314
+    },
+    {
+      "id": "pick-place-terminal-index-5-X36-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "XT14:4",
+      "x": 105,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-5-X36-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "A2/016 · X36 · 3209510",
+      "x": 235,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-5-X36-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Release downstream command test point",
+      "x": 530,
+      "y": 344
+    },
+    {
+      "id": "pick-place-terminal-index-5-X36-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Pin 1 · global-net-8 / Pin 2 · global-net-8",
+      "x": 235,
+      "y": 362
+    },
+    {
+      "id": "pick-place-terminal-index-5-X37-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "XT15:1",
+      "x": 105,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-5-X37-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "A2/017 · X37 · 3210156",
+      "x": 235,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-5-X37-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Vacuum achieved to DI a.2",
+      "x": 530,
+      "y": 392
+    },
+    {
+      "id": "pick-place-terminal-index-5-X37-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
+      "x": 235,
+      "y": 410
+    },
+    {
+      "id": "pick-place-terminal-index-5-X39-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "XT15:2",
+      "x": 105,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-5-X39-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "A2/017 · X39 · 3209510",
+      "x": 235,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-5-X39-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Field-side Vacuum achieved to DI a.2",
+      "x": 530,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-5-X39-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
+      "x": 235,
+      "y": 458
+    },
+    {
+      "id": "pick-place-terminal-index-5-X38-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "XT15:3",
+      "x": 105,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-5-X38-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "A2/017 · X38 · 3210156",
+      "x": 235,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-5-X38-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Air pressure ready to DI a.3",
+      "x": 530,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-5-X38-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Pin 1 · global-net-1 / Pin 2 · global-net-1",
+      "x": 235,
+      "y": 506
+    },
+    {
+      "id": "pick-place-terminal-index-5-X40-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "XT15:4",
+      "x": 105,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-5-X40-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "A2/017 · X40 · 3209510",
+      "x": 235,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-5-X40-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Field-side Air pressure ready to DI a.3",
+      "x": 530,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-5-X40-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Pin 1 · global-net-1 / Pin 2 · global-net-1",
+      "x": 235,
+      "y": 554
+    },
+    {
+      "id": "pick-place-terminal-index-5-scope",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-5",
+      "text": "Export the terminal list after wiring edits to see current net members.",
+      "x": 105,
+      "y": 610
     }
   ],
   "crossSheetConnections": [
