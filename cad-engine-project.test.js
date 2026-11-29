@@ -796,6 +796,11 @@ async function verifyToolbar(toolbarPage, address) {
   await moduleAction('Documentation', 'Print Project Set');
   await toolbarPage.waitForFunction(()=>window.__toolbarPrints===2);
   await toolbarPage.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+  await toolbarPage.locator('#maximize').click();
+  await moduleAction('Panel Design', 'Add Sheet');
+  await toolbarPage.locator('#sheetDialog [data-new-sheet="Control circuit"]').click();
+  await toolbarPage.locator('#sheetTabs [aria-selected="true"]').filter({ hasText: 'Control circuit' }).waitFor();
+  assert.equal(await toolbarPage.getByRole('button', { name: 'Open full workspace' }).isVisible(), true);
   await toolbarPage.close({ runBeforeUnload: false });
 }
 

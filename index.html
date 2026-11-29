@@ -2223,7 +2223,11 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const timing=window.AdigunCADEngine.relayTimingProfile(def);
     const inputOptions=def.id==='siemens-6es7212-1ae40-0xb0'?def.symbol.pins.filter(pin=>/^DI /.test(pin.name))
       .map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join(''):'';
+    const referenceField='<label class="property-row"><span>Reference</span><input class="component-edit" data-component-property="ref" data-component-object="'+escapeHtml(obj.id)+'" maxlength="32" value="'+escapeHtml(obj.ref)+'"'+(obj.locked?' disabled':'')+'></label>';
+    const instanceFields=componentPropertyFields(obj,def);
+    const contextual=$('#rightPanel').classList.contains('context-inspector');
     host.innerHTML='<div class="inspector-title">'+(def.family==='user-authored'?'Project symbol · ':'Verified component · ')+escapeHtml(def.model)+'</div>'
+      +(contextual?referenceField+instanceFields:'')
       +(timing?'<div class="inspector-block" data-relay-timing><label class="property-row"><span>Ideal coil pulse (ms)</span><input type="number" min="0.001" step="any" value="'+(timing.responseMs+timing.releaseMs+1)+'"></label>'
         +'<button type="button" class="command-item" data-test-relay="'+escapeHtml(obj.id)+'">Run coil pulse</button><output aria-live="polite" style="white-space:pre-line"></output><div data-relay-steps></div></div>':'')
       +(window.AdigunCADEngine.dcSupplyProfile(def)?'<div class="inspector-block"><button type="button" class="command-item" data-trace-supply="'+escapeHtml(obj.id)+'" aria-pressed="false">Trace ideal DC output</button><output aria-live="polite"></output></div>':'')
@@ -2254,8 +2258,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       +'<label class="property-row"><span>X (mm)</span><input type="number" step="2.5" data-object-coordinate="x" data-object-id="'+escapeHtml(obj.id)+'" value="'+escapeHtml(obj.x)+'"></label>'
       +'<label class="property-row"><span>Y (mm)</span><input type="number" step="2.5" data-object-coordinate="y" data-object-id="'+escapeHtml(obj.id)+'" value="'+escapeHtml(obj.y)+'"></label>'
       +'<button class="command-item" data-rotate-object="'+escapeHtml(obj.id)+'"><span>↻</span><span>Rotate 90° clockwise</span></button>'
-      +'<label class="property-row"><span>Reference</span><input class="component-edit" data-component-property="ref" data-component-object="'+escapeHtml(obj.id)+'" maxlength="32" value="'+escapeHtml(obj.ref)+'"></label>'
-      +componentPropertyFields(obj,def)
+      +(contextual?'':referenceField+instanceFields)
       +(source?'<a class="component-source" href="'+escapeHtml(source.url)+'" target="_blank" rel="noopener noreferrer">Manufacturer source · '+escapeHtml(source.retrievedAt)+'</a>':'')
       +'<p class="notice component-specs">'+escapeHtml(def.family==='user-authored'?'Project-defined geometry and terminal anchors.':[def.symbol.numberingNote,behaviorNote,'Manufacturer ratings remain read-only.'].filter(Boolean).join(' '))+'</p>'
       +'<button class="command-item" data-delete-object="'+escapeHtml(obj.id)+'"><span>⌫</span><span>Remove verified component</span><kbd>Delete</kbd></button>';
@@ -3914,10 +3917,11 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   });
   $('#inspectorContent').addEventListener('change',e=>{const coordinate=e.target.closest('[data-object-coordinate]');if(coordinate){updateObjectCoordinate(coordinate.dataset.objectId,coordinate.dataset.objectCoordinate,coordinate.value);return;}const textField=e.target.closest('[data-object-text]');if(textField){const obj=state.objects.find(function(item){return item.id===textField.dataset.objectText;});if(!obj||obj.kind!=='text')return;const next=textField.value.slice(0,120);if(next===obj.text)return;pushUndo();obj.text=next;renderObjects();persist();refreshSelectedProperties();notify('Drawing text updated.');}});
   $$('[data-new-sheet]').forEach(button=>button.addEventListener('click',()=>{
-    if(addSheet(button.dataset.newSheet,$('#newSheetSection').value)){
-      $('#sheetDialog').close();
-      showSidebarPanel('project');
-    }
+    const sheetId=addSheet(button.dataset.newSheet,$('#newSheetSection').value);
+    if(!sheetId)return;
+    $('#sheetDialog').close();
+    if(workspace.classList.contains('maximized'))setSheet(sheetId);
+    else showSidebarPanel('project');
   }));
   function setProjectExplorerView(view){const list=view==='list',tree=$('#projectTree'),projects=$('#editableExampleProjects');if(!tree||!projects)return;tree.style.display=list?'none':'';projects.style.display=list?'block':'none';$$('[data-tree-view]').forEach(function(button){button.classList.toggle('active',button.dataset.treeView===(list?'list':'tree'));});const search=$('#projectSearch');search.placeholder=list?'Find example project':'Find sheet or device';search.setAttribute('aria-label',search.placeholder);}
   let exampleCatalogRequest=null,exampleValidationRequest=null,exampleSearchGeneration=0;
