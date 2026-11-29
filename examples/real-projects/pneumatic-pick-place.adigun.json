@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.24",
+  "revision": "1.25",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -153,6 +153,18 @@
       "id": "pick-place-operator-station-disconnects",
       "number": "A2/022",
       "name": "Operator station cable disconnects",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-ready-indicator",
+      "number": "A2/023",
+      "name": "Local cycle-ready indicator",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-fault-indicator",
+      "number": "A2/024",
+      "name": "Local fault-request indicator",
       "projectSectionId": "A2"
     },
     {
@@ -4623,6 +4635,210 @@
       "coreId": "3"
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h1",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H1",
+      "x": 570,
+      "y": 345,
+      "rotation": 0,
+      "properties": {
+        "marking": "Cycle-ready indication",
+        "comment": ""
+      },
+      "sheetId": "pick-place-ready-indicator"
+    },
+    {
+      "id": "h1-plc-output-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "Cycle-ready indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 448,
+      "x1": 860,
+      "y1": 448,
+      "x2": 1020,
+      "y2": 625,
+      "bends": [
+        {
+          "x": 870,
+          "y": 448
+        },
+        {
+          "x": 870,
+          "y": 625
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-7"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h1-plc-output-field",
+      "sheetId": "pick-place-ready-indicator",
+      "kind": "wire",
+      "potential": "Cycle-ready indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 543,
+      "y": 345,
+      "x1": 543,
+      "y1": 345,
+      "x2": 215,
+      "y2": 345,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1",
+          "pinId": "x1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h1-control-return-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 935,
+      "y": 570,
+      "x1": 935,
+      "y1": 570,
+      "x2": 1020,
+      "y2": 570
+    },
+    {
+      "id": "h1-control-return-field",
+      "sheetId": "pick-place-ready-indicator",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 597,
+      "y": 345,
+      "x1": 597,
+      "y1": 345,
+      "x2": 960,
+      "y2": 345,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1",
+          "pinId": "x2"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h2",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H2",
+      "x": 570,
+      "y": 345,
+      "rotation": 0,
+      "properties": {
+        "marking": "Fault-request indication",
+        "comment": ""
+      },
+      "sheetId": "pick-place-fault-indicator"
+    },
+    {
+      "id": "h2-plc-output-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "Fault-request indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 464,
+      "x1": 860,
+      "y1": 464,
+      "x2": 1020,
+      "y2": 653,
+      "bends": [
+        {
+          "x": 880,
+          "y": 464
+        },
+        {
+          "x": 880,
+          "y": 653
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-8"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h2-plc-output-field",
+      "sheetId": "pick-place-fault-indicator",
+      "kind": "wire",
+      "potential": "Fault-request indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 543,
+      "y": 345,
+      "x1": 543,
+      "y1": 345,
+      "x2": 215,
+      "y2": 345,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h2",
+          "pinId": "x1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h2-control-return-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 935,
+      "y": 580,
+      "x1": 935,
+      "y1": 580,
+      "x2": 1020,
+      "y2": 580
+    },
+    {
+      "id": "h2-control-return-field",
+      "sheetId": "pick-place-fault-indicator",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 597,
+      "y": 345,
+      "x1": 597,
+      "y1": 345,
+      "x2": 960,
+      "y2": 345,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h2",
+          "pinId": "x2"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "pick-place-plc-note-0",
       "sheetId": "pick-place-plc",
       "kind": "text",
@@ -4975,6 +5191,38 @@
       "text": "X51 opens the common feed. X52 and X53 open the start and operational stop returns independently."
     },
     {
+      "id": "pick-place-ready-indicator-note-0",
+      "sheetId": "pick-place-ready-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "LOCAL CYCLE-READY INDICATOR · H1"
+    },
+    {
+      "id": "pick-place-ready-indicator-note-1",
+      "sheetId": "pick-place-ready-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "DQ a.4 drives the local cycle-ready indication. The PLC logic that sets the output is unassigned."
+    },
+    {
+      "id": "pick-place-fault-indicator-note-0",
+      "sheetId": "pick-place-fault-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "LOCAL FAULT-REQUEST INDICATOR · H2"
+    },
+    {
+      "id": "pick-place-fault-indicator-note-1",
+      "sheetId": "pick-place-fault-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "DQ a.5 drives the local fault-request indication. The PLC logic that sets the output is unassigned."
+    },
+    {
       "id": "plc-io-title",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
@@ -4986,7 +5234,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.24",
+      "text": "A1 hardware channel connections · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -5060,7 +5308,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X10:8",
       "x": 105,
-      "y": 268
+      "y": 263
     },
     {
       "id": "plc-io-row-1-1",
@@ -5068,7 +5316,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DI a.1",
       "x": 250,
-      "y": 268
+      "y": 263
     },
     {
       "id": "plc-io-row-1-2",
@@ -5076,7 +5324,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Slide extended position",
       "x": 345,
-      "y": 268
+      "y": 263
     },
     {
       "id": "plc-io-row-1-pins-0",
@@ -5084,7 +5332,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/002 B2:4 · A2/021 X50:1 · A2/021 X50:2",
       "x": 640,
-      "y": 268
+      "y": 263
     },
     {
       "id": "plc-io-row-2-0",
@@ -5092,7 +5340,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X10:9",
       "x": 105,
-      "y": 305
+      "y": 295
     },
     {
       "id": "plc-io-row-2-1",
@@ -5100,7 +5348,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DI a.2",
       "x": 250,
-      "y": 305
+      "y": 295
     },
     {
       "id": "plc-io-row-2-2",
@@ -5108,7 +5356,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Vacuum achieved",
       "x": 345,
-      "y": 305
+      "y": 295
     },
     {
       "id": "plc-io-row-2-pins-0",
@@ -5116,7 +5364,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/005 X8:1 · A2/005 X8:2 · A2/017 X37:1",
       "x": 640,
-      "y": 305
+      "y": 295
     },
     {
       "id": "plc-io-row-2-pins-3",
@@ -5124,7 +5372,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/017 X37:2 · A2/017 X39:1 · A2/017 X39:2",
       "x": 640,
-      "y": 321
+      "y": 311
     },
     {
       "id": "plc-io-row-3-0",
@@ -5132,7 +5380,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X10:10",
       "x": 105,
-      "y": 342
+      "y": 327
     },
     {
       "id": "plc-io-row-3-1",
@@ -5140,7 +5388,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DI a.3",
       "x": 250,
-      "y": 342
+      "y": 327
     },
     {
       "id": "plc-io-row-3-2",
@@ -5148,7 +5396,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Compressed air ready",
       "x": 345,
-      "y": 342
+      "y": 327
     },
     {
       "id": "plc-io-row-3-pins-0",
@@ -5156,7 +5404,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/006 X10:1 · A2/006 X10:2 · A2/017 X38:1",
       "x": 640,
-      "y": 342
+      "y": 327
     },
     {
       "id": "plc-io-row-3-pins-3",
@@ -5164,7 +5412,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/017 X38:2 · A2/017 X40:1 · A2/017 X40:2",
       "x": 640,
-      "y": 358
+      "y": 343
     },
     {
       "id": "plc-io-row-4-0",
@@ -5172,7 +5420,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X10:11",
       "x": 105,
-      "y": 379
+      "y": 359
     },
     {
       "id": "plc-io-row-4-1",
@@ -5180,7 +5428,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DI a.4",
       "x": 250,
-      "y": 379
+      "y": 359
     },
     {
       "id": "plc-io-row-4-2",
@@ -5188,7 +5436,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Local start request",
       "x": 345,
-      "y": 379
+      "y": 359
     },
     {
       "id": "plc-io-row-4-pins-0",
@@ -5196,7 +5444,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/013 S1:14 · A2/022 X52:1 · A2/022 X52:2",
       "x": 640,
-      "y": 379
+      "y": 359
     },
     {
       "id": "plc-io-row-5-0",
@@ -5204,7 +5452,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X10:12",
       "x": 105,
-      "y": 416
+      "y": 391
     },
     {
       "id": "plc-io-row-5-1",
@@ -5212,7 +5460,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DI a.5",
       "x": 250,
-      "y": 416
+      "y": 391
     },
     {
       "id": "plc-io-row-5-2",
@@ -5220,7 +5468,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Local operational stop",
       "x": 345,
-      "y": 416
+      "y": 391
     },
     {
       "id": "plc-io-row-5-pins-0",
@@ -5228,7 +5476,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/013 S2:22 · A2/022 X53:1 · A2/022 X53:2",
       "x": 640,
-      "y": 416
+      "y": 391
     },
     {
       "id": "plc-io-row-6-0",
@@ -5236,7 +5484,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X12:3",
       "x": 105,
-      "y": 453
+      "y": 423
     },
     {
       "id": "plc-io-row-6-1",
@@ -5244,7 +5492,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DQ a.0",
       "x": 250,
-      "y": 453
+      "y": 423
     },
     {
       "id": "plc-io-row-6-2",
@@ -5252,7 +5500,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Vacuum pilot request",
       "x": 345,
-      "y": 453
+      "y": 423
     },
     {
       "id": "plc-io-row-6-pins-0",
@@ -5260,7 +5508,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/003 K1:A1 · A2/016 X33:1 · A2/016 X33:2",
       "x": 640,
-      "y": 453
+      "y": 423
     },
     {
       "id": "plc-io-row-6-pins-3",
@@ -5268,7 +5516,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/016 X35:1 · A2/016 X35:2",
       "x": 640,
-      "y": 469
+      "y": 439
     },
     {
       "id": "plc-io-row-7-0",
@@ -5276,7 +5524,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X12:4",
       "x": 105,
-      "y": 490
+      "y": 455
     },
     {
       "id": "plc-io-row-7-1",
@@ -5284,7 +5532,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DQ a.1",
       "x": 250,
-      "y": 490
+      "y": 455
     },
     {
       "id": "plc-io-row-7-2",
@@ -5292,7 +5540,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Release pilot request",
       "x": 345,
-      "y": 490
+      "y": 455
     },
     {
       "id": "plc-io-row-7-pins-0",
@@ -5300,7 +5548,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/004 K2:A1 · A2/016 X34:1 · A2/016 X34:2",
       "x": 640,
-      "y": 490
+      "y": 455
     },
     {
       "id": "plc-io-row-7-pins-3",
@@ -5308,7 +5556,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/016 X36:1 · A2/016 X36:2",
       "x": 640,
-      "y": 506
+      "y": 471
     },
     {
       "id": "plc-io-row-8-0",
@@ -5316,7 +5564,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X12:5",
       "x": 105,
-      "y": 527
+      "y": 487
     },
     {
       "id": "plc-io-row-8-1",
@@ -5324,7 +5572,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DQ a.2",
       "x": 250,
-      "y": 527
+      "y": 487
     },
     {
       "id": "plc-io-row-8-2",
@@ -5332,7 +5580,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Slide extend request",
       "x": 345,
-      "y": 527
+      "y": 487
     },
     {
       "id": "plc-io-row-8-pins-0",
@@ -5340,7 +5588,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/007 K3:A1 · A2/009 K5:A1 · A2/015 X29:1",
       "x": 640,
-      "y": 527
+      "y": 487
     },
     {
       "id": "plc-io-row-8-pins-3",
@@ -5348,7 +5596,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/015 X29:2 · A2/015 X31:1 · A2/015 X31:2",
       "x": 640,
-      "y": 543
+      "y": 503
     },
     {
       "id": "plc-io-row-9-0",
@@ -5356,7 +5604,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A1 X12:6",
       "x": 105,
-      "y": 564
+      "y": 519
     },
     {
       "id": "plc-io-row-9-1",
@@ -5364,7 +5612,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "DQ a.3",
       "x": 250,
-      "y": 564
+      "y": 519
     },
     {
       "id": "plc-io-row-9-2",
@@ -5372,7 +5620,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "Slide retract request",
       "x": 345,
-      "y": 564
+      "y": 519
     },
     {
       "id": "plc-io-row-9-pins-0",
@@ -5380,7 +5628,7 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/008 K4:A1 · A2/009 K6:A1 · A2/015 X30:1",
       "x": 640,
-      "y": 564
+      "y": 519
     },
     {
       "id": "plc-io-row-9-pins-3",
@@ -5388,7 +5636,71 @@
       "sheetId": "pick-place-plc-io-schedule",
       "text": "A2/015 X30:2 · A2/015 X32:1 · A2/015 X32:2",
       "x": 640,
-      "y": 580
+      "y": 535
+    },
+    {
+      "id": "plc-io-row-10-0",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "A1 X12:7",
+      "x": 105,
+      "y": 551
+    },
+    {
+      "id": "plc-io-row-10-1",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "DQ a.4",
+      "x": 250,
+      "y": 551
+    },
+    {
+      "id": "plc-io-row-10-2",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "Cycle-ready indication",
+      "x": 345,
+      "y": 551
+    },
+    {
+      "id": "plc-io-row-10-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "A2/023 H1:X1",
+      "x": 640,
+      "y": 551
+    },
+    {
+      "id": "plc-io-row-11-0",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "A1 X12:8",
+      "x": 105,
+      "y": 583
+    },
+    {
+      "id": "plc-io-row-11-1",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "DQ a.5",
+      "x": 250,
+      "y": 583
+    },
+    {
+      "id": "plc-io-row-11-2",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "Fault-request indication",
+      "x": 345,
+      "y": 583
+    },
+    {
+      "id": "plc-io-row-11-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-plc-io-schedule",
+      "text": "A2/024 H2:X1",
+      "x": 640,
+      "y": 583
     },
     {
       "id": "plc-io-scope",
@@ -5410,7 +5722,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -5546,7 +5858,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -5682,7 +5994,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -5818,7 +6130,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -5954,7 +6266,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -6090,7 +6402,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -6226,7 +6538,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -6426,7 +6738,7 @@
       "id": "pick-place-commission-x44-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x44",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -6626,7 +6938,7 @@
       "id": "pick-place-commission-x47-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x47",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -6794,7 +7106,7 @@
       "id": "pick-place-commission-x48-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x48",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -6962,7 +7274,7 @@
       "id": "pick-place-commission-x49-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x49",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -7162,7 +7474,7 @@
       "id": "pick-place-commission-x50-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x50",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -7362,7 +7674,7 @@
       "id": "pick-place-commission-x51-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x51",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -7562,7 +7874,7 @@
       "id": "pick-place-commission-x52-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x52",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -7730,7 +8042,7 @@
       "id": "pick-place-commission-x53-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x53",
-      "text": "Expected CAD continuity · Revision 1.24",
+      "text": "Expected CAD continuity · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -7898,7 +8210,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.24",
+      "text": "Field cable terminations · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -8018,7 +8330,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.24",
+      "text": "Field cable terminations · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -8138,7 +8450,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.24",
+      "text": "Field cable terminations · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -8290,7 +8602,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.24",
+      "text": "Saved wiring · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -8386,7 +8698,7 @@
       "id": "pick-place-terminal-index-1-X3-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Pin 1 · global-net-24 / Pin 2 · global-net-24",
+      "text": "Pin 1 · global-net-26 / Pin 2 · global-net-26",
       "x": 235,
       "y": 314
     },
@@ -8418,7 +8730,7 @@
       "id": "pick-place-terminal-index-1-X4-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Pin 1 · global-net-25 / Pin 2 · global-net-25",
+      "text": "Pin 1 · global-net-27 / Pin 2 · global-net-27",
       "x": 235,
       "y": 362
     },
@@ -8450,7 +8762,7 @@
       "id": "pick-place-terminal-index-1-X5-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Pin 1 · global-net-16 / Pin 2 · global-net-16",
+      "text": "Pin 1 · global-net-18 / Pin 2 · global-net-18",
       "x": 235,
       "y": 410
     },
@@ -8482,7 +8794,7 @@
       "id": "pick-place-terminal-index-1-X6-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Pin 1 · global-net-17 / Pin 2 · global-net-17",
+      "text": "Pin 1 · global-net-19 / Pin 2 · global-net-19",
       "x": 235,
       "y": 458
     },
@@ -8546,7 +8858,7 @@
       "id": "pick-place-terminal-index-1-X8-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
+      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
       "x": 235,
       "y": 554
     },
@@ -8570,7 +8882,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.24",
+      "text": "Saved wiring · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -8666,7 +8978,7 @@
       "id": "pick-place-terminal-index-2-X11-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Pin 1 · global-net-18 / Pin 2 · global-net-18",
+      "text": "Pin 1 · global-net-20 / Pin 2 · global-net-20",
       "x": 235,
       "y": 314
     },
@@ -8698,7 +9010,7 @@
       "id": "pick-place-terminal-index-2-X12-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Pin 1 · global-net-19 / Pin 2 · global-net-19",
+      "text": "Pin 1 · global-net-21 / Pin 2 · global-net-21",
       "x": 235,
       "y": 362
     },
@@ -8730,7 +9042,7 @@
       "id": "pick-place-terminal-index-2-X13-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Pin 1 · global-net-23 / Pin 2 · global-net-23",
+      "text": "Pin 1 · global-net-25 / Pin 2 · global-net-25",
       "x": 235,
       "y": 410
     },
@@ -8762,7 +9074,7 @@
       "id": "pick-place-terminal-index-2-X14-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Pin 1 · global-net-20 / Pin 2 · global-net-20",
+      "text": "Pin 1 · global-net-22 / Pin 2 · global-net-22",
       "x": 235,
       "y": 458
     },
@@ -8794,7 +9106,7 @@
       "id": "pick-place-terminal-index-2-X15-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Pin 1 · global-net-21 / Pin 2 · global-net-21",
+      "text": "Pin 1 · global-net-23 / Pin 2 · global-net-23",
       "x": 235,
       "y": 506
     },
@@ -8826,7 +9138,7 @@
       "id": "pick-place-terminal-index-2-X16-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Pin 1 · global-net-22 / Pin 2 · global-net-22",
+      "text": "Pin 1 · global-net-24 / Pin 2 · global-net-24",
       "x": 235,
       "y": 554
     },
@@ -8850,7 +9162,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.24",
+      "text": "Saved wiring · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -9130,7 +9442,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.24",
+      "text": "Saved wiring · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -9290,7 +9602,7 @@
       "id": "pick-place-terminal-index-4-X29-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Pin 1 · global-net-11 / Pin 2 · global-net-11",
+      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
       "x": 235,
       "y": 410
     },
@@ -9322,7 +9634,7 @@
       "id": "pick-place-terminal-index-4-X31-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Pin 1 · global-net-11 / Pin 2 · global-net-11",
+      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
       "x": 235,
       "y": 458
     },
@@ -9354,7 +9666,7 @@
       "id": "pick-place-terminal-index-4-X30-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
+      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
       "x": 235,
       "y": 506
     },
@@ -9386,7 +9698,7 @@
       "id": "pick-place-terminal-index-4-X32-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
+      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
       "x": 235,
       "y": 554
     },
@@ -9410,7 +9722,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.24",
+      "text": "Saved wiring · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -9442,7 +9754,7 @@
       "id": "pick-place-terminal-index-5-X33-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-7 / Pin 2 · global-net-7",
+      "text": "Pin 1 · global-net-8 / Pin 2 · global-net-8",
       "x": 235,
       "y": 218
     },
@@ -9474,7 +9786,7 @@
       "id": "pick-place-terminal-index-5-X35-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-7 / Pin 2 · global-net-7",
+      "text": "Pin 1 · global-net-8 / Pin 2 · global-net-8",
       "x": 235,
       "y": 266
     },
@@ -9506,7 +9818,7 @@
       "id": "pick-place-terminal-index-5-X34-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-8 / Pin 2 · global-net-8",
+      "text": "Pin 1 · global-net-9 / Pin 2 · global-net-9",
       "x": 235,
       "y": 314
     },
@@ -9538,7 +9850,7 @@
       "id": "pick-place-terminal-index-5-X36-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-8 / Pin 2 · global-net-8",
+      "text": "Pin 1 · global-net-9 / Pin 2 · global-net-9",
       "x": 235,
       "y": 362
     },
@@ -9570,7 +9882,7 @@
       "id": "pick-place-terminal-index-5-X37-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
+      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
       "x": 235,
       "y": 410
     },
@@ -9602,7 +9914,7 @@
       "id": "pick-place-terminal-index-5-X39-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
+      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
       "x": 235,
       "y": 458
     },
@@ -9690,7 +10002,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.24",
+      "text": "Saved wiring · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -9970,7 +10282,7 @@
       "id": "pick-place-terminal-index-7-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Saved wiring · Revision 1.24",
+      "text": "Saved wiring · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -10002,7 +10314,7 @@
       "id": "pick-place-terminal-index-7-X49-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
+      "text": "Pin 1 · global-net-15 / Pin 2 · global-net-15",
       "x": 235,
       "y": 218
     },
@@ -10034,7 +10346,7 @@
       "id": "pick-place-terminal-index-7-X50-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Pin 1 · global-net-15 / Pin 2 · global-net-15",
+      "text": "Pin 1 · global-net-16 / Pin 2 · global-net-16",
       "x": 235,
       "y": 266
     },
@@ -10098,7 +10410,7 @@
       "id": "pick-place-terminal-index-7-X52-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Pin 1 · global-net-9 / Pin 2 · global-net-9",
+      "text": "Pin 1 · global-net-10 / Pin 2 · global-net-10",
       "x": 235,
       "y": 362
     },
@@ -10130,7 +10442,7 @@
       "id": "pick-place-terminal-index-7-X53-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Pin 1 · global-net-10 / Pin 2 · global-net-10",
+      "text": "Pin 1 · global-net-11 / Pin 2 · global-net-11",
       "x": 235,
       "y": 410
     },
@@ -10979,6 +11291,82 @@
       "y": 521
     },
     {
+      "id": "pick-place-layout-cabinet-zone-6",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 105,
+      "y": 577,
+      "x2": 580,
+      "y2": 701,
+      "stroke": "#17324d",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-zone-title-6",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "Local indicators",
+      "x": 117,
+      "y": 601
+    },
+    {
+      "id": "pick-place-layout-cabinet-H1",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 117,
+      "y": 619,
+      "x2": 201,
+      "y2": 680,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-H1-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "H1",
+      "x": 124,
+      "y": 642
+    },
+    {
+      "id": "pick-place-layout-cabinet-H1-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/023",
+      "x": 124,
+      "y": 664
+    },
+    {
+      "id": "pick-place-layout-cabinet-H2",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 208,
+      "y": 619,
+      "x2": 292,
+      "y2": 680,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-H2-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "H2",
+      "x": 215,
+      "y": 642
+    },
+    {
+      "id": "pick-place-layout-cabinet-H2-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/024",
+      "x": 215,
+      "y": 664
+    },
+    {
       "id": "pick-place-layout-field-title",
       "kind": "text",
       "sheetId": "pick-place-layout-field",
@@ -11302,7 +11690,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.24",
+      "text": "Design reference · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -11366,7 +11754,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.24",
+      "text": "Drawing register · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -11392,7 +11780,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/002",
       "x": 105,
-      "y": 219.42857142857142
+      "y": 217.73913043478262
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-sensors-name",
@@ -11400,7 +11788,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Retracted and extended position sensing",
       "x": 215,
-      "y": 219.42857142857142
+      "y": 217.73913043478262
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-pilot-number",
@@ -11408,7 +11796,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/003",
       "x": 105,
-      "y": 238.85714285714286
+      "y": 235.47826086956522
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-pilot-name",
@@ -11416,7 +11804,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum pilot interface",
       "x": 215,
-      "y": 238.85714285714286
+      "y": 235.47826086956522
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-pilot-number",
@@ -11424,7 +11812,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/004",
       "x": 105,
-      "y": 258.2857142857143
+      "y": 253.2173913043478
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-pilot-name",
@@ -11432,7 +11820,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Release pilot interface",
       "x": 215,
-      "y": 258.2857142857143
+      "y": 253.2173913043478
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-number",
@@ -11440,7 +11828,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/005",
       "x": 105,
-      "y": 277.7142857142857
+      "y": 270.95652173913044
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-name",
@@ -11448,7 +11836,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum achieved switch interface",
       "x": 215,
-      "y": 277.7142857142857
+      "y": 270.95652173913044
     },
     {
       "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-number",
@@ -11456,7 +11844,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/006",
       "x": 105,
-      "y": 297.1428571428571
+      "y": 288.69565217391306
     },
     {
       "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-name",
@@ -11464,7 +11852,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Compressed-air pressure switch interface",
       "x": 215,
-      "y": 297.1428571428571
+      "y": 288.69565217391306
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-extend-number",
@@ -11472,7 +11860,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/007",
       "x": 105,
-      "y": 316.57142857142856
+      "y": 306.4347826086956
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-extend-name",
@@ -11480,7 +11868,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide extend pilot interface",
       "x": 215,
-      "y": 316.57142857142856
+      "y": 306.4347826086956
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-retract-number",
@@ -11488,7 +11876,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/008",
       "x": 105,
-      "y": 336
+      "y": 324.17391304347825
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-retract-name",
@@ -11496,7 +11884,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide retract pilot interface",
       "x": 215,
-      "y": 336
+      "y": 324.17391304347825
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-interlock-number",
@@ -11504,7 +11892,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/009",
       "x": 105,
-      "y": 355.42857142857144
+      "y": 341.9130434782609
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-interlock-name",
@@ -11512,7 +11900,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Opposite-command slide inhibit",
       "x": 215,
-      "y": 355.42857142857144
+      "y": 341.9130434782609
     },
     {
       "id": "pick-place-electrical-index-pick-place-control-supply-number",
@@ -11520,7 +11908,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/010",
       "x": 105,
-      "y": 374.85714285714283
+      "y": 359.6521739130435
     },
     {
       "id": "pick-place-electrical-index-pick-place-control-supply-name",
@@ -11528,7 +11916,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PS1 control supply and AC inlet",
       "x": 215,
-      "y": 374.85714285714283
+      "y": 359.6521739130435
     },
     {
       "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-number",
@@ -11536,7 +11924,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/011",
       "x": 105,
-      "y": 394.2857142857143
+      "y": 377.3913043478261
     },
     {
       "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-name",
@@ -11544,7 +11932,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Cabinet protective-earth distribution",
       "x": 215,
-      "y": 394.2857142857143
+      "y": 377.3913043478261
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-protective-earth-number",
@@ -11552,7 +11940,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/012",
       "x": 105,
-      "y": 413.71428571428567
+      "y": 395.1304347826087
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-protective-earth-name",
@@ -11560,7 +11948,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote valve and slide frame PE terminals",
       "x": 215,
-      "y": 413.71428571428567
+      "y": 395.1304347826087
     },
     {
       "id": "pick-place-electrical-index-pick-place-local-operator-station-number",
@@ -11568,7 +11956,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/013",
       "x": 105,
-      "y": 433.1428571428571
+      "y": 412.8695652173913
     },
     {
       "id": "pick-place-electrical-index-pick-place-local-operator-station-name",
@@ -11576,7 +11964,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Local start and operational stop station",
       "x": 215,
-      "y": 433.1428571428571
+      "y": 412.8695652173913
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-test-access-number",
@@ -11584,7 +11972,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/014",
       "x": 105,
-      "y": 452.57142857142856
+      "y": 430.60869565217394
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-test-access-name",
@@ -11592,7 +11980,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Position sensor feed disconnect and test terminals",
       "x": 215,
-      "y": 452.57142857142856
+      "y": 430.60869565217394
     },
     {
       "id": "pick-place-electrical-index-pick-place-motion-command-test-number",
@@ -11600,7 +11988,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/015",
       "x": 105,
-      "y": 472
+      "y": 448.3478260869565
     },
     {
       "id": "pick-place-electrical-index-pick-place-motion-command-test-name",
@@ -11608,7 +11996,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide command disconnect and test terminals",
       "x": 215,
-      "y": 472
+      "y": 448.3478260869565
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-command-test-number",
@@ -11616,7 +12004,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/016",
       "x": 105,
-      "y": 491.4285714285714
+      "y": 466.0869565217391
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-command-test-name",
@@ -11624,7 +12012,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum and release command disconnect and test terminals",
       "x": 215,
-      "y": 491.4285714285714
+      "y": 466.0869565217391
     },
     {
       "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-number",
@@ -11632,7 +12020,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/017",
       "x": 105,
-      "y": 510.85714285714283
+      "y": 483.82608695652175
     },
     {
       "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-name",
@@ -11640,7 +12028,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum and air-pressure feedback test terminals",
       "x": 215,
-      "y": 510.85714285714283
+      "y": 483.82608695652175
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-number",
@@ -11648,7 +12036,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/018",
       "x": 105,
-      "y": 530.2857142857142
+      "y": 501.5652173913044
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-name",
@@ -11656,7 +12044,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PLC output group supply disconnect and test access",
       "x": 215,
-      "y": 530.2857142857142
+      "y": 501.5652173913044
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-number",
@@ -11664,7 +12052,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/019",
       "x": 105,
-      "y": 549.7142857142857
+      "y": 519.304347826087
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-name",
@@ -11672,7 +12060,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PLC CPU supply disconnect and test access",
       "x": 215,
-      "y": 549.7142857142857
+      "y": 519.304347826087
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-switch-supply-number",
@@ -11680,7 +12068,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/020",
       "x": 105,
-      "y": 569.1428571428571
+      "y": 537.0434782608695
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-switch-supply-name",
@@ -11688,7 +12076,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Field switch supply disconnects",
       "x": 215,
-      "y": 569.1428571428571
+      "y": 537.0434782608695
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-signal-disconnects-number",
@@ -11696,7 +12084,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/021",
       "x": 105,
-      "y": 588.5714285714286
+      "y": 554.7826086956522
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-signal-disconnects-name",
@@ -11704,7 +12092,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide position signal disconnects",
       "x": 215,
-      "y": 588.5714285714286
+      "y": 554.7826086956522
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-number",
@@ -11712,13 +12100,45 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/022",
       "x": 105,
-      "y": 608
+      "y": 572.5217391304348
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-name",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
       "text": "Operator station cable disconnects",
+      "x": 215,
+      "y": 572.5217391304348
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-ready-indicator-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/023",
+      "x": 105,
+      "y": 590.2608695652174
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-ready-indicator-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Local cycle-ready indicator",
+      "x": 215,
+      "y": 590.2608695652174
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-fault-indicator-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/024",
+      "x": 105,
+      "y": 608
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-fault-indicator-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "Local fault-request indicator",
       "x": 215,
       "y": 608
     },
@@ -11734,7 +12154,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.24",
+      "text": "Drawing register · Revision 1.25",
       "x": 105,
       "y": 150
     },
@@ -13784,6 +14204,134 @@
             "direction": "right",
             "targetSheetId": "pick-place-operator-station-disconnects",
             "targetRef": "X53"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h1-plc-output",
+      "name": "Cycle-ready indication",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "h1-plc-output-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 625
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-ready-indicator",
+            "targetRef": "H1"
+          }
+        },
+        {
+          "sheetId": "pick-place-ready-indicator",
+          "wireId": "h1-plc-output-field",
+          "point": {
+            "x": 215,
+            "y": 345
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h1-control-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "h1-control-return-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 570
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-ready-indicator",
+            "targetRef": "H1"
+          }
+        },
+        {
+          "sheetId": "pick-place-ready-indicator",
+          "wireId": "h1-control-return-field",
+          "point": {
+            "x": 960,
+            "y": 345
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "X2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-plc-output",
+      "name": "Fault-request indication",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "h2-plc-output-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 653
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-fault-indicator",
+            "targetRef": "H2"
+          }
+        },
+        {
+          "sheetId": "pick-place-fault-indicator",
+          "wireId": "h2-plc-output-field",
+          "point": {
+            "x": 215,
+            "y": 345
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h2-control-return",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "h2-control-return-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 580
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-fault-indicator",
+            "targetRef": "H2"
+          }
+        },
+        {
+          "sheetId": "pick-place-fault-indicator",
+          "wireId": "h2-control-return-field",
+          "point": {
+            "x": 960,
+            "y": 345
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "X2"
           }
         }
       ]

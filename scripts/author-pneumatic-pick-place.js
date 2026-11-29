@@ -28,11 +28,13 @@ const cpuSupply = 'pick-place-cpu-supply-disconnect';
 const switchSupply = 'pick-place-field-switch-supply';
 const positionSignal = 'pick-place-position-signal-disconnects';
 const stationTest = 'pick-place-operator-station-disconnects';
+const readyIndicator = 'pick-place-ready-indicator';
+const faultIndicator = 'pick-place-fault-indicator';
 const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.24',
+  revision: '1.25',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -58,6 +60,8 @@ const project = {
     { id: switchSupply, number: 'A2/020', name: 'Field switch supply disconnects', projectSectionId: 'A2' },
     { id: positionSignal, number: 'A2/021', name: 'Slide position signal disconnects', projectSectionId: 'A2' },
     { id: stationTest, number: 'A2/022', name: 'Operator station cable disconnects', projectSectionId: 'A2' },
+    { id: readyIndicator, number: 'A2/023', name: 'Local cycle-ready indicator', projectSectionId: 'A2' },
+    { id: faultIndicator, number: 'A2/024', name: 'Local fault-request indicator', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -367,6 +371,23 @@ for (const [button, terminalNumber, contact, signal, coreId, elbow, edgeY, ref, 
     { cableId: 'W-03', coreId });
 }
 
+for (const [sheet, ref, terminalNumber, purpose, exitY, returnY] of [
+  [readyIndicator, 'H1', 'X12:7', 'Cycle-ready indication', 625, 570],
+  [faultIndicator, 'H2', 'X12:8', 'Fault-request indication', 653, 580]
+]) {
+  const lamp = device(sheet, ref, 'schneider-electric-xb5avb3', 570, 345, { marking: purpose });
+  const output = pin(plc, terminalNumber);
+  const lampFeed = pin(lamp, 'X1');
+  const lampReturn = pin(lamp, 'X2');
+  const elbowX = ref === 'H1' ? 870 : 880;
+  connectSheets(lamp.id + '-plc-output', purpose,
+    cabinetPort(plc.ref, output, 1020, exitY, 'right', [{ x: elbowX, y: output.y }, { x: elbowX, y: exitY }]),
+    fieldPort(sheet, ref, lampFeed, 215, lampFeed.y, 'left'));
+  connectSheets(lamp.id + '-control-return', '0 V',
+    cabinetPort(zero.ref, { x: 935, y: returnY }, 1020, returnY, 'right'),
+    fieldPort(sheet, ref, lampReturn, 960, lampReturn.y, 'right'));
+}
+
 for (const [sheetId, title, text] of [
   [cabinet, 'PNEUMATIC PICK-AND-PLACE · PLC WIRING', 'XT1 receives 24 V DC from PS1. B1 and B2 report slide position. Four outputs command isolated pilot interfaces.'],
   [sensors, 'SLIDE POSITION SENSORS · B1 AND B2', 'B1 and B2 report the two end positions separately. Mounting, target geometry and motion timing remain unassigned.'],
@@ -389,7 +410,9 @@ for (const [sheetId, title, text] of [
   [cpuSupply, 'PLC CPU SUPPLY · XT17', 'X44 opens CPU supply at X10:1. X45 and X46 expose the CPU-side feed and return. The separate output group feed remains connected.'],
   [switchSupply, 'FIELD SWITCH SUPPLY DISCONNECTS · XT18', 'X47 opens W-01 core 1 and X48 opens W-02 core 1. Each feedback return remains wired to its PLC input.'],
   [positionSignal, 'SLIDE POSITION SIGNAL DISCONNECTS · XT19', 'X49 opens the B1 signal to DI a.0. X50 opens the B2 signal to DI a.1. Both sensors retain their feed and return.'],
-  [stationTest, 'OPERATOR STATION CABLE DISCONNECTS · XT20', 'X51 opens the common feed. X52 and X53 open the start and operational stop returns independently.']
+  [stationTest, 'OPERATOR STATION CABLE DISCONNECTS · XT20', 'X51 opens the common feed. X52 and X53 open the start and operational stop returns independently.'],
+  [readyIndicator, 'LOCAL CYCLE-READY INDICATOR · H1', 'DQ a.4 drives the local cycle-ready indication. The PLC logic that sets the output is unassigned.'],
+  [faultIndicator, 'LOCAL FAULT-REQUEST INDICATOR · H2', 'DQ a.5 drives the local fault-request indication. The PLC logic that sets the output is unassigned.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -406,7 +429,9 @@ const signalPurpose = {
   'X12:3': 'Vacuum pilot request',
   'X12:4': 'Release pilot request',
   'X12:5': 'Slide extend request',
-  'X12:6': 'Slide retract request'
+  'X12:6': 'Slide retract request',
+  'X12:7': 'Cycle-ready indication',
+  'X12:8': 'Fault-request indication'
 };
 const ioReport = engine.plcIoList(JSON.parse(engine.serializeProject(project)));
 if (!ioReport.valid) throw new Error(ioReport.errors.join(' '));
@@ -422,7 +447,7 @@ const channels = ioReport.rows.filter(row => row.connectedPins.length);
 channels.forEach((row, index) => {
   const purpose = signalPurpose[row.terminal];
   if (!purpose) throw new Error('Missing signal purpose for ' + row.terminal);
-  const y = 231 + index * 37;
+  const y = 231 + index * 32;
   [row.ref + ' ' + row.terminal, row.channel, purpose].forEach((text, column) =>
     scheduleText('row-' + index + '-' + column, text, columns[column], y));
   for (let pinIndex = 0; pinIndex < row.connectedPins.length; pinIndex += 3) {
@@ -592,7 +617,8 @@ const panelLayouts = [
     ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
-    ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18', 'XT20']]
+    ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18', 'XT20']],
+    ['Local indicators', ['H1', 'H2']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
     ['Local operator station', ['S1', 'S2']],
