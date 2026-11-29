@@ -15,6 +15,7 @@ const slideValve = 'pick-place-slide-valve-interface';
 const gripperStatus = 'pick-place-gripper-valve-status';
 const slideStatus = 'pick-place-slide-valve-status';
 const valveStatusTest = 'pick-place-remote-status-test';
+const valveStatusFeed = 'pick-place-remote-status-feed';
 const vacuum = 'pick-place-vacuum-pilot';
 const release = 'pick-place-release-pilot';
 const confirmation = 'pick-place-vacuum-confirmation';
@@ -41,7 +42,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.31',
+  revision: '1.32',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -76,6 +77,7 @@ const project = {
     { id: gripperStatus, number: 'A2/029', name: 'Remote gripper valve status input', projectSectionId: 'A2' },
     { id: slideStatus, number: 'A2/030', name: 'Remote slide valve status input', projectSectionId: 'A2' },
     { id: valveStatusTest, number: 'A2/031', name: 'Remote valve status disconnects and test points', projectSectionId: 'A2' },
+    { id: valveStatusFeed, number: 'A2/032', name: 'Remote valve status feed disconnects', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -356,8 +358,13 @@ for (const [index, { sheet, cableId, strip, feedRef, returnRef, name, terminal: 
   const disconnect = device(valveStatusTest, 'X' + (70 + index * 2), 'phoenix-contact-3210156', 440, y,
     { terminalStrip: 'XT26', position: String(index * 2 + 1), marking: name, knifePosition: 'closed' });
   const testPoint = terminal(valveStatusTest, 'X' + (71 + index * 2), 710, y, 'XT26', String(index * 2 + 2), name + ' test');
-  connectSheets(cableId.toLowerCase() + '-status-feed', '+24 V DC',
+  const feedDisconnect = device(valveStatusFeed, 'X' + (74 + index), 'phoenix-contact-3210156', 530, y,
+    { terminalStrip: 'XT27', position: String(index + 1), marking: name + ' feed', knifePosition: 'closed' });
+  connectSheets(cableId.toLowerCase() + '-status-feed-source', '+24 V DC',
     cabinetPort(plus.ref, { x: 960, y: feedY }, 1020, feedY, 'right'),
+    fieldPort(valveStatusFeed, feedDisconnect.ref, pin(feedDisconnect, '1'), 215, y, 'left'));
+  connectSheets(cableId.toLowerCase() + '-status-feed', '+24 V DC',
+    fieldPort(valveStatusFeed, feedDisconnect.ref, pin(feedDisconnect, '2'), 960, y, 'right'),
     fieldPort(sheet, feedRef, pin(feed, '1'), 215, feed.y, 'left'), { cableId, coreId: '1' });
   connectSheets(cableId.toLowerCase() + '-status-input', name,
     cabinetPort(plc.ref, input, 215, edgeY, 'left', [{ x: elbow, y: input.y }, { x: elbow, y: edgeY }]),
@@ -494,7 +501,8 @@ for (const [sheetId, title, text] of [
   [slideValve, 'REMOTE SLIDE VALVE TERMINATIONS · XT23', 'W-07 carries separate extend and retract common and inhibited leads. External valve coils and their supply remain unassigned.'],
   [gripperStatus, 'REMOTE GRIPPER VALVE STATUS · XT24', 'W-08 carries a contact feed and DI a.6 return. The external contact and its feedback meaning remain unassigned.'],
   [slideStatus, 'REMOTE SLIDE VALVE STATUS · XT25', 'W-09 carries a contact feed and DI a.7 return. The external contact and its feedback meaning remain unassigned.'],
-  [valveStatusTest, 'REMOTE VALVE STATUS TEST ACCESS · XT26', 'X70 and X72 isolate the two PLC status inputs independently. X71 and X73 expose the field-side returns.']
+  [valveStatusTest, 'REMOTE VALVE STATUS TEST ACCESS · XT26', 'X70 and X72 isolate the two PLC status inputs independently. X71 and X73 expose the field-side returns.'],
+  [valveStatusFeed, 'REMOTE VALVE STATUS FEED DISCONNECTS · XT27', 'X74 opens the W-08 feed and X75 opens the W-09 feed. Both PLC return paths remain wired.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -576,6 +584,18 @@ const commissioningCases = [
   ]],
   ['X53', 'Operator station Stop request', 'A1:X10:12', 'X53:2', 'S2:22', 'A1:X10:11', 'S1:14', [
     ['Stop switch common feed', 'PS1:+', 'S2:21', true]
+  ]],
+  ['X70', 'Gripper valve status return', 'A1:X10:13', 'X71:1', 'X67:1', 'A1:X10:14', 'X69:1', [
+    ['Gripper status supply', 'PS1:+', 'X66:1', true]
+  ]],
+  ['X72', 'Slide valve status return', 'A1:X10:14', 'X73:1', 'X69:1', 'A1:X10:13', 'X67:1', [
+    ['Slide status supply', 'PS1:+', 'X68:1', true]
+  ]],
+  ['X74', 'Gripper valve status feed', 'PS1:+', 'X74:2', 'X66:1', 'PS1:+', 'X68:1', [
+    ['Gripper status return', 'A1:X10:13', 'X67:1', true]
+  ]],
+  ['X75', 'Slide valve status feed', 'PS1:+', 'X75:2', 'X68:1', 'PS1:+', 'X66:1', [
+    ['Slide status return', 'A1:X10:14', 'X69:1', true]
   ]]
 ];
 function pinNetIndex(model) {
@@ -589,7 +609,7 @@ const wiredProject = JSON.parse(engine.serializeProject(project));
 const closedNets = pinNetIndex(wiredProject);
 for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPlcPin, otherFieldPin, extraChecks = []]] of commissioningCases.entries()) {
   const sheetId = 'pick-place-commission-' + disconnect.toLowerCase();
-  const sheetNumber = index < 6 ? index + 2 : index + 12;
+  const sheetNumber = index < 6 ? index + 2 : index < 15 ? index + 12 : index + 25;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: functionName + ' continuity checks', projectSectionId: 'A4' });
   const opened = structuredClone(wiredProject);
@@ -708,7 +728,7 @@ const panelLayouts = [
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
     ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18', 'XT20', 'XT26']],
-    ['Local indicators and sensor terminations', ['H1', 'H2', 'XT21']]
+    ['Local indicators and field terminations', ['H1', 'H2', 'XT21', 'XT27']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
     ['Local operator station', ['S1', 'S2']],
