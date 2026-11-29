@@ -26,11 +26,12 @@ const feedbackTest = 'pick-place-pressure-feedback-test';
 const outputSupply = 'pick-place-output-supply-disconnect';
 const cpuSupply = 'pick-place-cpu-supply-disconnect';
 const switchSupply = 'pick-place-field-switch-supply';
+const positionSignal = 'pick-place-position-signal-disconnects';
 const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.21',
+  revision: '1.22',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -54,6 +55,7 @@ const project = {
     { id: outputSupply, number: 'A2/018', name: 'PLC output group supply disconnect and test access', projectSectionId: 'A2' },
     { id: cpuSupply, number: 'A2/019', name: 'PLC CPU supply disconnect and test access', projectSectionId: 'A2' },
     { id: switchSupply, number: 'A2/020', name: 'Field switch supply disconnects', projectSectionId: 'A2' },
+    { id: positionSignal, number: 'A2/021', name: 'Slide position signal disconnects', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -166,14 +168,19 @@ wire(sensors, 'b1-feed', '+24 V DC', fieldPlus, pin(b1, '1'));
 wire(sensors, 'b2-feed', '+24 V DC', fieldPlus, pin(b2, '1'), [{ x: 390, y: 415 }]);
 wire(sensors, 'b1-return', '0 V', fieldCommon, pin(b1, '3'), [{ x: 435, y: 310 }]);
 wire(sensors, 'b2-return', '0 V', fieldCommon, pin(b2, '3'));
-for (const [probe, terminalNumber, y, bendX, signal] of [
-  [b1, 'X10:7', 365, 555, 'B1 retracted feedback'],
-  [b2, 'X10:8', 410, 575, 'B2 extended feedback']
+for (const [probe, terminalNumber, cabinetY, bendX, signal, ref, position, y] of [
+  [b1, 'X10:7', 365, 555, 'B1 retracted feedback', 'X49', '1', 265],
+  [b2, 'X10:8', 410, 575, 'B2 extended feedback', 'X50', '2', 425]
 ]) {
   const input = pin(plc, terminalNumber);
   const contact = pin(probe, '4');
+  const disconnect = device(positionSignal, ref, 'phoenix-contact-3210156', 530, y,
+    { terminalStrip: 'XT19', position, marking: signal, knifePosition: 'closed' });
+  connectSheets(probe.id + '-signal-plc', signal,
+    cabinetPort('A1', input, 215, cabinetY, 'left', [{ x: bendX, y: input.y }, { x: bendX, y: cabinetY }]),
+    fieldPort(positionSignal, ref, pin(disconnect, '2'), 960, y, 'right'));
   connectSheets(probe.id + '-signal', signal,
-    cabinetPort('A1', input, 215, y, 'left', [{ x: bendX, y: input.y }, { x: bendX, y }]),
+    fieldPort(positionSignal, ref, pin(disconnect, '1'), 215, y, 'left'),
     fieldPort(sensors, probe.ref, contact, 960, contact.y, 'right'));
 }
 
@@ -368,7 +375,8 @@ for (const [sheetId, title, text] of [
   [feedbackTest, 'VACUUM AND AIR-PRESSURE FEEDBACK TEST ACCESS · XT15', 'X37 and X38 separate DI a.2 and DI a.3 from the field returns at X39 and X40. Both field switch feeds stay connected.'],
   [outputSupply, 'PLC OUTPUT GROUP SUPPLY · XT16', 'X41 opens the output-group +24 V supply. X42 and X43 expose the downstream feed and return. CPU power remains connected.'],
   [cpuSupply, 'PLC CPU SUPPLY · XT17', 'X44 opens CPU supply at X10:1. X45 and X46 expose the CPU-side feed and return. The separate output group feed remains connected.'],
-  [switchSupply, 'FIELD SWITCH SUPPLY DISCONNECTS · XT18', 'X47 opens W-01 core 1 and X48 opens W-02 core 1. Each feedback return remains wired to its PLC input.']
+  [switchSupply, 'FIELD SWITCH SUPPLY DISCONNECTS · XT18', 'X47 opens W-01 core 1 and X48 opens W-02 core 1. Each feedback return remains wired to its PLC input.'],
+  [positionSignal, 'SLIDE POSITION SIGNAL DISCONNECTS · XT19', 'X49 opens the B1 signal to DI a.0. X50 opens the B2 signal to DI a.1. Both sensors retain their feed and return.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -434,7 +442,7 @@ const wiredProject = JSON.parse(engine.serializeProject(project));
 const closedNets = pinNetIndex(wiredProject);
 for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPlcPin, otherFieldPin, extraChecks = []]] of commissioningCases.entries()) {
   const sheetId = 'pick-place-commission-' + disconnect.toLowerCase();
-  const sheetNumber = disconnect === 'X41' ? 17 : index + 2;
+  const sheetNumber = disconnect === 'X41' ? 18 : index + 2;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: functionName + ' continuity checks', projectSectionId: 'A4' });
   const opened = structuredClone(wiredProject);
@@ -542,7 +550,7 @@ for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
 const panelLayouts = [
   ['cabinet', 'Control cabinet mounting zones', [
     ['Supply and incoming power', ['PS1', 'XT9', 'XT10']],
-    ['PLC and control distribution', ['A1', 'XT1', 'XT12', 'XT17']],
+    ['PLC and control distribution', ['A1', 'XT1', 'XT12', 'XT17', 'XT19']],
     ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
