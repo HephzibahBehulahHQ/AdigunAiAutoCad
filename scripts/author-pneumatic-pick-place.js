@@ -61,7 +61,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.43',
+  revision: '1.44',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -119,6 +119,10 @@ const project = {
     })),
     ...valveGroups.map(([id, name], index) => ({
       id, number: 'A2/' + String(index + 54).padStart(3, '0'), name: name + ' valve group feed isolation', projectSectionId: 'A2'
+    })),
+    ...valveCoils.map(([id, name], index) => ({
+      id: id + '-suppression', number: 'A2/' + String(index + 56).padStart(3, '0'),
+      name: name + ' winding suppression', projectSectionId: 'A2'
     })),
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
@@ -606,6 +610,17 @@ for (const [index, [sheet, name, commonRef, commandRef]] of valveCoils.entries()
   connectSheets(coil.id + '-indicator-return', 'Valve 0 V',
     { ...fieldPort(sheet, coil.ref, windingReturn, 960, 215, 'right'), bends: [{ x: windingReturn.x, y: 215 }] },
     fieldPort(indicatorSheet, lamp.ref, pin(lamp, 'X2'), 960, lamp.y, 'right'));
+  const suppressionSheet = sheet + '-suppression';
+  const diode = device(suppressionSheet, 'V' + (index + 1), 'vishay-1n4007-e3-54', 560, 325,
+    { marking: name + ' winding suppression' });
+  diode.rotation = 180;
+  const cathode = pin(diode, 'K'), anode = pin(diode, 'A');
+  connectSheets(coil.id + '-suppression-cathode', cableCommand.potential,
+    { ...fieldPort(sheet, ref, windingFeed, 215, 500, 'left'), bends: [{ x: windingFeed.x, y: 500 }] },
+    fieldPort(suppressionSheet, diode.ref, cathode, 215, cathode.y, 'left'));
+  connectSheets(coil.id + '-suppression-anode', 'Valve 0 V',
+    { ...fieldPort(sheet, ref, windingReturn, 960, 500, 'right'), bends: [{ x: windingReturn.x, y: 500 }] },
+    fieldPort(suppressionSheet, diode.ref, anode, 960, anode.y, 'right'));
   const earth = index < 2 ? project.objects.find(object => object.ref === 'X77') : valveBond;
   const earthPin = pin(earth, '2');
   const earthY = 440 + index % 2 * 75;
@@ -722,7 +737,9 @@ for (const [sheetId, title, text] of [
   ...valveCoils.map(([sheet, name], index) => [sheet + '-voltage', name.toUpperCase() + ' WINDING VOLTAGE · H' + (index + 9),
     'The indicator is wired in parallel with Y' + (index + 1) + '. Its voltage indicates the electrical command at the winding.']),
   ...valveGroups.map(([sheet, name, strip, disconnect, test]) => [sheet, name.toUpperCase() + ' VALVE GROUP FEED · ' + strip,
-    disconnect + ' opens the group feed while ' + test + ' exposes the switched side. The other valve group remains connected to PS2.'])
+    disconnect + ' opens the group feed while ' + test + ' exposes the switched side. The other valve group remains connected to PS2.']),
+  ...valveCoils.map(([sheet, name], index) => [sheet + '-suppression', name.toUpperCase() + ' WINDING SUPPRESSION · V' + (index + 1),
+    'The banded cathode connects to the switched winding feed. The anode connects to valve 0 V. Turn-off timing remains unverified.'])
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -1007,7 +1024,7 @@ const bomColumns = [105, 165, 355, 635];
 ['Qty', 'Manufacturer', 'Catalog part number', 'Model'].forEach((heading, index) =>
   addDrawingText(bomSheet, 'heading-' + index, heading, bomColumns[index], 200));
 for (const [index, row] of bom.rows.entries()) {
-  const y = 235 + index * 34;
+  const y = 235 + index * 30;
   [String(row.quantity), row.manufacturer, row.partNumber, row.model].forEach((value, column) =>
     addDrawingText(bomSheet, row.componentId + '-' + column, value, bomColumns[column], y));
 }

@@ -3754,8 +3754,37 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
         documentRevision: null, retrievedAt: '2026-11-29', revisionNote: 'Identifies the numbered winding contacts and protective earth.' }
     ]
   });
+  const vishayRectifier = deepFreeze({
+    schemaVersion: COMPONENT_SCHEMA_VERSION,
+    id: 'vishay-1n4007-e3-54', manufacturer: 'Vishay', manufacturerPartNumber: '1N4007-E3/54', model: '1N4007',
+    name: 'Axial silicon rectifier', family: 'rectifier-diode', referencePrefix: 'V',
+    category: 'Electrical · Verified semiconductors', aliases: ['flyback diode', 'DO-41'],
+    symbol: {
+      id: 'rectifier.vishay.1n4007.v1', view: 'schematic', unit: 'mm', width: 100, height: 40,
+      representation: { standard: 'IEC-style functional representation', text: 'V', symbolType: 'rectifier diode' },
+      pins: [
+        { id: 'anode', localNumber: 'A', name: 'Anode', x: -50, y: 0, electricalType: 'passive', connectionType: 'axial lead' },
+        { id: 'cathode', localNumber: 'K', name: 'Cathode (banded lead)', x: 50, y: 0, electricalType: 'passive', connectionType: 'axial lead' }
+      ],
+      geometry: [
+        { kind: 'line', x: -50, y: 0, x2: -15, y2: 0 }, { kind: 'line', x: -15, y: -12, x2: -15, y2: 12 },
+        { kind: 'line', x: -15, y: -12, x2: 12, y2: 0 }, { kind: 'line', x: -15, y: 12, x2: 12, y2: 0 },
+        { kind: 'line', x: 12, y: -12, x2: 12, y2: 12 }, { kind: 'line', x: 12, y: 0, x2: 50, y2: 0 }
+      ],
+      internalConnections: [], numberingNote: 'A and K are functional labels. The band identifies K.'
+    },
+    electricalFunctions: { simulationNote: 'Anode and cathode retain distinct DC nets. The topology model does not calculate transient conduction.' },
+    specifications: {
+      repetitivePeakReverseVoltage: { value: 1000, unit: 'V' }, averageForwardCurrent: { value: 1, unit: 'A' },
+      package: { value: 'DO-41 (DO-204AL)', unit: '' }
+    },
+    instanceProperties: { marking: { type: 'string', default: '', maximumLength: 40 } },
+    sources: [{ publisher: 'Vishay', title: '1N4001–1N4007 general purpose plastic rectifier', url: 'https://www.vishay.com/docs/88503/1n4001.pdf',
+      documentRevision: null, retrievedAt: '2026-11-29', revisionNote: '1N4007 ratings, E3/54 ordering option, package and band polarity.' }]
+  });
   const catalogPanelParts = [
     festoSolenoidCoil,
+    vishayRectifier,
     withPanelEnvelope(terminalDefinition),
     withPanelEnvelope(relayDefinition),
     withPanelEnvelope(contactorDefinition),
