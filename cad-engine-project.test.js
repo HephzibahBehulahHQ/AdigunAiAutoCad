@@ -3197,10 +3197,15 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.deepEqual(andResult.relays[0].timeline.map(event=>event.timeMs),[0,25,38]);
   const orResult=engine.plcDigitalRule(project,'a1',{...twoInputScenario,operator:'or'});
   assert.deepEqual(orResult.outputTransitions,[{timeMs:10,energized:true},{timeMs:40,energized:false}]);
+  const fieldScenario={...twoInputScenario,operator:'and',sourceTerminations:['X6:2','X8:2']};
+  assert.deepEqual(engine.plcDigitalRule(project,'a1',fieldScenario).outputTransitions,andResult.outputTransitions);
+  const openFieldReturn=structuredClone(project);
+  openFieldReturn.objects.find(object=>object.ref==='X71').properties.knifePosition='open';
+  assert.throws(()=>engine.plcDigitalRule(openFieldReturn,'a1',fieldScenario),/X6:2 has no continuity to X10:7/);
   const scenarioProject=structuredClone(project);
   const savedCpu=scenarioProject.objects.find(object=>object.id==='a1');
   savedCpu.plcScenario={output:'X12:3',input:'X10:7',secondInput:'X10:8',operator:'and',
-    durationMs:20,scanMs:10,delayMs:10,secondDurationMs:20,seriesResistanceOhms:50};
+    durationMs:20,scanMs:10,delayMs:10,secondDurationMs:20,seriesResistanceOhms:50,inputSource:'X6:2',secondInputSource:'X8:2'};
   const reopenedScenario=engine.parseProject(engine.serializeProject(scenarioProject));
   assert.equal(reopenedScenario.valid,true);
   assert.deepEqual(reopenedScenario.project.objects.find(object=>object.id==='a1').plcScenario,savedCpu.plcScenario);
