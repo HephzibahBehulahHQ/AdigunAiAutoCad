@@ -191,15 +191,16 @@ function buildWirePreview(project) {
     if (!points.every(Number.isFinite)) continue;
     const sheetId = wire.sheetId || project.activeSheet || sheets[0]?.id || 'main';
     if (!routes.has(sheetId)) routes.set(sheetId, []);
-    if (wire.bends) {
-      const route = engine.wireRoutePoints(wire);
-      for (let index = 1; index < route.length; index += 1) {
-        routes.get(sheetId).push([route[index - 1].x, route[index - 1].y, route[index].x, route[index].y]);
-      }
-    } else routes.get(sheetId).push(points);
+    const route = engine.wireRoutePoints(wire);
+    const segments = routes.get(sheetId);
+    for (let index = 1; index < route.length; index += 1) {
+      const start = route[index - 1];
+      const end = route[index];
+      if (start.x !== end.x || start.y !== end.y) segments.push([start.x, start.y, end.x, end.y]);
+    }
   }
-  const ordered = [...routes].sort((a, b) => b[1].length - a[1].length);
-  const selected = routes.has(project.activeSheet) ? [project.activeSheet, routes.get(project.activeSheet)] : ordered[0];
+  const ordered = [...routes].filter(([, segments]) => segments.length).sort((a, b) => b[1].length - a[1].length);
+  const selected = ordered.find(([sheetId]) => sheetId === project.activeSheet) || ordered[0];
   if (!selected) return null;
   const [sheetId, segments] = selected;
   const min = [Infinity, Infinity];
@@ -211,10 +212,13 @@ function buildWirePreview(project) {
     max[1] = Math.max(max[1], y1, y2);
   }
   const scale = 100 / Math.max(1, max[0] - min[0], max[1] - min[1]);
+  const normalizedSegments = segments
+    .map(points => points.map((coordinate, index) => Math.round((coordinate - min[index % 2]) * scale)))
+    .filter(([x1, y1, x2, y2]) => x1 !== x2 || y1 !== y2);
   return {
     sheetId,
     sheetName: sheets.find(sheet => sheet.id === sheetId)?.name || sheetId,
-    segments: segments.map(points => points.map((coordinate, index) => Math.round((coordinate - min[index % 2]) * scale)).join(',')).join(' ')
+    segments: normalizedSegments.map(points => points.join(',')).join(' ')
   };
 }
 
