@@ -1285,6 +1285,22 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(await bendJunction.count(), 1, 'reconnecting an endpoint creates a junction');
     assert.match(await reopenedWire.getAttribute('d'), /L280 200$/);
     assert.match(await wiringPage.locator('#toast').innerText(), /joined to the existing wire/);
+    await wiringPage.keyboard.press('Control+Shift+S');
+    await wiringPage.waitForFunction(() => window.__savedProjectWrites.length === 3);
+    const junctionSave = await wiringPage.evaluate(() => window.__savedProjectWrites.at(-1));
+    const junctionProject = engine.parseProject(junctionSave);
+    assert.equal(junctionProject.valid, true, junctionProject.errors.join(' '));
+    const reopenedAnalysis = engine.analyzeProject(junctionProject.project);
+    const hostKey = reroutedWire.sheetId + ':' + reroutedWire.id;
+    const branchKey = reroutedWire.sheetId + ':' + wireId;
+    const junctionNet = reopenedAnalysis.globalNets.find(net => net.wireIds.includes(hostKey));
+    assert.ok(junctionNet?.wireIds.includes(branchKey), 'both wires share a net after saving');
+    await wiringPage.locator('#openFile').setInputFiles({
+      name: 'Junction.adigun.json', mimeType: 'application/json', buffer: Buffer.from(junctionSave)
+    });
+    await bendJunction.waitFor();
+    assert.equal(await bendJunction.getAttribute('cx'), '280');
+    assert.equal(await bendJunction.getAttribute('cy'), '200');
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
