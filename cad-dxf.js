@@ -127,10 +127,10 @@
       const deltaCapacitor = component?.family === 'three-phase-capacitor';
       const etimatBreaker = ['miniature-circuit-breaker', 'residual-current-circuit-breaker'].includes(component?.family)
         && component.electricalFunctions.switchingSequence;
-      if ((coilAndContact || fuseLink || nhFuseBase || deltaCapacitor || etimatBreaker || moldedCaseBreaker || overheadSurgeArrester || modularSurgeProtector || transformer || camSwitch || ['disconnect-terminal', 'user-authored', 'solenoid-coil'].includes(component?.family)) && engine.validateInstance(object).valid) {
+      if ((coilAndContact || fuseLink || nhFuseBase || deltaCapacitor || etimatBreaker || moldedCaseBreaker || overheadSurgeArrester || modularSurgeProtector || transformer || camSwitch || ['disconnect-terminal', 'user-authored', 'solenoid-coil', 'rectifier-diode'].includes(component?.family)) && engine.validateInstance(object).valid) {
         const { segments, circles } = component.family === 'user-authored'
           ? projectSymbolGeometry(object.customSymbol)
-          : component.family === 'solenoid-coil' ? projectSymbolGeometry(component.symbol)
+          : component.symbol.geometry ? projectSymbolGeometry(component.symbol)
           : etimatBreaker ? engine.etimatBreakerGeometry(object, component)
           : deltaCapacitor ? engine.deltaCapacitorGeometry(component)
           : nhFuseBase ? engine.nhFuseBaseGeometry(component)

@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.43",
+  "revision": "1.44",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -375,6 +375,30 @@
       "id": "pick-place-slide-power-disconnect",
       "number": "A2/055",
       "name": "Slide valve group feed isolation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-vacuum-coil-suppression",
+      "number": "A2/056",
+      "name": "Vacuum winding suppression",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-release-coil-suppression",
+      "number": "A2/057",
+      "name": "Release winding suppression",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-extend-coil-suppression",
+      "number": "A2/058",
+      "name": "Slide extend winding suppression",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-retract-coil-suppression",
+      "number": "A2/059",
+      "name": "Slide retract winding suppression",
       "projectSectionId": "A2"
     },
     {
@@ -7662,6 +7686,116 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "v1",
+      "componentId": "vishay-1n4007-e3-54",
+      "ref": "V1",
+      "x": 560,
+      "y": 325,
+      "rotation": 180,
+      "properties": {
+        "marking": "Vacuum winding suppression"
+      },
+      "sheetId": "pick-place-vacuum-coil-suppression"
+    },
+    {
+      "id": "y1-suppression-cathode-cabinet",
+      "sheetId": "pick-place-vacuum-coil",
+      "kind": "wire",
+      "potential": "Vacuum pilot contact NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 570,
+      "y": 325,
+      "x1": 570,
+      "y1": 325,
+      "x2": 215,
+      "y2": 500,
+      "bends": [
+        {
+          "x": 570,
+          "y": 500
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "y1",
+          "pinId": "coil-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y1-suppression-cathode-field",
+      "sheetId": "pick-place-vacuum-coil-suppression",
+      "kind": "wire",
+      "potential": "Vacuum pilot contact NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 510,
+      "y": 325,
+      "x1": 510,
+      "y1": 325,
+      "x2": 215,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "v1",
+          "pinId": "cathode"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y1-suppression-anode-cabinet",
+      "sheetId": "pick-place-vacuum-coil",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 670,
+      "y": 325,
+      "x1": 670,
+      "y1": 325,
+      "x2": 960,
+      "y2": 500,
+      "bends": [
+        {
+          "x": 670,
+          "y": 500
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "y1",
+          "pinId": "coil-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y1-suppression-anode-field",
+      "sheetId": "pick-place-vacuum-coil-suppression",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 610,
+      "y": 325,
+      "x1": 610,
+      "y1": 325,
+      "x2": 960,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "v1",
+          "pinId": "anode"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "y1-earth-cabinet",
       "sheetId": "pick-place-gripper-enclosure-earth",
       "kind": "wire",
@@ -8068,6 +8202,116 @@
       }
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "v2",
+      "componentId": "vishay-1n4007-e3-54",
+      "ref": "V2",
+      "x": 560,
+      "y": 325,
+      "rotation": 180,
+      "properties": {
+        "marking": "Release winding suppression"
+      },
+      "sheetId": "pick-place-release-coil-suppression"
+    },
+    {
+      "id": "y2-suppression-cathode-cabinet",
+      "sheetId": "pick-place-release-coil",
+      "kind": "wire",
+      "potential": "Release pilot contact NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 570,
+      "y": 325,
+      "x1": 570,
+      "y1": 325,
+      "x2": 215,
+      "y2": 500,
+      "bends": [
+        {
+          "x": 570,
+          "y": 500
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "y2",
+          "pinId": "coil-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y2-suppression-cathode-field",
+      "sheetId": "pick-place-release-coil-suppression",
+      "kind": "wire",
+      "potential": "Release pilot contact NO",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 510,
+      "y": 325,
+      "x1": 510,
+      "y1": 325,
+      "x2": 215,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "v2",
+          "pinId": "cathode"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y2-suppression-anode-cabinet",
+      "sheetId": "pick-place-release-coil",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 670,
+      "y": 325,
+      "x1": 670,
+      "y1": 325,
+      "x2": 960,
+      "y2": 500,
+      "bends": [
+        {
+          "x": 670,
+          "y": 500
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "y2",
+          "pinId": "coil-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y2-suppression-anode-field",
+      "sheetId": "pick-place-release-coil-suppression",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 610,
+      "y": 325,
+      "x1": 610,
+      "y1": 325,
+      "x2": 960,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "v2",
+          "pinId": "anode"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "y2-earth-cabinet",
       "sheetId": "pick-place-gripper-enclosure-earth",
       "kind": "wire",
@@ -8456,6 +8700,116 @@
         "start": {
           "instanceId": "h11",
           "pinId": "x2"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "v3",
+      "componentId": "vishay-1n4007-e3-54",
+      "ref": "V3",
+      "x": 560,
+      "y": 325,
+      "rotation": 180,
+      "properties": {
+        "marking": "Slide extend winding suppression"
+      },
+      "sheetId": "pick-place-extend-coil-suppression"
+    },
+    {
+      "id": "y3-suppression-cathode-cabinet",
+      "sheetId": "pick-place-extend-coil",
+      "kind": "wire",
+      "potential": "Extend pilot gated command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 570,
+      "y": 325,
+      "x1": 570,
+      "y1": 325,
+      "x2": 215,
+      "y2": 500,
+      "bends": [
+        {
+          "x": 570,
+          "y": 500
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "y3",
+          "pinId": "coil-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y3-suppression-cathode-field",
+      "sheetId": "pick-place-extend-coil-suppression",
+      "kind": "wire",
+      "potential": "Extend pilot gated command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 510,
+      "y": 325,
+      "x1": 510,
+      "y1": 325,
+      "x2": 215,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "v3",
+          "pinId": "cathode"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y3-suppression-anode-cabinet",
+      "sheetId": "pick-place-extend-coil",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 670,
+      "y": 325,
+      "x1": 670,
+      "y1": 325,
+      "x2": 960,
+      "y2": 500,
+      "bends": [
+        {
+          "x": 670,
+          "y": 500
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "y3",
+          "pinId": "coil-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y3-suppression-anode-field",
+      "sheetId": "pick-place-extend-coil-suppression",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 610,
+      "y": 325,
+      "x1": 610,
+      "y1": 325,
+      "x2": 960,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "v3",
+          "pinId": "anode"
         },
         "end": null
       }
@@ -8862,6 +9216,116 @@
         "start": {
           "instanceId": "h12",
           "pinId": "x2"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "v4",
+      "componentId": "vishay-1n4007-e3-54",
+      "ref": "V4",
+      "x": 560,
+      "y": 325,
+      "rotation": 180,
+      "properties": {
+        "marking": "Slide retract winding suppression"
+      },
+      "sheetId": "pick-place-retract-coil-suppression"
+    },
+    {
+      "id": "y4-suppression-cathode-cabinet",
+      "sheetId": "pick-place-retract-coil",
+      "kind": "wire",
+      "potential": "Retract pilot gated command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 570,
+      "y": 325,
+      "x1": 570,
+      "y1": 325,
+      "x2": 215,
+      "y2": 500,
+      "bends": [
+        {
+          "x": 570,
+          "y": 500
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "y4",
+          "pinId": "coil-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y4-suppression-cathode-field",
+      "sheetId": "pick-place-retract-coil-suppression",
+      "kind": "wire",
+      "potential": "Retract pilot gated command",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 510,
+      "y": 325,
+      "x1": 510,
+      "y1": 325,
+      "x2": 215,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "v4",
+          "pinId": "cathode"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y4-suppression-anode-cabinet",
+      "sheetId": "pick-place-retract-coil",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 670,
+      "y": 325,
+      "x1": 670,
+      "y1": 325,
+      "x2": 960,
+      "y2": 500,
+      "bends": [
+        {
+          "x": 670,
+          "y": 500
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "y4",
+          "pinId": "coil-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "y4-suppression-anode-field",
+      "sheetId": "pick-place-retract-coil-suppression",
+      "kind": "wire",
+      "potential": "Valve 0 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "x": 610,
+      "y": 325,
+      "x1": 610,
+      "y1": 325,
+      "x2": 960,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "v4",
+          "pinId": "anode"
         },
         "end": null
       }
@@ -10542,6 +11006,70 @@
       "text": "X96 opens the group feed while X97 exposes the switched side. The other valve group remains connected to PS2."
     },
     {
+      "id": "pick-place-vacuum-coil-suppression-note-0",
+      "sheetId": "pick-place-vacuum-coil-suppression",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "VACUUM WINDING SUPPRESSION · V1"
+    },
+    {
+      "id": "pick-place-vacuum-coil-suppression-note-1",
+      "sheetId": "pick-place-vacuum-coil-suppression",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "The banded cathode connects to the switched winding feed. The anode connects to valve 0 V. Turn-off timing remains unverified."
+    },
+    {
+      "id": "pick-place-release-coil-suppression-note-0",
+      "sheetId": "pick-place-release-coil-suppression",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "RELEASE WINDING SUPPRESSION · V2"
+    },
+    {
+      "id": "pick-place-release-coil-suppression-note-1",
+      "sheetId": "pick-place-release-coil-suppression",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "The banded cathode connects to the switched winding feed. The anode connects to valve 0 V. Turn-off timing remains unverified."
+    },
+    {
+      "id": "pick-place-extend-coil-suppression-note-0",
+      "sheetId": "pick-place-extend-coil-suppression",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "SLIDE EXTEND WINDING SUPPRESSION · V3"
+    },
+    {
+      "id": "pick-place-extend-coil-suppression-note-1",
+      "sheetId": "pick-place-extend-coil-suppression",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "The banded cathode connects to the switched winding feed. The anode connects to valve 0 V. Turn-off timing remains unverified."
+    },
+    {
+      "id": "pick-place-retract-coil-suppression-note-0",
+      "sheetId": "pick-place-retract-coil-suppression",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "SLIDE RETRACT WINDING SUPPRESSION · V4"
+    },
+    {
+      "id": "pick-place-retract-coil-suppression-note-1",
+      "sheetId": "pick-place-retract-coil-suppression",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "The banded cathode connects to the switched winding feed. The anode connects to valve 0 V. Turn-off timing remains unverified."
+    },
+    {
       "id": "plc-io-title",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
@@ -10553,7 +11081,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.43",
+      "text": "A1 hardware channel connections · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -11121,7 +11649,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -11257,7 +11785,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -11393,7 +11921,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -11529,7 +12057,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -11665,7 +12193,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -11801,7 +12329,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -11937,7 +12465,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -12137,7 +12665,7 @@
       "id": "pick-place-commission-x44-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x44",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -12337,7 +12865,7 @@
       "id": "pick-place-commission-x47-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x47",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -12505,7 +13033,7 @@
       "id": "pick-place-commission-x48-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x48",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -12673,7 +13201,7 @@
       "id": "pick-place-commission-x49-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x49",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -12873,7 +13401,7 @@
       "id": "pick-place-commission-x50-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x50",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -13073,7 +13601,7 @@
       "id": "pick-place-commission-x51-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x51",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -13273,7 +13801,7 @@
       "id": "pick-place-commission-x52-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x52",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -13441,7 +13969,7 @@
       "id": "pick-place-commission-x53-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x53",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -13609,7 +14137,7 @@
       "id": "pick-place-commission-x70-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x70",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -13777,7 +14305,7 @@
       "id": "pick-place-commission-x72-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x72",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -13945,7 +14473,7 @@
       "id": "pick-place-commission-x74-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x74",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -14113,7 +14641,7 @@
       "id": "pick-place-commission-x75-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x75",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -14281,7 +14809,7 @@
       "id": "pick-place-commission-x83-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x83",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -14481,7 +15009,7 @@
       "id": "pick-place-commission-x94-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x94",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -14681,7 +15209,7 @@
       "id": "pick-place-commission-x96-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x96",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -14881,7 +15409,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -15001,7 +15529,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -15121,7 +15649,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -15273,7 +15801,7 @@
       "id": "pick-place-cable-w-04-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-04",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -15425,7 +15953,7 @@
       "id": "pick-place-cable-w-05-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-05",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -15577,7 +16105,7 @@
       "id": "pick-place-cable-w-06-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-06",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -15761,7 +16289,7 @@
       "id": "pick-place-cable-w-07-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-07",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -15945,7 +16473,7 @@
       "id": "pick-place-cable-w-08-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-08",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -16065,7 +16593,7 @@
       "id": "pick-place-cable-w-09-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-09",
-      "text": "Field cable terminations · Revision 1.43",
+      "text": "Field cable terminations · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -16185,7 +16713,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -16465,7 +16993,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -16745,7 +17273,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -17025,7 +17553,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -17305,7 +17833,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -17585,7 +18113,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -17865,7 +18393,7 @@
       "id": "pick-place-terminal-index-7-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -18145,7 +18673,7 @@
       "id": "pick-place-terminal-index-8-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-8",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -18425,7 +18953,7 @@
       "id": "pick-place-terminal-index-9-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-9",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -18705,7 +19233,7 @@
       "id": "pick-place-terminal-index-10-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-10",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -18985,7 +19513,7 @@
       "id": "pick-place-terminal-index-11-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-11",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -19265,7 +19793,7 @@
       "id": "pick-place-terminal-index-12-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-12",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -19545,7 +20073,7 @@
       "id": "pick-place-terminal-index-13-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-13",
-      "text": "Saved wiring · Revision 1.43",
+      "text": "Saved wiring · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -21489,7 +22017,7 @@
       "id": "pick-place-bill-of-materials-revision",
       "kind": "text",
       "sheetId": "pick-place-bill-of-materials",
-      "text": "Saved drawing · Revision 1.43",
+      "text": "Saved drawing · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -21563,7 +22091,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "2",
       "x": 105,
-      "y": 269
+      "y": 265
     },
     {
       "id": "pick-place-bill-of-materials-ifm-ifs204-1",
@@ -21571,7 +22099,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "ifm",
       "x": 165,
-      "y": 269
+      "y": 265
     },
     {
       "id": "pick-place-bill-of-materials-ifm-ifs204-2",
@@ -21579,7 +22107,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "IFB3004BBPKG/US-104",
       "x": 355,
-      "y": 269
+      "y": 265
     },
     {
       "id": "pick-place-bill-of-materials-ifm-ifs204-3",
@@ -21587,7 +22115,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "IFS204",
       "x": 635,
-      "y": 269
+      "y": 265
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-2966171-0",
@@ -21595,7 +22123,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "6",
       "x": 105,
-      "y": 303
+      "y": 295
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-2966171-1",
@@ -21603,7 +22131,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Phoenix Contact",
       "x": 165,
-      "y": 303
+      "y": 295
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-2966171-2",
@@ -21611,7 +22139,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "2966171",
       "x": 355,
-      "y": 303
+      "y": 295
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-2966171-3",
@@ -21619,7 +22147,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "PLC-RSC- 24DC/21",
       "x": 635,
-      "y": 303
+      "y": 295
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3209510-0",
@@ -21627,7 +22155,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "60",
       "x": 105,
-      "y": 337
+      "y": 325
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3209510-1",
@@ -21635,7 +22163,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Phoenix Contact",
       "x": 165,
-      "y": 337
+      "y": 325
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3209510-2",
@@ -21643,7 +22171,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "3209510",
       "x": 355,
-      "y": 337
+      "y": 325
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3209510-3",
@@ -21651,7 +22179,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "PT 2,5",
       "x": 635,
-      "y": 337
+      "y": 325
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3209536-0",
@@ -21659,7 +22187,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "10",
       "x": 105,
-      "y": 371
+      "y": 355
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3209536-1",
@@ -21667,7 +22195,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Phoenix Contact",
       "x": 165,
-      "y": 371
+      "y": 355
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3209536-2",
@@ -21675,7 +22203,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "3209536",
       "x": 355,
-      "y": 371
+      "y": 355
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3209536-3",
@@ -21683,7 +22211,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "PT 2,5-PE",
       "x": 635,
-      "y": 371
+      "y": 355
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3210156-0",
@@ -21691,7 +22219,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "27",
       "x": 105,
-      "y": 405
+      "y": 385
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3210156-1",
@@ -21699,7 +22227,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Phoenix Contact",
       "x": 165,
-      "y": 405
+      "y": 385
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3210156-2",
@@ -21707,7 +22235,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "3210156",
       "x": 355,
-      "y": 405
+      "y": 385
     },
     {
       "id": "pick-place-bill-of-materials-phoenix-contact-3210156-3",
@@ -21715,7 +22243,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "PT 2,5-MT",
       "x": 635,
-      "y": 405
+      "y": 385
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5aa31-0",
@@ -21723,7 +22251,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "1",
       "x": 105,
-      "y": 439
+      "y": 415
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5aa31-1",
@@ -21731,7 +22259,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Schneider Electric",
       "x": 165,
-      "y": 439
+      "y": 415
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5aa31-2",
@@ -21739,7 +22267,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "XB5AA31",
       "x": 355,
-      "y": 439
+      "y": 415
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5aa31-3",
@@ -21747,7 +22275,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Harmony XB5 XB5AA31",
       "x": 635,
-      "y": 439
+      "y": 415
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5aa42-0",
@@ -21755,7 +22283,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "1",
       "x": 105,
-      "y": 473
+      "y": 445
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5aa42-1",
@@ -21763,7 +22291,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Schneider Electric",
       "x": 165,
-      "y": 473
+      "y": 445
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5aa42-2",
@@ -21771,7 +22299,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "XB5AA42",
       "x": 355,
-      "y": 473
+      "y": 445
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5aa42-3",
@@ -21779,7 +22307,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Harmony XB5 XB5AA42",
       "x": 635,
-      "y": 473
+      "y": 445
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-0",
@@ -21787,7 +22315,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "12",
       "x": 105,
-      "y": 507
+      "y": 475
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-1",
@@ -21795,7 +22323,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Schneider Electric",
       "x": 165,
-      "y": 507
+      "y": 475
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-2",
@@ -21803,7 +22331,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "XB5AVB3",
       "x": 355,
-      "y": 507
+      "y": 475
     },
     {
       "id": "pick-place-bill-of-materials-schneider-electric-xb5avb3-3",
@@ -21811,7 +22339,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Harmony XB5 XB5AVB3",
       "x": 635,
-      "y": 507
+      "y": 475
     },
     {
       "id": "pick-place-bill-of-materials-siemens-6es7212-1ae40-0xb0-0",
@@ -21819,7 +22347,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "1",
       "x": 105,
-      "y": 541
+      "y": 505
     },
     {
       "id": "pick-place-bill-of-materials-siemens-6es7212-1ae40-0xb0-1",
@@ -21827,7 +22355,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Siemens",
       "x": 165,
-      "y": 541
+      "y": 505
     },
     {
       "id": "pick-place-bill-of-materials-siemens-6es7212-1ae40-0xb0-2",
@@ -21835,7 +22363,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "6ES7212-1AE40-0XB0",
       "x": 355,
-      "y": 541
+      "y": 505
     },
     {
       "id": "pick-place-bill-of-materials-siemens-6es7212-1ae40-0xb0-3",
@@ -21843,7 +22371,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "SIMATIC S7-1200 CPU 1212C DC/DC/DC",
       "x": 635,
-      "y": 541
+      "y": 505
     },
     {
       "id": "pick-place-bill-of-materials-siemens-sitop-psu100c-6ep1332-5ba00-0",
@@ -21851,7 +22379,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "2",
       "x": 105,
-      "y": 575
+      "y": 535
     },
     {
       "id": "pick-place-bill-of-materials-siemens-sitop-psu100c-6ep1332-5ba00-1",
@@ -21859,7 +22387,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "Siemens",
       "x": 165,
-      "y": 575
+      "y": 535
     },
     {
       "id": "pick-place-bill-of-materials-siemens-sitop-psu100c-6ep1332-5ba00-2",
@@ -21867,7 +22395,7 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "6EP1332-5BA00",
       "x": 355,
-      "y": 575
+      "y": 535
     },
     {
       "id": "pick-place-bill-of-materials-siemens-sitop-psu100c-6ep1332-5ba00-3",
@@ -21875,7 +22403,39 @@
       "sheetId": "pick-place-bill-of-materials",
       "text": "SITOP PSU100C · 24 V/2.5 A",
       "x": 635,
-      "y": 575
+      "y": 535
+    },
+    {
+      "id": "pick-place-bill-of-materials-vishay-1n4007-e3-54-0",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "4",
+      "x": 105,
+      "y": 565
+    },
+    {
+      "id": "pick-place-bill-of-materials-vishay-1n4007-e3-54-1",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "Vishay",
+      "x": 165,
+      "y": 565
+    },
+    {
+      "id": "pick-place-bill-of-materials-vishay-1n4007-e3-54-2",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "1N4007-E3/54",
+      "x": 355,
+      "y": 565
+    },
+    {
+      "id": "pick-place-bill-of-materials-vishay-1n4007-e3-54-3",
+      "kind": "text",
+      "sheetId": "pick-place-bill-of-materials",
+      "text": "1N4007",
+      "x": 635,
+      "y": 565
     },
     {
       "id": "pick-place-bill-of-materials-scope",
@@ -21897,7 +22457,7 @@
       "id": "pick-place-relay-check-gripper-revision",
       "kind": "text",
       "sheetId": "pick-place-relay-check-gripper",
-      "text": "Expected contact continuity · Revision 1.43",
+      "text": "Expected contact continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -22001,7 +22561,7 @@
       "id": "pick-place-relay-check-slide-request-revision",
       "kind": "text",
       "sheetId": "pick-place-relay-check-slide-request",
-      "text": "Expected contact continuity · Revision 1.43",
+      "text": "Expected contact continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -22105,7 +22665,7 @@
       "id": "pick-place-relay-check-slide-inhibit-revision",
       "kind": "text",
       "sheetId": "pick-place-relay-check-slide-inhibit",
-      "text": "Expected contact continuity · Revision 1.43",
+      "text": "Expected contact continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -22209,7 +22769,7 @@
       "id": "pick-place-winding-isolation-0-revision",
       "kind": "text",
       "sheetId": "pick-place-winding-isolation-0",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -22281,7 +22841,7 @@
       "id": "pick-place-winding-isolation-1-revision",
       "kind": "text",
       "sheetId": "pick-place-winding-isolation-1",
-      "text": "Expected CAD continuity · Revision 1.43",
+      "text": "Expected CAD continuity · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -22353,7 +22913,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.43",
+      "text": "Design reference · Revision 1.44",
       "x": 105,
       "y": 150
     },
@@ -22417,7 +22977,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Revision 1.43 · A2/001 through A2/020",
+      "text": "Revision 1.44 · A2/001 through A2/020",
       "x": 105,
       "y": 150
     },
@@ -22753,7 +23313,7 @@
       "id": "pick-place-electrical-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index-2",
-      "text": "Revision 1.43 · A2/021 through A2/040",
+      "text": "Revision 1.44 · A2/021 through A2/040",
       "x": 105,
       "y": 150
     },
@@ -23089,7 +23649,7 @@
       "id": "pick-place-electrical-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index-3",
-      "text": "Revision 1.43 · A2/041 through A2/055",
+      "text": "Revision 1.44 · A2/041 through A2/059",
       "x": 105,
       "y": 150
     },
@@ -23334,6 +23894,70 @@
       "y": 480
     },
     {
+      "id": "pick-place-electrical-index-3-pick-place-vacuum-coil-suppression-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index-3",
+      "text": "A2/056",
+      "x": 105,
+      "y": 500
+    },
+    {
+      "id": "pick-place-electrical-index-3-pick-place-vacuum-coil-suppression-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index-3",
+      "text": "Vacuum winding suppression",
+      "x": 215,
+      "y": 500
+    },
+    {
+      "id": "pick-place-electrical-index-3-pick-place-release-coil-suppression-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index-3",
+      "text": "A2/057",
+      "x": 105,
+      "y": 520
+    },
+    {
+      "id": "pick-place-electrical-index-3-pick-place-release-coil-suppression-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index-3",
+      "text": "Release winding suppression",
+      "x": 215,
+      "y": 520
+    },
+    {
+      "id": "pick-place-electrical-index-3-pick-place-extend-coil-suppression-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index-3",
+      "text": "A2/058",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-electrical-index-3-pick-place-extend-coil-suppression-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index-3",
+      "text": "Slide extend winding suppression",
+      "x": 215,
+      "y": 540
+    },
+    {
+      "id": "pick-place-electrical-index-3-pick-place-retract-coil-suppression-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index-3",
+      "text": "A2/059",
+      "x": 105,
+      "y": 560
+    },
+    {
+      "id": "pick-place-electrical-index-3-pick-place-retract-coil-suppression-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index-3",
+      "text": "Slide retract winding suppression",
+      "x": 215,
+      "y": 560
+    },
+    {
       "id": "pick-place-document-index-title",
       "kind": "text",
       "sheetId": "pick-place-document-index",
@@ -23345,7 +23969,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Revision 1.43 · A3/001 through A4/018",
+      "text": "Revision 1.44 · A3/001 through A4/018",
       "x": 105,
       "y": 150
     },
@@ -23681,7 +24305,7 @@
       "id": "pick-place-document-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index-2",
-      "text": "Revision 1.43 · A4/019 through A4/038",
+      "text": "Revision 1.44 · A4/019 through A4/038",
       "x": 105,
       "y": 150
     },
@@ -24017,7 +24641,7 @@
       "id": "pick-place-document-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index-3",
-      "text": "Revision 1.43 · A4/039 through A4/051",
+      "text": "Revision 1.44 · A4/039 through A4/051",
       "x": 105,
       "y": 150
     },
@@ -27080,6 +27704,70 @@
       ]
     },
     {
+      "id": "y1-suppression-cathode",
+      "name": "Vacuum pilot contact NO",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-vacuum-coil",
+          "wireId": "y1-suppression-cathode-cabinet",
+          "point": {
+            "x": 215,
+            "y": 500
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-vacuum-coil-suppression",
+            "targetRef": "V1"
+          }
+        },
+        {
+          "sheetId": "pick-place-vacuum-coil-suppression",
+          "wireId": "y1-suppression-cathode-field",
+          "point": {
+            "x": 215,
+            "y": 325
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-vacuum-coil",
+            "targetRef": "Y1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y1-suppression-anode",
+      "name": "Valve 0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-vacuum-coil",
+          "wireId": "y1-suppression-anode-cabinet",
+          "point": {
+            "x": 960,
+            "y": 500
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-vacuum-coil-suppression",
+            "targetRef": "V1"
+          }
+        },
+        {
+          "sheetId": "pick-place-vacuum-coil-suppression",
+          "wireId": "y1-suppression-anode-field",
+          "point": {
+            "x": 960,
+            "y": 325
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-vacuum-coil",
+            "targetRef": "Y1"
+          }
+        }
+      ]
+    },
+    {
       "id": "y1-earth",
       "name": "PE",
       "endpoints": [
@@ -27291,6 +27979,70 @@
         {
           "sheetId": "pick-place-release-coil-voltage",
           "wireId": "y2-indicator-return-field",
+          "point": {
+            "x": 960,
+            "y": 325
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-release-coil",
+            "targetRef": "Y2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y2-suppression-cathode",
+      "name": "Release pilot contact NO",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-release-coil",
+          "wireId": "y2-suppression-cathode-cabinet",
+          "point": {
+            "x": 215,
+            "y": 500
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-release-coil-suppression",
+            "targetRef": "V2"
+          }
+        },
+        {
+          "sheetId": "pick-place-release-coil-suppression",
+          "wireId": "y2-suppression-cathode-field",
+          "point": {
+            "x": 215,
+            "y": 325
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-release-coil",
+            "targetRef": "Y2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y2-suppression-anode",
+      "name": "Valve 0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-release-coil",
+          "wireId": "y2-suppression-anode-cabinet",
+          "point": {
+            "x": 960,
+            "y": 500
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-release-coil-suppression",
+            "targetRef": "V2"
+          }
+        },
+        {
+          "sheetId": "pick-place-release-coil-suppression",
+          "wireId": "y2-suppression-anode-field",
           "point": {
             "x": 960,
             "y": 325
@@ -27528,6 +28280,70 @@
       ]
     },
     {
+      "id": "y3-suppression-cathode",
+      "name": "Extend pilot gated command",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-extend-coil",
+          "wireId": "y3-suppression-cathode-cabinet",
+          "point": {
+            "x": 215,
+            "y": 500
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-extend-coil-suppression",
+            "targetRef": "V3"
+          }
+        },
+        {
+          "sheetId": "pick-place-extend-coil-suppression",
+          "wireId": "y3-suppression-cathode-field",
+          "point": {
+            "x": 215,
+            "y": 325
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-extend-coil",
+            "targetRef": "Y3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y3-suppression-anode",
+      "name": "Valve 0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-extend-coil",
+          "wireId": "y3-suppression-anode-cabinet",
+          "point": {
+            "x": 960,
+            "y": 500
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-extend-coil-suppression",
+            "targetRef": "V3"
+          }
+        },
+        {
+          "sheetId": "pick-place-extend-coil-suppression",
+          "wireId": "y3-suppression-anode-field",
+          "point": {
+            "x": 960,
+            "y": 325
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-extend-coil",
+            "targetRef": "Y3"
+          }
+        }
+      ]
+    },
+    {
       "id": "y3-earth",
       "name": "PE",
       "endpoints": [
@@ -27739,6 +28555,70 @@
         {
           "sheetId": "pick-place-retract-coil-voltage",
           "wireId": "y4-indicator-return-field",
+          "point": {
+            "x": 960,
+            "y": 325
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-retract-coil",
+            "targetRef": "Y4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y4-suppression-cathode",
+      "name": "Retract pilot gated command",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-retract-coil",
+          "wireId": "y4-suppression-cathode-cabinet",
+          "point": {
+            "x": 215,
+            "y": 500
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-retract-coil-suppression",
+            "targetRef": "V4"
+          }
+        },
+        {
+          "sheetId": "pick-place-retract-coil-suppression",
+          "wireId": "y4-suppression-cathode-field",
+          "point": {
+            "x": 215,
+            "y": 325
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-retract-coil",
+            "targetRef": "Y4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y4-suppression-anode",
+      "name": "Valve 0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-retract-coil",
+          "wireId": "y4-suppression-anode-cabinet",
+          "point": {
+            "x": 960,
+            "y": 500
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-retract-coil-suppression",
+            "targetRef": "V4"
+          }
+        },
+        {
+          "sheetId": "pick-place-retract-coil-suppression",
+          "wireId": "y4-suppression-anode-field",
           "point": {
             "x": 960,
             "y": 325
