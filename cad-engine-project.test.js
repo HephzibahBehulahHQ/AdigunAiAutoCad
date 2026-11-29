@@ -2304,7 +2304,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(new Set([feed.id, signal.id, reference.id]).size, 3);
   assert.ok(feed.pins.some(pin => pin.ref === 'A1' && pin.number === 'X10:1'));
   assert.deepEqual(signal.pins.map(pin => pin.ref + ':' + pin.number).sort(),
-    ['A1:X11:2', 'B2:2', 'X21:1', 'X21:2', 'X24:1', 'X24:2']);
+    ['A1:X11:2', 'B2:2', 'X21:1', 'X21:2', 'X24:1', 'X24:2', 'X32:1', 'X32:2']);
   assert.equal(reference.id, nets[1].id);
   assert.ok(reference.pins.some(pin => pin.ref === 'A1' && pin.number === 'X11:1'));
   assert.equal(unused, undefined);
@@ -2331,6 +2331,15 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.ok(isolatedCpu && fieldFeed);
   assert.notEqual(isolatedCpu, fieldFeed);
   assert.equal(fieldFeed, findNet(opened, 'A1', 'X12:1'));
+  const signalIsolated = structuredClone(project);
+  signalIsolated.objects.find(object => object.ref === 'X32').properties.knifePosition = 'open';
+  const signalReport = engine.analyzeProject(signalIsolated);
+  assert.equal(signalReport.valid, true);
+  assert.equal(signalReport.openEndpointCount, 0);
+  assert.ok(findNet(signalReport, 'B2', '2') && findNet(signalReport, 'A1', 'X11:2'));
+  assert.notEqual(findNet(signalReport, 'B2', '2'), findNet(signalReport, 'A1', 'X11:2'));
+  assert.equal(findNet(signalReport, 'B2', '3'), findNet(signalReport, 'A1', 'X11:1'));
+  assert.equal(findNet(signalReport, 'B2', '1'), findNet(signalReport, 'A1', 'X10:1'));
 });
 
 test('relay test bench regenerates with separate coil and indication supplies', () => {

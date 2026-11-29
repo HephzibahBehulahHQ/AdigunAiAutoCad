@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.7",
+  "revision": "1.8",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -51,6 +51,12 @@
       "id": "marshalling-cpu-disconnect",
       "number": "A2/008",
       "name": "XT8 CPU control-supply disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-pressure-disconnect",
+      "number": "A2/009",
+      "name": "XT9 pressure signal disconnect",
       "projectSectionId": "A2"
     },
     {
@@ -2002,14 +2008,102 @@
       }
     },
     {
-      "id": "pressure-input-1",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x32",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X32",
+      "x": 565,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT9",
+        "position": "1",
+        "marking": "AI0 signal disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "marshalling-pressure-disconnect"
+    },
+    {
+      "id": "pressure-signal-in-cabinet-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1065,
+      "y": 282,
+      "x1": 1065,
+      "y1": 282,
+      "x2": 1058,
+      "y2": 282,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x21",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pressure-signal-in-cabinet-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1058,
+      "y": 282,
+      "x1": 1058,
+      "y1": 282,
+      "x2": 1058,
+      "y2": 254,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-signal-in-cabinet-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1058,
+      "y": 254,
+      "x1": 1058,
+      "y1": 254,
+      "x2": 1160,
+      "y2": 254,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-signal-in-terminal-1",
+      "kind": "wire",
+      "sheetId": "marshalling-pressure-disconnect",
+      "x": 530,
+      "y": 350,
+      "x1": 530,
+      "y1": 350,
+      "x2": 235,
+      "y2": 350,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x32",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pressure-signal-out-cabinet-1",
       "kind": "wire",
       "sheetId": "marshalling-cabinet",
       "x": 980,
       "y": 282,
       "x1": 980,
       "y1": 282,
-      "x2": 1065,
+      "x2": 998,
       "y2": 282,
       "potential": "B2 analog voltage",
       "stroke": "#38734b",
@@ -2019,10 +2113,56 @@
           "instanceId": "a1",
           "pinId": "x11-2"
         },
-        "end": {
-          "instanceId": "x21",
-          "pinId": "level-1-left"
-        }
+        "end": null
+      }
+    },
+    {
+      "id": "pressure-signal-out-cabinet-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 998,
+      "y": 282,
+      "x1": 998,
+      "y1": 282,
+      "x2": 998,
+      "y2": 313,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-signal-out-cabinet-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 998,
+      "y": 313,
+      "x1": 998,
+      "y1": 313,
+      "x2": 1085,
+      "y2": 313,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-signal-out-terminal-1",
+      "kind": "wire",
+      "sheetId": "marshalling-pressure-disconnect",
+      "x": 600,
+      "y": 350,
+      "x1": 600,
+      "y1": 350,
+      "x2": 920,
+      "y2": 350,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x32",
+          "pinId": "level-1-right"
+        },
+        "end": null
       }
     },
     {
@@ -2983,6 +3123,30 @@
       "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
     },
     {
+      "id": "marshalling-pressure-disconnect-title",
+      "sheetId": "marshalling-pressure-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT9 · PRESSURE SIGNAL DISCONNECT"
+    },
+    {
+      "id": "marshalling-pressure-disconnect-note",
+      "sheetId": "marshalling-pressure-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "Open X32 to separate B2 OUT2 from AI0. B2 supply and analog common retain continuity."
+    },
+    {
+      "id": "marshalling-pressure-disconnect-scope",
+      "sheetId": "marshalling-pressure-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
       "id": "marshalling-operator-station-operational-scope",
       "sheetId": "marshalling-operator-station",
       "kind": "text",
@@ -3476,6 +3640,70 @@
             "direction": "left",
             "targetSheetId": "marshalling-protective-earth",
             "targetRef": "X16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure-signal-in",
+      "name": "XT1 pressure signal",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "pressure-signal-in-cabinet-3",
+          "point": {
+            "x": 1160,
+            "y": 254
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-pressure-disconnect",
+            "targetRef": "X32"
+          }
+        },
+        {
+          "sheetId": "marshalling-pressure-disconnect",
+          "wireId": "pressure-signal-in-terminal-1",
+          "point": {
+            "x": 235,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure-signal-out",
+      "name": "CPU AI0 signal",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "pressure-signal-out-cabinet-3",
+          "point": {
+            "x": 1085,
+            "y": 313
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-pressure-disconnect",
+            "targetRef": "X32"
+          }
+        },
+        {
+          "sheetId": "marshalling-pressure-disconnect",
+          "wireId": "pressure-signal-out-terminal-1",
+          "point": {
+            "x": 920,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "A1"
           }
         }
       ]
