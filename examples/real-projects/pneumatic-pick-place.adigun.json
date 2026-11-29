@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.17",
+  "revision": "1.18",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -126,6 +126,12 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "pick-place-output-supply-disconnect",
+      "number": "A2/018",
+      "name": "PLC output group supply disconnect and test access",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "pick-place-layout-cabinet",
       "number": "A3/001",
       "name": "Control cabinet mounting zones",
@@ -225,6 +231,12 @@
       "id": "pick-place-terminal-index-5",
       "number": "A4/015",
       "name": "Terminal strip index · XT14:1 to XT15:4",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-terminal-index-6",
+      "number": "A4/016",
+      "name": "Terminal strip index · XT16:1 to XT16:3",
       "projectSectionId": "A4"
     }
   ],
@@ -399,41 +411,6 @@
       }
     },
     {
-      "id": "dq-feed",
-      "sheetId": "pick-place-plc",
-      "kind": "wire",
-      "potential": "+24 V DC",
-      "stroke": "#b42318",
-      "strokeWidth": 1.5,
-      "x": 465,
-      "y": 234,
-      "x1": 465,
-      "y1": 234,
-      "x2": 860,
-      "y2": 352,
-      "bends": [
-        {
-          "x": 465,
-          "y": 144
-        },
-        {
-          "x": 960,
-          "y": 144
-        },
-        {
-          "x": 960,
-          "y": 352
-        }
-      ],
-      "pinAttachments": {
-        "start": null,
-        "end": {
-          "instanceId": "a1",
-          "pinId": "x12-1"
-        }
-      }
-    },
-    {
       "id": "dq-common",
       "sheetId": "pick-place-plc",
       "kind": "wire",
@@ -466,6 +443,214 @@
           "instanceId": "a1",
           "pinId": "x12-2"
         }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x41",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X41",
+      "x": 440,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT16",
+        "position": "1",
+        "marking": "PLC output group feed disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "pick-place-output-supply-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x42",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X42",
+      "x": 710,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT16",
+        "position": "2",
+        "marking": "PLC output group feed test",
+        "comment": ""
+      },
+      "sheetId": "pick-place-output-supply-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x43",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X43",
+      "x": 710,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT16",
+        "position": "3",
+        "marking": "PLC output group return test",
+        "comment": ""
+      },
+      "sheetId": "pick-place-output-supply-disconnect"
+    },
+    {
+      "id": "dq-feed-source-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 465,
+      "y": 234,
+      "x1": 465,
+      "y1": 234,
+      "x2": 1020,
+      "y2": 144,
+      "bends": [
+        {
+          "x": 465,
+          "y": 144
+        }
+      ]
+    },
+    {
+      "id": "dq-feed-source-field",
+      "sheetId": "pick-place-output-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 405,
+      "y": 270,
+      "x1": 405,
+      "y1": 270,
+      "x2": 215,
+      "y2": 270,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x41",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "field-switch-supply-drop",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 960,
+      "y": 144,
+      "x1": 960,
+      "y1": 144,
+      "x2": 960,
+      "y2": 215
+    },
+    {
+      "id": "dq-feed-test",
+      "sheetId": "pick-place-output-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 475,
+      "y": 270,
+      "x1": 475,
+      "y1": 270,
+      "x2": 675,
+      "y2": 270,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x41",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x42",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "dq-feed-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 860,
+      "y": 352,
+      "x1": 860,
+      "y1": 352,
+      "x2": 1020,
+      "y2": 352,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dq-feed-field",
+      "sheetId": "pick-place-output-supply-disconnect",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 745,
+      "y": 270,
+      "x1": 745,
+      "y1": 270,
+      "x2": 960,
+      "y2": 270,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x42",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "dq-return-test-cabinet",
+      "sheetId": "pick-place-plc",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 935,
+      "y": 602,
+      "x1": 935,
+      "y1": 602,
+      "x2": 1020,
+      "y2": 602
+    },
+    {
+      "id": "dq-return-test-field",
+      "sheetId": "pick-place-output-supply-disconnect",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 675,
+      "y": 420,
+      "x1": 675,
+      "y1": 420,
+      "x2": 215,
+      "y2": 420,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x43",
+          "pinId": "level-1-left"
+        },
+        "end": null
       }
     },
     {
@@ -3999,6 +4184,22 @@
       "text": "X37 and X38 separate DI a.2 and DI a.3 from the field returns at X39 and X40. Both field switch feeds stay connected."
     },
     {
+      "id": "pick-place-output-supply-disconnect-note-0",
+      "sheetId": "pick-place-output-supply-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "PLC OUTPUT GROUP SUPPLY · XT16"
+    },
+    {
+      "id": "pick-place-output-supply-disconnect-note-1",
+      "sheetId": "pick-place-output-supply-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "X41 opens the output-group +24 V supply. X42 and X43 expose the downstream feed and return. CPU power remains connected."
+    },
+    {
       "id": "plc-io-title",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
@@ -4010,7 +4211,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.17",
+      "text": "A1 hardware channel connections · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -4434,7 +4635,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.17",
+      "text": "Expected CAD continuity · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -4570,7 +4771,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.17",
+      "text": "Expected CAD continuity · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -4706,7 +4907,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.17",
+      "text": "Expected CAD continuity · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -4842,7 +5043,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.17",
+      "text": "Expected CAD continuity · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -4978,7 +5179,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.17",
+      "text": "Expected CAD continuity · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -5114,7 +5315,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.17",
+      "text": "Expected CAD continuity · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -5250,7 +5451,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.17",
+      "text": "Field cable terminations · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -5370,7 +5571,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.17",
+      "text": "Field cable terminations · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -5490,7 +5691,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.17",
+      "text": "Field cable terminations · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -5642,7 +5843,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.17",
+      "text": "Saved wiring · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -5922,7 +6123,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.17",
+      "text": "Saved wiring · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -6202,7 +6403,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.17",
+      "text": "Saved wiring · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -6482,7 +6683,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.17",
+      "text": "Saved wiring · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -6762,7 +6963,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.17",
+      "text": "Saved wiring · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -7026,6 +7227,126 @@
       "id": "pick-place-terminal-index-5-scope",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
+      "text": "Export the terminal list after wiring edits to see current net members.",
+      "x": 105,
+      "y": 610
+    },
+    {
+      "id": "pick-place-terminal-index-6-title",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "TERMINAL STRIP INDEX · XT16:1 to XT16:3",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-terminal-index-6-revision",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Saved wiring · Revision 1.18",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-terminal-index-6-X41-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "XT16:1",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-6-X41-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "A2/018 · X41 · 3210156",
+      "x": 235,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-6-X41-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "PLC output group feed disconnect",
+      "x": 530,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-6-X41-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 218
+    },
+    {
+      "id": "pick-place-terminal-index-6-X42-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "XT16:2",
+      "x": 105,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-6-X42-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "A2/018 · X42 · 3209510",
+      "x": 235,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-6-X42-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "PLC output group feed test",
+      "x": 530,
+      "y": 248
+    },
+    {
+      "id": "pick-place-terminal-index-6-X42-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 266
+    },
+    {
+      "id": "pick-place-terminal-index-6-X43-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "XT16:3",
+      "x": 105,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-6-X43-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "A2/018 · X43 · 3209510",
+      "x": 235,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-6-X43-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "PLC output group return test",
+      "x": 530,
+      "y": 296
+    },
+    {
+      "id": "pick-place-terminal-index-6-X43-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
+      "text": "Pin 1 · global-net-4 / Pin 2 · global-net-4",
+      "x": 235,
+      "y": 314
+    },
+    {
+      "id": "pick-place-terminal-index-6-scope",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-6",
       "text": "Export the terminal list after wiring edits to see current net members.",
       "x": 105,
       "y": 610
@@ -7694,7 +8015,7 @@
       "id": "pick-place-layout-cabinet-zone-title-5",
       "kind": "text",
       "sheetId": "pick-place-layout-cabinet",
-      "text": "Feedback test access",
+      "text": "Feedback and output supply test access",
       "x": 627,
       "y": 458
     },
@@ -7724,6 +8045,34 @@
       "sheetId": "pick-place-layout-cabinet",
       "text": "A2/017",
       "x": 634,
+      "y": 521
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT16",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 718,
+      "y": 476,
+      "x2": 802,
+      "y2": 537,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT16-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT16",
+      "x": 725,
+      "y": 499
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT16-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/018",
+      "x": 725,
       "y": 521
     },
     {
@@ -8050,7 +8399,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.17",
+      "text": "Design reference · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -8114,7 +8463,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.17",
+      "text": "Drawing register · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -8391,6 +8740,22 @@
       "y": 568
     },
     {
+      "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/018",
+      "x": 105,
+      "y": 591
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "PLC output group supply disconnect and test access",
+      "x": 215,
+      "y": 591
+    },
+    {
       "id": "pick-place-document-index-title",
       "kind": "text",
       "sheetId": "pick-place-document-index",
@@ -8402,7 +8767,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.17",
+      "text": "Drawing register · Revision 1.18",
       "x": 105,
       "y": 150
     },
@@ -8677,9 +9042,121 @@
       "text": "Terminal strip index · XT14:1 to XT15:4",
       "x": 215,
       "y": 568
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-6-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/016",
+      "x": 105,
+      "y": 591
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-6-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Terminal strip index · XT16:1 to XT16:3",
+      "x": 215,
+      "y": 591
     }
   ],
   "crossSheetConnections": [
+    {
+      "id": "dq-feed-source",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "dq-feed-source-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 144
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-output-supply-disconnect",
+            "targetRef": "X41"
+          }
+        },
+        {
+          "sheetId": "pick-place-output-supply-disconnect",
+          "wireId": "dq-feed-source-field",
+          "point": {
+            "x": 215,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dq-feed",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "dq-feed-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 352
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-output-supply-disconnect",
+            "targetRef": "X42"
+          }
+        },
+        {
+          "sheetId": "pick-place-output-supply-disconnect",
+          "wireId": "dq-feed-field",
+          "point": {
+            "x": 960,
+            "y": 270
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dq-return-test",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-plc",
+          "wireId": "dq-return-test-cabinet",
+          "point": {
+            "x": 1020,
+            "y": 602
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-output-supply-disconnect",
+            "targetRef": "X43"
+          }
+        },
+        {
+          "sheetId": "pick-place-output-supply-disconnect",
+          "wireId": "dq-return-test-field",
+          "point": {
+            "x": 215,
+            "y": 420
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-plc",
+            "targetRef": "X2"
+          }
+        }
+      ]
+    },
     {
       "id": "sensor-feed",
       "name": "+24 V DC",
