@@ -17,7 +17,7 @@ const cableSchedule = 'marshalling-cable-schedule';
 const cpuDisconnect = 'marshalling-cpu-disconnect';
 const pressureDisconnect = 'marshalling-pressure-disconnect';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.8',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.9',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -267,6 +267,25 @@ scheduleText(cableSchedule + '-columns', 140, 'Cable and core | Signal | Drawing
   scheduleText(cableSchedule + '-' + key, 180 + 43 * index, [key, rows[0].potential, ...ends].join(' | '));
 });
 scheduleText(cableSchedule + '-scope', 690, 'Export the Cable Schedule after editing to get the current cable assignments.');
+
+const ioSchedule = 'marshalling-io-schedule';
+const ioReport = engine.plcIoList(wiredProject);
+if (!ioReport.valid) throw Error(ioReport.errors.join(' '));
+project.sheets.push({ id: ioSchedule, number: 'A4/002', name: 'PLC I/O and connected terminals', projectSectionId: 'A4' });
+const ioText = (id, x, y, text) =>
+  project.objects.push({ id: ioSchedule + '-' + id, sheetId: ioSchedule, kind: 'text', x, y, text });
+ioText('title', 105, 96, 'WIRED PLC CHANNELS AND CONNECTED TERMINALS');
+let rowY = 146;
+for (const row of ioReport.rows.filter(row => row.netId)) {
+  const key = row.ref.toLowerCase() + '-' + row.terminal.replace(':', '-').toLowerCase();
+  ioText(key, 105, rowY, [row.sheet, row.ref, row.partNumber, row.terminal, row.channel].join(' | '));
+  for (let index = 0; index < row.connectedPins.length; index += 4) {
+    rowY += 25;
+    ioText(key + '-pins-' + index, 135, rowY, row.connectedPins.slice(index, index + 4).join(' · '));
+  }
+  rowY += 46;
+}
+ioText('scope', 105, rowY, 'Export the PLC I/O list after editing to get the current channel assignments.');
 const serialized = engine.serializeProject(project);
 if (process.argv.includes('--write')) fs.writeFileSync(file, serialized + '\n');
 else if (!isDeepStrictEqual(JSON.parse(fs.readFileSync(file, 'utf8')), JSON.parse(serialized))) throw Error('Terminal-marshalling drawing is out of date.');
