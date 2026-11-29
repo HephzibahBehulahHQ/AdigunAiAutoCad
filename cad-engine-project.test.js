@@ -1809,20 +1809,6 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await freeDraftingPage.locator('[data-action="fit"]').click();
     assert.ok(await freeDraftingPage.locator('#draftingRulers text').count() > 3);
     if (process.env.CAD_SCREENSHOT_DIR) await freeDraftingPage.screenshot({ path: path.join(process.env.CAD_SCREENSHOT_DIR, 'free-drafting-canvas.png') });
-    await freeDraftingPage.getByRole('button', { name: 'Drawing Setup', exact: true }).click();
-    await freeDraftingPage.getByRole('menuitem', { name: 'Fit Print Frame', exact: true }).click();
-    const quickInsert = freeDraftingPage.locator('#symbolList [data-insert="phoenix-contact-3212144"]');
-    await quickInsert.click({ modifiers: ['Shift'] });
-    await freeDraftingPage.locator('#rightPanel.open [data-symbol-scale]').waitFor();
-    await quickInsert.click({ modifiers: ['Shift'] });
-    const quickBounds = await freeDraftingPage.locator('#userDrawings > [data-object]').evaluateAll(nodes => nodes.slice(-2).map(node => {
-      const { left, right, top, bottom } = node.getBoundingClientRect();
-      return { left, right, top, bottom };
-    }));
-    assert.equal(await freeDraftingPage.locator('#userDrawings > [data-object]').count(), 4);
-    const [firstQuick, secondQuick] = quickBounds;
-    assert.ok(firstQuick.right <= secondQuick.left || secondQuick.right <= firstQuick.left
-      || firstQuick.bottom <= secondQuick.top || secondQuick.bottom <= firstQuick.top);
     await freeDraftingPage.getByLabel('Display units').selectOption('mm');
     await freeDraftingPage.locator('#openCommands').click();
     await freeDraftingPage.locator('#commands').getByRole('button', { name: 'Draw distance dimension' }).click();
@@ -1847,6 +1833,20 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(dimensionProject.valid, true, dimensionProject.errors.join(' '));
     const savedDimension = dimensionProject.project.objects.find(object => object.id === dimensionId);
     assert.deepEqual([savedDimension.x1, savedDimension.x2], [0, 125]);
+    await freeDraftingPage.getByRole('button', { name: 'Drawing Setup', exact: true }).click();
+    await freeDraftingPage.getByRole('menuitem', { name: 'Fit Print Frame', exact: true }).click();
+    const quickInsert = freeDraftingPage.locator('#symbolList [data-insert="phoenix-contact-3212144"]');
+    await quickInsert.click({ modifiers: ['Shift'] });
+    await freeDraftingPage.locator('#rightPanel.open [data-symbol-scale]').waitFor();
+    await quickInsert.click({ modifiers: ['Shift'] });
+    const quickBounds = await freeDraftingPage.locator('#userDrawings > [data-object]').evaluateAll(nodes => nodes.slice(-2).map(node => {
+      const { left, right, top, bottom } = node.getBoundingClientRect();
+      return { left, right, top, bottom };
+    }));
+    assert.equal(await freeDraftingPage.locator('#userDrawings > [data-object]').count(), 5);
+    const [firstQuick, secondQuick] = quickBounds;
+    assert.ok(firstQuick.right <= secondQuick.left || secondQuick.right <= firstQuick.left
+      || firstQuick.bottom <= secondQuick.top || secondQuick.bottom <= firstQuick.top);
     await freeDraftingPage.close({ runBeforeUnload: false });
 
     const symbolPage = await context.newPage();
