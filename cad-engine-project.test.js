@@ -1266,9 +1266,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.match(await terminal.getAttribute('class'), /selected-object/);
     await wiringPage.keyboard.press('ArrowDown');
     const symbolScale = wiringPage.locator('[data-symbol-scale="' + terminalIds[0] + '"]');
+    const initialSymbolScale = await symbolScale.inputValue();
     await symbolScale.fill('4');
     await symbolScale.press('Tab');
-    assert.equal(await symbolScale.inputValue(), '1', 'resize rejects overlap with the next terminal');
+    assert.equal(await symbolScale.inputValue(), initialSymbolScale, 'resize rejects overlap with the next terminal');
     await symbolScale.fill('1.25');
     await symbolScale.press('Tab');
     assert.match(await terminal.getAttribute('transform'), /scale\(1\.25\)/);
