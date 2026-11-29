@@ -3500,7 +3500,7 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const file = path.join(__dirname, 'examples/real-projects/pneumatic-pick-place.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [56, 54, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [61, 58, 0, 0]);
   const hardware = engine.billOfMaterials(project.objects);
   assert.equal(hardware.valid, true);
   for (const row of hardware.rows) {
@@ -3582,8 +3582,8 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   assert.deepEqual(openResults.map(object => object.text), ['Separated', 'Connected', 'Connected', 'Connected', 'Connected']);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
   assert.deepEqual(nets, [
-    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X41:2,X42:1,X42:2,X44:1,X44:2,X45:1,X45:2,X47:1,X47:2,X48:1,X48:2,X51:1,X51:2,X7:1,X7:2,X9:1,X9:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2', 'A1:X10:11,S1:14,X52:1,X52:2', 'A1:X10:12,S2:22,X53:1,X53:2',
-    'A1:X10:2,A1:X10:6,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,K1:A2,K2:A2,K3:A2,K4:A2,K5:A2,K6:A2,PS1:-,X28:1,X28:2,X2:1,X2:2,X43:1,X43:2,X46:1,X46:2',
+    'A1:X10:1,A1:X12:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X41:2,X42:1,X42:2,X44:1,X44:2,X45:1,X45:2,X47:1,X47:2,X48:1,X48:2,X51:1,X51:2,X54:1,X54:2,X56:1,X56:2,X7:1,X7:2,X9:1,X9:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2', 'A1:X10:11,S1:14,X52:1,X52:2', 'A1:X10:12,S2:22,X53:1,X53:2',
+    'A1:X10:2,A1:X10:6,A1:X12:2,B1:3,B2:3,H1:X2,H2:X2,K1:A2,K2:A2,K3:A2,K4:A2,K5:A2,K6:A2,PS1:-,X28:1,X28:2,X2:1,X2:2,X43:1,X43:2,X46:1,X46:2,X55:1,X55:2,X57:1,X57:2',
     'A1:X10:7,B1:4,X49:1,X49:2', 'A1:X10:8,B2:4,X50:1,X50:2', 'A1:X10:9,X37:1,X37:2,X39:1,X39:2,X8:1,X8:2', 'A1:X12:3,K1:A1,X33:1,X33:2,X35:1,X35:2', 'A1:X12:4,K2:A1,X34:1,X34:2,X36:1,X36:2', 'A1:X12:5,K3:A1,K5:A1,X29:1,X29:2,X31:1,X31:2', 'A1:X12:6,K4:A1,K6:A1,X30:1,X30:2,X32:1,X32:2',
     'A1:X12:7,H1:X1', 'A1:X12:8,H2:X1',
     'K1:11,X3:1,X3:2', 'K1:14,X4:1,X4:2', 'K2:11,X5:1,X5:2', 'K2:14,X6:1,X6:2',
@@ -3592,10 +3592,10 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const opened = structuredClone(project);
   opened.objects.find(object => object.ref === 'X26').properties.knifePosition = 'open';
   const openedNets = engine.analyzeProject(opened).globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(','));
-  assert.ok(openedNets.includes('B1:1,B2:1,X26:2,X27:1,X27:2'));
+  assert.ok(openedNets.includes('B1:1,B2:1,X26:2,X27:1,X27:2,X54:1,X54:2,X56:1,X56:2'));
   assert.ok(openedNets.some(net => net.includes('PS1:+') && net.includes('A1:X12:1') && net.includes('X26:1') && !net.includes('B1:1')));
   for (const [ref, upstream, downstream, other] of [
-    ['X41', 'A1:X10:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X44:1,X44:2,X45:1,X45:2,X47:1,X47:2,X48:1,X48:2,X51:1,X51:2,X7:1,X7:2,X9:1,X9:2', 'A1:X12:1,X41:2,X42:1,X42:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2'],
+    ['X41', 'A1:X10:1,B1:1,B2:1,PS1:+,S1:13,S2:21,X1:1,X1:2,X26:1,X26:2,X27:1,X27:2,X41:1,X44:1,X44:2,X45:1,X45:2,X47:1,X47:2,X48:1,X48:2,X51:1,X51:2,X54:1,X54:2,X56:1,X56:2,X7:1,X7:2,X9:1,X9:2', 'A1:X12:1,X41:2,X42:1,X42:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2'],
     ['X37', 'A1:X10:9,X37:1', 'X37:2,X39:1,X39:2,X8:1,X8:2', 'A1:X10:10,X10:1,X10:2,X38:1,X38:2,X40:1,X40:2'],
     ['X38', 'A1:X10:10,X38:1', 'X10:1,X10:2,X38:2,X40:1,X40:2', 'A1:X10:9,X37:1,X37:2,X39:1,X39:2,X8:1,X8:2'],
     ['X33', 'A1:X12:3,X33:1', 'K1:A1,X33:2,X35:1,X35:2', 'A1:X12:4,K2:A1,X34:1,X34:2,X36:1,X36:2'],

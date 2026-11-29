@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.26",
+  "revision": "1.27",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -32,7 +32,7 @@
     {
       "id": "pick-place-position-sensors",
       "number": "A2/002",
-      "name": "Retracted and extended position sensing",
+      "name": "Slide sensor supply marshalling",
       "projectSectionId": "A2"
     },
     {
@@ -168,6 +168,18 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "pick-place-retracted-sensor",
+      "number": "A2/025",
+      "name": "B1 retracted sensor cable termination",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "pick-place-extended-sensor",
+      "number": "A2/026",
+      "name": "B2 extended sensor cable termination",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "pick-place-layout-cabinet",
       "number": "A3/001",
       "name": "Control cabinet mounting zones",
@@ -278,7 +290,7 @@
     {
       "id": "pick-place-terminal-index-7",
       "number": "A4/017",
-      "name": "Terminal strip index · XT19:1 to XT20:3",
+      "name": "Terminal strip index · XT19:1 to XT21:3",
       "projectSectionId": "A4"
     },
     {
@@ -340,6 +352,24 @@
       "number": "A4/027",
       "name": "Modeled hardware bill of materials",
       "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-cable-w-04",
+      "number": "A4/028",
+      "name": "W-04 · B1 retracted sensor cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-cable-w-05",
+      "number": "A4/029",
+      "name": "W-05 · B2 extended sensor cable schedule",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-terminal-index-8",
+      "number": "A4/030",
+      "name": "Terminal strip index · XT21:4 to XT21:4",
+      "projectSectionId": "A4"
     }
   ],
   "objects": [
@@ -400,7 +430,7 @@
       "componentId": "ifm-ifs204",
       "ref": "B1",
       "x": 630,
-      "y": 290,
+      "y": 345,
       "rotation": 0,
       "properties": {
         "marking": "Slide retracted",
@@ -408,7 +438,7 @@
         "sensingTarget": "",
         "comment": ""
       },
-      "sheetId": "pick-place-position-sensors"
+      "sheetId": "pick-place-retracted-sensor"
     },
     {
       "schemaVersion": 1,
@@ -417,7 +447,7 @@
       "componentId": "ifm-ifs204",
       "ref": "B2",
       "x": 630,
-      "y": 435,
+      "y": 345,
       "rotation": 0,
       "properties": {
         "marking": "Slide extended",
@@ -425,7 +455,7 @@
         "sensingTarget": "",
         "comment": ""
       },
-      "sheetId": "pick-place-position-sensors"
+      "sheetId": "pick-place-extended-sensor"
     },
     {
       "id": "control-feed-trunk",
@@ -1192,7 +1222,24 @@
       }
     },
     {
-      "id": "b1-feed",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x54",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X54",
+      "x": 650,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT21",
+        "position": "1",
+        "marking": "B1 +24 V DC",
+        "comment": ""
+      },
+      "sheetId": "pick-place-position-sensors"
+    },
+    {
+      "id": "x54-trunk",
       "sheetId": "pick-place-position-sensors",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -1202,18 +1249,171 @@
       "y": 270,
       "x1": 390,
       "y1": 270,
-      "x2": 580,
+      "x2": 615,
       "y2": 270,
       "pinAttachments": {
         "start": null,
         "end": {
-          "instanceId": "b1",
-          "pinId": "pin-1-lplus"
+          "instanceId": "x54",
+          "pinId": "level-1-left"
         }
       }
     },
     {
-      "id": "b2-feed",
+      "id": "b1-cable-1-cabinet",
+      "sheetId": "pick-place-position-sensors",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 685,
+      "y": 270,
+      "x1": 685,
+      "y1": 270,
+      "x2": 960,
+      "y2": 270,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x54",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "1"
+    },
+    {
+      "id": "b1-cable-1-field",
+      "sheetId": "pick-place-retracted-sensor",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 580,
+      "y": 325,
+      "x1": 580,
+      "y1": 325,
+      "x2": 215,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b1",
+          "pinId": "pin-1-lplus"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "1"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x55",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X55",
+      "x": 650,
+      "y": 335,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT21",
+        "position": "2",
+        "marking": "B1 0 V",
+        "comment": ""
+      },
+      "sheetId": "pick-place-position-sensors"
+    },
+    {
+      "id": "x55-trunk",
+      "sheetId": "pick-place-position-sensors",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 435,
+      "y": 455,
+      "x1": 435,
+      "y1": 455,
+      "x2": 615,
+      "y2": 335,
+      "bends": [
+        {
+          "x": 435,
+          "y": 335
+        }
+      ],
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x55",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b1-cable-3-cabinet",
+      "sheetId": "pick-place-position-sensors",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 685,
+      "y": 335,
+      "x1": 685,
+      "y1": 335,
+      "x2": 960,
+      "y2": 335,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x55",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "3"
+    },
+    {
+      "id": "b1-cable-3-field",
+      "sheetId": "pick-place-retracted-sensor",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 580,
+      "y": 365,
+      "x1": 580,
+      "y1": 365,
+      "x2": 215,
+      "y2": 365,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b1",
+          "pinId": "pin-3-lminus"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "3"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x56",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X56",
+      "x": 650,
+      "y": 400,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT21",
+        "position": "3",
+        "marking": "B2 +24 V DC",
+        "comment": ""
+      },
+      "sheetId": "pick-place-position-sensors"
+    },
+    {
+      "id": "x56-trunk",
       "sheetId": "pick-place-position-sensors",
       "kind": "wire",
       "potential": "+24 V DC",
@@ -1223,24 +1423,87 @@
       "y": 270,
       "x1": 390,
       "y1": 270,
-      "x2": 580,
-      "y2": 415,
+      "x2": 615,
+      "y2": 400,
       "bends": [
         {
           "x": 390,
-          "y": 415
+          "y": 400
         }
       ],
       "pinAttachments": {
         "start": null,
         "end": {
+          "instanceId": "x56",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "b2-cable-1-cabinet",
+      "sheetId": "pick-place-position-sensors",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 685,
+      "y": 400,
+      "x1": 685,
+      "y1": 400,
+      "x2": 960,
+      "y2": 400,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x56",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-05",
+      "coreId": "1"
+    },
+    {
+      "id": "b2-cable-1-field",
+      "sheetId": "pick-place-extended-sensor",
+      "kind": "wire",
+      "potential": "+24 V DC",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "x": 580,
+      "y": 325,
+      "x1": 580,
+      "y1": 325,
+      "x2": 215,
+      "y2": 325,
+      "pinAttachments": {
+        "start": {
           "instanceId": "b2",
           "pinId": "pin-1-lplus"
-        }
-      }
+        },
+        "end": null
+      },
+      "cableId": "W-05",
+      "coreId": "1"
     },
     {
-      "id": "b1-return",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x57",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X57",
+      "x": 650,
+      "y": 455,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT21",
+        "position": "4",
+        "marking": "B2 0 V",
+        "comment": ""
+      },
+      "sheetId": "pick-place-position-sensors"
+    },
+    {
+      "id": "x57-trunk",
       "sheetId": "pick-place-position-sensors",
       "kind": "wire",
       "potential": "0 V",
@@ -1250,42 +1513,61 @@
       "y": 455,
       "x1": 435,
       "y1": 455,
-      "x2": 580,
-      "y2": 310,
-      "bends": [
-        {
-          "x": 435,
-          "y": 310
-        }
-      ],
-      "pinAttachments": {
-        "start": null,
-        "end": {
-          "instanceId": "b1",
-          "pinId": "pin-3-lminus"
-        }
-      }
-    },
-    {
-      "id": "b2-return",
-      "sheetId": "pick-place-position-sensors",
-      "kind": "wire",
-      "potential": "0 V",
-      "stroke": "#164eac",
-      "strokeWidth": 1.5,
-      "x": 435,
-      "y": 455,
-      "x1": 435,
-      "y1": 455,
-      "x2": 580,
+      "x2": 615,
       "y2": 455,
       "pinAttachments": {
         "start": null,
         "end": {
-          "instanceId": "b2",
-          "pinId": "pin-3-lminus"
+          "instanceId": "x57",
+          "pinId": "level-1-left"
         }
       }
+    },
+    {
+      "id": "b2-cable-3-cabinet",
+      "sheetId": "pick-place-position-sensors",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 685,
+      "y": 455,
+      "x1": 685,
+      "y1": 455,
+      "x2": 960,
+      "y2": 455,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x57",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-05",
+      "coreId": "3"
+    },
+    {
+      "id": "b2-cable-3-field",
+      "sheetId": "pick-place-extended-sensor",
+      "kind": "wire",
+      "potential": "0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "x": 580,
+      "y": 365,
+      "x1": 580,
+      "y1": 365,
+      "x2": 215,
+      "y2": 365,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2",
+          "pinId": "pin-3-lminus"
+        },
+        "end": null
+      },
+      "cableId": "W-05",
+      "coreId": "3"
     },
     {
       "schemaVersion": 1,
@@ -1376,28 +1658,32 @@
           "pinId": "level-1-left"
         },
         "end": null
-      }
+      },
+      "cableId": "W-04",
+      "coreId": "2"
     },
     {
       "id": "b1-signal-field",
-      "sheetId": "pick-place-position-sensors",
+      "sheetId": "pick-place-retracted-sensor",
       "kind": "wire",
       "potential": "B1 retracted feedback",
       "stroke": "#38734b",
       "strokeWidth": 1.5,
       "x": 680,
-      "y": 290,
+      "y": 345,
       "x1": 680,
-      "y1": 290,
+      "y1": 345,
       "x2": 960,
-      "y2": 290,
+      "y2": 345,
       "pinAttachments": {
         "start": {
           "instanceId": "b1",
           "pinId": "pin-4-output"
         },
         "end": null
-      }
+      },
+      "cableId": "W-04",
+      "coreId": "2"
     },
     {
       "schemaVersion": 1,
@@ -1488,28 +1774,32 @@
           "pinId": "level-1-left"
         },
         "end": null
-      }
+      },
+      "cableId": "W-05",
+      "coreId": "2"
     },
     {
       "id": "b2-signal-field",
-      "sheetId": "pick-place-position-sensors",
+      "sheetId": "pick-place-extended-sensor",
       "kind": "wire",
       "potential": "B2 extended feedback",
       "stroke": "#38734b",
       "strokeWidth": 1.5,
       "x": 680,
-      "y": 435,
+      "y": 345,
       "x1": 680,
-      "y1": 435,
+      "y1": 345,
       "x2": 960,
-      "y2": 435,
+      "y2": 345,
       "pinAttachments": {
         "start": {
           "instanceId": "b2",
           "pinId": "pin-4-output"
         },
         "end": null
-      }
+      },
+      "cableId": "W-05",
+      "coreId": "2"
     },
     {
       "schemaVersion": 1,
@@ -4866,7 +5156,7 @@
       "kind": "text",
       "x": 105,
       "y": 100,
-      "text": "SLIDE POSITION SENSORS · B1 AND B2"
+      "text": "SLIDE SENSOR SUPPLY MARSHALLING · XT21"
     },
     {
       "id": "pick-place-position-sensors-note-1",
@@ -4874,7 +5164,39 @@
       "kind": "text",
       "x": 105,
       "y": 588,
-      "text": "B1 and B2 report the two end positions separately. Mounting, target geometry and motion timing remain unassigned."
+      "text": "XT21 terminates the separately identified W-04 and W-05 sensor feeds and returns. Both feeds are downstream of X26."
+    },
+    {
+      "id": "pick-place-retracted-sensor-note-0",
+      "sheetId": "pick-place-retracted-sensor",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "RETRACTED POSITION SENSOR · B1"
+    },
+    {
+      "id": "pick-place-retracted-sensor-note-1",
+      "sheetId": "pick-place-retracted-sensor",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "W-04 cores 1, 2 and 3 carry supply, switching output and return. B1 reports to DI a.0 through X49."
+    },
+    {
+      "id": "pick-place-extended-sensor-note-0",
+      "sheetId": "pick-place-extended-sensor",
+      "kind": "text",
+      "x": 105,
+      "y": 100,
+      "text": "EXTENDED POSITION SENSOR · B2"
+    },
+    {
+      "id": "pick-place-extended-sensor-note-1",
+      "sheetId": "pick-place-extended-sensor",
+      "kind": "text",
+      "x": 105,
+      "y": 588,
+      "text": "W-05 cores 1, 2 and 3 carry supply, switching output and return. B2 reports to DI a.1 through X50."
     },
     {
       "id": "pick-place-vacuum-pilot-note-0",
@@ -5240,7 +5562,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.26",
+      "text": "A1 hardware channel connections · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -5304,7 +5626,7 @@
       "id": "plc-io-row-0-pins-0",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A2/002 B1:4 · A2/021 X49:1 · A2/021 X49:2",
+      "text": "A2/021 X49:1 · A2/021 X49:2 · A2/025 B1:4",
       "x": 640,
       "y": 231
     },
@@ -5336,7 +5658,7 @@
       "id": "plc-io-row-1-pins-0",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A2/002 B2:4 · A2/021 X50:1 · A2/021 X50:2",
+      "text": "A2/021 X50:1 · A2/021 X50:2 · A2/026 B2:4",
       "x": 640,
       "y": 263
     },
@@ -5728,7 +6050,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -5864,7 +6186,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -6000,7 +6322,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -6136,7 +6458,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -6272,7 +6594,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -6408,7 +6730,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -6544,7 +6866,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -6744,7 +7066,7 @@
       "id": "pick-place-commission-x44-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x44",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -6944,7 +7266,7 @@
       "id": "pick-place-commission-x47-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x47",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -7112,7 +7434,7 @@
       "id": "pick-place-commission-x48-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x48",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -7280,7 +7602,7 @@
       "id": "pick-place-commission-x49-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x49",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -7480,7 +7802,7 @@
       "id": "pick-place-commission-x50-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x50",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -7680,7 +8002,7 @@
       "id": "pick-place-commission-x51-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x51",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -7880,7 +8202,7 @@
       "id": "pick-place-commission-x52-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x52",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -8048,7 +8370,7 @@
       "id": "pick-place-commission-x53-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x53",
-      "text": "Expected CAD continuity · Revision 1.26",
+      "text": "Expected CAD continuity · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -8216,7 +8538,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.26",
+      "text": "Field cable terminations · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -8336,7 +8658,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.26",
+      "text": "Field cable terminations · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -8456,7 +8778,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.26",
+      "text": "Field cable terminations · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -8597,6 +8919,310 @@
       "y": 540
     },
     {
+      "id": "pick-place-cable-w-04-title",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "W-04 · B1 RETRACTED SENSOR",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-cable-w-04-revision",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Field cable terminations · Revision 1.27",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-cable-w-04-heading-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Core",
+      "x": 105,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-04-heading-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Function",
+      "x": 185,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-04-heading-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Cabinet side",
+      "x": 440,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-04-heading-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Field side",
+      "x": 720,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-04-core-1-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "1",
+      "x": 105,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-04-core-1-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Sensor supply",
+      "x": 185,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-04-core-1-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "A2/002 · X54:2",
+      "x": 440,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-04-core-1-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "A2/025 · B1:1",
+      "x": 720,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-04-core-2-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "2",
+      "x": 105,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-04-core-2-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Switching output",
+      "x": 185,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-04-core-2-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "A2/021 · X49:1",
+      "x": 440,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-04-core-2-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "A2/025 · B1:4",
+      "x": 720,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-04-core-3-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "3",
+      "x": 105,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-04-core-3-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Sensor return",
+      "x": 185,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-04-core-3-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "A2/002 · X55:2",
+      "x": 440,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-04-core-3-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "A2/025 · B1:3",
+      "x": 720,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-04-scope",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-04",
+      "text": "Cable type, conductor size and installed length are unassigned. Export the cable schedule after edits.",
+      "x": 105,
+      "y": 540
+    },
+    {
+      "id": "pick-place-cable-w-05-title",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "W-05 · B2 EXTENDED SENSOR",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-cable-w-05-revision",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Field cable terminations · Revision 1.27",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-cable-w-05-heading-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Core",
+      "x": 105,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-05-heading-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Function",
+      "x": 185,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-05-heading-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Cabinet side",
+      "x": 440,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-05-heading-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Field side",
+      "x": 720,
+      "y": 215
+    },
+    {
+      "id": "pick-place-cable-w-05-core-1-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "1",
+      "x": 105,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-05-core-1-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Sensor supply",
+      "x": 185,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-05-core-1-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "A2/002 · X56:2",
+      "x": 440,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-05-core-1-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "A2/026 · B2:1",
+      "x": 720,
+      "y": 270
+    },
+    {
+      "id": "pick-place-cable-w-05-core-2-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "2",
+      "x": 105,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-05-core-2-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Switching output",
+      "x": 185,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-05-core-2-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "A2/021 · X50:1",
+      "x": 440,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-05-core-2-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "A2/026 · B2:4",
+      "x": 720,
+      "y": 330
+    },
+    {
+      "id": "pick-place-cable-w-05-core-3-0",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "3",
+      "x": 105,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-05-core-3-1",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Sensor return",
+      "x": 185,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-05-core-3-2",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "A2/002 · X57:2",
+      "x": 440,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-05-core-3-3",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "A2/026 · B2:3",
+      "x": 720,
+      "y": 390
+    },
+    {
+      "id": "pick-place-cable-w-05-scope",
+      "kind": "text",
+      "sheetId": "pick-place-cable-w-05",
+      "text": "Cable type, conductor size and installed length are unassigned. Export the cable schedule after edits.",
+      "x": 105,
+      "y": 540
+    },
+    {
       "id": "pick-place-terminal-index-1-title",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
@@ -8608,7 +9234,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.26",
+      "text": "Saved wiring · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -8864,7 +9490,7 @@
       "id": "pick-place-terminal-index-1-X8-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
+      "text": "Pin 1 · global-net-15 / Pin 2 · global-net-15",
       "x": 235,
       "y": 554
     },
@@ -8888,7 +9514,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.26",
+      "text": "Saved wiring · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -9168,7 +9794,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.26",
+      "text": "Saved wiring · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -9448,7 +10074,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.26",
+      "text": "Saved wiring · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -9608,7 +10234,7 @@
       "id": "pick-place-terminal-index-4-X29-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
+      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
       "x": 235,
       "y": 410
     },
@@ -9640,7 +10266,7 @@
       "id": "pick-place-terminal-index-4-X31-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
+      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
       "x": 235,
       "y": 458
     },
@@ -9672,7 +10298,7 @@
       "id": "pick-place-terminal-index-4-X30-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
+      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
       "x": 235,
       "y": 506
     },
@@ -9704,7 +10330,7 @@
       "id": "pick-place-terminal-index-4-X32-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Pin 1 · global-net-13 / Pin 2 · global-net-13",
+      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
       "x": 235,
       "y": 554
     },
@@ -9728,7 +10354,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.26",
+      "text": "Saved wiring · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -9760,7 +10386,7 @@
       "id": "pick-place-terminal-index-5-X33-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-8 / Pin 2 · global-net-8",
+      "text": "Pin 1 · global-net-9 / Pin 2 · global-net-9",
       "x": 235,
       "y": 218
     },
@@ -9792,7 +10418,7 @@
       "id": "pick-place-terminal-index-5-X35-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-8 / Pin 2 · global-net-8",
+      "text": "Pin 1 · global-net-9 / Pin 2 · global-net-9",
       "x": 235,
       "y": 266
     },
@@ -9824,7 +10450,7 @@
       "id": "pick-place-terminal-index-5-X34-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-9 / Pin 2 · global-net-9",
+      "text": "Pin 1 · global-net-10 / Pin 2 · global-net-10",
       "x": 235,
       "y": 314
     },
@@ -9856,7 +10482,7 @@
       "id": "pick-place-terminal-index-5-X36-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-9 / Pin 2 · global-net-9",
+      "text": "Pin 1 · global-net-10 / Pin 2 · global-net-10",
       "x": 235,
       "y": 362
     },
@@ -9888,7 +10514,7 @@
       "id": "pick-place-terminal-index-5-X37-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
+      "text": "Pin 1 · global-net-15 / Pin 2 · global-net-15",
       "x": 235,
       "y": 410
     },
@@ -9920,7 +10546,7 @@
       "id": "pick-place-terminal-index-5-X39-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Pin 1 · global-net-14 / Pin 2 · global-net-14",
+      "text": "Pin 1 · global-net-15 / Pin 2 · global-net-15",
       "x": 235,
       "y": 458
     },
@@ -10008,7 +10634,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.26",
+      "text": "Saved wiring · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -10280,7 +10906,7 @@
       "id": "pick-place-terminal-index-7-title",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "TERMINAL STRIP INDEX · XT19:1 to XT20:3",
+      "text": "TERMINAL STRIP INDEX · XT19:1 to XT21:3",
       "x": 105,
       "y": 105
     },
@@ -10288,7 +10914,7 @@
       "id": "pick-place-terminal-index-7-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Saved wiring · Revision 1.26",
+      "text": "Saved wiring · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -10320,7 +10946,7 @@
       "id": "pick-place-terminal-index-7-X49-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Pin 1 · global-net-15 / Pin 2 · global-net-15",
+      "text": "Pin 1 · global-net-16 / Pin 2 · global-net-16",
       "x": 235,
       "y": 218
     },
@@ -10352,7 +10978,7 @@
       "id": "pick-place-terminal-index-7-X50-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Pin 1 · global-net-16 / Pin 2 · global-net-16",
+      "text": "Pin 1 · global-net-7 / Pin 2 · global-net-7",
       "x": 235,
       "y": 266
     },
@@ -10416,7 +11042,7 @@
       "id": "pick-place-terminal-index-7-X52-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Pin 1 · global-net-10 / Pin 2 · global-net-10",
+      "text": "Pin 1 · global-net-11 / Pin 2 · global-net-11",
       "x": 235,
       "y": 362
     },
@@ -10448,14 +11074,166 @@
       "id": "pick-place-terminal-index-7-X53-nets",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Pin 1 · global-net-11 / Pin 2 · global-net-11",
+      "text": "Pin 1 · global-net-12 / Pin 2 · global-net-12",
       "x": 235,
       "y": 410
+    },
+    {
+      "id": "pick-place-terminal-index-7-X54-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "XT21:1",
+      "x": 105,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-7-X54-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "A2/002 · X54 · 3209510",
+      "x": 235,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-7-X54-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "B1 +24 V DC",
+      "x": 530,
+      "y": 440
+    },
+    {
+      "id": "pick-place-terminal-index-7-X54-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 458
+    },
+    {
+      "id": "pick-place-terminal-index-7-X55-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "XT21:2",
+      "x": 105,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-7-X55-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "A2/002 · X55 · 3209510",
+      "x": 235,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-7-X55-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "B1 0 V",
+      "x": 530,
+      "y": 488
+    },
+    {
+      "id": "pick-place-terminal-index-7-X55-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "Pin 1 · global-net-4 / Pin 2 · global-net-4",
+      "x": 235,
+      "y": 506
+    },
+    {
+      "id": "pick-place-terminal-index-7-X56-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "XT21:3",
+      "x": 105,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-7-X56-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "A2/002 · X56 · 3209510",
+      "x": 235,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-7-X56-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "B2 +24 V DC",
+      "x": 530,
+      "y": 536
+    },
+    {
+      "id": "pick-place-terminal-index-7-X56-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-7",
+      "text": "Pin 1 · global-net-2 / Pin 2 · global-net-2",
+      "x": 235,
+      "y": 554
     },
     {
       "id": "pick-place-terminal-index-7-scope",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
+      "text": "Export the terminal list after wiring edits to see current net members.",
+      "x": 105,
+      "y": 610
+    },
+    {
+      "id": "pick-place-terminal-index-8-title",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-8",
+      "text": "TERMINAL STRIP INDEX · XT21:4 to XT21:4",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-terminal-index-8-revision",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-8",
+      "text": "Saved wiring · Revision 1.27",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-terminal-index-8-X57-position",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-8",
+      "text": "XT21:4",
+      "x": 105,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-8-X57-drawing",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-8",
+      "text": "A2/002 · X57 · 3209510",
+      "x": 235,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-8-X57-marking",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-8",
+      "text": "B2 0 V",
+      "x": 530,
+      "y": 200
+    },
+    {
+      "id": "pick-place-terminal-index-8-X57-nets",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-8",
+      "text": "Pin 1 · global-net-4 / Pin 2 · global-net-4",
+      "x": 235,
+      "y": 218
+    },
+    {
+      "id": "pick-place-terminal-index-8-scope",
+      "kind": "text",
+      "sheetId": "pick-place-terminal-index-8",
       "text": "Export the terminal list after wiring edits to see current net members.",
       "x": 105,
       "y": 610
@@ -11312,7 +12090,7 @@
       "id": "pick-place-layout-cabinet-zone-title-6",
       "kind": "text",
       "sheetId": "pick-place-layout-cabinet",
-      "text": "Local indicators",
+      "text": "Local indicators and sensor terminations",
       "x": 117,
       "y": 601
     },
@@ -11370,6 +12148,34 @@
       "sheetId": "pick-place-layout-cabinet",
       "text": "A2/024",
       "x": 215,
+      "y": 664
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT21",
+      "kind": "rect",
+      "sheetId": "pick-place-layout-cabinet",
+      "x": 299,
+      "y": 619,
+      "x2": 383,
+      "y2": 680,
+      "stroke": "#38627c",
+      "strokeWidth": 1.5,
+      "fill": "none"
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT21-ref",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "XT21",
+      "x": 306,
+      "y": 642
+    },
+    {
+      "id": "pick-place-layout-cabinet-XT21-sheet",
+      "kind": "text",
+      "sheetId": "pick-place-layout-cabinet",
+      "text": "A2/002",
+      "x": 306,
       "y": 664
     },
     {
@@ -11508,7 +12314,7 @@
       "id": "pick-place-layout-field-B1-sheet",
       "kind": "text",
       "sheetId": "pick-place-layout-field",
-      "text": "A2/002",
+      "text": "A2/025",
       "x": 634,
       "y": 235
     },
@@ -11536,7 +12342,7 @@
       "id": "pick-place-layout-field-B2-sheet",
       "kind": "text",
       "sheetId": "pick-place-layout-field",
-      "text": "A2/002",
+      "text": "A2/026",
       "x": 725,
       "y": 235
     },
@@ -11696,7 +12502,7 @@
       "id": "pick-place-bill-of-materials-revision",
       "kind": "text",
       "sheetId": "pick-place-bill-of-materials",
-      "text": "Saved drawing · Revision 1.26",
+      "text": "Saved drawing · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -11800,7 +12606,7 @@
       "id": "pick-place-bill-of-materials-phoenix-contact-3209510-0",
       "kind": "text",
       "sheetId": "pick-place-bill-of-materials",
-      "text": "30",
+      "text": "34",
       "x": 105,
       "y": 303
     },
@@ -12072,7 +12878,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.26",
+      "text": "Design reference · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -12136,7 +12942,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.26",
+      "text": "Drawing register · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -12162,15 +12968,15 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/002",
       "x": 105,
-      "y": 217.73913043478262
+      "y": 216.32
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-sensors-name",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Retracted and extended position sensing",
+      "text": "Slide sensor supply marshalling",
       "x": 215,
-      "y": 217.73913043478262
+      "y": 216.32
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-pilot-number",
@@ -12178,7 +12984,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/003",
       "x": 105,
-      "y": 235.47826086956522
+      "y": 232.64
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-pilot-name",
@@ -12186,7 +12992,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum pilot interface",
       "x": 215,
-      "y": 235.47826086956522
+      "y": 232.64
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-pilot-number",
@@ -12194,7 +13000,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/004",
       "x": 105,
-      "y": 253.2173913043478
+      "y": 248.96
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-pilot-name",
@@ -12202,7 +13008,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Release pilot interface",
       "x": 215,
-      "y": 253.2173913043478
+      "y": 248.96
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-number",
@@ -12210,7 +13016,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/005",
       "x": 105,
-      "y": 270.95652173913044
+      "y": 265.28
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-name",
@@ -12218,7 +13024,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum achieved switch interface",
       "x": 215,
-      "y": 270.95652173913044
+      "y": 265.28
     },
     {
       "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-number",
@@ -12226,7 +13032,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/006",
       "x": 105,
-      "y": 288.69565217391306
+      "y": 281.6
     },
     {
       "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-name",
@@ -12234,7 +13040,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Compressed-air pressure switch interface",
       "x": 215,
-      "y": 288.69565217391306
+      "y": 281.6
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-extend-number",
@@ -12242,7 +13048,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/007",
       "x": 105,
-      "y": 306.4347826086956
+      "y": 297.92
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-extend-name",
@@ -12250,7 +13056,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide extend pilot interface",
       "x": 215,
-      "y": 306.4347826086956
+      "y": 297.92
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-retract-number",
@@ -12258,7 +13064,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/008",
       "x": 105,
-      "y": 324.17391304347825
+      "y": 314.24
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-retract-name",
@@ -12266,7 +13072,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide retract pilot interface",
       "x": 215,
-      "y": 324.17391304347825
+      "y": 314.24
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-interlock-number",
@@ -12274,7 +13080,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/009",
       "x": 105,
-      "y": 341.9130434782609
+      "y": 330.56
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-interlock-name",
@@ -12282,7 +13088,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Opposite-command slide inhibit",
       "x": 215,
-      "y": 341.9130434782609
+      "y": 330.56
     },
     {
       "id": "pick-place-electrical-index-pick-place-control-supply-number",
@@ -12290,7 +13096,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/010",
       "x": 105,
-      "y": 359.6521739130435
+      "y": 346.88
     },
     {
       "id": "pick-place-electrical-index-pick-place-control-supply-name",
@@ -12298,7 +13104,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PS1 control supply and AC inlet",
       "x": 215,
-      "y": 359.6521739130435
+      "y": 346.88
     },
     {
       "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-number",
@@ -12306,7 +13112,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/011",
       "x": 105,
-      "y": 377.3913043478261
+      "y": 363.2
     },
     {
       "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-name",
@@ -12314,7 +13120,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Cabinet protective-earth distribution",
       "x": 215,
-      "y": 377.3913043478261
+      "y": 363.2
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-protective-earth-number",
@@ -12322,7 +13128,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/012",
       "x": 105,
-      "y": 395.1304347826087
+      "y": 379.52
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-protective-earth-name",
@@ -12330,7 +13136,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote valve and slide frame PE terminals",
       "x": 215,
-      "y": 395.1304347826087
+      "y": 379.52
     },
     {
       "id": "pick-place-electrical-index-pick-place-local-operator-station-number",
@@ -12338,7 +13144,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/013",
       "x": 105,
-      "y": 412.8695652173913
+      "y": 395.84000000000003
     },
     {
       "id": "pick-place-electrical-index-pick-place-local-operator-station-name",
@@ -12346,7 +13152,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Local start and operational stop station",
       "x": 215,
-      "y": 412.8695652173913
+      "y": 395.84000000000003
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-test-access-number",
@@ -12354,7 +13160,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/014",
       "x": 105,
-      "y": 430.60869565217394
+      "y": 412.15999999999997
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-test-access-name",
@@ -12362,7 +13168,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Position sensor feed disconnect and test terminals",
       "x": 215,
-      "y": 430.60869565217394
+      "y": 412.15999999999997
     },
     {
       "id": "pick-place-electrical-index-pick-place-motion-command-test-number",
@@ -12370,7 +13176,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/015",
       "x": 105,
-      "y": 448.3478260869565
+      "y": 428.48
     },
     {
       "id": "pick-place-electrical-index-pick-place-motion-command-test-name",
@@ -12378,7 +13184,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide command disconnect and test terminals",
       "x": 215,
-      "y": 448.3478260869565
+      "y": 428.48
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-command-test-number",
@@ -12386,7 +13192,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/016",
       "x": 105,
-      "y": 466.0869565217391
+      "y": 444.8
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-command-test-name",
@@ -12394,7 +13200,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum and release command disconnect and test terminals",
       "x": 215,
-      "y": 466.0869565217391
+      "y": 444.8
     },
     {
       "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-number",
@@ -12402,7 +13208,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/017",
       "x": 105,
-      "y": 483.82608695652175
+      "y": 461.12
     },
     {
       "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-name",
@@ -12410,7 +13216,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum and air-pressure feedback test terminals",
       "x": 215,
-      "y": 483.82608695652175
+      "y": 461.12
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-number",
@@ -12418,7 +13224,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/018",
       "x": 105,
-      "y": 501.5652173913044
+      "y": 477.44
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-name",
@@ -12426,7 +13232,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PLC output group supply disconnect and test access",
       "x": 215,
-      "y": 501.5652173913044
+      "y": 477.44
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-number",
@@ -12434,7 +13240,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/019",
       "x": 105,
-      "y": 519.304347826087
+      "y": 493.76
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-name",
@@ -12442,7 +13248,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PLC CPU supply disconnect and test access",
       "x": 215,
-      "y": 519.304347826087
+      "y": 493.76
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-switch-supply-number",
@@ -12450,7 +13256,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/020",
       "x": 105,
-      "y": 537.0434782608695
+      "y": 510.08
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-switch-supply-name",
@@ -12458,7 +13264,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Field switch supply disconnects",
       "x": 215,
-      "y": 537.0434782608695
+      "y": 510.08
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-signal-disconnects-number",
@@ -12466,7 +13272,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/021",
       "x": 105,
-      "y": 554.7826086956522
+      "y": 526.4
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-signal-disconnects-name",
@@ -12474,7 +13280,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide position signal disconnects",
       "x": 215,
-      "y": 554.7826086956522
+      "y": 526.4
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-number",
@@ -12482,7 +13288,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/022",
       "x": 105,
-      "y": 572.5217391304348
+      "y": 542.72
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-name",
@@ -12490,7 +13296,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Operator station cable disconnects",
       "x": 215,
-      "y": 572.5217391304348
+      "y": 542.72
     },
     {
       "id": "pick-place-electrical-index-pick-place-ready-indicator-number",
@@ -12498,7 +13304,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/023",
       "x": 105,
-      "y": 590.2608695652174
+      "y": 559.04
     },
     {
       "id": "pick-place-electrical-index-pick-place-ready-indicator-name",
@@ -12506,7 +13312,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Local cycle-ready indicator",
       "x": 215,
-      "y": 590.2608695652174
+      "y": 559.04
     },
     {
       "id": "pick-place-electrical-index-pick-place-fault-indicator-number",
@@ -12514,13 +13320,45 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/024",
       "x": 105,
-      "y": 608
+      "y": 575.36
     },
     {
       "id": "pick-place-electrical-index-pick-place-fault-indicator-name",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
       "text": "Local fault-request indicator",
+      "x": 215,
+      "y": 575.36
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-retracted-sensor-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/025",
+      "x": 105,
+      "y": 591.6800000000001
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-retracted-sensor-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "B1 retracted sensor cable termination",
+      "x": 215,
+      "y": 591.6800000000001
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-extended-sensor-number",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "A2/026",
+      "x": 105,
+      "y": 608
+    },
+    {
+      "id": "pick-place-electrical-index-pick-place-extended-sensor-name",
+      "kind": "text",
+      "sheetId": "pick-place-electrical-index",
+      "text": "B2 extended sensor cable termination",
       "x": 215,
       "y": 608
     },
@@ -12536,7 +13374,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.26",
+      "text": "Drawing register · Revision 1.27",
       "x": 105,
       "y": 150
     },
@@ -12562,7 +13400,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A3/002",
       "x": 105,
-      "y": 214.57142857142858
+      "y": 213.16129032258064
     },
     {
       "id": "pick-place-document-index-pick-place-layout-field-name",
@@ -12570,7 +13408,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Field equipment and connection zones",
       "x": 215,
-      "y": 214.57142857142858
+      "y": 213.16129032258064
     },
     {
       "id": "pick-place-document-index-pick-place-plc-io-schedule-number",
@@ -12578,7 +13416,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/001",
       "x": 105,
-      "y": 229.14285714285714
+      "y": 226.32258064516128
     },
     {
       "id": "pick-place-document-index-pick-place-plc-io-schedule-name",
@@ -12586,7 +13424,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Wired PLC I/O schedule",
       "x": 215,
-      "y": 229.14285714285714
+      "y": 226.32258064516128
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x33-number",
@@ -12594,7 +13432,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/002",
       "x": 105,
-      "y": 243.71428571428572
+      "y": 239.48387096774195
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x33-name",
@@ -12602,7 +13440,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Vacuum command continuity checks",
       "x": 215,
-      "y": 243.71428571428572
+      "y": 239.48387096774195
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x34-number",
@@ -12610,7 +13448,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/003",
       "x": 105,
-      "y": 258.2857142857143
+      "y": 252.6451612903226
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x34-name",
@@ -12618,7 +13456,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Release command continuity checks",
       "x": 215,
-      "y": 258.2857142857143
+      "y": 252.6451612903226
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x29-number",
@@ -12626,7 +13464,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/004",
       "x": 105,
-      "y": 272.8571428571429
+      "y": 265.80645161290323
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x29-name",
@@ -12634,7 +13472,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Slide extend command continuity checks",
       "x": 215,
-      "y": 272.8571428571429
+      "y": 265.80645161290323
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x30-number",
@@ -12642,7 +13480,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/005",
       "x": 105,
-      "y": 287.42857142857144
+      "y": 278.9677419354839
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x30-name",
@@ -12650,7 +13488,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Slide retract command continuity checks",
       "x": 215,
-      "y": 287.42857142857144
+      "y": 278.9677419354839
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x37-number",
@@ -12658,7 +13496,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/006",
       "x": 105,
-      "y": 302
+      "y": 292.1290322580645
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x37-name",
@@ -12666,7 +13504,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Vacuum achieved feedback continuity checks",
       "x": 215,
-      "y": 302
+      "y": 292.1290322580645
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x38-number",
@@ -12674,7 +13512,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/007",
       "x": 105,
-      "y": 316.57142857142856
+      "y": 305.2903225806452
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x38-name",
@@ -12682,7 +13520,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Air pressure ready feedback continuity checks",
       "x": 215,
-      "y": 316.57142857142856
+      "y": 305.2903225806452
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-01-number",
@@ -12690,7 +13528,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/008",
       "x": 105,
-      "y": 331.1428571428571
+      "y": 318.4516129032258
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-01-name",
@@ -12698,7 +13536,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-01 · Vacuum switch cable schedule",
       "x": 215,
-      "y": 331.1428571428571
+      "y": 318.4516129032258
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-02-number",
@@ -12706,7 +13544,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/009",
       "x": 105,
-      "y": 345.7142857142857
+      "y": 331.61290322580646
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-02-name",
@@ -12714,7 +13552,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-02 · Air-pressure switch cable schedule",
       "x": 215,
-      "y": 345.7142857142857
+      "y": 331.61290322580646
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-03-number",
@@ -12722,7 +13560,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/010",
       "x": 105,
-      "y": 360.2857142857143
+      "y": 344.7741935483871
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-03-name",
@@ -12730,7 +13568,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-03 · Local operator station cable schedule",
       "x": 215,
-      "y": 360.2857142857143
+      "y": 344.7741935483871
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-1-number",
@@ -12738,7 +13576,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/011",
       "x": 105,
-      "y": 374.8571428571429
+      "y": 357.93548387096774
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-1-name",
@@ -12746,7 +13584,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT1:1 to XT4:2",
       "x": 215,
-      "y": 374.8571428571429
+      "y": 357.93548387096774
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-2-number",
@@ -12754,7 +13592,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/012",
       "x": 105,
-      "y": 389.42857142857144
+      "y": 371.0967741935484
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-2-name",
@@ -12762,7 +13600,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT5:1 to XT8:2",
       "x": 215,
-      "y": 389.42857142857144
+      "y": 371.0967741935484
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-3-number",
@@ -12770,7 +13608,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/013",
       "x": 105,
-      "y": 404
+      "y": 384.258064516129
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-3-name",
@@ -12778,7 +13616,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT9:1 to XT11:2",
       "x": 215,
-      "y": 404
+      "y": 384.258064516129
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-4-number",
@@ -12786,7 +13624,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/014",
       "x": 105,
-      "y": 418.57142857142856
+      "y": 397.4193548387097
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-4-name",
@@ -12794,7 +13632,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT11:3 to XT13:4",
       "x": 215,
-      "y": 418.57142857142856
+      "y": 397.4193548387097
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-5-number",
@@ -12802,7 +13640,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/015",
       "x": 105,
-      "y": 433.1428571428571
+      "y": 410.58064516129036
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-5-name",
@@ -12810,7 +13648,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT14:1 to XT15:4",
       "x": 215,
-      "y": 433.1428571428571
+      "y": 410.58064516129036
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-6-number",
@@ -12818,7 +13656,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/016",
       "x": 105,
-      "y": 447.7142857142857
+      "y": 423.741935483871
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-6-name",
@@ -12826,7 +13664,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT16:1 to XT18:2",
       "x": 215,
-      "y": 447.7142857142857
+      "y": 423.741935483871
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-7-number",
@@ -12834,15 +13672,15 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/017",
       "x": 105,
-      "y": 462.2857142857143
+      "y": 436.9032258064516
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-7-name",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Terminal strip index · XT19:1 to XT20:3",
+      "text": "Terminal strip index · XT19:1 to XT21:3",
       "x": 215,
-      "y": 462.2857142857143
+      "y": 436.9032258064516
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x41-number",
@@ -12850,7 +13688,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/018",
       "x": 105,
-      "y": 476.85714285714283
+      "y": 450.0645161290323
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x41-name",
@@ -12858,7 +13696,7 @@
       "sheetId": "pick-place-document-index",
       "text": "PLC output group supply continuity checks",
       "x": 215,
-      "y": 476.85714285714283
+      "y": 450.0645161290323
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x44-number",
@@ -12866,7 +13704,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/019",
       "x": 105,
-      "y": 491.42857142857144
+      "y": 463.2258064516129
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x44-name",
@@ -12874,7 +13712,7 @@
       "sheetId": "pick-place-document-index",
       "text": "PLC CPU supply continuity checks",
       "x": 215,
-      "y": 491.42857142857144
+      "y": 463.2258064516129
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x47-number",
@@ -12882,7 +13720,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/020",
       "x": 105,
-      "y": 506
+      "y": 476.38709677419354
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x47-name",
@@ -12890,7 +13728,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Vacuum switch supply continuity checks",
       "x": 215,
-      "y": 506
+      "y": 476.38709677419354
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x48-number",
@@ -12898,7 +13736,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/021",
       "x": 105,
-      "y": 520.5714285714286
+      "y": 489.5483870967742
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x48-name",
@@ -12906,7 +13744,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Air-pressure switch supply continuity checks",
       "x": 215,
-      "y": 520.5714285714286
+      "y": 489.5483870967742
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x49-number",
@@ -12914,7 +13752,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/022",
       "x": 105,
-      "y": 535.1428571428571
+      "y": 502.7096774193549
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x49-name",
@@ -12922,7 +13760,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Retracted position signal continuity checks",
       "x": 215,
-      "y": 535.1428571428571
+      "y": 502.7096774193549
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x50-number",
@@ -12930,7 +13768,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/023",
       "x": 105,
-      "y": 549.7142857142858
+      "y": 515.8709677419355
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x50-name",
@@ -12938,7 +13776,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Extended position signal continuity checks",
       "x": 215,
-      "y": 549.7142857142858
+      "y": 515.8709677419355
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x51-number",
@@ -12946,7 +13784,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/024",
       "x": 105,
-      "y": 564.2857142857142
+      "y": 529.0322580645161
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x51-name",
@@ -12954,7 +13792,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Operator station common feed continuity checks",
       "x": 215,
-      "y": 564.2857142857142
+      "y": 529.0322580645161
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x52-number",
@@ -12962,7 +13800,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/025",
       "x": 105,
-      "y": 578.8571428571429
+      "y": 542.1935483870968
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x52-name",
@@ -12970,7 +13808,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Operator station Start request continuity checks",
       "x": 215,
-      "y": 578.8571428571429
+      "y": 542.1935483870968
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x53-number",
@@ -12978,7 +13816,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/026",
       "x": 105,
-      "y": 593.4285714285714
+      "y": 555.3548387096774
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x53-name",
@@ -12986,7 +13824,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Operator station Stop request continuity checks",
       "x": 215,
-      "y": 593.4285714285714
+      "y": 555.3548387096774
     },
     {
       "id": "pick-place-document-index-pick-place-bill-of-materials-number",
@@ -12994,13 +13832,61 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/027",
       "x": 105,
-      "y": 608
+      "y": 568.516129032258
     },
     {
       "id": "pick-place-document-index-pick-place-bill-of-materials-name",
       "kind": "text",
       "sheetId": "pick-place-document-index",
       "text": "Modeled hardware bill of materials",
+      "x": 215,
+      "y": 568.516129032258
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-04-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/028",
+      "x": 105,
+      "y": 581.6774193548388
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-04-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "W-04 · B1 retracted sensor cable schedule",
+      "x": 215,
+      "y": 581.6774193548388
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-05-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/029",
+      "x": 105,
+      "y": 594.8387096774194
+    },
+    {
+      "id": "pick-place-document-index-pick-place-cable-w-05-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "W-05 · B2 extended sensor cable schedule",
+      "x": 215,
+      "y": 594.8387096774194
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-8-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/030",
+      "x": 105,
+      "y": 608
+    },
+    {
+      "id": "pick-place-document-index-pick-place-terminal-index-8-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Terminal strip index · XT21:4 to XT21:4",
       "x": 215,
       "y": 608
     }
@@ -13244,7 +14130,7 @@
           "connector": {
             "direction": "right",
             "targetSheetId": "pick-place-position-sensors",
-            "targetRef": "B1"
+            "targetRef": "X54"
           }
         },
         {
@@ -13276,7 +14162,7 @@
           "connector": {
             "direction": "left",
             "targetSheetId": "pick-place-position-sensors",
-            "targetRef": "B2"
+            "targetRef": "X55"
           }
         },
         {
@@ -13321,7 +14207,135 @@
           "connector": {
             "direction": "right",
             "targetSheetId": "pick-place-position-sensors",
+            "targetRef": "X55"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-cable-1",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-position-sensors",
+          "wireId": "b1-cable-1-cabinet",
+          "point": {
+            "x": 960,
+            "y": 270
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-retracted-sensor",
+            "targetRef": "B1"
+          }
+        },
+        {
+          "sheetId": "pick-place-retracted-sensor",
+          "wireId": "b1-cable-1-field",
+          "point": {
+            "x": 215,
+            "y": 325
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-position-sensors",
+            "targetRef": "X54"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-cable-3",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-position-sensors",
+          "wireId": "b1-cable-3-cabinet",
+          "point": {
+            "x": 960,
+            "y": 335
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-retracted-sensor",
+            "targetRef": "B1"
+          }
+        },
+        {
+          "sheetId": "pick-place-retracted-sensor",
+          "wireId": "b1-cable-3-field",
+          "point": {
+            "x": 215,
+            "y": 365
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-position-sensors",
+            "targetRef": "X55"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-cable-1",
+      "name": "+24 V DC",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-position-sensors",
+          "wireId": "b2-cable-1-cabinet",
+          "point": {
+            "x": 960,
+            "y": 400
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-extended-sensor",
             "targetRef": "B2"
+          }
+        },
+        {
+          "sheetId": "pick-place-extended-sensor",
+          "wireId": "b2-cable-1-field",
+          "point": {
+            "x": 215,
+            "y": 325
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-position-sensors",
+            "targetRef": "X56"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-cable-3",
+      "name": "0 V",
+      "endpoints": [
+        {
+          "sheetId": "pick-place-position-sensors",
+          "wireId": "b2-cable-3-cabinet",
+          "point": {
+            "x": 960,
+            "y": 455
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "pick-place-extended-sensor",
+            "targetRef": "B2"
+          }
+        },
+        {
+          "sheetId": "pick-place-extended-sensor",
+          "wireId": "b2-cable-3-field",
+          "point": {
+            "x": 215,
+            "y": 365
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "pick-place-position-sensors",
+            "targetRef": "X57"
           }
         }
       ]
@@ -13371,16 +14385,16 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "pick-place-position-sensors",
+            "targetSheetId": "pick-place-retracted-sensor",
             "targetRef": "B1"
           }
         },
         {
-          "sheetId": "pick-place-position-sensors",
+          "sheetId": "pick-place-retracted-sensor",
           "wireId": "b1-signal-field",
           "point": {
             "x": 960,
-            "y": 290
+            "y": 345
           },
           "connector": {
             "direction": "right",
@@ -13435,16 +14449,16 @@
           },
           "connector": {
             "direction": "left",
-            "targetSheetId": "pick-place-position-sensors",
+            "targetSheetId": "pick-place-extended-sensor",
             "targetRef": "B2"
           }
         },
         {
-          "sheetId": "pick-place-position-sensors",
+          "sheetId": "pick-place-extended-sensor",
           "wireId": "b2-signal-field",
           "point": {
             "x": 960,
-            "y": 435
+            "y": 345
           },
           "connector": {
             "direction": "right",

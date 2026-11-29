@@ -8,6 +8,8 @@ const file = path.join(__dirname, '../examples/real-projects/pneumatic-pick-plac
 
 const cabinet = 'pick-place-plc';
 const sensors = 'pick-place-position-sensors';
+const retractedSensor = 'pick-place-retracted-sensor';
+const extendedSensor = 'pick-place-extended-sensor';
 const vacuum = 'pick-place-vacuum-pilot';
 const release = 'pick-place-release-pilot';
 const confirmation = 'pick-place-vacuum-confirmation';
@@ -34,12 +36,12 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.26',
+  revision: '1.27',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
     { id: cabinet, number: 'A2/001', name: 'PLC power and I/O', projectSectionId: 'A2' },
-    { id: sensors, number: 'A2/002', name: 'Retracted and extended position sensing', projectSectionId: 'A2' },
+    { id: sensors, number: 'A2/002', name: 'Slide sensor supply marshalling', projectSectionId: 'A2' },
     { id: vacuum, number: 'A2/003', name: 'Vacuum pilot interface', projectSectionId: 'A2' },
     { id: release, number: 'A2/004', name: 'Release pilot interface', projectSectionId: 'A2' },
     { id: confirmation, number: 'A2/005', name: 'Vacuum achieved switch interface', projectSectionId: 'A2' },
@@ -62,6 +64,8 @@ const project = {
     { id: stationTest, number: 'A2/022', name: 'Operator station cable disconnects', projectSectionId: 'A2' },
     { id: readyIndicator, number: 'A2/023', name: 'Local cycle-ready indicator', projectSectionId: 'A2' },
     { id: faultIndicator, number: 'A2/024', name: 'Local fault-request indicator', projectSectionId: 'A2' },
+    { id: retractedSensor, number: 'A2/025', name: 'B1 retracted sensor cable termination', projectSectionId: 'A2' },
+    { id: extendedSensor, number: 'A2/026', name: 'B2 extended sensor cable termination', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -111,8 +115,8 @@ function connectSheets(id, potential, cabinetEnd, fieldEnd, cable) {
 const plc = device(cabinet, 'A1', 'siemens-6es7212-1ae40-0xb0', 730, 360);
 const plus = terminal(cabinet, 'X1', 355, 234, 'XT1', '1', 'PS1 control feed');
 const zero = terminal(cabinet, 'X2', 355, 280, 'XT1', '2', 'PS1 control return');
-const b1 = device(sensors, 'B1', 'ifm-ifs204', 630, 290, { marking: 'Slide retracted' });
-const b2 = device(sensors, 'B2', 'ifm-ifs204', 630, 435, { marking: 'Slide extended' });
+const b1 = device(retractedSensor, 'B1', 'ifm-ifs204', 630, 345, { marking: 'Slide retracted' });
+const b2 = device(extendedSensor, 'B2', 'ifm-ifs204', 630, 345, { marking: 'Slide extended' });
 
 wire(cabinet, 'control-feed-trunk', '+24 V DC', pin(plus, '2'), { x: 465, y: 234 });
 wire(cabinet, 'cpu-return', '0 V', pin(zero, '2'), pin(plc, 'X10:2'), [{ x: 455, y: 280 }, { x: 455, y: 252 }]);
@@ -164,16 +168,26 @@ connectSheets('sensor-feed', '+24 V DC', cabinetPort('X1', pin(plus, '1'), 215, 
 wire(sensorTest, 'sensor-test-switched-feed', '+24 V DC', pin(sensorDisconnect, '2'), pin(sensorTestFeed, '1'));
 connectSheets('sensor-switched-feed', '+24 V DC',
   fieldPort(sensorTest, sensorTestFeed.ref, pin(sensorTestFeed, '2'), 960, 290, 'right'),
-  fieldPort(sensors, b1.ref, fieldPlus, 215, 270, 'left'));
+  fieldPort(sensors, 'X54', fieldPlus, 215, 270, 'left'));
 connectSheets('sensor-return', '0 V', cabinetPort('X2', pin(zero, '1'), 215, 280, 'left'),
-  fieldPort(sensors, b2.ref, fieldCommon, 215, 455, 'left'));
+  fieldPort(sensors, 'X55', fieldCommon, 215, 455, 'left'));
 connectSheets('sensor-test-reference', '0 V',
-  { ...fieldPort(sensors, b2.ref, fieldCommon, 215, 520, 'left'), bends: [{ x: 435, y: 520 }] },
+  { ...fieldPort(sensors, 'X55', fieldCommon, 215, 520, 'left'), bends: [{ x: 435, y: 520 }] },
   fieldPort(sensorTest, sensorTestCommon.ref, pin(sensorTestCommon, '2'), 960, 420, 'right'));
-wire(sensors, 'b1-feed', '+24 V DC', fieldPlus, pin(b1, '1'));
-wire(sensors, 'b2-feed', '+24 V DC', fieldPlus, pin(b2, '1'), [{ x: 390, y: 415 }]);
-wire(sensors, 'b1-return', '0 V', fieldCommon, pin(b1, '3'), [{ x: 435, y: 310 }]);
-wire(sensors, 'b2-return', '0 V', fieldCommon, pin(b2, '3'));
+for (const [probe, ref, position, pinNumber, potential, source, y, cableId, coreId] of [
+  [b1, 'X54', '1', '1', '+24 V DC', fieldPlus, 270, 'W-04', '1'],
+  [b1, 'X55', '2', '3', '0 V', fieldCommon, 335, 'W-04', '3'],
+  [b2, 'X56', '3', '1', '+24 V DC', fieldPlus, 400, 'W-05', '1'],
+  [b2, 'X57', '4', '3', '0 V', fieldCommon, 455, 'W-05', '3']
+]) {
+  const supply = terminal(sensors, ref, 650, y, 'XT21', position, probe.ref + ' ' + potential);
+  const anchor = pin(probe, pinNumber);
+  wire(sensors, ref.toLowerCase() + '-trunk', potential, source, pin(supply, '1'),
+    source.y === y ? undefined : [{ x: source.x, y }]);
+  connectSheets(probe.id + '-cable-' + coreId, potential,
+    fieldPort(sensors, ref, pin(supply, '2'), 960, y, 'right'),
+    fieldPort(probe.sheetId, probe.ref, anchor, 215, anchor.y, 'left'), { cableId, coreId });
+}
 for (const [probe, terminalNumber, cabinetY, bendX, signal, ref, position, y] of [
   [b1, 'X10:7', 365, 555, 'B1 retracted feedback', 'X49', '1', 265],
   [b2, 'X10:8', 410, 575, 'B2 extended feedback', 'X50', '2', 425]
@@ -187,7 +201,8 @@ for (const [probe, terminalNumber, cabinetY, bendX, signal, ref, position, y] of
     fieldPort(positionSignal, ref, pin(disconnect, '2'), 960, y, 'right'));
   connectSheets(probe.id + '-signal', signal,
     fieldPort(positionSignal, ref, pin(disconnect, '1'), 215, y, 'left'),
-    fieldPort(sensors, probe.ref, contact, 960, contact.y, 'right'));
+    fieldPort(probe.sheetId, probe.ref, contact, 960, contact.y, 'right'),
+    { cableId: probe === b1 ? 'W-04' : 'W-05', coreId: '2' });
 }
 
 const vacuumFeed = terminal(confirmation, 'X7', 470, 265, 'XT4', '1', 'Feed to external vacuum switch');
@@ -390,7 +405,9 @@ for (const [sheet, ref, terminalNumber, purpose, exitY, returnY] of [
 
 for (const [sheetId, title, text] of [
   [cabinet, 'PNEUMATIC PICK-AND-PLACE · PLC WIRING', 'XT1 receives 24 V DC from PS1. B1 and B2 report slide position. Four outputs command isolated pilot interfaces.'],
-  [sensors, 'SLIDE POSITION SENSORS · B1 AND B2', 'B1 and B2 report the two end positions separately. Mounting, target geometry and motion timing remain unassigned.'],
+  [sensors, 'SLIDE SENSOR SUPPLY MARSHALLING · XT21', 'XT21 terminates the separately identified W-04 and W-05 sensor feeds and returns. Both feeds are downstream of X26.'],
+  [retractedSensor, 'RETRACTED POSITION SENSOR · B1', 'W-04 cores 1, 2 and 3 carry supply, switching output and return. B1 reports to DI a.0 through X49.'],
+  [extendedSensor, 'EXTENDED POSITION SENSOR · B2', 'W-05 cores 1, 2 and 3 carry supply, switching output and return. B2 reports to DI a.1 through X50.'],
   [vacuum, 'VACUUM PILOT INTERFACE · K1', 'XT2 exposes the isolated normally open vacuum demand contact. The valve and its electrical supply remain external.'],
   [release, 'RELEASE PILOT INTERFACE · K2', 'XT3 exposes the isolated normally open release demand contact. PLC sequencing and pilot interlocking remain unassigned.'],
   [confirmation, 'VACUUM ACHIEVED SWITCH INTERFACE · XT4', 'W-01 carries the feed and DI a.2 return for an external contact that closes at the required vacuum. Sensor selection and threshold remain unassigned.'],
@@ -538,7 +555,9 @@ for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPl
 const cableDescriptions = {
   'W-01': ['Vacuum switch', ['External switch feed', 'Vacuum achieved return']],
   'W-02': ['Air-pressure switch', ['External switch feed', 'Air pressure ready return']],
-  'W-03': ['Local operator station', ['Station common feed', 'Start request', 'Operational stop request']]
+  'W-03': ['Local operator station', ['Station common feed', 'Start request', 'Operational stop request']],
+  'W-04': ['B1 retracted sensor', ['Sensor supply', 'Switching output', 'Sensor return']],
+  'W-05': ['B2 extended sensor', ['Sensor supply', 'Switching output', 'Sensor return']]
 };
 const wireReport = engine.wireList(wiredProject);
 if (!wireReport.valid) throw new Error(wireReport.errors.join(' '));
@@ -557,7 +576,8 @@ function cableEndLabel(row) {
 }
 for (const [index, [cableId, [destination, functions]]] of Object.entries(cableDescriptions).entries()) {
   const sheetId = 'pick-place-cable-' + cableId.toLowerCase();
-  project.sheets.push({ id: sheetId, number: 'A4/' + String(index + 8).padStart(3, '0'),
+  const sheetNumber = index < 3 ? index + 8 : index + 25;
+  project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: cableId + ' · ' + destination + ' cable schedule', projectSectionId: 'A4' });
   const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
   label('title', cableId + ' · ' + destination.toUpperCase(), 105, 105);
@@ -594,7 +614,8 @@ for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
   const sheetId = 'pick-place-terminal-index-' + (page + 1);
   const pageRows = terminals.slice(offset, offset + terminalsPerPage);
   const range = terminalPositions[offset] + ' to ' + terminalPositions[offset + pageRows.length - 1];
-  project.sheets.push({ id: sheetId, number: 'A4/' + String(page + 11).padStart(3, '0'),
+  const sheetNumber = page < 7 ? page + 11 : page + 23;
+  project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: 'Terminal strip index · ' + range, projectSectionId: 'A4' });
   const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
   label('title', 'TERMINAL STRIP INDEX · ' + range, 105, 105);
@@ -618,7 +639,7 @@ const panelLayouts = [
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
     ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18', 'XT20']],
-    ['Local indicators', ['H1', 'H2']]
+    ['Local indicators and sensor terminations', ['H1', 'H2', 'XT21']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
     ['Local operator station', ['S1', 'S2']],
