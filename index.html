@@ -2108,7 +2108,11 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const specRows=rows.map(function(row){return '<div class="property-row"><span>'+escapeHtml(row[0])+'</span><strong>'+escapeHtml(row[1])+'</strong></div>';}).join('');
     const pinSummary=def.symbol.pins.map(function(pin){return pin.localNumber+' '+pin.name;}).join(' · ');
     const behaviorNote=def.electricalFunctions?(def.electricalFunctions.simulationNote||(def.electricalFunctions.changeoverContact&&def.electricalFunctions.changeoverContact.simulation)||(def.electricalFunctions.output&&def.electricalFunctions.output.simulation)):'Pin connectivity follows the manufacturer circuit diagram.';
-    host.innerHTML='<div class="inspector-title">'+(def.family==='user-authored'?'Project symbol · ':'Verified component · ')+escapeHtml(def.model)+'</div>'+drawingAppearanceFields(obj)
+    const timing=window.AdigunCADEngine.relayTimingProfile(def);
+    host.innerHTML='<div class="inspector-title">'+(def.family==='user-authored'?'Project symbol · ':'Verified component · ')+escapeHtml(def.model)+'</div>'
+      +(timing?'<div class="inspector-block" data-relay-timing><label class="property-row"><span>Ideal coil pulse (ms)</span><input type="number" min="0.001" step="any" value="'+(timing.responseMs+timing.releaseMs+1)+'"></label>'
+        +'<button type="button" class="command-item" data-test-relay="'+escapeHtml(obj.id)+'">Run coil pulse</button><output aria-live="polite" style="white-space:pre-line"></output></div>':'')
+      +drawingAppearanceFields(obj)
     
       +'<div class="property-row"><span>Part number</span><strong>'+escapeHtml(def.manufacturerPartNumber)+'</strong></div>'
       +specRows
@@ -2199,6 +2203,24 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   });
 
   let drawStart=null,freehandPoints=null,placementPreview=null,objectDrag=null,resizeDrag=null,selectionBox=null;
+  $('#inspectorContent').addEventListener('click',event=>{
+    const button=event.target.closest('[data-test-relay]');
+    if(!button)return;
+    const relay=state.objects.find(object=>object.id===button.dataset.testRelay);
+    if(!relay)return;
+    const block=button.closest('[data-relay-timing]');
+    const duration=block.querySelector('input');
+    if(!duration.reportValidity()||!(duration.valueAsNumber>0))return;
+    const engine=window.AdigunCADEngine;
+    const pins=new Map(engine.worldPins(relay).map(pin=>[pin.id,pin.number]));
+    const timeline=engine.relayContactTimeline(relay,[
+      {timeMs:0,energized:true},{timeMs:duration.valueAsNumber,energized:false}
+    ]);
+    block.querySelector('output').textContent=timeline.map(({timeMs,connections})=>{
+      const closed=connections.map(pair=>pair.map(id=>pins.get(id)).join('–')).join(', ');
+      return timeMs+' ms · '+(closed?'Closed '+closed:'All contacts open');
+    }).join('\n');
+  });
   let wirePinIndicator=null,wireReroute=null,regionExport=false,wireVerticalFirst=false;
   function showWirePin(pin){
     if(!pin?.attachment&&!pin?.junctionHost){wirePinIndicator?.remove();return;}
