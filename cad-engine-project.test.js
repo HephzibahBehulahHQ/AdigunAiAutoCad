@@ -1338,6 +1338,17 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
         focus: await wiringPage.evaluate(() => document.activeElement.id), selected: await terminal.getAttribute('class'),
         toast: await wiringPage.locator('#toast').textContent() }));
     assert.ok(Math.abs(secondNudge.x * nominalScale / 20 - Math.round(secondNudge.x * nominalScale / 20)) < 0.001);
+    await wiringPage.keyboard.press('Control+d');
+    const duplicate = wiringPage.locator('#userDrawings [data-object^="obj-paste-"].selected-object');
+    await duplicate.waitFor();
+    const duplicateOrigin = await duplicate.evaluate(node => {
+      const { e, f } = node.transform.baseVal.consolidate().matrix;
+      return [e, f];
+    });
+    for (const coordinate of duplicateOrigin) {
+      const gridCoordinate = coordinate * nominalScale / 20;
+      assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001);
+    }
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
