@@ -1332,7 +1332,9 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await wiringPage.keyboard.press('ArrowLeft');
     const secondNudge = await position();
     const nominalScale = secondNudge.scale * 100 / compactZoom;
-    assert.ok(Math.abs((firstNudge.x - secondNudge.x) * nominalScale - 20) < 0.01);
+    assert.ok(Math.abs((firstNudge.x - secondNudge.x) * nominalScale - 20) < 0.01,
+      JSON.stringify({ firstNudge, secondNudge, compactZoom, grid: await wiringPage.locator('#gridSpacing').textContent(),
+        focus: await wiringPage.evaluate(() => document.activeElement.id), selected: await terminal.getAttribute('class') }));
     assert.ok(Math.abs(secondNudge.x * nominalScale / 20 - Math.round(secondNudge.x * nominalScale / 20)) < 0.001);
     await wiringPage.close({ runBeforeUnload: false });
 
