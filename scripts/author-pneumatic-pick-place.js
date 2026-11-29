@@ -12,6 +12,8 @@ const retractedSensor = 'pick-place-retracted-sensor';
 const extendedSensor = 'pick-place-extended-sensor';
 const gripperValve = 'pick-place-gripper-valve-interface';
 const slideValve = 'pick-place-slide-valve-interface';
+const gripperStatus = 'pick-place-gripper-valve-status';
+const slideStatus = 'pick-place-slide-valve-status';
 const vacuum = 'pick-place-vacuum-pilot';
 const release = 'pick-place-release-pilot';
 const confirmation = 'pick-place-vacuum-confirmation';
@@ -38,7 +40,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.29',
+  revision: '1.30',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -70,6 +72,8 @@ const project = {
     { id: extendedSensor, number: 'A2/026', name: 'B2 extended sensor cable termination', projectSectionId: 'A2' },
     { id: gripperValve, number: 'A2/027', name: 'Remote gripper valve cable termination', projectSectionId: 'A2' },
     { id: slideValve, number: 'A2/028', name: 'Remote slide valve cable termination', projectSectionId: 'A2' },
+    { id: gripperStatus, number: 'A2/029', name: 'Remote gripper valve status input', projectSectionId: 'A2' },
+    { id: slideStatus, number: 'A2/030', name: 'Remote slide valve status input', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -139,7 +143,7 @@ const outputCommonTest = terminal(outputSupply, 'X43', 710, 420, 'XT16', '3', 'P
 connectSheets('dq-feed-source', '+24 V DC',
   cabinetPort('X1', { x: 465, y: 234 }, 1020, 144, 'right', [{ x: 465, y: 144 }]),
   fieldPort(outputSupply, outputDisconnect.ref, pin(outputDisconnect, '1'), 215, 270, 'left'));
-wire(cabinet, 'field-switch-supply-drop', '+24 V DC', { x: 960, y: 144 }, { x: 960, y: 215 });
+wire(cabinet, 'field-switch-supply-drop', '+24 V DC', { x: 960, y: 144 }, { x: 960, y: 260 });
 wire(outputSupply, 'dq-feed-test', '+24 V DC', pin(outputDisconnect, '2'), pin(outputTest, '1'));
 const dqFeedPin = pin(plc, 'X12:1');
 connectSheets('dq-feed', '+24 V DC', cabinetPort(plc.ref, dqFeedPin, 1020, dqFeedPin.y, 'right'),
@@ -338,6 +342,22 @@ for (const { cableId, sheet, strip, firstRef, cores } of valveCables) {
   }
 }
 
+const valveStatusCables = [
+  { sheet: gripperStatus, cableId: 'W-08', strip: 'XT24', feedRef: 'X66', returnRef: 'X67', name: 'Gripper valve assembly status', terminal: 'X10:13', feedY: 240, edgeY: 577, elbow: 605 },
+  { sheet: slideStatus, cableId: 'W-09', strip: 'XT25', feedRef: 'X68', returnRef: 'X69', name: 'Slide valve assembly status', terminal: 'X10:14', feedY: 260, edgeY: 614, elbow: 609 }
+];
+for (const { sheet, cableId, strip, feedRef, returnRef, name, terminal: channel, feedY, edgeY, elbow } of valveStatusCables) {
+  const feed = terminal(sheet, feedRef, 550, 260, strip, '1', name + ' feed');
+  const status = terminal(sheet, returnRef, 550, 405, strip, '2', name + ' return');
+  const input = pin(plc, channel);
+  connectSheets(cableId.toLowerCase() + '-status-feed', '+24 V DC',
+    cabinetPort(plus.ref, { x: 960, y: feedY }, 1020, feedY, 'right'),
+    fieldPort(sheet, feedRef, pin(feed, '1'), 215, feed.y, 'left'), { cableId, coreId: '1' });
+  connectSheets(cableId.toLowerCase() + '-status-return', name,
+    cabinetPort(plc.ref, input, 215, edgeY, 'left', [{ x: elbow, y: input.y }, { x: elbow, y: edgeY }]),
+    fieldPort(sheet, returnRef, pin(status, '1'), 215, status.y, 'left'), { cableId, coreId: '2' });
+}
+
 const psu = device(power, 'PS1', 'siemens-sitop-psu100c-6ep1332-5ba00', 585, 345, { marking: 'Pneumatic cabinet control supply' });
 for (const [ref, position, input, y, part] of [
   ['X17', '1', 'L', 230, 'phoenix-contact-3209510'],
@@ -461,7 +481,9 @@ for (const [sheetId, title, text] of [
   [readyIndicator, 'LOCAL CYCLE-READY INDICATOR · H1', 'DQ a.4 drives the local cycle-ready indication. The PLC logic that sets the output is unassigned.'],
   [faultIndicator, 'LOCAL FAULT-REQUEST INDICATOR · H2', 'DQ a.5 drives the local fault-request indication. The PLC logic that sets the output is unassigned.'],
   [gripperValve, 'REMOTE GRIPPER VALVE TERMINATIONS · XT22', 'W-06 carries separate vacuum and release dry-contact pairs. External valve coils and their supply remain unassigned.'],
-  [slideValve, 'REMOTE SLIDE VALVE TERMINATIONS · XT23', 'W-07 carries separate extend and retract common and inhibited leads. External valve coils and their supply remain unassigned.']
+  [slideValve, 'REMOTE SLIDE VALVE TERMINATIONS · XT23', 'W-07 carries separate extend and retract common and inhibited leads. External valve coils and their supply remain unassigned.'],
+  [gripperStatus, 'REMOTE GRIPPER VALVE STATUS · XT24', 'W-08 carries a contact feed and DI a.6 return. The external contact and its feedback meaning remain unassigned.'],
+  [slideStatus, 'REMOTE SLIDE VALVE STATUS · XT25', 'W-09 carries a contact feed and DI a.7 return. The external contact and its feedback meaning remain unassigned.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -475,6 +497,8 @@ const signalPurpose = {
   'X10:10': 'Compressed air ready',
   'X10:11': 'Local start request',
   'X10:12': 'Local operational stop',
+  'X10:13': 'Gripper valve assembly status',
+  'X10:14': 'Slide valve assembly status',
   'X12:3': 'Vacuum pilot request',
   'X12:4': 'Release pilot request',
   'X12:5': 'Slide extend request',
@@ -496,7 +520,7 @@ const channels = ioReport.rows.filter(row => row.connectedPins.length);
 channels.forEach((row, index) => {
   const purpose = signalPurpose[row.terminal];
   if (!purpose) throw new Error('Missing signal purpose for ' + row.terminal);
-  const y = 231 + index * 32;
+  const y = 231 + index * 27;
   [row.ref + ' ' + row.terminal, row.channel, purpose].forEach((text, column) =>
     scheduleText('row-' + index + '-' + column, text, columns[column], y));
   for (let pinIndex = 0; pinIndex < row.connectedPins.length; pinIndex += 3) {
@@ -590,7 +614,8 @@ const cableDescriptions = {
   'W-03': ['Local operator station', ['Station common feed', 'Start request', 'Operational stop request']],
   'W-04': ['B1 retracted sensor', ['Sensor supply', 'Switching output', 'Sensor return']],
   'W-05': ['B2 extended sensor', ['Sensor supply', 'Switching output', 'Sensor return']],
-  ...Object.fromEntries(valveCables.map(({ cableId, destination, cores }) => [cableId, [destination, cores.map(([, purpose]) => purpose)]]))
+  ...Object.fromEntries(valveCables.map(({ cableId, destination, cores }) => [cableId, [destination, cores.map(([, purpose]) => purpose)]])),
+  ...Object.fromEntries(valveStatusCables.map(({ cableId, name }) => [cableId, [name, ['Status contact feed', 'Status contact return']]]))
 };
 const wireReport = engine.wireList(wiredProject);
 if (!wireReport.valid) throw new Error(wireReport.errors.join(' '));
@@ -609,7 +634,7 @@ function cableEndLabel(row) {
 }
 for (const [index, [cableId, [destination, functions]]] of Object.entries(cableDescriptions).entries()) {
   const sheetId = 'pick-place-cable-' + cableId.toLowerCase();
-  const sheetNumber = index < 3 ? index + 8 : index < 5 ? index + 25 : index + 26;
+  const sheetNumber = index < 3 ? index + 8 : index < 5 ? index + 25 : index < 7 ? index + 26 : index + 30;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: cableId + ' · ' + destination + ' cable schedule', projectSectionId: 'A4' });
   const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
@@ -679,7 +704,8 @@ const panelLayouts = [
     ['Slide position sensors', ['B1', 'B2']],
     ['Vacuum switch interface', ['XT4']],
     ['Air-pressure switch interface', ['XT5']],
-    ['Remote bonding and valve terminals', ['XT11', 'XT22', 'XT23']]
+    ['Remote bonding and valve terminals', ['XT11', 'XT22', 'XT23']],
+    ['Remote valve status terminals', ['XT24', 'XT25']]
   ], 'Conceptual field locations. Cable routes, final mounting and valve hardware are unassigned.']
 ];
 const symbolsByRef = new Map(wiredProject.objects.filter(object => object.componentId).map(object => [object.ref, object]));
