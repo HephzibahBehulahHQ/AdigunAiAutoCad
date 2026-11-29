@@ -19,8 +19,9 @@ const pressureDisconnect = 'marshalling-pressure-disconnect';
 const pressureTest = 'marshalling-ai0-test';
 const cpuSupplyTest = 'marshalling-cpu-supply-test';
 const indicatorTest = 'marshalling-indicator-test';
+const operatorTest = 'marshalling-operator-test';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.12',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.13',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -35,7 +36,8 @@ const project = {
     { id: pressureDisconnect, number: 'A2/009', name: 'XT9 pressure signal disconnect', projectSectionId: 'A2' },
     { id: pressureTest, number: 'A2/010', name: 'XT10 PLC-side AI0 voltage test terminals', projectSectionId: 'A2' },
     { id: cpuSupplyTest, number: 'A2/011', name: 'XT11 CPU supply voltage test terminals', projectSectionId: 'A2' },
-    { id: indicatorTest, number: 'A2/012', name: 'XT12 field indicator voltage test terminals', projectSectionId: 'A2' }
+    { id: indicatorTest, number: 'A2/012', name: 'XT12 field indicator voltage test terminals', projectSectionId: 'A2' },
+    { id: operatorTest, number: 'A2/013', name: 'XT13 operator request test terminals', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -230,7 +232,9 @@ for (const [key, ref, testSheet, strip, position, marking, potential, originShee
   ['cpu-plus-test', 'X35', cpuSupplyTest, 'XT11', '1', 'CPU L+ after X31', 'External +24 V', cpuDisconnect, 'cpu-feed-out-terminal-1', point(745, 350), point(855, 445), 320, 'X31'],
   ['cpu-return-test', 'X36', cpuSupplyTest, 'XT11', '2', 'CPU M / control 0 V', sensorReturn, cabinet, 'external-return-1', point(545, 245), point(355, 220), 410, 'X4'],
   ['indicator-output-test', 'X37', indicatorTest, 'XT12', '1', 'H1 switched output', indicatorSignal, indicator, 'lamp-input-1', point(475, 330), point(260, 435), 320, 'H1'],
-  ['indicator-return-test', 'X38', indicatorTest, 'XT12', '2', 'H1 control 0 V', sensorReturn, indicator, 'lamp-return-1', point(750, 330), point(960, 435), 410, 'H1']
+  ['indicator-return-test', 'X38', indicatorTest, 'XT12', '2', 'H1 control 0 V', sensorReturn, indicator, 'lamp-return-1', point(750, 330), point(960, 435), 410, 'H1'],
+  ['start-request-test', 'X39', operatorTest, 'XT13', '1', 'Start request to DI a.1', start, operator, 'station-start-return-1', point(710, 300), point(1000, 350), 320, 'S1'],
+  ['stop-request-test', 'X40', operatorTest, 'XT13', '2', 'Operational stop request to DI a.2', stop, operator, 'station-stop-return-1', point(710, 420), point(1000, 470), 410, 'S2']
 ]) {
   const host = project.objects.find(object => object.id === hostId);
   host.bends = [{ ...junction, junction: true }];
@@ -255,7 +259,8 @@ for (const [sheetId, title, note] of [
   [pressureDisconnect, 'XT9 · PRESSURE SIGNAL DISCONNECT', 'Open X32 to separate B2 OUT2 from AI0. B2 supply and analog common retain continuity.'],
   [pressureTest, 'XT10 · PLC-SIDE AI0 VOLTAGE TEST', 'X33 follows AI0 downstream of X32. X34 provides the separate 2M reference.'],
   [cpuSupplyTest, 'XT11 · CPU SUPPLY VOLTAGE TEST', 'X35 follows CPU L+ downstream of X31. X36 connects to CPU M and the control 0 V net.'],
-  [indicatorTest, 'XT12 · FIELD INDICATOR VOLTAGE TEST', 'X37 follows the DQ a.0 signal at H1:X1. X38 follows the 0 V return at H1:X2.']
+  [indicatorTest, 'XT12 · FIELD INDICATOR VOLTAGE TEST', 'X37 follows the DQ a.0 signal at H1:X1. X38 follows the 0 V return at H1:X2.'],
+  [operatorTest, 'XT13 · OPERATOR REQUEST TEST TERMINALS', 'X39 follows the Start contact to DI a.1. X40 follows the operational Stop contact to DI a.2.']
 ]) {
   project.objects.push({ id: sheetId + '-title', sheetId, kind: 'text', x: 105, y: 97, text: title });
   project.objects.push({ id: sheetId + '-note', sheetId, kind: 'text', x: 105, y: 565, text: note });

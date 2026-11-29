@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.12",
+  "revision": "1.13",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -75,6 +75,12 @@
       "id": "marshalling-indicator-test",
       "number": "A2/012",
       "name": "XT12 field indicator voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-operator-test",
+      "number": "A2/013",
+      "name": "XT13 operator request test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -1285,7 +1291,14 @@
           "instanceId": "x11",
           "pinId": "level-1-left"
         }
-      }
+      },
+      "bends": [
+        {
+          "x": 710,
+          "y": 300,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "station-stop-return-1",
@@ -1309,7 +1322,14 @@
           "instanceId": "x12",
           "pinId": "level-1-left"
         }
-      }
+      },
+      "bends": [
+        {
+          "x": 710,
+          "y": 420,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "w02-cabinet-1-1",
@@ -3393,6 +3413,138 @@
       }
     },
     {
+      "id": "start-request-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 710,
+      "y": 300,
+      "x1": 710,
+      "y1": 300,
+      "x2": 710,
+      "y2": 350,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "start-request-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 710,
+      "y": 350,
+      "x1": 710,
+      "y1": 350,
+      "x2": 1000,
+      "y2": 350,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x39",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X39",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT13",
+        "position": "1",
+        "marking": "Start request to DI a.1",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-test"
+    },
+    {
+      "id": "start-request-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x39",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "stop-request-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 710,
+      "y": 420,
+      "x1": 710,
+      "y1": 420,
+      "x2": 710,
+      "y2": 470,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "stop-request-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 710,
+      "y": 470,
+      "x1": 710,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x40",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X40",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT13",
+        "position": "2",
+        "marking": "Operational stop request to DI a.2",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-test"
+    },
+    {
+      "id": "stop-request-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x40",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "marshalling-cabinet-title",
       "sheetId": "marshalling-cabinet",
       "kind": "text",
@@ -3681,6 +3833,30 @@
       "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
     },
     {
+      "id": "marshalling-operator-test-title",
+      "sheetId": "marshalling-operator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT13 · OPERATOR REQUEST TEST TERMINALS"
+    },
+    {
+      "id": "marshalling-operator-test-note",
+      "sheetId": "marshalling-operator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X39 follows the Start contact to DI a.1. X40 follows the operational Stop contact to DI a.2."
+    },
+    {
+      "id": "marshalling-operator-test-scope",
+      "sheetId": "marshalling-operator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
       "id": "marshalling-operator-station-operational-scope",
       "sheetId": "marshalling-operator-station",
       "kind": "text",
@@ -3878,7 +4054,7 @@
       "kind": "text",
       "x": 135,
       "y": 292,
-      "text": "A2/003 X11:2"
+      "text": "A2/003 X11:2 · A2/013 X39:1 · A2/013 X39:2"
     },
     {
       "id": "marshalling-io-schedule-a1-x10-9",
@@ -3902,7 +4078,7 @@
       "kind": "text",
       "x": 135,
       "y": 388,
-      "text": "A2/003 X12:2"
+      "text": "A2/003 X12:2 · A2/013 X40:1 · A2/013 X40:2"
     },
     {
       "id": "marshalling-io-schedule-a1-x11-2",
@@ -4766,6 +4942,70 @@
             "direction": "left",
             "targetSheetId": "marshalling-field-indicator",
             "targetRef": "H1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-request-test",
+      "name": "Start request to DI a.1",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "start-request-test-branch-2",
+          "point": {
+            "x": 1000,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-operator-test",
+            "targetRef": "X39"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-test",
+          "wireId": "start-request-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "S1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop-request-test",
+      "name": "Operational stop request to DI a.2",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "stop-request-test-branch-2",
+          "point": {
+            "x": 1000,
+            "y": 470
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-operator-test",
+            "targetRef": "X40"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-test",
+          "wireId": "stop-request-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "S2"
           }
         }
       ]
