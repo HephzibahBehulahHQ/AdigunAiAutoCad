@@ -1147,7 +1147,33 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function duplicateObject(id){copyObject(id);pasteObject();}
   function copyObject(id){const ids=state.selectedObjectIds.includes(id)&&state.selectedObjectIds.length>1?state.selectedObjectIds:[id],selected=ids.map(function(objectId){return state.objects.find(function(obj){return obj.id===objectId;});}).filter(Boolean);if(!selected.length)return;state.clipboardObject=JSON.parse(JSON.stringify(selected));notify(selected.length+' object'+(selected.length===1?'':'s')+' copied.');}
   function cutObject(id){copyObject(id);if(state.selectedObjectIds.includes(id)&&state.selectedObjectIds.length>1)deleteSelection();else deleteObject(id);}
-  function pasteObject(){if(!state.clipboardObject){notify('Clipboard is empty.');return;}const sources=Array.isArray(state.clipboardObject)?state.clipboardObject:[state.clipboardObject],copies=JSON.parse(JSON.stringify(sources)),counts=new Map();copies.forEach(function(obj){if(obj.groupId)counts.set(obj.groupId,(counts.get(obj.groupId)||0)+1);});const groupMap=new Map(),occupiedRefs=new Set(collectProjectObjects().filter(function(obj){return obj.kind==='component-instance';}).map(function(obj){return obj.ref;})),stamp=Date.now();copies.forEach(function(copy,index){copy.id='obj-paste-'+stamp+'-'+index+'-'+Math.random().toString(36).slice(2,7);if(copy.groupId&&counts.get(copy.groupId)>1){if(!groupMap.has(copy.groupId))groupMap.set(copy.groupId,'group-paste-'+stamp+'-'+groupMap.size);copy.groupId=groupMap.get(copy.groupId);}else delete copy.groupId;if(copy.kind==='component-instance'){const definition=window.AdigunCADEngine.component(copy.componentId),prefix=definition&&definition.referencePrefix||'X';let number=1;while(occupiedRefs.has(prefix+number))number++;copy.ref=prefix+number;occupiedRefs.add(copy.ref);copy.x+=50;copy.y+=50;}else translateObjectGeometry(copy,50,50);});remapCopiedWireAttachments(sources,copies);pushUndo();state.objects.push.apply(state.objects,copies);state.selectedObjectIds=copies.map(function(obj){return obj.id;});state.selected=state.selectedObjectIds[state.selectedObjectIds.length-1]||null;renderObjects();persist();refreshSelectedProperties();notify(copies.length+' object'+(copies.length===1?'':'s')+' pasted 50 mm right and down.');}
+  function compactPasteOffset(copies){
+    const interval=compactSnapInterval();
+    if(!interval)return {x:50,y:50};
+    const anchor=copies.at(-1);
+    const x=Number(anchor.kind==='wire'?anchor.x1:anchor.x)||0;
+    const y=Number(anchor.kind==='wire'?anchor.y1:anchor.y)||0;
+    const target=snapObjectPoint({x:x+50,y:y+50});
+    const bounds=copies.filter(object=>object.kind==='component-instance'||object.physicalRepresentationId).map(objectBounds).filter(Boolean);
+    const occupied=state.objects.filter(object=>object.kind==='component-instance'||object.physicalRepresentationId).map(objectBounds).filter(Boolean);
+    const delta={x:target.x-x,y:target.y-y};
+    while(true){
+      let advance=0;
+      for(const box of bounds){
+        const translated={left:box.left+delta.x,right:box.right+delta.x,top:box.top+delta.y,bottom:box.bottom+delta.y};
+        for(const other of occupied){
+          if(componentBoundsOverlap(translated,other)){
+            advance=Math.max(advance,Math.min(other.right-translated.left,other.bottom-translated.top));
+          }
+        }
+      }
+      if(!advance)return delta;
+      const steps=Math.max(1,Math.ceil(advance/interval));
+      delta.x+=steps*interval;
+      delta.y+=steps*interval;
+    }
+  }
+  function pasteObject(){if(!state.clipboardObject){notify('Clipboard is empty.');return;}const sources=Array.isArray(state.clipboardObject)?state.clipboardObject:[state.clipboardObject],copies=JSON.parse(JSON.stringify(sources)),counts=new Map(),offset=compactPasteOffset(copies);copies.forEach(function(obj){if(obj.groupId)counts.set(obj.groupId,(counts.get(obj.groupId)||0)+1);});const groupMap=new Map(),occupiedRefs=new Set(collectProjectObjects().filter(function(obj){return obj.kind==='component-instance';}).map(function(obj){return obj.ref;})),stamp=Date.now();copies.forEach(function(copy,index){copy.id='obj-paste-'+stamp+'-'+index+'-'+Math.random().toString(36).slice(2,7);if(copy.groupId&&counts.get(copy.groupId)>1){if(!groupMap.has(copy.groupId))groupMap.set(copy.groupId,'group-paste-'+stamp+'-'+groupMap.size);copy.groupId=groupMap.get(copy.groupId);}else delete copy.groupId;if(copy.kind==='component-instance'){const definition=window.AdigunCADEngine.component(copy.componentId),prefix=definition&&definition.referencePrefix||'X';let number=1;while(occupiedRefs.has(prefix+number))number++;copy.ref=prefix+number;occupiedRefs.add(copy.ref);copy.x+=offset.x;copy.y+=offset.y;}else translateObjectGeometry(copy,offset.x,offset.y);});remapCopiedWireAttachments(sources,copies);pushUndo();state.objects.push.apply(state.objects,copies);state.selectedObjectIds=copies.map(function(obj){return obj.id;});state.selected=state.selectedObjectIds[state.selectedObjectIds.length-1]||null;renderObjects();persist();refreshSelectedProperties();notify(copies.length+' object'+(copies.length===1?'':'s')+(compactSnapInterval()?' pasted on the Compact Canvas grid.':' pasted 50 mm right and down.'));}
   function changeObjectOrder(id,front){const index=state.objects.findIndex(function(obj){return obj.id===id;});if(index<0)return;pushUndo();const obj=state.objects.splice(index,1)[0];if(front)state.objects.push(obj);else state.objects.unshift(obj);renderObjects();persist();notify(front?'Object brought to front.':'Object sent to back.');}
   function stepObjectOrder(id,direction){const index=state.objects.findIndex(function(obj){return obj.id===id;}),target=index+direction;if(index<0)return;if((direction!==1&&direction!==-1)||target<0||target>=state.objects.length){notify(direction>0?'Object is already at the front.':'Object is already at the back.');return;}pushUndo();if(!window.AdigunCADEngine.reorderObject(state.objects,id,direction))return;renderObjects();persist();notify(direction>0?'Object brought forward.':'Object sent backward.');}
   function toggleObjectLock(id){const obj=state.objects.find(function(item){return item.id===id;});if(!obj)return;pushUndo();obj.locked=!obj.locked;renderObjects();persist();notify(obj.locked?'Object locked.':'Object unlocked.');}
