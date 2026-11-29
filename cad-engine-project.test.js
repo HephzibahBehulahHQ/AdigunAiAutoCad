@@ -623,7 +623,11 @@ async function verifyToolbar(toolbarPage, address) {
   await toolbarPage.locator('#maximize').click();
   assert.equal(await toolbarPage.locator('#workspace').evaluate(node => node.classList.contains('maximized')), true);
   const standardViewport = toolbarPage.viewportSize();
-  for (const viewport of [{ width: 1400, height: 900 }, { width: 600, height: 800 }]) {
+  for (const viewport of [
+    { width: 1920, height: 1080 }, { width: 1400, height: 900 },
+    { width: 1101, height: 768 }, { width: 1100, height: 768 },
+    { width: 600, height: 800 }, { width: 390, height: 844 }
+  ]) {
     await toolbarPage.setViewportSize(viewport);
     const dock = await toolbarPage.locator('#studioComponentDock').boundingBox();
     const simulation = await toolbarPage.locator('#studioContinuity').boundingBox();
@@ -631,6 +635,26 @@ async function verifyToolbar(toolbarPage, address) {
     assert.ok(dock.height <= 76);
     assert.ok(dock.x + dock.width <= simulation.x || dock.y + dock.height <= simulation.y,
       'the component dock and simulation controls do not overlap at ' + viewport.width + 'px');
+    const layout = await toolbarPage.evaluate(() => {
+      const drawing = document.querySelector('#drawing').getBoundingClientRect();
+      const selectors = ['.topbar', '.editor-tabs', '#studioComponentDock', '#studioContinuity',
+        '.canvas-status #coordinates', '.canvas-status .status-chip'];
+      // Sum the clipped rectangles as a conservative upper bound, even if they overlap.
+      const covered = [...document.querySelectorAll(selectors.join(','))].reduce((area, control) => {
+        const box = control.getBoundingClientRect();
+        const width = Math.max(0, Math.min(box.right, innerWidth) - Math.max(box.left, 0));
+        const height = Math.max(0, Math.min(box.bottom, innerHeight) - Math.max(box.top, 0));
+        return area + width * height;
+      }, 0);
+      return {
+        fullViewport: drawing.left === 0 && drawing.top === 0
+          && drawing.width === innerWidth && drawing.height === innerHeight,
+        openRatio: 1 - covered / (innerWidth * innerHeight)
+      };
+    });
+    assert.ok(layout.fullViewport, 'drawing fills ' + viewport.width + '×' + viewport.height);
+    assert.ok(layout.openRatio >= 0.9,
+      `${viewport.width}×${viewport.height} has ${(100 * layout.openRatio).toFixed(1)}% open canvas`);
   }
   await toolbarPage.setViewportSize(standardViewport);
   await toolbarPage.locator('#maximize').click();
