@@ -6,6 +6,22 @@
     ? require('./terminal-catalog.js')
     : root.AdigunTerminalCatalog;
   const COMPONENT_SCHEMA_VERSION = 1;
+  const MAX_SYMBOL_SCALE = 16;
+  function readableSymbolScale(symbol, pixelsPerUnit) {
+    if (!symbol || !(pixelsPerUnit > 0)) return 1;
+    const distances = [];
+    for (const [index, pin] of symbol.pins.entries()) {
+      for (const other of symbol.pins.slice(index + 1)) {
+        const distance = Math.hypot(pin.x - other.x, pin.y - other.y);
+        if (distance > 0) distances.push(distance);
+      }
+    }
+    if (!distances.length) return 1;
+    const required = symbol.pins.length === 2
+      ? Math.max(96 / distances[0], 120 / Math.max(symbol.width, symbol.height, distances[0]))
+      : 20 / Math.min(...distances);
+    return Math.max(1, Math.min(MAX_SYMBOL_SCALE, Math.ceil(required / pixelsPerUnit * 1000) / 1000));
+  }
   const PROJECT_FORMAT = 'adigun-ai-autocad-workspace';
   const PROJECT_VERSION = 2;
   const EPSILON = 1e-7;
@@ -4139,8 +4155,8 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     if (instance.schemaVersion !== COMPONENT_SCHEMA_VERSION) errors.push('Unsupported component schema version.');
     if (!def) errors.push('Component ID has no verified definition.');
     if (!finite(instance.x) || !finite(instance.y)) errors.push('Component position is invalid.');
-    if (instance.symbolScale !== undefined && (!finite(instance.symbolScale) || instance.symbolScale < 0.25 || instance.symbolScale > 4)) {
-      errors.push('Component symbol scale must be between 0.25 and 4.');
+    if (instance.symbolScale !== undefined && (!finite(instance.symbolScale) || instance.symbolScale < 0.25 || instance.symbolScale > MAX_SYMBOL_SCALE)) {
+      errors.push('Component symbol scale must be between 0.25 and ' + MAX_SYMBOL_SCALE + '.');
     }
     if (instance.mirrorX !== undefined && typeof instance.mirrorX !== 'boolean') errors.push('Component mirror must be a boolean.');
     if (instance.plcScenario !== undefined && !validPlcScenario(def, instance.plcScenario)) {
@@ -5496,6 +5512,8 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
 
   root.AdigunCADEngine = Object.freeze({
     componentSchemaVersion: COMPONENT_SCHEMA_VERSION,
+    maxSymbolScale: MAX_SYMBOL_SCALE,
+    readableSymbolScale,
     netSchemaVersion: 1,
     projectFormat: PROJECT_FORMAT,
     projectVersion: PROJECT_VERSION,
