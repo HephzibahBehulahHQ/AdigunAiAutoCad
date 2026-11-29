@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.15",
+  "revision": "1.16",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -105,6 +105,24 @@
       "id": "marshalling-io-schedule",
       "number": "A4/002",
       "name": "PLC I/O and connected terminals",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-terminal-index-3",
+      "number": "A4/003",
+      "name": "Terminal index XT0–XT2",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-terminal-index-4",
+      "number": "A4/004",
+      "name": "Terminal index XT3–XT8",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-terminal-index-5",
+      "number": "A4/005",
+      "name": "Terminal index XT9–XT15",
       "projectSectionId": "A4"
     }
   ],
@@ -4641,6 +4659,446 @@
       "x": 105,
       "y": 651,
       "text": "Export the PLC I/O list after editing to get the current channel assignments."
+    },
+    {
+      "id": "marshalling-terminal-index-3-title",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "TERMINAL INDEX XT0–XT2"
+    },
+    {
+      "id": "marshalling-terminal-index-3-columns",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 135,
+      "text": "Strip:Position | Tag | Drawing | Part number | Marking"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x3",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 165,
+      "text": "XT0:1 | X3 | A2/001 | 3209510 | External +24 V DC"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x4",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 193,
+      "text": "XT0:2 | X4 | A2/001 | 3209510 | External 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x13",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 221,
+      "text": "XT0:3 | X13 | A2/001 | 3209536 | Incoming PE boundary"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x1",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 249,
+      "text": "XT1:1 | X1 | A2/001 | 3210567 | Sensor supply and return"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x2",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 277,
+      "text": "XT1:2 | X2 | A2/001 | 3209510 | Sensor switching signal"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x7",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 305,
+      "text": "XT1:3 | X7 | A2/001 | 3209510 | Operator station feed"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x8",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 333,
+      "text": "XT1:4 | X8 | A2/001 | 3209510 | Start request"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x9",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 361,
+      "text": "XT1:5 | X9 | A2/001 | 3209510 | Operational stop request"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x19",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 389,
+      "text": "XT1:6 | X19 | A2/001 | 3209510 | Pressure sensor supply"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x20",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 417,
+      "text": "XT1:7 | X20 | A2/001 | 3209510 | Pressure sensor and AI0 return"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x21",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 445,
+      "text": "XT1:8 | X21 | A2/001 | 3209510 | Pressure signal to AI0"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x25",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 473,
+      "text": "XT1:9 | X25 | A2/001 | 3209510 | Field indication output"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x26",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 501,
+      "text": "XT1:10 | X26 | A2/001 | 3209510 | Field indication return"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x5",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 529,
+      "text": "XT2:1 | X5 | A2/002 | 3210567 | Sensor supply and return"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x6",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 557,
+      "text": "XT2:2 | X6 | A2/002 | 3209510 | Sensor switching signal"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x17",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "XT2:3 | X17 | A2/002 | 3209536 | Field equipment PE boundary"
+    },
+    {
+      "id": "marshalling-terminal-index-3-scope",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 715,
+      "text": "Export the Terminal List after editing for current positions and pin connectivity."
+    },
+    {
+      "id": "marshalling-terminal-index-4-title",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "TERMINAL INDEX XT3–XT8"
+    },
+    {
+      "id": "marshalling-terminal-index-4-columns",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 135,
+      "text": "Strip:Position | Tag | Drawing | Part number | Marking"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x10",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 165,
+      "text": "XT3:1 | X10 | A2/003 | 3209510 | Operator station feed"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x11",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 193,
+      "text": "XT3:2 | X11 | A2/003 | 3209510 | Start request"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x12",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 221,
+      "text": "XT3:3 | X12 | A2/003 | 3209510 | Operational stop request"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x18",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 249,
+      "text": "XT3:4 | X18 | A2/003 | 3209536 | Operator enclosure PE boundary"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x14",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 277,
+      "text": "XT4:1 | X14 | A2/004 | 3209536 | PE entry"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x15",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 305,
+      "text": "XT4:2 | X15 | A2/004 | 3209536 | Field PE branch"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x16",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 333,
+      "text": "XT4:3 | X16 | A2/004 | 3209536 | Operator station PE branch"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x29",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 361,
+      "text": "XT4:4 | X29 | A2/004 | 3209536 | Indicator enclosure PE branch"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x22",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 389,
+      "text": "XT5:1 | X22 | A2/005 | 3209510 | Pressure sensor supply"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x23",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 417,
+      "text": "XT5:2 | X23 | A2/005 | 3209510 | Pressure sensor return"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x24",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 445,
+      "text": "XT5:3 | X24 | A2/005 | 3209510 | OUT2 analog voltage"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x27",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 473,
+      "text": "XT6:1 | X27 | A2/006 | 3209510 | Switched +24 V from DQ a.0"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x28",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 501,
+      "text": "XT6:2 | X28 | A2/006 | 3209510 | Indicator 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x30",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 529,
+      "text": "XT7:1 | X30 | A2/007 | 3209536 | Indicator enclosure bonding boundary"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x31",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 557,
+      "text": "XT8:1 | X31 | A2/008 | 3210156 | CPU L+ disconnect"
+    },
+    {
+      "id": "marshalling-terminal-index-4-scope",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 715,
+      "text": "Export the Terminal List after editing for current positions and pin connectivity."
+    },
+    {
+      "id": "marshalling-terminal-index-5-title",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "TERMINAL INDEX XT9–XT15"
+    },
+    {
+      "id": "marshalling-terminal-index-5-columns",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 135,
+      "text": "Strip:Position | Tag | Drawing | Part number | Marking"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x32",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 165,
+      "text": "XT9:1 | X32 | A2/009 | 3210156 | AI0 signal disconnect"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x33",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 193,
+      "text": "XT10:1 | X33 | A2/010 | 3209510 | AI0 after X32"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x34",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 221,
+      "text": "XT10:2 | X34 | A2/010 | 3209510 | 2M analog common"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x35",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 249,
+      "text": "XT11:1 | X35 | A2/011 | 3209510 | CPU L+ after X31"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x36",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 277,
+      "text": "XT11:2 | X36 | A2/011 | 3209510 | CPU M / control 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x37",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 305,
+      "text": "XT12:1 | X37 | A2/012 | 3209510 | H1 switched output"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x38",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 333,
+      "text": "XT12:2 | X38 | A2/012 | 3209510 | H1 control 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x39",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 361,
+      "text": "XT13:1 | X39 | A2/013 | 3209510 | Start request to DI a.1"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x40",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 389,
+      "text": "XT13:2 | X40 | A2/013 | 3209510 | Operational stop request to DI a.2"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x41",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 417,
+      "text": "XT14:1 | X41 | A2/014 | 3209510 | B1 sensor +24 V"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x42",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 445,
+      "text": "XT14:2 | X42 | A2/014 | 3209510 | B1 sensor return"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x43",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 473,
+      "text": "XT14:3 | X43 | A2/014 | 3209510 | B1 output to DI a.0"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x44",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 501,
+      "text": "XT15:1 | X44 | A2/015 | 3209510 | B2 supply"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x45",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 529,
+      "text": "XT15:2 | X45 | A2/015 | 3209510 | B2 return"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x46",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 557,
+      "text": "XT15:3 | X46 | A2/015 | 3209510 | B2 OUT2 before X32"
+    },
+    {
+      "id": "marshalling-terminal-index-5-scope",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 715,
+      "text": "Export the Terminal List after editing for current positions and pin connectivity."
     }
   ],
   "crossSheetConnections": [

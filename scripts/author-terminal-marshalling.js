@@ -23,7 +23,7 @@ const operatorTest = 'marshalling-operator-test';
 const proximityTest = 'marshalling-proximity-test';
 const transmitterTest = 'marshalling-transmitter-test';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.15',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.16',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -331,6 +331,27 @@ for (const row of ioReport.rows.filter(row => row.netId)) {
   rowY += 46;
 }
 ioText('scope', 105, rowY, 'Export the PLC I/O list after editing to get the current channel assignments.');
+
+const terminalReport = engine.terminalList(wiredProject);
+if (!terminalReport.valid) throw Error(terminalReport.errors.join(' '));
+const positions = [...new Map(terminalReport.rows.map(row => [row.ref, row])).values()]
+  .sort((a, b) => a.strip.localeCompare(b.strip, undefined, { numeric: true })
+    || a.position.localeCompare(b.position, undefined, { numeric: true }));
+for (const [page, first, last] of [[3, 0, 2], [4, 3, 8], [5, 9, 15]]) {
+  const sheetId = 'marshalling-terminal-index-' + page;
+  const title = 'Terminal index XT' + first + '–XT' + last;
+  project.sheets.push({ id: sheetId, number: 'A4/00' + page, name: title, projectSectionId: 'A4' });
+  const label = (id, y, text) => project.objects.push({ id: sheetId + '-' + id, sheetId, kind: 'text', x: 105, y, text });
+  label('title', 96, title.toUpperCase());
+  label('columns', 135, 'Strip:Position | Tag | Drawing | Part number | Marking');
+  positions.filter(row => {
+    const stripNumber = Number(row.strip.slice(2));
+    return stripNumber >= first && stripNumber <= last;
+  }).forEach((row, index) => {
+    label(row.ref.toLowerCase(), 165 + 28 * index, [row.strip + ':' + row.position, row.ref, row.sheet, row.partNumber, row.marking].join(' | '));
+  });
+  label('scope', 715, 'Export the Terminal List after editing for current positions and pin connectivity.');
+}
 const serialized = engine.serializeProject(project);
 if (process.argv.includes('--write')) fs.writeFileSync(file, serialized + '\n');
 else if (!isDeepStrictEqual(JSON.parse(fs.readFileSync(file, 'utf8')), JSON.parse(serialized))) throw Error('Terminal-marshalling drawing is out of date.');
