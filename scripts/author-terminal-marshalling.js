@@ -15,8 +15,9 @@ const indicator = 'marshalling-field-indicator';
 const indicatorEarth = 'marshalling-indicator-earth';
 const cableSchedule = 'marshalling-cable-schedule';
 const cpuDisconnect = 'marshalling-cpu-disconnect';
+const pressureDisconnect = 'marshalling-pressure-disconnect';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.7',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.8',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -27,7 +28,8 @@ const project = {
     { id: pressure, number: 'A2/005', name: 'XT5 pressure transducer to AI0', projectSectionId: 'A2' },
     { id: indicator, number: 'A2/006', name: 'XT6 field indicator from DQ a.0', projectSectionId: 'A2' },
     { id: indicatorEarth, number: 'A2/007', name: 'XT7 indicator enclosure protective earth', projectSectionId: 'A2' },
-    { id: cpuDisconnect, number: 'A2/008', name: 'XT8 CPU control-supply disconnect', projectSectionId: 'A2' }
+    { id: cpuDisconnect, number: 'A2/008', name: 'XT8 CPU control-supply disconnect', projectSectionId: 'A2' },
+    { id: pressureDisconnect, number: 'A2/009', name: 'XT9 pressure signal disconnect', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -167,7 +169,20 @@ const pressureSignal = 'B2 analog voltage', externalSupply = 'External +24 V';
 wire(cabinet, 'pressure-feed', externalSupply, [point(585, 195), point(585, 126), point(1055, 126), point(1055, 180), point(1055, 200), pin(pressureFeed, '1')]);
 wire(cabinet, 'pressure-return', sensorReturn, [point(565, 245), point(565, 155), point(1020, 155), point(1020, 230), pin(pressureReturn, '1')]);
 wire(cabinet, 'pressure-reference', sensorReturn, [point(1020, 230), point(1020, 250), point(1020, 264), pin(cpu, 'X11:1')]);
-wire(cabinet, 'pressure-input', pressureSignal, [pin(cpu, 'X11:2'), pin(pressureInput, '1')]);
+const pressureKnife = device(pressureDisconnect, 'X32', 'phoenix-contact-3210156', 565, 350,
+  { terminalStrip: 'XT9', position: '1', marking: 'AI0 signal disconnect', knifePosition: 'closed' });
+for (const [key, cabinetRef, points, terminalNumber, boundaryX] of [
+  ['pressure-signal-in', pressureInput.ref, [pin(pressureInput, '1'), point(1058, 282), point(1058, 254), point(1160, 254)], '1', 235],
+  ['pressure-signal-out', cpu.ref, [pin(cpu, 'X11:2'), point(998, 282), point(998, 313), point(1085, 313)], '2', 920]
+]) {
+  wire(cabinet, key + '-cabinet', pressureSignal, points);
+  const terminal = pin(pressureKnife, terminalNumber);
+  const terminalWire = wire(pressureDisconnect, key + '-terminal', pressureSignal, [terminal, point(boundaryX, terminal.y)]);
+  project.crossSheetConnections.push({ id: key, name: key.endsWith('in') ? 'XT1 pressure signal' : 'CPU AI0 signal', endpoints: [
+    { sheetId: cabinet, wireId: key + '-cabinet-' + (points.length - 1), point: points.at(-1), connector: { direction: 'right', targetSheetId: pressureDisconnect, targetRef: pressureKnife.ref } },
+    { sheetId: pressureDisconnect, wireId: terminalWire.id, point: point(boundaryX, terminal.y), connector: { direction: boundaryX > terminal.x ? 'right' : 'left', targetSheetId: cabinet, targetRef: cabinetRef } }
+  ] });
+}
 wire(pressure, 'transducer-feed', externalSupply, [pin(remoteFeed, '2'), point(485, 300), point(485, 340), pin(pressureSensor, '1')]);
 wire(pressure, 'transducer-return', sensorReturn, [pin(remoteReturn, '2'), point(485, 425), point(485, 390), pin(pressureSensor, '3')]);
 wire(pressure, 'transducer-output', pressureSignal, [pin(pressureSensor, '2'), pin(remoteSignal, '1')]);
@@ -211,7 +226,8 @@ for (const [sheetId, title, note] of [
   [pressure, 'XT5 · FIELD PRESSURE INPUT', 'W-03 carries external +24 V, the shared 0 V reference and B2 OUT2 to A1 AI0.'],
   [indicator, 'XT6 · PLC FIELD INDICATION', 'W-04 carries DQ a.0 switched power and 0 V to the H1 indicator.'],
   [indicatorEarth, 'XT7 · INDICATOR ENCLOSURE PE', 'X30 records the enclosure bonding boundary on the separate XT4 protective-earth net.'],
-  [cpuDisconnect, 'XT8 · CPU CONTROL-SUPPLY DISCONNECT', 'Open X31 to separate CPU L+ from XT0. The pressure transmitter and DQ output-group feed retain continuity to XT0.']
+  [cpuDisconnect, 'XT8 · CPU CONTROL-SUPPLY DISCONNECT', 'Open X31 to separate CPU L+ from XT0. The pressure transmitter and DQ output-group feed retain continuity to XT0.'],
+  [pressureDisconnect, 'XT9 · PRESSURE SIGNAL DISCONNECT', 'Open X32 to separate B2 OUT2 from AI0. B2 supply and analog common retain continuity.']
 ]) {
   project.objects.push({ id: sheetId + '-title', sheetId, kind: 'text', x: 105, y: 97, text: title });
   project.objects.push({ id: sheetId + '-note', sheetId, kind: 'text', x: 105, y: 565, text: note });
