@@ -1284,6 +1284,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await clickDrawingPoint(280, 200);
     assert.equal(await bendJunction.count(), 1, 'reconnecting an endpoint creates a junction');
     assert.match(await reopenedWire.getAttribute('d'), /L280 200$/);
+    assert.match(await wiringPage.locator('#toast').innerText(), /joined to the existing wire/);
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
