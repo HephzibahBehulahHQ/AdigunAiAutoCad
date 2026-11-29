@@ -1156,6 +1156,15 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(await reopenedWire.getAttribute('stroke'), '#4b367c');
     await wiringPage.getByRole('button', { name: 'Draw wire' }).click();
     await pin(terminalIds[1], 2).click();
+    assert.equal(await wiringPage.evaluate(() => document.activeElement.id), 'drawing');
+    const elbowTarget = await terminalClickPoint(terminalIds[2], 2);
+    await wiringPage.mouse.move(elbowTarget.x, elbowTarget.y);
+    const elbowPreview = wiringPage.locator('[data-wire-preview]');
+    const defaultRoute = await elbowPreview.getAttribute('d');
+    await wiringPage.keyboard.press('Space');
+    assert.notEqual(await elbowPreview.getAttribute('d'), defaultRoute, 'Space switches the preview elbow');
+    await wiringPage.keyboard.press('Space');
+    assert.equal(await elbowPreview.getAttribute('d'), defaultRoute);
     await clickDrawingPoint(250, 165);
     await clickDrawingPoint(380, 190);
     const manualEndClick = await terminalClickPoint(terminalIds[2], 2);
