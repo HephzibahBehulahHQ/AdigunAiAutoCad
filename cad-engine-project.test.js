@@ -2945,8 +2945,16 @@ test('source-backed examples open as isolated native projects and retain editabl
   assert.equal(firstCopy.sheets.length, 100);
   assert.notEqual(firstCopy.sheets, secondCopy.sheets);
   assert.notEqual(firstCopy.objects, secondCopy.objects);
-  assert.equal(firstCopy.objects.filter(object => object.kind === 'component-instance').length, 43);
-  assert.equal(firstCopy.objects.filter(object => object.kind === 'wire').length, 360);
+  assert.equal(firstCopy.objects.filter(object => object.kind === 'component-instance').length, 45);
+  assert.equal(firstCopy.objects.filter(object => object.kind === 'wire').length, 364);
+  const nets = engine.analyzeProject(firstCopy).globalNets;
+  const net = (ref, number) => nets.find(item => item.pins.some(pin => pin.ref === ref && pin.number === number));
+  assert.ok(net('X50-1', '1'));
+  assert.equal(net('X50-1', '1'), net('A1', 'X11:2'));
+  assert.equal(net('X50-1', '1'), net('B2', '2'));
+  assert.equal(net('X50-2', '1'), net('A1', 'X11:1'));
+  assert.equal(net('X50-2', '1'), net('B2', '3'));
+  assert.notEqual(net('X50-1', '1'), net('X50-2', '1'));
   assert.ok(firstCopy.crossSheetConnections.length > 0);
 
   const q1 = firstCopy.objects.find(object => object.kind === 'component-instance' && object.ref === 'Q1');

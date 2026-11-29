@@ -180,7 +180,7 @@ Open this project as an editable copy from **Project Explorer → List**. This i
 - A1/018 source-backed Siemens F1 NO trip signal 97–98 wired to CPU DI a.7 / I0.7
 - A1/019 Siemens CPU 1212C digital-output allocation; Q0.0 drives K2 and Q0.1–Q0.5 are unassigned in the modeled scope
 - A1/020 CPU 1212C analog-input allocation; AI0 / X11:2 is assigned to PN2070 B2 OUT2 on A1/022; AI1 / X11:3 remains unassigned
-- A1/021 ifm PN2070 pressure-sensor interface proposal; A1/022 models B2 OUT2 to AI0 and B2 L− to CPU 2M / X15 0 V DC
+- A1/021 exposes OUT2 and analog common at X50-1 and X50-2. A1/022 models B2 OUT2 to AI0 and B2 L− to CPU 2M / X15 0 V DC
 - A1/023 PN2070 / CPU 1212C AI0 scaling reference; Siemens rated raw range and conditional formula, with device endpoints unassigned
 - A1/024 PN2070 B2 current allocation versus the exact SITOP PSU100C rating, with total-load and supply-adequacy limits stated
 - A1/025 a conditional partial sensor / CPU analog accuracy stack for a verified 0–400 bar span
