@@ -2116,6 +2116,11 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       +(timing?'<div class="inspector-block" data-relay-timing><label class="property-row"><span>Ideal coil pulse (ms)</span><input type="number" min="0.001" step="any" value="'+(timing.responseMs+timing.releaseMs+1)+'"></label>'
         +'<button type="button" class="command-item" data-test-relay="'+escapeHtml(obj.id)+'">Run coil pulse</button><output aria-live="polite" style="white-space:pre-line"></output><div data-relay-steps></div></div>':'')
       +(window.AdigunCADEngine.dcSupplyProfile(def)?'<div class="inspector-block"><button type="button" class="command-item" data-trace-supply="'+escapeHtml(obj.id)+'" aria-pressed="false">Trace ideal DC output</button><output aria-live="polite"></output></div>':'')
+      +(state.projectModel&&def.id==='siemens-6es7212-1ae40-0xb0'
+        ?'<div class="inspector-block" data-plc-pulse><label class="property-row"><span>Test output</span><select>'
+          +def.symbol.pins.filter(pin=>/^DQ /.test(pin.name)).map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join('')
+          +'</select></label><label class="property-row"><span>Ideal output pulse (ms)</span><input type="number" min="0.001" step="any" value="20"></label>'
+          +'<button type="button" class="command-item" data-run-plc-pulse="'+escapeHtml(obj.id)+'">Run output pulse</button><output aria-live="polite" style="white-space:pre-line"></output></div>':'')
       +drawingAppearanceFields(obj)
     
       +'<div class="property-row"><span>Part number</span><strong>'+escapeHtml(def.manufacturerPartNumber)+'</strong></div>'
@@ -2208,6 +2213,19 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
 
   let drawStart=null,freehandPoints=null,placementPreview=null,objectDrag=null,resizeDrag=null,selectionBox=null;
   $('#inspectorContent').addEventListener('click',event=>{
+    const plc=event.target.closest('[data-run-plc-pulse]');
+    if(plc){
+      const block=plc.closest('[data-plc-pulse]');
+      const duration=block.querySelector('input');
+      if(!duration.reportValidity()||!(duration.valueAsNumber>0))return;
+      const output=block.querySelector('output');
+      try{
+        const result=window.AdigunCADEngine.plcOutputPulse(electricalProject(),plc.dataset.runPlcPulse,block.querySelector('select').value,duration.valueAsNumber);
+        output.textContent=result.relays.length?result.relays.map(relay=>relay.ref+' · '+relay.timeline.map(step=>step.timeMs+' ms '
+          +(step.energized?'picked up':'released')).join(' → ')).join('\n'):'No supported relay with a connected coil and return.';
+      }catch(error){output.textContent=error.message;}
+      return;
+    }
     const supply=event.target.closest('[data-trace-supply]');
     if(supply){
       const pressed=supply.getAttribute('aria-pressed')==='true';
