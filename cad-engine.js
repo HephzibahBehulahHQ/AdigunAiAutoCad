@@ -4417,7 +4417,7 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
           try { checkPaperMargins(projectSheetMargins(sheet), sheet.paperWidthMm || 420, sheet.paperHeightMm || 297); }
           catch (error) { errors.push('Sheet ' + sheet.id + ': ' + error.message); }
         }
-        for (const key of ['gridIntervalMm', 'snapIntervalMm']) {
+        for (const key of ['gridIntervalMm', 'snapIntervalMm', 'compactSnapIntervalMm']) {
           if (sheet[key] !== undefined && (!finite(sheet[key]) || sheet[key] < 0.001 || sheet[key] > 10000)) {
             errors.push('Sheet ' + sheet.id + ' has an invalid ' + key + '.');
           }
