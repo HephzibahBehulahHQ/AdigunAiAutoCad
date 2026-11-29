@@ -111,7 +111,16 @@
   @media screen{
     html.studio-open,html.studio-open body{width:100vw;height:100vh;overflow:hidden}
     html.studio-open #app:not([hidden]){width:100vw;height:100vh;overflow:hidden}
-    #app:has(.workspace.maximized) .canvas-status{position:fixed;z-index:41;top:92px;left:10px;height:auto;padding:0;background:none;border:0;pointer-events:none;overflow:visible}
+    #app:has(.workspace.maximized) .workspace{position:absolute;inset:0;z-index:1}
+    #app:has(.workspace.maximized) .topbar{position:absolute;inset:0 0 auto;height:34px}
+    #app:has(.workspace.maximized) .toolbar{position:absolute;inset:34px 0 auto;z-index:44;height:36px;display:none}
+    #app:has(.workspace.maximized.tools-open) .toolbar{display:flex}
+    .workspace.maximized .editor{grid-template-rows:minmax(0,1fr)}
+    .workspace.maximized .canvas-stage{grid-row:1;grid-template-columns:minmax(0,1fr);padding:0}
+    .workspace.maximized .drawing-wrap{width:100%;height:100%;aspect-ratio:auto;max-width:none;box-shadow:none}
+    .workspace.maximized .editor-tabs{position:absolute;z-index:40;left:8px;bottom:8px;width:min(28vw,320px);height:30px;border:1px solid #39556c;border-radius:8px}
+    #app:has(.workspace.maximized) .canvas-status{position:fixed;z-index:41;top:43px;left:10px;height:auto;padding:0;background:none;border:0;pointer-events:none;overflow:visible}
+    #app:has(.workspace.maximized.tools-open) .canvas-status{top:77px}
     #app:has(.workspace.maximized) .canvas-status :is(.grow,.ready-dot,#statusText){display:none}
     #app:has(.workspace.maximized) .canvas-status :is(#coordinates,.status-chip){display:inline-flex;align-items:center;min-height:24px;padding:3px 8px;border:1px solid #39556c;border-radius:16px;background:#101a29ed;color:#e4f1f7}
     #app:has(.workspace.maximized) .canvas-status button{pointer-events:auto}
@@ -121,12 +130,14 @@
     #studioComponentDock svg{width:19px;height:19px}
     #studioComponentDock[hidden]{display:none}
     .workspace.maximized #rightPanel.context-inspector.open{display:flex}
+    #compactUtilities{display:flex;align-items:center;gap:3px}
+    #compactUtilities[hidden]{display:none}
   }
   #rightPanel.context-inspector.open{position:fixed;inset:auto;left:var(--inspector-x);top:var(--inspector-y);width:min(320px,calc(100vw - 16px));max-height:min(360px,calc(100vh - 16px));z-index:45;box-shadow:0 12px 35px #0009;border:1px solid #39556c;border-radius:10px;overflow:auto}
-  #rightPanel.context-inspector #inspectorContent>.inspector-block:not(#selectionDetails){display:none}
+  #rightPanel.context-inspector:not(.drafting-settings) #inspectorContent>.inspector-block:not(#selectionDetails){display:none}
   @media(max-width:840px){.overview-hero,.overview-cards{grid-template-columns:1fr}.studio-back span{display:none}}
   @media(prefers-reduced-motion:reduce){.preview-wire{animation:none}}
-  @media print{#overview,.studio-back,#studioComponentDock{display:none!important}}
+  @media print{#overview,.studio-back,#studioComponentDock,#compactUtilities{display:none!important}}
 </style>
 </head>
 <body>
@@ -2240,9 +2251,11 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         const vertical=a.x===b.x;
         const axis=vertical?'y':'x';
         if(point[axis]<=Math.min(a[axis],b[axis])||point[axis]>=Math.max(a[axis],b[axis]))continue;
-        const x=vertical?a.x:point.x,y=vertical?point.y:a.y;
-        const offset=Math.hypot(point.x-x,point.y-y);
+        const offset=vertical?Math.abs(point.x-a.x):Math.abs(point.y-a.y);
         if(offset>=distance)continue;
+        const snapped=state.snap?Math.round(point[axis]/snapInterval())*snapInterval():point[axis];
+        const position=snapped>Math.min(a[axis],b[axis])&&snapped<Math.max(a[axis],b[axis])?snapped:point[axis];
+        const x=vertical?a.x:position,y=vertical?position:a.y;
         distance=offset;
         target={x,y,junctionHost:wire,route,index};
       }
@@ -2659,7 +2672,33 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const compact=workspace.classList.toggle('maximized');
     $('#maximize').setAttribute('aria-pressed',String(compact));
     studioComponentDock.hidden=!compact;
+    compactUtilities.hidden=!compact;
+    workspace.classList.remove('tools-open');
+    compactTools.setAttribute('aria-expanded','false');
+    for(const [button,slot] of compactActions){
+      if(compact)compactUtilities.append(button);else slot.after(button);
+    }
   }
+  const compactUtilities=document.createElement('div');
+  compactUtilities.id='compactUtilities';
+  compactUtilities.hidden=true;
+  const compactTools=document.createElement('button');
+  compactTools.type='button';
+  compactTools.className='tool';
+  compactTools.title='Drawing tools';
+  compactTools.setAttribute('aria-label','Show compact drawing tools');
+  compactTools.setAttribute('aria-expanded','false');
+  compactTools.innerHTML='<svg aria-hidden="true"><use href="#i-layers"/></svg>';
+  compactTools.addEventListener('click',()=>{
+    compactTools.setAttribute('aria-expanded',String(workspace.classList.toggle('tools-open')));
+  });
+  compactUtilities.append(compactTools);
+  const compactActions=[$('.toolbar [data-action="fit"]'),$('.rail.left [data-action="settings"]')].map(button=>{
+    const slot=document.createComment('Compact canvas control');
+    button.before(slot);
+    return [button,slot];
+  });
+  $('#maximize').before(compactUtilities);
   const studioComponentDock=document.createElement('nav');
   studioComponentDock.id='studioComponentDock';
   studioComponentDock.setAttribute('aria-label','Quick electrical components');
@@ -2686,7 +2725,10 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     $('[data-action="theme"]').setAttribute('aria-pressed',String(dark));
   }
   function openDraftingSettings(){
-    openInspector('Properties');
+    const button=compactUtilities.querySelector('[data-action="settings"]');
+    const bounds=button?.getBoundingClientRect();
+    openInspector('Properties',bounds?{clientX:bounds.right,clientY:bounds.bottom}:null);
+    $('#rightPanel').classList.toggle('drafting-settings',Boolean(bounds));
     const gridInterval=$('[data-drafting-interval="gridIntervalMm"]');
     if(gridInterval)gridInterval.focus();
     else notify('Open a drawing sheet to edit its drafting settings.');
@@ -2863,6 +2905,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function openInspector(name,anchor){
     $('#rightPanelTitle').textContent=name;
     const inspector=$('#rightPanel');
+    inspector.classList.remove('drafting-settings');
     inspector.classList.toggle('context-inspector',Boolean(anchor));
     inspector.classList.add('open');
     workspace.classList.toggle('inspector-open',!anchor);
