@@ -1809,6 +1809,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await freeDraftingPage.locator('[data-action="fit"]').click();
     assert.ok(await freeDraftingPage.locator('#draftingRulers text').count() > 3);
     if (process.env.CAD_SCREENSHOT_DIR) await freeDraftingPage.screenshot({ path: path.join(process.env.CAD_SCREENSHOT_DIR, 'free-drafting-canvas.png') });
+    await freeDraftingPage.getByRole('button', { name: 'Drawing Setup', exact: true }).click();
+    await freeDraftingPage.getByRole('menuitem', { name: 'Fit Print Frame', exact: true }).click();
     const quickInsert = freeDraftingPage.locator('#symbolList [data-insert="phoenix-contact-3212144"]');
     await quickInsert.click({ modifiers: ['Shift'] });
     await freeDraftingPage.locator('#rightPanel.open [data-symbol-scale]').waitFor();
