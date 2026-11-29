@@ -14,6 +14,7 @@ const gripperValve = 'pick-place-gripper-valve-interface';
 const slideValve = 'pick-place-slide-valve-interface';
 const gripperStatus = 'pick-place-gripper-valve-status';
 const slideStatus = 'pick-place-slide-valve-status';
+const valveStatusTest = 'pick-place-remote-status-test';
 const vacuum = 'pick-place-vacuum-pilot';
 const release = 'pick-place-release-pilot';
 const confirmation = 'pick-place-vacuum-confirmation';
@@ -40,7 +41,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.30',
+  revision: '1.31',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -74,6 +75,7 @@ const project = {
     { id: slideValve, number: 'A2/028', name: 'Remote slide valve cable termination', projectSectionId: 'A2' },
     { id: gripperStatus, number: 'A2/029', name: 'Remote gripper valve status input', projectSectionId: 'A2' },
     { id: slideStatus, number: 'A2/030', name: 'Remote slide valve status input', projectSectionId: 'A2' },
+    { id: valveStatusTest, number: 'A2/031', name: 'Remote valve status disconnects and test points', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -346,15 +348,23 @@ const valveStatusCables = [
   { sheet: gripperStatus, cableId: 'W-08', strip: 'XT24', feedRef: 'X66', returnRef: 'X67', name: 'Gripper valve assembly status', terminal: 'X10:13', feedY: 240, edgeY: 577, elbow: 605 },
   { sheet: slideStatus, cableId: 'W-09', strip: 'XT25', feedRef: 'X68', returnRef: 'X69', name: 'Slide valve assembly status', terminal: 'X10:14', feedY: 260, edgeY: 614, elbow: 609 }
 ];
-for (const { sheet, cableId, strip, feedRef, returnRef, name, terminal: channel, feedY, edgeY, elbow } of valveStatusCables) {
+for (const [index, { sheet, cableId, strip, feedRef, returnRef, name, terminal: channel, feedY, edgeY, elbow }] of valveStatusCables.entries()) {
   const feed = terminal(sheet, feedRef, 550, 260, strip, '1', name + ' feed');
   const status = terminal(sheet, returnRef, 550, 405, strip, '2', name + ' return');
   const input = pin(plc, channel);
+  const y = 265 + index * 160;
+  const disconnect = device(valveStatusTest, 'X' + (70 + index * 2), 'phoenix-contact-3210156', 440, y,
+    { terminalStrip: 'XT26', position: String(index * 2 + 1), marking: name, knifePosition: 'closed' });
+  const testPoint = terminal(valveStatusTest, 'X' + (71 + index * 2), 710, y, 'XT26', String(index * 2 + 2), name + ' test');
   connectSheets(cableId.toLowerCase() + '-status-feed', '+24 V DC',
     cabinetPort(plus.ref, { x: 960, y: feedY }, 1020, feedY, 'right'),
     fieldPort(sheet, feedRef, pin(feed, '1'), 215, feed.y, 'left'), { cableId, coreId: '1' });
-  connectSheets(cableId.toLowerCase() + '-status-return', name,
+  connectSheets(cableId.toLowerCase() + '-status-input', name,
     cabinetPort(plc.ref, input, 215, edgeY, 'left', [{ x: elbow, y: input.y }, { x: elbow, y: edgeY }]),
+    fieldPort(valveStatusTest, disconnect.ref, pin(disconnect, '1'), 215, y, 'left'));
+  wire(valveStatusTest, cableId.toLowerCase() + '-status-test', name, pin(disconnect, '2'), pin(testPoint, '1'));
+  connectSheets(cableId.toLowerCase() + '-status-return', name,
+    fieldPort(valveStatusTest, testPoint.ref, pin(testPoint, '2'), 960, y, 'right'),
     fieldPort(sheet, returnRef, pin(status, '1'), 215, status.y, 'left'), { cableId, coreId: '2' });
 }
 
@@ -483,7 +493,8 @@ for (const [sheetId, title, text] of [
   [gripperValve, 'REMOTE GRIPPER VALVE TERMINATIONS · XT22', 'W-06 carries separate vacuum and release dry-contact pairs. External valve coils and their supply remain unassigned.'],
   [slideValve, 'REMOTE SLIDE VALVE TERMINATIONS · XT23', 'W-07 carries separate extend and retract common and inhibited leads. External valve coils and their supply remain unassigned.'],
   [gripperStatus, 'REMOTE GRIPPER VALVE STATUS · XT24', 'W-08 carries a contact feed and DI a.6 return. The external contact and its feedback meaning remain unassigned.'],
-  [slideStatus, 'REMOTE SLIDE VALVE STATUS · XT25', 'W-09 carries a contact feed and DI a.7 return. The external contact and its feedback meaning remain unassigned.']
+  [slideStatus, 'REMOTE SLIDE VALVE STATUS · XT25', 'W-09 carries a contact feed and DI a.7 return. The external contact and its feedback meaning remain unassigned.'],
+  [valveStatusTest, 'REMOTE VALVE STATUS TEST ACCESS · XT26', 'X70 and X72 isolate the two PLC status inputs independently. X71 and X73 expose the field-side returns.']
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -672,7 +683,7 @@ for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
   const sheetId = 'pick-place-terminal-index-' + (page + 1);
   const pageRows = terminals.slice(offset, offset + terminalsPerPage);
   const range = terminalPositions[offset] + ' to ' + terminalPositions[offset + pageRows.length - 1];
-  const sheetNumber = page < 7 ? page + 11 : page === 7 ? 30 : page + 25;
+  const sheetNumber = page < 7 ? page + 11 : page === 7 ? 30 : page === 8 ? 33 : page + 30;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: 'Terminal strip index · ' + range, projectSectionId: 'A4' });
   const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
@@ -696,7 +707,7 @@ const panelLayouts = [
     ['Gripper interface and test access', ['K1', 'K2', 'XT2', 'XT3', 'XT14']],
     ['Slide interface and inhibit relays', ['K3', 'K4', 'K5', 'K6', 'XT8']],
     ['Slide command access', ['XT6', 'XT7', 'XT13']],
-    ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18', 'XT20']],
+    ['Feedback and output supply test access', ['XT15', 'XT16', 'XT18', 'XT20', 'XT26']],
     ['Local indicators and sensor terminations', ['H1', 'H2', 'XT21']]
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
