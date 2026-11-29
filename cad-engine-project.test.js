@@ -1638,7 +1638,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.ok(Math.hypot(route.start.x - expectedStart.x, route.start.y - expectedStart.y) < 0.01);
     assert.ok(Math.hypot(route.end.x - expectedEnd.x, route.end.y - expectedEnd.y) < 0.01);
     assert.match(route.path, /L285 100L285 165L285 185L325 185L325 100/);
-    await touchPin(1, 2).tap();
+    await tapDrawingPoint(expectedStart.x, expectedStart.y + 5);
     await tapDrawingPoint(260, 245);
     const openPreview = await touchPage.locator('[data-wire-preview]').getAttribute('d');
     await touchPage.keyboard.press('Space');
