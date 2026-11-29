@@ -1286,7 +1286,7 @@
       "briefId": "44",
       "role": "standalone-example",
       "path": "examples/real-projects/terminal-marshalling.adigun.json",
-      "revision": "1.21",
+      "revision": "1.22",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1303,8 +1303,8 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 77,
-        "additionalConnectedSheetsRequired": 53,
+        "additionalAuthoredSheetsRequired": 76,
+        "additionalConnectedSheetsRequired": 52,
         "sheetIdsWithoutElectricalConnectivity": [
           "marshalling-cable-schedule",
           "marshalling-io-schedule",
@@ -1319,34 +1319,34 @@
         "sheetName": "Controller and XT1 terminals",
         "segments": "33,7,44,7 51,13,45,13 33,12,34,12 34,12,42,12 42,12,42,13 42,13,42,15 42,15,51,15 15,18,33,18 33,18,33,19 33,19,51,19 15,21,33,21 33,21,33,20 33,20,51,20 49,15,49,20 49,20,49,22 49,22,51,22 15,30,36,30 36,30,36,24 36,24,51,24 8,18,0,18 8,21,0,21 8,30,0,30 30,18,30,14 30,14,15,14 15,34,39,34 39,34,39,26 39,26,51,26 15,38,41,38 41,38,41,27 41,27,51,27 8,14,0,14 8,34,0,34 8,38,0,38 8,55,0,55 38,7,38,0 38,0,84,0 84,0,84,5 84,5,84,7 84,7,85,7 36,12,36,3 36,3,81,3 81,3,81,10 81,10,85,10 81,10,81,12 81,12,81,13 81,13,79,13 79,13,77,13 85,15,84,15 84,15,84,12 84,12,94,12 77,15,78,15 78,15,78,18 78,18,87,18 92,7,100,7 92,10,100,10 92,15,100,15 84,5,83,5 83,5,83,25 83,25,77,25 81,12,81,22 81,22,81,26 81,26,77,26 81,22,85,22 77,28,85,28 92,28,100,28 92,22,100,22 79,13,79,17 79,17,94,17 34,12,34,9 34,9,16,9 42,13,42,14 42,14,15,14"
       },
-      "topologySha256": "672e555bd2f2f761fcf899b97a7777bfb518c77ec9b3f0cd5b82721156217843",
-      "electricalStructureSha256": "b1a419f8e554a495ab102439127336fb57baf3dba468d808232150737592128a",
+      "topologySha256": "6eb9930211db313681d47de9528079a7d67d542068d3eec5f08c05f847592ea3",
+      "electricalStructureSha256": "f8d369b333d13f8b84065b96a03b8f6a29a188ad087c0c3f39b96576f10d77fb",
       "csvSha256": {
-        "bom": "9a16e206a13a473070ad4783c83c0e5bfe36a418220555731fd6a652976609b4",
-        "wires": "8efdda94b7507122e64c4d3bb64f1bb1718f17aee1f5f287bdb247a30f500d71",
-        "terminals": "a336b25112da330fb70e5c770ad4b1f7075268bb7267662bc585d4afcc7b4cd4",
+        "bom": "05e7b2d02bd7d6f6c221937a6d8b8f047cd0faac1b830e664e0fe828bea7d0a8",
+        "wires": "11e5643f73c40184e337df9bd9e5a743fb10caf543c4cb9094fb9cc9200b1c96",
+        "terminals": "813a5b4f5f5d25d660f235f21b0c67491f71a9dd77241b2f88a841231506a9b0",
         "plcIo": "22a48b534e4ad24caed73fbfae7c568fbdb4718a29bcfad15f90f3166e65eeed",
-        "cables": "7527a6b5144b2c1ccd71c676c1e8bc7153bdcb65a56ae7af4ed4bcdd2fa069a8",
-        "devices": "97f578a4aae39550023060691909b03378860df3519c86978cdd46e2fc31ab38",
-        "sheets": "3018529df5e220cf14448f15932731ea38e5599e01c732bc7dc7ad316bfacc02"
+        "cables": "c81cb70891ba0f08a5ce27cd70d6a809c400267a0136099ad845e3d72c527366",
+        "devices": "95bd912e6b9ede0db3e6d8d65cb942a76387efc3b5eff5cef58b48f67b002826",
+        "sheets": "1728987a0d2103a3f327537bf7218dde8db987a6b067b7c95615de90178b42de"
       },
       "metrics": {
-        "sheetCount": 23,
-        "authoredSheetCount": 23,
-        "connectedSheetCount": 17,
-        "contentObjectCount": 386,
+        "sheetCount": 24,
+        "authoredSheetCount": 24,
+        "connectedSheetCount": 18,
+        "contentObjectCount": 396,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 56,
-        "wireCount": 168,
-        "netCount": 47,
+        "componentCount": 57,
+        "wireCount": 173,
+        "netCount": 49,
         "globalNetCount": 9,
-        "crossSheetConnectionCount": 38,
+        "crossSheetConnectionCount": 40,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
         "bomRowCount": 10,
-        "wireListRowCount": 168,
-        "terminalListRowCount": 104
+        "wireListRowCount": 173,
+        "terminalListRowCount": 106
       },
       "errors": []
     },
