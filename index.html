@@ -138,6 +138,8 @@
     #studioContinuity output{font:11px system-ui,sans-serif;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     #userDrawings [data-continuity-net]{stroke:#078589;filter:drop-shadow(0 0 2px #5eead466)}
     #userDrawings [data-relay-trace]{stroke:#a24f05;filter:drop-shadow(0 0 2px #ffaf55)}
+    #userDrawings [data-dc-trace="positive"]{stroke:#bf301c}
+    #userDrawings [data-dc-trace="return"]{stroke:#077c9e}
   }
   #rightPanel.context-inspector.open{position:fixed;inset:auto;left:var(--inspector-x);top:var(--inspector-y);width:min(320px,calc(100vw - 16px));max-height:min(360px,calc(100vh - 16px));z-index:45;box-shadow:0 12px 35px #0009;border:1px solid #39556c;border-radius:10px;overflow:auto}
   #rightPanel.context-inspector:not(.drafting-settings) #inspectorContent>.inspector-block:not(#selectionDetails){display:none}
@@ -2113,6 +2115,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     host.innerHTML='<div class="inspector-title">'+(def.family==='user-authored'?'Project symbol · ':'Verified component · ')+escapeHtml(def.model)+'</div>'
       +(timing?'<div class="inspector-block" data-relay-timing><label class="property-row"><span>Ideal coil pulse (ms)</span><input type="number" min="0.001" step="any" value="'+(timing.responseMs+timing.releaseMs+1)+'"></label>'
         +'<button type="button" class="command-item" data-test-relay="'+escapeHtml(obj.id)+'">Run coil pulse</button><output aria-live="polite" style="white-space:pre-line"></output><div data-relay-steps></div></div>':'')
+      +(window.AdigunCADEngine.dcSupplyProfile(def)?'<div class="inspector-block"><button type="button" class="command-item" data-trace-supply="'+escapeHtml(obj.id)+'" aria-pressed="false">Trace ideal DC output</button><output aria-live="polite"></output></div>':'')
       +drawingAppearanceFields(obj)
     
       +'<div class="property-row"><span>Part number</span><strong>'+escapeHtml(def.manufacturerPartNumber)+'</strong></div>'
@@ -2205,6 +2208,29 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
 
   let drawStart=null,freehandPoints=null,placementPreview=null,objectDrag=null,resizeDrag=null,selectionBox=null;
   $('#inspectorContent').addEventListener('click',event=>{
+    const supply=event.target.closest('[data-trace-supply]');
+    if(supply){
+      const pressed=supply.getAttribute('aria-pressed')==='true';
+      const output=supply.parentElement.querySelector('output');
+      const wires=userDrawings.querySelectorAll('path[data-object]');
+      for(const wire of wires)wire.removeAttribute('data-dc-trace');
+      supply.setAttribute('aria-pressed','false');
+      output.textContent='';
+      if(pressed)return;
+      try{
+        const engine=window.AdigunCADEngine;
+        const trace=engine.dcSupplyTrace(state.projectModel?electricalProject():state.objects,supply.dataset.traceSupply);
+        const positive=new Set(trace.positiveWireIds),returns=new Set(trace.returnWireIds);
+        for(const wire of wires){
+          const id=wire.dataset.object,qualified=state.sheet+':'+id;
+          if(positive.has(id)||positive.has(qualified))wire.dataset.dcTrace='positive';
+          else if(returns.has(id)||returns.has(qualified))wire.dataset.dcTrace='return';
+        }
+        supply.setAttribute('aria-pressed','true');
+        output.textContent=trace.voltage+' V nominal · '+positive.size+' positive segments · '+returns.size+' return segments';
+      }catch(error){output.textContent=error.message;}
+      return;
+    }
     const button=event.target.closest('[data-test-relay]');
     if(!button)return;
     const relay=state.objects.find(object=>object.id===button.dataset.testRelay);
