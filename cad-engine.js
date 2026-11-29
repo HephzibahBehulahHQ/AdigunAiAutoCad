@@ -4394,10 +4394,26 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       && (singleSheet ? pin.instanceId === instanceId : pin.ref === supply.ref && pin.sheetId === sheetId)));
     const positive = outputNet(profile.positive), negative = outputNet(profile.negative);
     if (positive && positive === negative) throw new Error('The DC output and return share the same net.');
+    const pinKey = (object, pinId) => JSON.stringify(singleSheet
+      ? [object.id, pinId]
+      : [object.sheetId || circuit.sheets[0].id, object.ref, pinId]);
+    const netPins = net => new Set((net?.pins || []).map(pin => JSON.stringify(singleSheet
+      ? [pin.instanceId, pin.pinId]
+      : [pin.sheetId, pin.ref, pin.pinId])));
+    const positivePins = netPins(positive), negativePins = netPins(negative);
+    const connectedIndicators = objects.filter(object => {
+      if (object.kind !== 'component-instance') return false;
+      const definition = component(object.componentId, object.customSymbol);
+      const rating = definition?.specifications?.ratedSupplyVoltage;
+      if (definition?.family !== 'lamp' || rating?.unit !== 'V AC/DC' || rating.value !== profile.voltage) return false;
+      const [first, second] = definition.symbol.pins.map(pin => pinKey(object, pin.id));
+      return (positivePins.has(first) && negativePins.has(second)) || (positivePins.has(second) && negativePins.has(first));
+    }).map(object => ({ instanceId: object.id, ref: object.ref }));
     return {
       voltage: profile.voltage,
       positiveWireIds: positive?.wireIds.slice() || [],
-      returnWireIds: negative?.wireIds.slice() || []
+      returnWireIds: negative?.wireIds.slice() || [],
+      connectedIndicators
     };
   }
   function validateProject(project) {

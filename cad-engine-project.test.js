@@ -3619,6 +3619,9 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   ]);
   const opened = structuredClone(project);
   opened.objects.find(object => object.ref === 'X26').properties.knifePosition = 'open';
+  const indicators = model => engine.dcSupplyTrace(model, 'ps1').connectedIndicators.map(indicator => indicator.ref).sort();
+  assert.deepEqual(indicators(project), ['H3', 'H4', 'H5', 'H6']);
+  assert.deepEqual(indicators(opened), ['H3', 'H4', 'H5']);
   const openedNets = engine.analyzeProject(opened).globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(','));
   assert.ok(openedNets.includes('B1:1,B2:1,H6:X1,X26:2,X27:1,X27:2,X54:1,X54:2,X56:1,X56:2'));
   assert.ok(openedNets.some(net => net.includes('PS1:+') && net.includes('A1:X12:1') && net.includes('X26:1') && net.includes('H5:X1') && !net.includes('B1:1') && !net.includes('H6:X1')));
