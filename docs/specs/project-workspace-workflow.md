@@ -1,5 +1,7 @@
 # AdigunAiAutoCad project workspace workflow
 
+This document specifies expected behavior. See [verified workflows and known limits](canvas-behavior-implementation-audit.md) for the current implementation evidence.
+
 This product-local specification translates the supplied AdigunEplanAI workflow reference into AdigunAiAutoCad's existing document model and interface. The EplanAI repository is reference-only; this file and all implementation changes belong to AdigunAiAutoCad.
 
 ## Required behavior

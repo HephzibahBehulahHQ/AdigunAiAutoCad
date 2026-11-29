@@ -1,3 +1,7 @@
+# Canvas and project workspace requirements
+
+This document specifies expected behavior. See [verified workflows and known limits](canvas-behavior-implementation-audit.md) for the current implementation evidence.
+
 Continue your existing work on **AdigunAiAutoCad**. Apply the following requirements to its project structure, sidebar, drawing sheets and canvas. These instructions guide the current implementation; preserve completed work and existing engineering functionality.
 
 **1. Inspect the current implementation first**
