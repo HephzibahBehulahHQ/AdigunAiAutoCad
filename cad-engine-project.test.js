@@ -76,6 +76,20 @@ test('DXF exports the selected Finder relay step as editable contact geometry', 
   assert.ok(segments.some(line => line.x1 === 132 && line.y1 === 191 && line.x2 === 137 && line.y2 === 191));
 });
 
+test('Festo solenoid exposes separate winding and earth anchors in CAD and DXF', async () => {
+  globalThis.DxfParser = require('./vendor/dxf-parser-1.1.2');
+  require('./cad-dxf');
+  const coil = engine.createInstance('festo-4527', 100, 200, 'Y1');
+  coil.rotation = 90;
+  assert.equal(engine.validateInstance(coil).valid, true);
+  assert.deepEqual(engine.worldPins(coil).map(pin => pin.number), ['1', '2', 'PE']);
+  assert.equal(engine.billOfMaterials([coil]).rows[0].partNumber, '4527');
+  const exported = await globalThis.AdigunDXF.exportDrawing([coil]);
+  assert.deepEqual(exported.unsupported, []);
+  const parsed = globalThis.AdigunDXF.importDrawing(exported.text, 'Solenoid', 'solenoid-dxf');
+  assert.equal(parsed.project.objects.filter(object => object.kind === 'circle').length, 3);
+});
+
 test('DXF exports Ultra Quick, miniature and NH fuse symbols with editable terminal marks', async () => {
   globalThis.DxfParser = require('./vendor/dxf-parser-1.1.2');
   require('./cad-dxf');

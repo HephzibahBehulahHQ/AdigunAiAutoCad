@@ -3717,7 +3717,45 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
   const breakerBodyEvidence = ['SIRIUS 3RV2 circuit breakers, Figure C-5',
     'https://support.industry.siemens.com/cs/attachments/60279172/manual_SIRIUS_circuit_breaker_3RV_en-US.pdf#page=268'];
   const breakerBodyScope = 'Bare screw-terminal breaker shown in Figure C-5. Accessories and installation clearances are unspecified.';
+  const festoSolenoidCoil = deepFreeze({
+    schemaVersion: COMPONENT_SCHEMA_VERSION,
+    id: 'festo-4527', manufacturer: 'Festo', manufacturerPartNumber: '4527', model: 'MSFG-24/42-50/60',
+    name: '24 V DC / 42 V AC pneumatic valve solenoid coil', family: 'solenoid-coil',
+    referencePrefix: 'Y', category: 'Electrical · Verified pneumatic actuation',
+    symbol: {
+      id: 'solenoid-coil.festo.4527.v1', view: 'schematic', unit: 'mm', width: 100, height: 80,
+      representation: { standard: 'IEC-style functional representation', text: 'Y', symbolType: 'solenoid coil' },
+      pins: [
+        { id: 'coil-1', localNumber: '1', name: 'Winding terminal 1', x: -50, y: 0, electricalType: 'passive', connectionType: 'plug' },
+        { id: 'coil-2', localNumber: '2', name: 'Winding terminal 2', x: 50, y: 0, electricalType: 'passive', connectionType: 'plug' },
+        { id: 'earth', localNumber: 'PE', name: 'Protective earth', x: 0, y: 40, electricalType: 'passive', connectionType: 'plug' }
+      ],
+      geometry: [
+        { kind: 'line', x: -50, y: 0, x2: -22, y2: 0 }, { kind: 'line', x: 22, y: 0, x2: 50, y2: 0 },
+        { kind: 'rect', x: -22, y: -12, x2: 22, y2: 12 }, { kind: 'line', x: -22, y: 12, x2: -8, y2: -12 },
+        { kind: 'line', x: 0, y: 12, x2: 0, y2: 40 }
+      ],
+      internalConnections: [],
+      numberingNote: 'Terminal numbers and PE follow the matching MSSD-F plug socket diagram.'
+    },
+    electricalFunctions: { simulationNote: 'The winding terminals and PE are separate nets. Valve motion and coil current are outside this symbol model.' },
+    specifications: {
+      ratedSupplyVoltageDC: { value: 24, unit: 'V DC' }, ratedSupplyVoltageAC: { value: 42, unit: 'V AC' },
+      dcWindingPower: { value: 4.5, unit: 'W' }, dutyCycle: { value: 100, unit: '%' }
+    },
+    instanceProperties: {
+      marking: { type: 'string', default: '', maximumLength: 40 },
+      comment: { type: 'string', default: '', maximumLength: 160 }
+    },
+    sources: [
+      { publisher: 'Festo', title: 'MSFG-24/42-50/60 solenoid coil datasheet', url: 'https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_GB/4527.pdf',
+        documentRevision: null, retrievedAt: '2026-11-29', revisionNote: 'Documents the coil rating and the MSSD-F connection pattern.' },
+      { publisher: 'Festo', title: 'MSSD-F plug socket datasheet', url: 'https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_GB/34431.pdf',
+        documentRevision: null, retrievedAt: '2026-11-29', revisionNote: 'Identifies the numbered winding contacts and protective earth.' }
+    ]
+  });
   const catalogPanelParts = [
+    festoSolenoidCoil,
     withPanelEnvelope(terminalDefinition),
     withPanelEnvelope(relayDefinition),
     withPanelEnvelope(contactorDefinition),
