@@ -2002,6 +2002,14 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.deepEqual(catalogRows.map(row => row.id), catalogProjects.map(project => project.id), 'Project Explorer lists every catalog example in order');
     assert.deepEqual(catalogRows.map(row => row.number), catalogProjects.map((project, index) => String(index + 1).padStart(2, '0')));
     const validation = JSON.parse(fs.readFileSync(path.join(root, 'docs/reports/project-library-validation.json'), 'utf8'));
+    const gate = validation.summary.releaseScaleGate;
+    assert.equal(await examplePage.locator('[data-library-progress]').textContent(),
+      `${gate.qualifiedDistinctProjects} of ${gate.requiredDistinctProjects} projects meet release targets`);
+    await examplePage.locator('#projectSearch').fill('brief 34');
+    const pneumaticRow = examplePage.locator('#editableExampleProjects [data-example-project="pneumatic-pick-place"]');
+    await pneumaticRow.waitFor();
+    assert.equal(await examplePage.locator('#editableExampleProjects [data-example-project]').count(), 1);
+    assert.match(await pneumaticRow.getAttribute('aria-description'), /Brief 34/);
     const sitopValidation = validation.projects.find(project => project.id === 'sitop-24v-dc-distribution');
     const { sheetCount, connectedSheetCount, componentCount, wireCount } = sitopValidation.metrics;
     assert.equal(sitopValidation.releaseScale.qualified, true);

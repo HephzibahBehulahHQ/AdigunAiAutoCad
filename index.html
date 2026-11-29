@@ -3931,8 +3931,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       exampleValidationRequest=loadExampleResource('docs/reports/project-library-validation.json',async response=>{
           const report=await response.json();
           if(report.schemaVersion!==1||!Array.isArray(report.projects))throw new Error('Invalid example validation report.');
-          return new Map(report.projects.map(project=>[project.id,project]));
-        }).catch(()=>{exampleValidationRequest=null;return new Map();});
+          return {projects:new Map(report.projects.map(project=>[project.id,project])),gate:report.summary?.releaseScaleGate};
+        }).catch(()=>{exampleValidationRequest=null;return {projects:new Map(),gate:null};});
     }
     return exampleValidationRequest;
   }
@@ -4067,7 +4067,9 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const host=$('#editableExampleProjects');
     if(!host)return;
     const generation=++exampleSearchGeneration;
-    const terms=String(query||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const search=String(query||'').trim().toLowerCase();
+    const briefFilter=search.match(/\bbrief\s+(\d{1,2})\b/);
+    const terms=search.replace(/\bbrief\s+\d{1,2}\b/,'').split(/\s+/).filter(Boolean);
     const statusRow=document.createElement('div');
     statusRow.className='notice';
     statusRow.textContent='Loading editable project examples…';
@@ -4076,10 +4078,21 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       const [catalog,validations]=await Promise.all([loadExampleCatalog(),loadExampleValidation()]);
       if(generation!==exampleSearchGeneration)return;
       host.replaceChildren();
+      const gate=validations.gate;
+      const briefByProject=new Map((gate?.briefCoverage||[]).flatMap(brief=>brief.projectIds.map(id=>[id,brief])));
+      if(Number.isInteger(gate?.qualifiedDistinctProjects)&&Number.isInteger(gate?.requiredDistinctProjects)){
+        const progress=document.createElement('div');
+        progress.className='library-group';
+        progress.dataset.libraryProgress='';
+        progress.textContent=gate.qualifiedDistinctProjects+' of '+gate.requiredDistinctProjects+' projects meet release targets';
+        host.append(progress);
+      }
       let group='';
       catalog.projects.forEach((entry,index)=>{
         if(!isEditableExample(entry))return;
-        const validation=validations.get(entry.id);
+        const validation=validations.projects.get(entry.id);
+        const brief=briefByProject.get(entry.id);
+        if(briefFilter&&brief?.id!==briefFilter[1].padStart(2,'0'))return;
         const metrics=validation?.path===entry.path?validation.metrics:null;
         const sheets=Number.isInteger(metrics?.sheetCount)?metrics.sheetCount+' '+(metrics.sheetCount===1?'sheet':'sheets'):'';
         const status=metrics?(validation.status==='passed'?'Model checks passed':'Model checks require review'):'Validation unavailable';
@@ -4087,7 +4100,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         const connectedSheets=Number.isInteger(metrics?.connectedSheetCount)?metrics.connectedSheetCount+' electrically connected sheets':'';
         const scaleStatus=metrics&&typeof validation.releaseScale?.qualified==='boolean'
           ?(validation.releaseScale.qualified?'Meets project sheet targets':'Below project sheet targets'):'';
-        const keywords=[entry.title,entry.role,entry.id,entry.topologyId,entry.domain,entry.standardProfile,sheets,connectedSheets,status,scaleStatus,complexity].join(' ').toLowerCase();
+        const briefLabel=brief?'Brief '+brief.id:'';
+        const keywords=[entry.title,entry.role,entry.id,entry.topologyId,entry.domain,entry.standardProfile,sheets,connectedSheets,status,scaleStatus,complexity,briefLabel,brief?.title,brief?.category].join(' ').toLowerCase();
         if(!terms.every(term=>keywords.includes(term)))return;
         const nextGroup=entry.role==='multi-sheet-reference-package'?'Multi-sheet reference packages':'Standalone project examples';
         if(nextGroup!==group){
@@ -4103,7 +4117,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         button.setAttribute('role','listitem');
         button.dataset.exampleProject=entry.id;
         button.setAttribute('aria-label','Open '+entry.title+' as an editable copy');
-        const description=[entry.domain,entry.standardProfile,sheets,connectedSheets,complexity,status,scaleStatus].filter(Boolean).join(' · ');
+        const description=[briefLabel,entry.domain,entry.standardProfile,sheets,connectedSheets,complexity,status,scaleStatus].filter(Boolean).join(' · ');
         button.setAttribute('aria-description',description);
         button.title=entry.title+' — '+description;
         const preview=metrics?renderExamplePreview(validation.wirePreview):null;
