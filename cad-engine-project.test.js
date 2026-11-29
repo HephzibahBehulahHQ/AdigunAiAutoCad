@@ -1437,8 +1437,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await wiringPage.mouse.move(hoverPin.x, hoverPin.y + 12);
     const hoverRing = wiringPage.locator('[data-wire-pin-target="connection-2"]');
     await hoverRing.waitFor();
-    const ringSize = await hoverRing.boundingBox();
-    assert.ok(Math.abs(ringSize.width - 18) < 0.25, 'the snap ring remains 18 CSS pixels across');
+    const ringRadius = await hoverRing.evaluate(node => node.r.baseVal.value * Math.abs(node.getScreenCTM().a));
+    assert.ok(Math.abs(ringRadius - 9) < 0.1, 'the snap ring remains 18 CSS pixels across');
     for (const coordinate of placedPins.flat()) {
       const gridCoordinate = coordinate * nominalScale / 20;
       assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001,
