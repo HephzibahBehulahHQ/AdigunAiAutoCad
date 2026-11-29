@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.13",
+  "revision": "1.14",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -81,6 +81,12 @@
       "id": "marshalling-operator-test",
       "number": "A2/013",
       "name": "XT13 operator request test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-proximity-test",
+      "number": "A2/014",
+      "name": "XT14 proximity sensor test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -643,7 +649,14 @@
           "instanceId": "b1",
           "pinId": "pin-1-lplus"
         }
-      }
+      },
+      "bends": [
+        {
+          "x": 465,
+          "y": 345,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "sensor-ground-1",
@@ -664,7 +677,14 @@
           "pinId": "level-2-right"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 455,
+          "y": 375,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "sensor-ground-2",
@@ -720,7 +740,14 @@
           "pinId": "pin-4-output"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 765,
+          "y": 365,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "sensor-output-2",
@@ -3545,6 +3572,204 @@
       }
     },
     {
+      "id": "proximity-feed-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 465,
+      "y": 345,
+      "x1": 465,
+      "y1": 345,
+      "x2": 465,
+      "y2": 275,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "proximity-feed-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 465,
+      "y": 275,
+      "x1": 465,
+      "y1": 275,
+      "x2": 250,
+      "y2": 275,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x41",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X41",
+      "x": 560,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "1",
+        "marking": "B1 sensor +24 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-proximity-test"
+    },
+    {
+      "id": "proximity-feed-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-proximity-test",
+      "x": 525,
+      "y": 270,
+      "x1": 525,
+      "y1": 270,
+      "x2": 240,
+      "y2": 270,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x41",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "proximity-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 455,
+      "y": 375,
+      "x1": 455,
+      "y1": 375,
+      "x2": 455,
+      "y2": 418,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "proximity-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 455,
+      "y": 418,
+      "x1": 455,
+      "y1": 418,
+      "x2": 230,
+      "y2": 418,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x42",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X42",
+      "x": 560,
+      "y": 360,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "2",
+        "marking": "B1 sensor return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-proximity-test"
+    },
+    {
+      "id": "proximity-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-proximity-test",
+      "x": 525,
+      "y": 360,
+      "x1": 525,
+      "y1": 360,
+      "x2": 240,
+      "y2": 360,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x42",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "proximity-output-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 765,
+      "y": 365,
+      "x1": 765,
+      "y1": 365,
+      "x2": 765,
+      "y2": 405,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "proximity-output-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 765,
+      "y": 405,
+      "x1": 765,
+      "y1": 405,
+      "x2": 970,
+      "y2": 405,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x43",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X43",
+      "x": 560,
+      "y": 450,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "3",
+        "marking": "B1 output to DI a.0",
+        "comment": ""
+      },
+      "sheetId": "marshalling-proximity-test"
+    },
+    {
+      "id": "proximity-output-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-proximity-test",
+      "x": 525,
+      "y": 450,
+      "x1": 525,
+      "y1": 450,
+      "x2": 240,
+      "y2": 450,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x43",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "marshalling-cabinet-title",
       "sheetId": "marshalling-cabinet",
       "kind": "text",
@@ -3857,6 +4082,30 @@
       "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
     },
     {
+      "id": "marshalling-proximity-test-title",
+      "sheetId": "marshalling-proximity-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT14 · PROXIMITY SENSOR TEST TERMINALS"
+    },
+    {
+      "id": "marshalling-proximity-test-note",
+      "sheetId": "marshalling-proximity-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X41 traces B1 supply, X42 traces sensor return, and X43 traces B1 OUT to DI a.0."
+    },
+    {
+      "id": "marshalling-proximity-test-scope",
+      "sheetId": "marshalling-proximity-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
       "id": "marshalling-operator-station-operational-scope",
       "sheetId": "marshalling-operator-station",
       "kind": "text",
@@ -4030,7 +4279,7 @@
       "kind": "text",
       "x": 135,
       "y": 196,
-      "text": "A2/002 X6:2"
+      "text": "A2/002 X6:2 · A2/014 X43:1 · A2/014 X43:2"
     },
     {
       "id": "marshalling-io-schedule-a1-x10-8",
@@ -5006,6 +5255,102 @@
             "direction": "left",
             "targetSheetId": "marshalling-operator-station",
             "targetRef": "S2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proximity-feed-test",
+      "name": "B1 sensor +24 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "proximity-feed-test-branch-2",
+          "point": {
+            "x": 250,
+            "y": 275
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-proximity-test",
+            "targetRef": "X41"
+          }
+        },
+        {
+          "sheetId": "marshalling-proximity-test",
+          "wireId": "proximity-feed-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proximity-return-test",
+      "name": "B1 sensor return",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "proximity-return-test-branch-2",
+          "point": {
+            "x": 230,
+            "y": 418
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-proximity-test",
+            "targetRef": "X42"
+          }
+        },
+        {
+          "sheetId": "marshalling-proximity-test",
+          "wireId": "proximity-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 360
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proximity-output-test",
+      "name": "B1 output to DI a.0",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "proximity-output-test-branch-2",
+          "point": {
+            "x": 970,
+            "y": 405
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-proximity-test",
+            "targetRef": "X43"
+          }
+        },
+        {
+          "sheetId": "marshalling-proximity-test",
+          "wireId": "proximity-output-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 450
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "B1"
           }
         }
       ]

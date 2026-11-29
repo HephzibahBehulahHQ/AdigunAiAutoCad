@@ -2281,12 +2281,14 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.equal(new Set(nets.map(net => net.id)).size, 3);
   for (const [net, terminal] of nets.map((net, index) => [net, ['X10:4', 'X10:5', 'X10:7'][index]])) {
     assert.ok(net.pins.some(pin => pin.ref === 'A1' && pin.number === terminal));
-    const sheets = ['marshalling-cabinet', 'marshalling-field'];
+    const sheets = ['marshalling-cabinet', 'marshalling-field', 'marshalling-proximity-test'];
     if (terminal === 'X10:4') sheets.push('marshalling-operator-station');
     if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test', 'marshalling-indicator-test');
     assert.deepEqual([...net.sheetIds].sort(), sheets.sort());
   }
   const start = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'S1' && pin.number === '14'));
+  assert.deepEqual(['X41', 'X42', 'X43'].map(ref => analysis.globalNets.find(net => net.pins.some(pin => pin.ref === ref))?.id),
+    nets.map(net => net.id));
   const stop = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'S2' && pin.number === '22'));
   assert.notEqual(start.id, stop.id);
   assert.deepEqual(start.pins.map(pin => pin.ref + ':' + pin.number).sort(), ['A1:X10:8', 'S1:14', 'X11:1', 'X11:2', 'X39:1', 'X39:2', 'X8:1', 'X8:2']);
