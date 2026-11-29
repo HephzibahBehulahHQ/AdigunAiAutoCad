@@ -21,6 +21,13 @@ const outputSupplyIndicator = 'pick-place-output-supply-indicator';
 const sensorSupplyIndicators = 'pick-place-sensor-supply-indicators';
 const stationEarth = 'pick-place-operator-station-earth';
 const gripperEarth = 'pick-place-gripper-enclosure-earth';
+const valvePower = 'pick-place-valve-power-boundary';
+const valveCoils = [
+  ['pick-place-vacuum-coil', 'Vacuum', 'X58', 'X59'],
+  ['pick-place-release-coil', 'Release', 'X60', 'X61'],
+  ['pick-place-extend-coil', 'Slide extend', 'X62', 'X63'],
+  ['pick-place-retract-coil', 'Slide retract', 'X64', 'X65']
+];
 const vacuum = 'pick-place-vacuum-pilot';
 const release = 'pick-place-release-pilot';
 const confirmation = 'pick-place-vacuum-confirmation';
@@ -47,7 +54,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.35',
+  revision: '1.36',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -88,6 +95,10 @@ const project = {
     { id: sensorSupplyIndicators, number: 'A2/035', name: 'Slide sensor supply diagnostic indicators', projectSectionId: 'A2' },
     { id: stationEarth, number: 'A2/036', name: 'Operator station protective-earth boundary', projectSectionId: 'A2' },
     { id: gripperEarth, number: 'A2/037', name: 'Gripper enclosure protective-earth boundary', projectSectionId: 'A2' },
+    { id: valvePower, number: 'A2/038', name: 'External 24 V valve supply boundary', projectSectionId: 'A2' },
+    ...valveCoils.map(([id, name], index) => ({
+      id, number: 'A2/' + String(index + 39).padStart(3, '0'), name: name + ' valve coil circuit', projectSectionId: 'A2'
+    })),
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -317,7 +328,7 @@ for (const [sheet, ref, terminalNumber, strip, commonRef, noRef, role, outputY, 
   const relay = device(sheet, ref, 'phoenix-contact-2966171', 600, 345, { marking: role + ' request relay' });
   const common = terminal(sheet, commonRef, 900, 345, strip, '1', role + ' external common');
   const normallyOpen = terminal(sheet, noRef, 900, 415, strip, '2', role + ' external command');
-  wire(sheet, ref.toLowerCase() + '-contact-common', role + ' contact common', pin(relay, '11'), pin(common, '1'));
+  wire(sheet, ref.toLowerCase() + '-contact-common', 'Valve +24 V DC', pin(relay, '11'), pin(common, '1'));
   wire(sheet, ref.toLowerCase() + '-contact-no', role + ' contact NO', pin(relay, '14'), pin(normallyOpen, '1'),
     [{ x: 765, y: 370 }, { x: 765, y: 415 }]);
   const dq = pin(plc, terminalNumber);
@@ -463,6 +474,39 @@ for (const [sheet, id, source, ref, strip, marking] of [
   connectSheets(id, 'PE', fieldPort(source.sheetId, source.ref, pin(source, '2'), 960, source.y, 'right'),
     fieldPort(sheet, ref, pin(boundary, '1'), 215, boundary.y, 'left'));
 }
+const valveFeed = terminal(valvePower, 'X78', 355, 235, 'XT30', '1', 'External valve +24 V DC');
+const valveReturn = terminal(valvePower, 'X79', 355, 360, 'XT30', '2', 'External valve 0 V');
+const valveFeedBus = { x: 475, y: 235 }, valveReturnBus = { x: 610, y: 360 };
+wire(valvePower, 'valve-feed-bus', 'Valve +24 V DC', valveFeedBus, { x: 475, y: 355 });
+wire(valvePower, 'valve-return-bus', 'Valve 0 V', valveReturnBus, { x: 610, y: 480 });
+wire(valvePower, 'valve-feed-source', 'Valve +24 V DC', pin(valveFeed, '2'), valveFeedBus);
+wire(valvePower, 'valve-return-source', 'Valve 0 V', pin(valveReturn, '2'), valveReturnBus);
+for (const [index, [sheet, name, commonRef, commandRef]] of valveCoils.entries()) {
+  const ref = 'Y' + (index + 1);
+  const coil = device(sheet, ref, 'festo-4527', 620, 325, { marking: name + ' valve winding' });
+  const common = project.objects.find(object => object.ref === commonRef);
+  const command = project.objects.find(object => object.ref === commandRef);
+  const cableCommand = project.objects.find(object => object.sheetId === command.sheetId && object.pinAttachments?.start?.instanceId === command.id);
+  const sourceY = 235 + index * 40;
+  const returnY = 360 + index * 40;
+  connectSheets(coil.id + '-contact-feed', 'Valve +24 V DC',
+    fieldPort(valvePower, valveFeed.ref, { x: valveFeedBus.x, y: sourceY }, 215, sourceY, 'left'),
+    fieldPort(common.sheetId, commonRef, pin(common, '2'), 960, common.y, 'right'));
+  connectSheets(coil.id + '-switched-feed', cableCommand.potential,
+    fieldPort(command.sheetId, commandRef, pin(command, '2'), 960, command.y, 'right'),
+    fieldPort(sheet, ref, pin(coil, '1'), 215, coil.y, 'left'));
+  connectSheets(coil.id + '-valve-return', 'Valve 0 V',
+    fieldPort(valvePower, valveReturn.ref, { x: valveReturnBus.x, y: returnY }, 960, returnY, 'right'),
+    fieldPort(sheet, ref, pin(coil, '2'), 960, coil.y, 'right'));
+  const earth = index < 2 ? project.objects.find(object => object.ref === 'X77') : valveBond;
+  const earthPin = pin(earth, '2');
+  const earthY = 440 + index % 2 * 75;
+  const earthSource = index % 2 ? { x: earthPin.x, y: 440 } : earthPin;
+  connectSheets(coil.id + '-earth', 'PE',
+    { ...fieldPort(earth.sheetId, earth.ref, earthSource, 960, earthY, 'right'), bends: [{ x: earthPin.x, y: earthY }] },
+    { ...fieldPort(sheet, ref, pin(coil, 'PE'), 960, 460, 'right'), bends: [{ x: coil.x, y: 460 }] });
+}
+
 for (const [sheet, entry, first, second] of [
   [cabinetEarth, earthEntry, cabinetBond, fieldExit],
   [fieldEarth, fieldEntry, valveBond, slideBond]
@@ -548,8 +592,8 @@ for (const [sheetId, title, text] of [
   [stationTest, 'OPERATOR STATION CABLE DISCONNECTS · XT20', 'X51 opens the common feed. X52 and X53 open the start and operational stop returns independently.'],
   [readyIndicator, 'LOCAL CYCLE-READY INDICATOR · H1', 'DQ a.4 drives the local cycle-ready indication. The PLC logic that sets the output is unassigned.'],
   [faultIndicator, 'LOCAL FAULT-REQUEST INDICATOR · H2', 'DQ a.5 drives the local fault-request indication. The PLC logic that sets the output is unassigned.'],
-  [gripperValve, 'REMOTE GRIPPER VALVE TERMINATIONS · XT22', 'W-06 carries separate vacuum and release dry-contact pairs. External valve coils and their supply remain unassigned.'],
-  [slideValve, 'REMOTE SLIDE VALVE TERMINATIONS · XT23', 'W-07 carries separate extend and retract common and inhibited leads. External valve coils and their supply remain unassigned.'],
+  [gripperValve, 'REMOTE GRIPPER VALVE TERMINATIONS · XT22', 'W-06 carries the vacuum and release contact pairs between the cabinet and the Y1 and Y2 winding circuits.'],
+  [slideValve, 'REMOTE SLIDE VALVE TERMINATIONS · XT23', 'W-07 carries the extend and retract common and inhibited leads to the Y3 and Y4 winding circuits.'],
   [gripperStatus, 'REMOTE GRIPPER VALVE STATUS · XT24', 'W-08 carries a contact feed and DI a.6 return. The external contact and its feedback meaning remain unassigned.'],
   [slideStatus, 'REMOTE SLIDE VALVE STATUS · XT25', 'W-09 carries a contact feed and DI a.7 return. The external contact and its feedback meaning remain unassigned.'],
   [valveStatusTest, 'REMOTE VALVE STATUS TEST ACCESS · XT26', 'X70 and X72 isolate the two PLC status inputs independently. X71 and X73 expose the field-side returns.'],
@@ -558,7 +602,10 @@ for (const [sheetId, title, text] of [
   [outputSupplyIndicator, 'OUTPUT GROUP SUPPLY VOLTAGE INDICATOR · H4', 'H4 is wired across the output supply and common downstream of X41.'],
   [sensorSupplyIndicators, 'SLIDE SENSOR SUPPLY DIAGNOSTICS · H5 AND H6', 'H5 indicates the incoming feed and H6 the switched feed. Both lamps use the XT12 sensor return reference.'],
   [stationEarth, 'OPERATOR STATION PROTECTIVE EARTH · XT28', 'X76 continues incoming PE from XT10. The physical bond and conductor size are unassigned.'],
-  [gripperEarth, 'GRIPPER ENCLOSURE PROTECTIVE EARTH · XT29', 'X77 continues incoming PE from XT11. The physical bond and conductor size are unassigned.']
+  [gripperEarth, 'GRIPPER ENCLOSURE PROTECTIVE EARTH · XT29', 'X77 continues incoming PE from XT11 to the enclosure boundary and the gripper coil earth terminals.'],
+  [valvePower, 'EXTERNAL VALVE SUPPLY BOUNDARY · XT30', 'XT30 receives external 24 V DC for the valve coils. This supply and its return remain separate from PS1.'],
+  ...valveCoils.map(([sheet, name, , command], index) => [sheet, name.toUpperCase() + ' VALVE WINDING · Y' + (index + 1),
+    command + ' carries the switched feed. The 4527 winding returns to XT30 and its earth terminal connects to the PE net.'])
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -788,10 +835,10 @@ const panelLayouts = [
   ], 'Conceptual mounting zones. Enclosure size, clearances, rail lengths and heat dissipation are unassigned.'],
   ['field', 'Field equipment and connection zones', [
     ['Local operator station', ['S1', 'S2', 'XT28']],
-    ['Slide position sensors', ['B1', 'B2']],
-    ['Vacuum switch interface', ['XT4']],
+    ['Slide sensors and windings', ['B1', 'B2', 'Y3', 'Y4']],
+    ['Vacuum switch and gripper windings', ['XT4', 'Y1', 'Y2']],
     ['Air-pressure switch interface', ['XT5']],
-    ['Remote bonding and valve terminals', ['XT11', 'XT22', 'XT23', 'XT29']],
+    ['Remote bonding and valve terminals', ['XT11', 'XT22', 'XT23', 'XT29', 'XT30']],
     ['Remote valve status terminals', ['XT24', 'XT25']]
   ], 'Conceptual field locations. Cable routes, final mounting and valve hardware are unassigned.']
 ];
@@ -897,7 +944,7 @@ const overviewNotes = [
   'K1–K4 provide isolated dry-contact pilot requests. K5 and K6 inhibit the opposite slide command.',
   'W-01, W-02 and W-03 carry the external vacuum, air-pressure and operator-station signals.',
   'A1/002 lists the electrical drawings. A1/003 lists the mounting zones and derived reports.',
-  'PLC sequencing, valve hardware, protective device selection and field dimensions are unassigned.',
+  'PLC sequencing, valve bodies, the external supply model and protective device selection are unassigned.',
   'The operational stop is a PLC request. Safety functions and field acceptance are outside this design.'
 ];
 overviewNotes.forEach((note, index) => addDrawingText(overview, 'note-' + index, note, 105, 215 + index * 49));
