@@ -2112,6 +2112,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const pinSummary=def.symbol.pins.map(function(pin){return pin.localNumber+' '+pin.name;}).join(' · ');
     const behaviorNote=def.electricalFunctions?(def.electricalFunctions.simulationNote||(def.electricalFunctions.changeoverContact&&def.electricalFunctions.changeoverContact.simulation)||(def.electricalFunctions.output&&def.electricalFunctions.output.simulation)):'Pin connectivity follows the manufacturer circuit diagram.';
     const timing=window.AdigunCADEngine.relayTimingProfile(def);
+    const inputOptions=def.id==='siemens-6es7212-1ae40-0xb0'?def.symbol.pins.filter(pin=>/^DI /.test(pin.name))
+      .map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join(''):'';
     host.innerHTML='<div class="inspector-title">'+(def.family==='user-authored'?'Project symbol · ':'Verified component · ')+escapeHtml(def.model)+'</div>'
       +(timing?'<div class="inspector-block" data-relay-timing><label class="property-row"><span>Ideal coil pulse (ms)</span><input type="number" min="0.001" step="any" value="'+(timing.responseMs+timing.releaseMs+1)+'"></label>'
         +'<button type="button" class="command-item" data-test-relay="'+escapeHtml(obj.id)+'">Run coil pulse</button><output aria-live="polite" style="white-space:pre-line"></output><div data-relay-steps></div></div>':'')
@@ -2120,9 +2122,13 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         ?'<div class="inspector-block" data-plc-pulse><label class="property-row"><span>Test output</span><select>'
           +def.symbol.pins.filter(pin=>/^DQ /.test(pin.name)).map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join('')
           +'</select></label><label class="property-row"><span>Pulse trigger</span><select data-plc-input><option value="">Manual output</option>'
-          +def.symbol.pins.filter(pin=>/^DI /.test(pin.name)).map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join('')
+          +inputOptions
           +'</select></label><label class="property-row"><span>Pulse duration (ms)</span><input data-plc-duration type="number" min="0.001" step="any" value="20"></label>'
           +'<label class="property-row"><span>Scenario scan interval (ms)</span><input data-plc-scan type="number" min="0.001" step="any" value="10"></label>'
+          +'<details><summary>Second input and logic rule</summary><label class="property-row"><span>Second input</span><select data-plc-input-two><option value="">None</option>'+inputOptions+'</select></label>'
+          +'<label class="property-row"><span>Logic rule</span><select data-plc-operator><option value="and">AND</option><option value="or">OR</option></select></label>'
+          +'<label class="property-row"><span>Second input delay (ms)</span><input data-plc-delay type="number" min="0" step="any" value="10"></label>'
+          +'<label class="property-row"><span>Second pulse duration (ms)</span><input data-plc-duration-two type="number" min="0.001" step="any" value="20"></label></details>'
           +'<button type="button" class="command-item" data-run-plc-pulse="'+escapeHtml(obj.id)+'">Run output pulse</button><output aria-live="polite" style="white-space:pre-line"></output></div>':'')
       +drawingAppearanceFields(obj)
     
@@ -2228,10 +2234,17 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         const terminal=block.querySelector('select').value;
         const scan=block.querySelector('[data-plc-scan]');
         if(input&&!scan.reportValidity())return;
-        const result=input?engine.plcDigitalScenario(project,plc.dataset.runPlcPulse,input,terminal,scan.valueAsNumber,
-          [{timeMs:1,active:true},{timeMs:1+duration.valueAsNumber,active:false}])
-          :engine.plcOutputPulse(project,plc.dataset.runPlcPulse,terminal,duration.valueAsNumber);
-        const trace=result.outputTransitions?terminal+' follows '+input+' at scan boundaries · '
+        const second=block.querySelector('[data-plc-input-two]').value;
+        const rule=block.querySelector('[data-plc-operator]').value;
+        const delay=block.querySelector('[data-plc-delay]'),secondDuration=block.querySelector('[data-plc-duration-two]');
+        if(second&&!input)throw new Error('Choose the first input before testing a two-input rule.');
+        if(second&&(!delay.reportValidity()||!secondDuration.reportValidity()))return;
+        const pulse=(terminal,start,length)=>[{terminal,timeMs:start,active:true},{terminal,timeMs:start+length,active:false}];
+        const result=input?engine.plcDigitalRule(project,plc.dataset.runPlcPulse,{
+          inputs:second?[input,second]:[input],operator:second?rule:'follow',outputTerminal:terminal,scanMs:scan.valueAsNumber,
+          transitions:[...pulse(input,1,duration.valueAsNumber),...(second?pulse(second,1+delay.valueAsNumber,secondDuration.valueAsNumber):[])]
+        }):engine.plcOutputPulse(project,plc.dataset.runPlcPulse,terminal,duration.valueAsNumber);
+        const trace=result.outputTransitions?terminal+' follows '+(second?input+' '+rule.toUpperCase()+' '+second:input)+' at scan boundaries · '
           +(result.outputTransitions.map(step=>step.timeMs+' ms '+(step.energized?'on':'off')).join(' → ')||'pulse missed')+'\n':'';
         output.textContent=trace+(result.relays.length?result.relays.map(relay=>relay.ref+' · '+relay.timeline.map(step=>step.timeMs+' ms '
           +(step.energized?'picked up':'released')).join(' → ')).join('\n'):'No supported relay with a connected coil and return.');
