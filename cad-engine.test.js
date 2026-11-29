@@ -9,6 +9,24 @@ require('./cad-engine.js');
 
 const engine = globalThis.AdigunCADEngine;
 
+test('library preview skips hidden wires and respects explicit wire layers', () => {
+  const { buildWirePreview } = require('./scripts/project-library-validation.js');
+  const wire = (sheetId, fields = {}) => ({ kind: 'wire', sheetId, x1: 0, y1: 0, x2: 100, y2: 0, ...fields });
+  const project = {
+    activeSheet: 'first',
+    sheets: [{ id: 'first', name: 'First' }, { id: 'second', name: 'Second' }],
+    layerVisibility: { connections: false, annotations: true },
+    objects: [
+      wire('first'),
+      wire('first', { layer: 'annotations', hidden: true }),
+      wire('second', { layer: 'annotations' })
+    ]
+  };
+  assert.deepEqual(buildWirePreview(project), { sheetId: 'second', sheetName: 'Second', segments: '0,0,100,0' });
+  project.layerVisibility.annotations = false;
+  assert.equal(buildWirePreview(project), null);
+});
+
 test('manual wire bends stay fixed and orthogonal when attached ends move', () => {
   const bends = [{ x: 30, y: 40 }, { x: 30, y: 60 }, { x: 80, y: 60 }];
   const wire = { x1: 10, y1: 20, x2: 100, y2: 75, bends };

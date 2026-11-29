@@ -187,6 +187,8 @@ function buildWirePreview(project) {
   const routes = new Map();
   for (const wire of project.objects) {
     if (wire.kind !== 'wire' || wire.hidden) continue;
+    const layer = ['connections', 'devices', 'annotations'].includes(wire.layer) ? wire.layer : 'connections';
+    if (project.layerVisibility?.[layer] === false) continue;
     const points = [wire.x1, wire.y1, wire.x2, wire.y2];
     if (!points.every(Number.isFinite)) continue;
     const sheetId = wire.sheetId || project.activeSheet || sheets[0]?.id || 'main';
@@ -392,9 +394,9 @@ function run() {
     fs.mkdirSync(path.dirname(reportPath), { recursive: true });
     fs.writeFileSync(reportPath, rendered);
   } else if (process.argv.includes('--check')) {
-    if (!fs.existsSync(reportPath) || fs.readFileSync(reportPath, 'utf8') !== rendered) {
+    const saved = fs.existsSync(reportPath) ? fs.readFileSync(reportPath, 'utf8').replace(/\r\n/g, '\n') : '';
+    if (saved !== rendered) {
       console.error('Project-library report is missing or stale. Run node scripts/project-library-validation.js --write.');
-      const saved = fs.existsSync(reportPath) ? fs.readFileSync(reportPath, 'utf8') : '';
       let offset = 0;
       while (offset < rendered.length && rendered[offset] === saved[offset]) offset += 1;
       const line = rendered.slice(0, offset).split('\n').length;
@@ -427,5 +429,5 @@ function run() {
 
 if (require.main === module) run();
 
-module.exports = { buildReport, electricalStructureHash, summarizeSheetContent, manifestPath, reportPath };
+module.exports = { buildReport, buildWirePreview, electricalStructureHash, summarizeSheetContent, manifestPath, reportPath };
 
