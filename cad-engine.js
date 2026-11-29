@@ -21,13 +21,20 @@
       ? Math.max(96 / distances[0], 120 / Math.max(symbol.width, symbol.height, distances[0]))
       : 20 / Math.min(...distances);
     const minimum = Math.max(1, required / pixelsPerUnit);
-    if (symbol.pins.length === 2 && snapInterval > 0) {
-      const [first, second] = symbol.pins;
-      const centered = first.x === -second.x && first.y === -second.y;
-      if (centered && (first.x === 0 || first.y === 0)) {
-        const halfSpan = distances[0] / 2;
-        const alignedScale = Math.ceil(minimum * halfSpan / snapInterval) * snapInterval / halfSpan;
-        if (alignedScale <= MAX_SYMBOL_SCALE) return alignedScale;
+    if (snapInterval > 0) {
+      // Find the common increment of the authored offsets in thousandths of a drawing unit.
+      const offsets = symbol.pins.flatMap(pin => [pin.x, pin.y]).map(offset => Math.abs(offset) * 1000);
+      if (offsets.every(offset => Math.abs(offset - Math.round(offset)) < EPSILON)) {
+        let common = 0;
+        for (const offset of offsets) {
+          let next = Math.round(offset);
+          while (next) [common, next] = [next, common % next];
+        }
+        if (common) {
+          const increment = common / 1000;
+          const alignedScale = Math.ceil(minimum * increment / snapInterval) * snapInterval / increment;
+          if (alignedScale <= MAX_SYMBOL_SCALE) return alignedScale;
+        }
       }
     }
     return Math.min(MAX_SYMBOL_SCALE, Math.ceil(minimum * 1000) / 1000);
