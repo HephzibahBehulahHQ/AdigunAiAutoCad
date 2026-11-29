@@ -2287,8 +2287,9 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.deepEqual(stop.pins.map(pin => pin.ref + ':' + pin.number).sort(), ['A1:X10:9', 'S2:22', 'X12:1', 'X12:2', 'X9:1', 'X9:2']);
   const pe = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'X13'));
   assert.notEqual(pe.id, nets[1].id, 'PE is separate from the 0 V control return');
-  assert.equal(new Set(pe.sheetIds).size, 4);
-  assert.deepEqual([...new Set(pe.pins.map(pin => pin.ref))].sort(), ['X13', 'X14', 'X15', 'X16', 'X17', 'X18']);
+  assert.equal(new Set(pe.sheetIds).size, 5);
+  assert.deepEqual([...new Set(pe.pins.map(pin => pin.ref))].sort(), ['X13', 'X14', 'X15', 'X16', 'X17', 'X18', 'X29', 'X30']);
+  assert.ok(pe.pins.some(pin => pin.ref === 'X30' && pin.sheetId === 'marshalling-indicator-earth'));
   assert.ok(!analysis.findings.some(finding => finding.ruleId === 'ERC-PE-DESIGNATION-MISSING'));
   const pressureNets = ['1', '2', '3', '4'].map(number =>
     analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'B2' && pin.number === number))

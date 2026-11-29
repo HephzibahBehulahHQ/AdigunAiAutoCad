@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.4",
+  "revision": "1.5",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -39,6 +39,12 @@
       "id": "marshalling-field-indicator",
       "number": "A2/006",
       "name": "XT6 field indicator from DQ a.0",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-indicator-earth",
+      "number": "A2/007",
+      "name": "XT7 indicator enclosure protective earth",
       "projectSectionId": "A2"
     }
   ],
@@ -2616,6 +2622,117 @@
       "coreId": "2"
     },
     {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x29",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X29",
+      "x": 650,
+      "y": 480,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT4",
+        "position": "4",
+        "marking": "Indicator enclosure PE branch",
+        "comment": ""
+      },
+      "sheetId": "marshalling-protective-earth"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x30",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X30",
+      "x": 700,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT7",
+        "position": "1",
+        "marking": "Indicator enclosure bonding boundary",
+        "comment": ""
+      },
+      "sheetId": "marshalling-indicator-earth"
+    },
+    {
+      "id": "pe-indicator-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 490,
+      "y": 410,
+      "x1": 490,
+      "y1": 410,
+      "x2": 490,
+      "y2": 480,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pe-indicator-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 490,
+      "y": 480,
+      "x1": 490,
+      "y1": 480,
+      "x2": 615,
+      "y2": 480,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x29",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "id": "pe-indicator-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 685,
+      "y": 480,
+      "x1": 685,
+      "y1": 480,
+      "x2": 870,
+      "y2": 480,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x29",
+          "pinId": "connection-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pe-indicator-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-earth",
+      "x": 665,
+      "y": 330,
+      "x1": 665,
+      "y1": 330,
+      "x2": 260,
+      "y2": 330,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x30",
+          "pinId": "connection-1"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "marshalling-cabinet-title",
       "sheetId": "marshalling-cabinet",
       "kind": "text",
@@ -2754,6 +2871,30 @@
     {
       "id": "marshalling-field-indicator-scope",
       "sheetId": "marshalling-field-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-indicator-earth-title",
+      "sheetId": "marshalling-indicator-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT7 · INDICATOR ENCLOSURE PE"
+    },
+    {
+      "id": "marshalling-indicator-earth-note",
+      "sheetId": "marshalling-indicator-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X30 records the enclosure bonding boundary on the separate XT4 protective-earth net."
+    },
+    {
+      "id": "marshalling-indicator-earth-scope",
+      "sheetId": "marshalling-indicator-earth",
       "kind": "text",
       "x": 105,
       "y": 602,
@@ -3237,6 +3378,38 @@
             "direction": "right",
             "targetSheetId": "marshalling-cabinet",
             "targetRef": "X26"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pe-indicator",
+      "name": "Indicator enclosure protective conductor",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-protective-earth",
+          "wireId": "pe-indicator-source-1",
+          "point": {
+            "x": 870,
+            "y": 480
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-indicator-earth",
+            "targetRef": "X30"
+          }
+        },
+        {
+          "sheetId": "marshalling-indicator-earth",
+          "wireId": "pe-indicator-target-1",
+          "point": {
+            "x": 260,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-protective-earth",
+            "targetRef": "X29"
           }
         }
       ]
