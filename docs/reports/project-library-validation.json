@@ -1286,7 +1286,7 @@
       "briefId": "44",
       "role": "standalone-example",
       "path": "examples/real-projects/terminal-marshalling.adigun.json",
-      "revision": "1.16",
+      "revision": "1.17",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1303,14 +1303,15 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 80,
+        "additionalAuthoredSheetsRequired": 79,
         "additionalConnectedSheetsRequired": 55,
         "sheetIdsWithoutElectricalConnectivity": [
           "marshalling-cable-schedule",
           "marshalling-io-schedule",
           "marshalling-terminal-index-3",
           "marshalling-terminal-index-4",
-          "marshalling-terminal-index-5"
+          "marshalling-terminal-index-5",
+          "marshalling-isolation-continuity"
         ]
       },
       "wirePreview": {
@@ -1327,13 +1328,13 @@
         "plcIo": "539132f3e34c8db0dab5cb11169cf45c640d46971b719b53568c5d2181acd1d8",
         "cables": "245f71858c6ee3993d201aa6565c509a41a615bcc3731265f377c1d9e7569389",
         "devices": "8e776afdfffdbf46b97fc7bd825f9bcf68c1a3daf01751bac75c83def107b8d0",
-        "sheets": "1c1916bd2845666e6259ec5c8d9ed0b457ea51e4cc505569ad0d7d4104625be3"
+        "sheets": "c22b357fbbc122b9f45514af359854947d51536226742f2562639bc238a51ac7"
       },
       "metrics": {
-        "sheetCount": 20,
-        "authoredSheetCount": 20,
+        "sheetCount": 21,
+        "authoredSheetCount": 21,
         "connectedSheetCount": 15,
-        "contentObjectCount": 344,
+        "contentObjectCount": 355,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 52,

@@ -23,7 +23,7 @@ const operatorTest = 'marshalling-operator-test';
 const proximityTest = 'marshalling-proximity-test';
 const transmitterTest = 'marshalling-transmitter-test';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.16',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.17',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -352,6 +352,42 @@ for (const [page, first, last] of [[3, 0, 2], [4, 3, 8], [5, 9, 15]]) {
   });
   label('scope', 715, 'Export the Terminal List after editing for current positions and pin connectivity.');
 }
+const continuity = 'marshalling-isolation-continuity';
+project.sheets.push({ id: continuity, number: 'A4/006', name: 'X31 and X32 continuity checks', projectSectionId: 'A4' });
+const continuityText = (id, y, text) =>
+  project.objects.push({ id: continuity + '-' + id, sheetId: continuity, kind: 'text', x: 105, y, text });
+continuityText('title', 96, 'CPU SUPPLY AND PRESSURE SIGNAL CONTINUITY');
+continuityText('columns', 144, 'Terminal pair | Knife closed | Knife open');
+const pinNet = (analysis, ref, number) => analysis.globalNets.find(net =>
+  net.pins.some(pin => pin.ref === ref && pin.number === number));
+let checkY = 194;
+for (const [ref, label, pairs] of [
+  ['X31', 'CPU supply disconnect', [
+    ['X3', '2', 'X35', '1', false], ['X35', '1', 'A1', 'X10:1', true], ['X36', '1', 'A1', 'X10:2', true]
+  ]],
+  ['X32', 'Pressure signal disconnect', [
+    ['X46', '1', 'X33', '1', false], ['X33', '1', 'A1', 'X11:2', true], ['X34', '1', 'A1', 'X11:1', true]
+  ]]
+]) {
+  const openProject = structuredClone(wiredProject);
+  openProject.objects.find(object => object.ref === ref).properties.knifePosition = 'open';
+  const openReport = engine.analyzeProject(openProject);
+  if (!openReport.valid || openReport.openEndpointCount) throw Error('Invalid isolation case for ' + ref);
+  continuityText(ref + '-title', checkY, ref + ' · ' + label);
+  checkY += 38;
+  for (const [from, fromPin, to, toPin, shouldStayConnected] of pairs) {
+    const closedFrom = pinNet(report, from, fromPin), closedTo = pinNet(report, to, toPin);
+    const openFrom = pinNet(openReport, from, fromPin), openTo = pinNet(openReport, to, toPin);
+    if (!closedFrom || closedFrom !== closedTo || !openFrom || !openTo || (openFrom === openTo) !== shouldStayConnected) {
+      throw Error('Unexpected continuity in ' + ref + ' case: ' + from + ' to ' + to);
+    }
+    continuityText(ref + '-' + from, checkY, from + ':' + fromPin + ' to ' + to + ':' + toPin
+      + ' | Connected | ' + (openFrom === openTo ? 'Connected' : 'Separated'));
+    checkY += 40;
+  }
+  checkY += 35;
+}
+continuityText('scope', checkY, 'Expected connectivity from the CAD model. Field measurement results are unassigned.');
 const serialized = engine.serializeProject(project);
 if (process.argv.includes('--write')) fs.writeFileSync(file, serialized + '\n');
 else if (!isDeepStrictEqual(JSON.parse(fs.readFileSync(file, 'utf8')), JSON.parse(serialized))) throw Error('Terminal-marshalling drawing is out of date.');
