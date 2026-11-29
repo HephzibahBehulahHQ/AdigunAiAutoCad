@@ -56,7 +56,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.38',
+  revision: '1.39',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -103,6 +103,10 @@ const project = {
     })),
     { id: valveSupply, number: 'A2/043', name: 'PS2 valve power supply and AC inlet', projectSectionId: 'A2' },
     { id: valveIsolation, number: 'A2/044', name: 'Valve distribution disconnect and test access', projectSectionId: 'A2' },
+    ...valveCoils.map(([id, name], index) => ({
+      id: id + '-disconnect', number: 'A2/' + String(index + 45).padStart(3, '0'),
+      name: name + ' winding disconnect and test point', projectSectionId: 'A2'
+    })),
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -525,13 +529,22 @@ for (const [index, [sheet, name, commonRef, commandRef]] of valveCoils.entries()
   const common = project.objects.find(object => object.ref === commonRef);
   const command = project.objects.find(object => object.ref === commandRef);
   const cableCommand = project.objects.find(object => object.sheetId === command.sheetId && object.pinAttachments?.start?.instanceId === command.id);
+  const disconnectSheet = sheet + '-disconnect';
+  const strip = 'XT' + (33 + index);
+  const disconnect = device(disconnectSheet, 'X' + (86 + index * 2), 'phoenix-contact-3210156', 440, 325,
+    { terminalStrip: strip, position: '1', marking: name + ' winding disconnect', knifePosition: 'closed' });
+  const testPoint = terminal(disconnectSheet, 'X' + (87 + index * 2), 710, 325, strip, '2', name + ' winding test');
   const sourceY = 235 + index * 40;
   const returnY = 360 + index * 40;
   connectSheets(coil.id + '-contact-feed', 'Valve +24 V DC',
     fieldPort(valvePower, valveFeed.ref, { x: valveFeedBus.x, y: sourceY }, 215, sourceY, 'left'),
     fieldPort(common.sheetId, commonRef, pin(common, '2'), 960, common.y, 'right'));
-  connectSheets(coil.id + '-switched-feed', cableCommand.potential,
+  connectSheets(coil.id + '-disconnect-inlet', cableCommand.potential,
     fieldPort(command.sheetId, commandRef, pin(command, '2'), 960, command.y, 'right'),
+    fieldPort(disconnectSheet, disconnect.ref, pin(disconnect, '1'), 215, 325, 'left'));
+  wire(disconnectSheet, coil.id + '-winding-test', cableCommand.potential, pin(disconnect, '2'), pin(testPoint, '1'));
+  connectSheets(coil.id + '-switched-feed', cableCommand.potential,
+    fieldPort(disconnectSheet, testPoint.ref, pin(testPoint, '2'), 960, 325, 'right'),
     fieldPort(sheet, ref, pin(coil, '1'), 215, coil.y, 'left'));
   connectSheets(coil.id + '-valve-return', 'Valve 0 V',
     fieldPort(valvePower, valveReturn.ref, { x: valveReturnBus.x, y: returnY }, 960, returnY, 'right'),
@@ -645,7 +658,9 @@ for (const [sheetId, title, text] of [
   [valveSupply, 'VALVE POWER SUPPLY · PS2 AND XT31', 'XT31 shows the PS2 AC inlet and PE reference. Upstream protection, supply source, and conductor sizing remain unassigned.'],
   [valveIsolation, 'VALVE DISTRIBUTION TEST ACCESS · XT32', 'X83 opens the valve supply feed. X84 and X85 expose the distribution-side feed and return.'],
   ...valveCoils.map(([sheet, name, , command], index) => [sheet, name.toUpperCase() + ' VALVE WINDING · Y' + (index + 1),
-    command + ' carries the switched feed. The 4527 winding returns to XT30 and its earth terminal connects to the PE net.'])
+    command + ' carries the switched feed through XT' + (33 + index) + '. The winding returns to XT30 and its earth terminal connects to PE.']),
+  ...valveCoils.map(([sheet, name], index) => [sheet + '-disconnect', name.toUpperCase() + ' WINDING TEST ACCESS · XT' + (33 + index),
+    'X' + (86 + index * 2) + ' opens this winding feed. X' + (87 + index * 2) + ' exposes the coil-side switched lead.'])
 ]) {
   [title, text].forEach((label, index) => project.objects.push({
     id: sheetId + '-note-' + index, sheetId, kind: 'text', x: 105, y: index ? 588 : 100, text: label
@@ -849,7 +864,7 @@ for (let offset = 0; offset < terminals.length; offset += terminalsPerPage) {
   const sheetId = 'pick-place-terminal-index-' + (page + 1);
   const pageRows = terminals.slice(offset, offset + terminalsPerPage);
   const range = terminalPositions[offset] + ' to ' + terminalPositions[offset + pageRows.length - 1];
-  const sheetNumber = page < 7 ? page + 11 : page === 7 ? 30 : page === 8 ? 33 : page === 9 ? 39 : page + 34;
+  const sheetNumber = page < 7 ? page + 11 : page === 7 ? 30 : page === 8 ? 33 : page === 9 ? 39 : page === 10 ? 44 : page + 37;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: 'Terminal strip index · ' + range, projectSectionId: 'A4' });
   const label = (id, text, x, y) => project.objects.push({ id: sheetId + '-' + id, kind: 'text', sheetId, text, x, y });
@@ -970,6 +985,35 @@ for (const [index, [id, title, cases]] of relayChecks.entries()) {
     }
   }
   addDrawingText(sheet, 'scope', 'Results describe steady-state contact paths in the CAD model. Valve response and field timing are unassigned.', 105, 540);
+}
+
+for (const [group, title] of ['Gripper winding isolation checks', 'Slide winding isolation checks'].entries()) {
+  const sheet = { id: 'pick-place-winding-isolation-' + group, number: 'A4/0' + (46 + group), name: title, projectSectionId: 'A4' };
+  project.sheets.push(sheet);
+  addDrawingText(sheet, 'title', title.toUpperCase(), 105, 105);
+  addDrawingText(sheet, 'revision', 'Expected CAD continuity · Revision ' + project.revision, 105, 150);
+  for (const [row, [, name, , command]] of valveCoils.slice(group * 2, group * 2 + 2).entries()) {
+    const index = group * 2 + row;
+    const ref = 'X' + (86 + index * 2);
+    const testPoint = 'X' + (87 + index * 2);
+    const coil = 'Y' + (index + 1);
+    const opened = structuredClone(wiredProject);
+    opened.objects.find(object => object.ref === ref).properties.knifePosition = 'open';
+    const openNets = pinNetIndex(opened);
+    const joined = (nets, from, to) => nets.has(from) && nets.has(to) && nets.get(from) === nets.get(to);
+    if (!joined(closedNets, command + ':2', coil + ':1') || joined(openNets, command + ':2', coil + ':1')
+      || !joined(openNets, testPoint + ':1', coil + ':1') || !joined(openNets, 'PS2:-', coil + ':2')
+      || !joined(openNets, 'PS2:PE', coil + ':PE')
+      || valveCoils.some(([, , , otherCommand], otherIndex) => otherIndex !== index
+        && !joined(openNets, otherCommand + ':2', 'Y' + (otherIndex + 1) + ':1'))) {
+      throw new Error('Unexpected winding isolation for ' + ref);
+    }
+    const y = 220 + row * 162;
+    addDrawingText(sheet, ref + '-case', name + ' · ' + ref + ' · ' + command + ':2 ↔ ' + coil + ':1', 105, y);
+    addDrawingText(sheet, ref + '-expected', 'Closed: connected. Open: separated.', 105, y + 34);
+    addDrawingText(sheet, ref + '-retained', testPoint + ' remains wired to ' + coil + '. Other command paths, return and PE remain connected.', 105, y + 68);
+  }
+  addDrawingText(sheet, 'scope', 'Continuity checks describe the saved CAD model. Physical isolation depends on site procedures.', 105, 570);
 }
 
 project.sheets.sort((a, b) => a.number.localeCompare(b.number));
