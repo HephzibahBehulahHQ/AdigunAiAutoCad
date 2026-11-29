@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.17",
+  "revision": "1.18",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -96,6 +96,12 @@
       "projectSectionId": "A2"
     },
     {
+      "id": "marshalling-indicator-disconnect",
+      "number": "A2/016",
+      "name": "XT16 field indicator command disconnect",
+      "projectSectionId": "A2"
+    },
+    {
       "id": "marshalling-cable-schedule",
       "number": "A4/001",
       "name": "Field cable core terminations",
@@ -122,7 +128,7 @@
     {
       "id": "marshalling-terminal-index-5",
       "number": "A4/005",
-      "name": "Terminal index XT9–XT15",
+      "name": "Terminal index XT9–XT16",
       "projectSectionId": "A4"
     },
     {
@@ -2830,14 +2836,32 @@
       }
     },
     {
-      "id": "lamp-input-1",
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x47",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X47",
+      "x": 565,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT16",
+        "position": "1",
+        "marking": "H1 command disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "marshalling-indicator-disconnect"
+    },
+    {
+      "id": "lamp-command-in-source-1",
       "kind": "wire",
       "sheetId": "marshalling-field-indicator",
       "x": 360,
       "y": 330,
       "x1": 360,
       "y1": 330,
-      "x2": 583,
+      "x2": 405,
       "y2": 330,
       "potential": "H1 switched output",
       "stroke": "#38734b",
@@ -2847,14 +2871,74 @@
           "instanceId": "x27",
           "pinId": "level-1-right"
         },
-        "end": {
+        "end": null
+      }
+    },
+    {
+      "id": "lamp-command-in-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-disconnect",
+      "x": 530,
+      "y": 350,
+      "x1": 530,
+      "y1": 350,
+      "x2": 235,
+      "y2": 350,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x47",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "lamp-command-out-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-disconnect",
+      "x": 600,
+      "y": 350,
+      "x1": 600,
+      "y1": 350,
+      "x2": 920,
+      "y2": 350,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x47",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "lamp-input-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 583,
+      "y": 330,
+      "x1": 583,
+      "y1": 330,
+      "x2": 493,
+      "y2": 330,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
           "instanceId": "h1",
           "pinId": "x1"
-        }
+        },
+        "end": null
       },
       "bends": [
         {
-          "x": 475,
+          "x": 540,
           "y": 330,
           "junction": true
         }
@@ -3362,11 +3446,11 @@
       "id": "indicator-output-test-branch-1",
       "kind": "wire",
       "sheetId": "marshalling-field-indicator",
-      "x": 475,
+      "x": 540,
       "y": 330,
-      "x1": 475,
+      "x1": 540,
       "y1": 330,
-      "x2": 475,
+      "x2": 540,
       "y2": 435,
       "potential": "H1 switched output",
       "stroke": "#38734b",
@@ -3376,9 +3460,9 @@
       "id": "indicator-output-test-branch-2",
       "kind": "wire",
       "sheetId": "marshalling-field-indicator",
-      "x": 475,
+      "x": 540,
       "y": 435,
-      "x1": 475,
+      "x1": 540,
       "y1": 435,
       "x2": 260,
       "y2": 435,
@@ -4379,6 +4463,30 @@
       "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
     },
     {
+      "id": "marshalling-indicator-disconnect-title",
+      "sheetId": "marshalling-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT16 · FIELD INDICATOR COMMAND DISCONNECT"
+    },
+    {
+      "id": "marshalling-indicator-disconnect-note",
+      "sheetId": "marshalling-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "Open X47 to separate H1 and X37 from DQ a.0. H1 and X38 retain their 0 V return."
+    },
+    {
+      "id": "marshalling-indicator-disconnect-scope",
+      "sheetId": "marshalling-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
       "id": "marshalling-operator-station-operational-scope",
       "sheetId": "marshalling-operator-station",
       "kind": "text",
@@ -4656,14 +4764,22 @@
       "kind": "text",
       "x": 135,
       "y": 605,
-      "text": "A2/006 X27:2 · A2/012 X37:1 · A2/012 X37:2"
+      "text": "A2/006 X27:2 · A2/012 X37:1 · A2/012 X37:2 · A2/016 X47:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x12-3-pins-8",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 630,
+      "text": "A2/016 X47:2"
     },
     {
       "id": "marshalling-io-schedule-scope",
       "sheetId": "marshalling-io-schedule",
       "kind": "text",
       "x": 105,
-      "y": 651,
+      "y": 676,
       "text": "Export the PLC I/O list after editing to get the current channel assignments."
     },
     {
@@ -4968,7 +5084,7 @@
       "kind": "text",
       "x": 105,
       "y": 96,
-      "text": "TERMINAL INDEX XT9–XT15"
+      "text": "TERMINAL INDEX XT9–XT16"
     },
     {
       "id": "marshalling-terminal-index-5-columns",
@@ -5097,6 +5213,14 @@
       "x": 105,
       "y": 557,
       "text": "XT15:3 | X46 | A2/015 | 3209510 | B2 OUT2 before X32"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x47",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "XT16:1 | X47 | A2/016 | 3210156 | H1 command disconnect"
     },
     {
       "id": "marshalling-terminal-index-5-scope",
@@ -5704,6 +5828,70 @@
             "direction": "right",
             "targetSheetId": "marshalling-cabinet",
             "targetRef": "X21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamp-command-in",
+      "name": "W-04 command to X47",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "lamp-command-in-source-1",
+          "point": {
+            "x": 405,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-indicator-disconnect",
+            "targetRef": "X47"
+          }
+        },
+        {
+          "sheetId": "marshalling-indicator-disconnect",
+          "wireId": "lamp-command-in-target-1",
+          "point": {
+            "x": 235,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "X27"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamp-command-out",
+      "name": "X47 to H1",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-indicator-disconnect",
+          "wireId": "lamp-command-out-source-1",
+          "point": {
+            "x": 920,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "H1"
+          }
+        },
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "lamp-input-1",
+          "point": {
+            "x": 493,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-indicator-disconnect",
+            "targetRef": "X47"
           }
         }
       ]

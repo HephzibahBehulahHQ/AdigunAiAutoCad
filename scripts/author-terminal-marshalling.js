@@ -22,8 +22,9 @@ const indicatorTest = 'marshalling-indicator-test';
 const operatorTest = 'marshalling-operator-test';
 const proximityTest = 'marshalling-proximity-test';
 const transmitterTest = 'marshalling-transmitter-test';
+const indicatorDisconnect = 'marshalling-indicator-disconnect';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.17',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.18',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -41,7 +42,8 @@ const project = {
     { id: indicatorTest, number: 'A2/012', name: 'XT12 field indicator voltage test terminals', projectSectionId: 'A2' },
     { id: operatorTest, number: 'A2/013', name: 'XT13 operator request test terminals', projectSectionId: 'A2' },
     { id: proximityTest, number: 'A2/014', name: 'XT14 proximity sensor test terminals', projectSectionId: 'A2' },
-    { id: transmitterTest, number: 'A2/015', name: 'XT15 pressure transmitter field-side test terminals', projectSectionId: 'A2' }
+    { id: transmitterTest, number: 'A2/015', name: 'XT15 pressure transmitter field-side test terminals', projectSectionId: 'A2' },
+    { id: indicatorDisconnect, number: 'A2/016', name: 'XT16 field indicator command disconnect', projectSectionId: 'A2' }
   ],
   objects: [], crossSheetConnections: []
 };
@@ -217,7 +219,12 @@ wire(cabinet, 'digital-output-feed', externalSupply, [point(1055, 180), point(10
 wire(cabinet, 'digital-output-common', sensorReturn, [point(1020, 250), point(1028, 250), point(1028, 350), point(1028, 398), pin(cpu, 'X12:2')]);
 wire(cabinet, 'indicator-return', sensorReturn, [point(1028, 350), pin(indicatorReturn, '1')]);
 wire(cabinet, 'indicator-output', indicatorSignal, [pin(cpu, 'X12:3'), pin(indicatorOutput, '1')]);
-wire(indicator, 'lamp-input', indicatorSignal, [pin(fieldIndicatorInput, '2'), pin(lamp, 'X1')]);
+const lampKnife = device(indicatorDisconnect, 'X47', 'phoenix-contact-3210156', 565, 350,
+  { terminalStrip: 'XT16', position: '1', marking: 'H1 command disconnect', knifePosition: 'closed' });
+connectTerminals('lamp-command-in', 'W-04 command to X47', indicatorSignal,
+  fieldIndicatorInput, '2', lampKnife, '1', null, 405, 235);
+connectTerminals('lamp-command-out', 'X47 to H1', indicatorSignal,
+  lampKnife, '2', lamp, 'X1', null, 920, 493, ['lamp-command-out-source', 'lamp-input']);
 wire(indicator, 'lamp-return', sensorReturn, [pin(lamp, 'X2'), pin(fieldIndicatorReturn, '1')]);
 connectTerminals('w04-core-1', 'W-04:1 · ' + indicatorSignal, indicatorSignal,
   indicatorOutput, '2', fieldIndicatorInput, '1', { cableId: 'W-04', coreId: '1' }, 1220, 190);
@@ -235,7 +242,7 @@ for (const [key, ref, testSheet, strip, position, marking, potential, originShee
   ['2m-test', 'X34', pressureTest, 'XT10', '2', '2M analog common', sensorReturn, cabinet, 'pressure-reference-3', point(1000, 264), point(1160, 298), 410, 'A1'],
   ['cpu-plus-test', 'X35', cpuSupplyTest, 'XT11', '1', 'CPU L+ after X31', 'External +24 V', cpuDisconnect, 'cpu-feed-out-terminal-1', point(745, 350), point(855, 445), 320, 'X31'],
   ['cpu-return-test', 'X36', cpuSupplyTest, 'XT11', '2', 'CPU M / control 0 V', sensorReturn, cabinet, 'external-return-1', point(545, 245), point(355, 220), 410, 'X4'],
-  ['indicator-output-test', 'X37', indicatorTest, 'XT12', '1', 'H1 switched output', indicatorSignal, indicator, 'lamp-input-1', point(475, 330), point(260, 435), 320, 'H1'],
+  ['indicator-output-test', 'X37', indicatorTest, 'XT12', '1', 'H1 switched output', indicatorSignal, indicator, 'lamp-input-1', point(540, 330), point(260, 435), 320, 'H1'],
   ['indicator-return-test', 'X38', indicatorTest, 'XT12', '2', 'H1 control 0 V', sensorReturn, indicator, 'lamp-return-1', point(750, 330), point(960, 435), 410, 'H1'],
   ['start-request-test', 'X39', operatorTest, 'XT13', '1', 'Start request to DI a.1', start, operator, 'station-start-return-1', point(710, 300), point(1000, 350), 320, 'S1'],
   ['stop-request-test', 'X40', operatorTest, 'XT13', '2', 'Operational stop request to DI a.2', stop, operator, 'station-stop-return-1', point(710, 420), point(1000, 470), 410, 'S2'],
@@ -272,7 +279,8 @@ for (const [sheetId, title, note] of [
   [indicatorTest, 'XT12 · FIELD INDICATOR VOLTAGE TEST', 'X37 follows the DQ a.0 signal at H1:X1. X38 follows the 0 V return at H1:X2.'],
   [operatorTest, 'XT13 · OPERATOR REQUEST TEST TERMINALS', 'X39 follows the Start contact to DI a.1. X40 follows the operational Stop contact to DI a.2.'],
   [proximityTest, 'XT14 · PROXIMITY SENSOR TEST TERMINALS', 'X41 traces B1 supply, X42 traces sensor return, and X43 traces B1 OUT to DI a.0.'],
-  [transmitterTest, 'XT15 · PRESSURE TRANSMITTER FIELD TEST', 'X44 and X45 trace B2 supply and return. X46 stays with B2 OUT2 when X32 disconnects the PLC input.']
+  [transmitterTest, 'XT15 · PRESSURE TRANSMITTER FIELD TEST', 'X44 and X45 trace B2 supply and return. X46 stays with B2 OUT2 when X32 disconnects the PLC input.'],
+  [indicatorDisconnect, 'XT16 · FIELD INDICATOR COMMAND DISCONNECT', 'Open X47 to separate H1 and X37 from DQ a.0. H1 and X38 retain their 0 V return.']
 ]) {
   project.objects.push({ id: sheetId + '-title', sheetId, kind: 'text', x: 105, y: 97, text: title });
   project.objects.push({ id: sheetId + '-note', sheetId, kind: 'text', x: 105, y: 565, text: note });
@@ -337,7 +345,7 @@ if (!terminalReport.valid) throw Error(terminalReport.errors.join(' '));
 const positions = [...new Map(terminalReport.rows.map(row => [row.ref, row])).values()]
   .sort((a, b) => a.strip.localeCompare(b.strip, undefined, { numeric: true })
     || a.position.localeCompare(b.position, undefined, { numeric: true }));
-for (const [page, first, last] of [[3, 0, 2], [4, 3, 8], [5, 9, 15]]) {
+for (const [page, first, last] of [[3, 0, 2], [4, 3, 8], [5, 9, 16]]) {
   const sheetId = 'marshalling-terminal-index-' + page;
   const title = 'Terminal index XT' + first + '–XT' + last;
   project.sheets.push({ id: sheetId, number: 'A4/00' + page, name: title, projectSectionId: 'A4' });
