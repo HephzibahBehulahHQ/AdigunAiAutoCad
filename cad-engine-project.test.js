@@ -1378,6 +1378,14 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       assert.ok(Math.abs(gridCoordinate - Math.round(gridCoordinate)) < 0.001,
         JSON.stringify({ placedPins, nominalScale, gridCoordinate }));
     }
+    await wiringPage.locator('#userDrawings .selected-object').dispatchEvent('dblclick', { bubbles: true });
+    const xInput = wiringPage.locator('#rightPanel.context-inspector.open [data-object-coordinate="x"]');
+    const oldX = Number(await xInput.inputValue());
+    const interval = 20 / nominalScale;
+    const enteredX = oldX + interval * 1.3;
+    await xInput.fill(String(enteredX));
+    await xInput.press('Tab');
+    assert.ok(Math.abs(Number(await xInput.inputValue()) - (oldX + interval)) < 0.001);
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
