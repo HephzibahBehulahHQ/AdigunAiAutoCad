@@ -5,20 +5,20 @@
     "projectArtifactCount": 14,
     "validatedArtifactCount": 14,
     "distinctTopologyCount": 12,
-    "distinct100SheetTopologyCount": 4,
+    "distinct100SheetTopologyCount": 5,
     "firstScaleGate": {
       "requiredDistinct100SheetProjects": 5,
-      "completedDistinct100SheetProjects": 4,
-      "complete": false
+      "completedDistinct100SheetProjects": 5,
+      "complete": true
     },
     "fullLibraryTarget": 50,
     "releaseScaleGate": {
       "minimumSheetsPerProject": 100,
       "minimumConnectedSheetsPerProject": 70,
       "requiredDistinctProjects": 50,
-      "qualifiedDistinctProjects": 0,
+      "qualifiedDistinctProjects": 1,
       "requiredSheetCount": 5000,
-      "qualifiedSheetCount": 0,
+      "qualifiedSheetCount": 100,
       "duplicateReleaseProjects": [],
       "briefCoverage": [
         {
@@ -110,7 +110,7 @@
           "projectIds": [
             "water-treatment-dosing"
           ],
-          "qualifiedProjectId": null
+          "qualifiedProjectId": "water-treatment-dosing"
         },
         {
           "id": "13",
@@ -1560,7 +1560,7 @@
       "briefId": "12",
       "role": "standalone-example",
       "path": "examples/real-projects/water-treatment-dosing.adigun.json",
-      "revision": "1.23",
+      "revision": "1.24",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1576,8 +1576,8 @@
         "zeroGeometryErrors": true
       },
       "releaseScale": {
-        "qualified": false,
-        "additionalAuthoredSheetsRequired": 17,
+        "qualified": true,
+        "additionalAuthoredSheetsRequired": 0,
         "additionalConnectedSheetsRequired": 0,
         "sheetIdsWithoutElectricalConnectivity": [
           "dosing-digital-input-schedule",
@@ -1592,7 +1592,24 @@
           "dosing-terminal-schedule-6",
           "dosing-terminal-schedule-7",
           "dosing-terminal-schedule-8",
-          "dosing-terminal-schedule-9"
+          "dosing-terminal-schedule-9",
+          "dosing-commissioning-field-loop-1",
+          "dosing-commissioning-field-loop-2",
+          "dosing-commissioning-field-loop-3",
+          "dosing-commissioning-field-loop-4",
+          "dosing-commissioning-field-loop-5",
+          "dosing-commissioning-field-loop-6",
+          "dosing-commissioning-field-loop-7",
+          "dosing-commissioning-field-loop-8",
+          "dosing-commissioning-relay-k1",
+          "dosing-commissioning-relay-k2",
+          "dosing-commissioning-relay-k3",
+          "dosing-commissioning-relay-k4",
+          "dosing-commissioning-cpu-supply-voltage",
+          "dosing-commissioning-output-group-voltage",
+          "dosing-commissioning-transmitter-supply-voltage",
+          "dosing-commissioning-b1-analog",
+          "dosing-commissioning-b2-analog"
         ]
       },
       "wirePreview": {
@@ -1609,13 +1626,13 @@
         "plcIo": "866d1a97a8e6f1291c8a24eb4a275470eda67f7d00b9a305ae0a51fb23016cf6",
         "cables": "87d58a93c00cee2c680c6d1ff3f9b75588e29cc49b5601fa2f2a163a5d929de1",
         "devices": "fdcd79408e9a13570e969bceb0061929a4a30853fac42e624d8a53b49921b221",
-        "sheets": "32db6cd52f27737ed4aa2bbc410b5f65e9bec47ae823c46e289fe6bbcde8f115"
+        "sheets": "a6676a3d3ab009a1e03a3b516df666ff4d1a071769e48c8604a069950546ec89"
       },
       "metrics": {
-        "sheetCount": 83,
-        "authoredSheetCount": 83,
+        "sheetCount": 100,
+        "authoredSheetCount": 100,
         "connectedSheetCount": 70,
-        "contentObjectCount": 817,
+        "contentObjectCount": 981,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
         "componentCount": 154,
