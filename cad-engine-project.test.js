@@ -468,11 +468,17 @@ async function verifyDraftShortcuts(page,address){
 }
 
 async function verifyPlcLoopback(page,address){
-  await page.goto(address+'?example=s7-1200-io-loopback&sheet=plc-loopback');
+  await page.goto(address);
+  const previewWire=page.locator('#overviewSchematic [data-preview-wire="loopback-di"]');
+  await previewWire.waitFor();
+  const previewRoute=await previewWire.getAttribute('d');
+  await page.getByRole('link',{name:'Open editable drawing'}).click();
+  await page.waitForURL(address+'?example=s7-1200-io-loopback&sheet=plc-loopback#studio');
   const module=page.locator('#userDrawings [data-object="s7-1200-io-loopback-a2"]');
   const wire=page.locator('#userDrawings [data-object="loopback-di"]');
   await module.waitFor();
   const before=await wire.getAttribute('d');
+  assert.equal(before,previewRoute,'the overview and editable schematic share the same routed wire');
   await module.locator('text').filter({hasText:/^A2$/}).click();
   assert.match(await page.locator('#selectionDetails').innerText(),/8 DI/);
   await page.keyboard.press('ArrowDown');
