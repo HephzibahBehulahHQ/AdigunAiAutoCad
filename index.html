@@ -111,12 +111,22 @@
   @media screen{
     html.studio-open,html.studio-open body{width:100vw;height:100vh;overflow:hidden}
     html.studio-open #app:not([hidden]){width:100vw;height:100vh;overflow:hidden}
+    #app:has(.workspace.maximized) .canvas-status{position:fixed;z-index:41;top:92px;left:10px;height:auto;padding:0;background:none;border:0;pointer-events:none;overflow:visible}
+    #app:has(.workspace.maximized) .canvas-status :is(.grow,.ready-dot,#statusText){display:none}
+    #app:has(.workspace.maximized) .canvas-status :is(#coordinates,.status-chip){display:inline-flex;align-items:center;min-height:24px;padding:3px 8px;border:1px solid #39556c;border-radius:16px;background:#101a29ed;color:#e4f1f7}
+    #app:has(.workspace.maximized) .canvas-status button{pointer-events:auto}
+    #studioComponentDock{position:fixed;z-index:42;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:4px;width:max-content;max-width:calc(100vw - 24px);max-height:76px;padding:5px;border:1px solid #39556c;border-radius:12px;background:#101a29ed;overflow-x:auto;pointer-events:none}
+    #studioComponentDock button{min-width:38px;height:38px;border-radius:6px;color:#d7f5ff;pointer-events:auto}
+    #studioComponentDock button:hover,#studioComponentDock button:focus-visible{background:#21445b}
+    #studioComponentDock svg{width:19px;height:19px}
+    #studioComponentDock[hidden]{display:none}
+    .workspace.maximized #rightPanel.context-inspector.open{display:flex}
   }
   #rightPanel.context-inspector.open{position:fixed;inset:auto;left:var(--inspector-x);top:var(--inspector-y);width:min(320px,calc(100vw - 16px));max-height:min(360px,calc(100vh - 16px));z-index:45;box-shadow:0 12px 35px #0009;border:1px solid #39556c;border-radius:10px;overflow:auto}
   #rightPanel.context-inspector #inspectorContent>.inspector-block:not(#selectionDetails){display:none}
   @media(max-width:840px){.overview-hero,.overview-cards{grid-template-columns:1fr}.studio-back span{display:none}}
   @media(prefers-reduced-motion:reduce){.preview-wire{animation:none}}
-  @media print{#overview,.studio-back{display:none!important}}
+  @media print{#overview,.studio-back,#studioComponentDock{display:none!important}}
 </style>
 </head>
 <body>
@@ -2637,7 +2647,27 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function toggleCompactCanvas(){
     const compact=workspace.classList.toggle('maximized');
     $('#maximize').setAttribute('aria-pressed',String(compact));
+    studioComponentDock.hidden=!compact;
   }
+  const studioComponentDock=document.createElement('nav');
+  studioComponentDock.id='studioComponentDock';
+  studioComponentDock.setAttribute('aria-label','Quick electrical components');
+  studioComponentDock.hidden=true;
+  for(const [id,icon] of [
+    ['phoenix-contact-3212144','terminal'],['phoenix-contact-2966171','symbol'],
+    ['phoenix-contact-3209536','ground'],['siemens-6es7212-1ae40-0xb0','plc']
+  ]){
+    const part=window.AdigunCADEngine.component(id);
+    if(!part)continue;
+    const button=document.createElement('button');
+    button.type='button';
+    button.title=part.name;
+    button.setAttribute('aria-label','Place '+part.name+' from quick dock');
+    button.innerHTML='<svg aria-hidden="true"><use href="#i-'+icon+'"/></svg>';
+    button.addEventListener('click',()=>insertCatalogSymbol(id));
+    studioComponentDock.append(button);
+  }
+  app.append(studioComponentDock);
   function applyDrawingTheme(){
     const dark=state.theme==='dark';
     wrap.classList.toggle('dark-paper',dark);
