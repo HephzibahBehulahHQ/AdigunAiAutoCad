@@ -1864,6 +1864,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await examplePage.locator('#userDrawings [data-object="m1-pe-terminal"]').waitFor();
     await examplePage.locator('#userDrawings .cross-sheet-connector path').first().click();
     await examplePage.locator('#userDrawings [data-object="cmp-7ca12a53-015f-42b0-9c52-0012b810dd21"].selected-object').waitFor();
+    await examplePage.locator('#projectTree [data-sheet="ref-013"]').click();
+    await examplePage.locator('#userDrawings [data-object="b1-i00-test"]').waitFor();
+    await examplePage.locator('#userDrawings [data-object="s3-i02-test"]').waitFor();
+    assert.equal(await examplePage.locator('#userDrawings .cross-sheet-connector').count(), 2);
     await examplePage.locator('#projectTree [data-sheet="ref-007"]').click();
     const offPageConnector = examplePage.locator('#userDrawings .cross-sheet-connector').first();
     await offPageConnector.waitFor();
@@ -2962,8 +2966,8 @@ test('source-backed examples open as isolated native projects and retain editabl
   assert.equal(firstCopy.sheets.length, 102);
   assert.notEqual(firstCopy.sheets, secondCopy.sheets);
   assert.notEqual(firstCopy.objects, secondCopy.objects);
-  assert.equal(firstCopy.objects.filter(object => object.kind === 'component-instance').length, 67);
-  assert.equal(firstCopy.objects.filter(object => object.kind === 'wire').length, 408);
+  assert.equal(firstCopy.objects.filter(object => object.kind === 'component-instance').length, 69);
+  assert.equal(firstCopy.objects.filter(object => object.kind === 'wire').length, 412);
   const nets = engine.analyzeProject(firstCopy).globalNets;
   const net = (ref, number) => nets.find(item => item.pins.some(pin => pin.ref === ref && pin.number === number));
   assert.ok(net('X50-1', '1'));
