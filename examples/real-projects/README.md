@@ -183,6 +183,7 @@ Open this project as an editable copy from **Project Explorer → List**. This i
 - A1/005 provides separate terminal access to the PLC start and overload feedback inputs at X52-1 and X52-2.
 - A1/017 exposes the KM4 NC, K2 NC and K2 NO feedback paths at X53-1 through X53-3.
 - A1/096 exposes K2 coil command and 0 V return at X54-1 and X54-2.
+- A1/097 exposes the switched KM4 coil feed and return at X55-1 and X55-2.
 - A1/021 exposes OUT2 and analog common at X50-1 and X50-2. A1/022 models B2 OUT2 to AI0 and B2 L− to CPU 2M / X15 0 V DC
 - A1/023 PN2070 / CPU 1212C AI0 scaling reference; Siemens rated raw range and conditional formula, with device endpoints unassigned
 - A1/024 PN2070 B2 current allocation versus the exact SITOP PSU100C rating, with total-load and supply-adequacy limits stated X51-1 and X51-2 provide access to B2 L+ and L−.
