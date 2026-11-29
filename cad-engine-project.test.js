@@ -597,6 +597,36 @@ async function verifyPlcLoopback(page,address){
   await page.close({runBeforeUnload:false});
 }
 
+async function verifyFullWorkspacePlacement(page, address) {
+  await page.goto(address+'#studio');
+  await page.getByRole('button', { name: 'Open full workspace' }).click();
+  const terminal = engine.catalogItem('phoenix-contact-3212144');
+  const relay = engine.catalog().find(item => engine.component(item.id).manufacturerPartNumber === '20.21.9.024.4000');
+  assert.ok(relay, 'the pictured Finder relay is in the catalog');
+  for (const [part, column] of [[terminal, 0.28], [relay, 0.72]]) {
+    await page.locator('#symbolSearch').fill(engine.component(part.id).manufacturerPartNumber);
+    await page.locator('#symbolList [data-insert="' + part.id + '"]').click();
+    const canvas = await page.locator('#drawing').boundingBox();
+    await page.mouse.click(canvas.x + canvas.width * column, canvas.y + canvas.height * 0.45);
+    const placed = page.locator('#userDrawings > .selected-object[data-object]');
+    await placed.waitFor();
+    const geometry = await placed.evaluate(node => {
+      const transform = node.getScreenCTM();
+      const pins = [...node.querySelectorAll('[data-component-pin]')].map(marker =>
+        new DOMPoint(marker.cx.baseVal.value, marker.cy.baseVal.value).matrixTransform(transform));
+      const distances = pins.flatMap((pin, index) => pins.slice(index + 1).map(other =>
+        Math.hypot(other.x - pin.x, other.y - pin.y)));
+      const labels = [...node.querySelectorAll('text')].map(label =>
+        Number.parseFloat(getComputedStyle(label).fontSize) * Math.abs(transform.a));
+      return { minPinSpan: Math.min(...distances), smallestLabel: Math.min(...labels) };
+    });
+    assert.equal(await page.locator('#zoomValue').textContent(), '100%');
+    assert.ok(geometry.minPinSpan >= (part === terminal ? 96 : 20), JSON.stringify(geometry));
+    assert.ok(geometry.smallestLabel >= 9, JSON.stringify(geometry));
+  }
+  await page.close({ runBeforeUnload: false });
+}
+
 async function verifyToolbar(toolbarPage, address) {
   toolbarPage.setDefaultTimeout(8000);
   await toolbarPage.goto(address+'#studio');
@@ -972,6 +1002,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await continuedWire.waitFor({state:'attached'});
     assert.equal(await continuedWire.evaluate(node=>getComputedStyle(node).display==='none'),false);
     await continuationPage.close({runBeforeUnload:false});
+    await verifyFullWorkspacePlacement(await context.newPage(), address);
     await verifyToolbar(await context.newPage(), address);
 
     await page.getByRole('button', { name: 'New project' }).click();
@@ -1235,9 +1266,10 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.match(await terminal.getAttribute('class'), /selected-object/);
     await wiringPage.keyboard.press('ArrowDown');
     const symbolScale = wiringPage.locator('[data-symbol-scale="' + terminalIds[0] + '"]');
+    const initialSymbolScale = await symbolScale.inputValue();
     await symbolScale.fill('4');
     await symbolScale.press('Tab');
-    assert.equal(await symbolScale.inputValue(), '1', 'resize rejects overlap with the next terminal');
+    assert.equal(await symbolScale.inputValue(), initialSymbolScale, 'resize rejects overlap with the next terminal');
     await symbolScale.fill('1.25');
     await symbolScale.press('Tab');
     assert.match(await terminal.getAttribute('transform'), /scale\(1\.25\)/);
@@ -1592,8 +1624,21 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await tapDrawingPoint(325, 185);
     await touchPin(2, 1).tap();
     assert.equal(await touchWires.count(), 2, 'touch taps finish a second wire with manual bends');
-    assert.equal(await touchWires.nth(1).getAttribute('d'), 'M270 100L285 100L285 165L285 185L325 185L325 100L350 100');
-    await tapDrawingPoint(270, 100);
+    const pinInDrawing = pin => pin.evaluate(marker => {
+      const transform = marker.ownerSVGElement.querySelector('#userDrawings').getScreenCTM().inverse().multiply(marker.getScreenCTM());
+      const point = new DOMPoint(marker.cx.baseVal.value, marker.cy.baseVal.value).matrixTransform(transform);
+      return { x: point.x, y: point.y };
+    });
+    const route = await touchWires.nth(1).evaluate(wire => {
+      const start = wire.getPointAtLength(0), end = wire.getPointAtLength(wire.getTotalLength());
+      return { start: { x: start.x, y: start.y }, end: { x: end.x, y: end.y }, path: wire.getAttribute('d') };
+    });
+    const expectedStart = await pinInDrawing(touchPin(1, 2));
+    const expectedEnd = await pinInDrawing(touchPin(2, 1));
+    assert.ok(Math.hypot(route.start.x - expectedStart.x, route.start.y - expectedStart.y) < 0.01);
+    assert.ok(Math.hypot(route.end.x - expectedEnd.x, route.end.y - expectedEnd.y) < 0.01);
+    assert.match(route.path, /L285 100L285 165L285 185L325 185L325 100/);
+    await tapDrawingPoint(expectedStart.x, expectedStart.y + 5);
     await tapDrawingPoint(260, 245);
     const openPreview = await touchPage.locator('[data-wire-preview]').getAttribute('d');
     await touchPage.keyboard.press('Space');
@@ -1764,18 +1809,6 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await freeDraftingPage.locator('[data-action="fit"]').click();
     assert.ok(await freeDraftingPage.locator('#draftingRulers text').count() > 3);
     if (process.env.CAD_SCREENSHOT_DIR) await freeDraftingPage.screenshot({ path: path.join(process.env.CAD_SCREENSHOT_DIR, 'free-drafting-canvas.png') });
-    const quickInsert = freeDraftingPage.locator('#symbolList [data-insert="phoenix-contact-3212144"]');
-    await quickInsert.click({ modifiers: ['Shift'] });
-    await freeDraftingPage.locator('#rightPanel.open [data-symbol-scale]').waitFor();
-    await quickInsert.click({ modifiers: ['Shift'] });
-    const quickBounds = await freeDraftingPage.locator('#userDrawings > [data-object]').evaluateAll(nodes => nodes.slice(-2).map(node => {
-      const { left, right, top, bottom } = node.getBoundingClientRect();
-      return { left, right, top, bottom };
-    }));
-    assert.equal(await freeDraftingPage.locator('#userDrawings > [data-object]').count(), 4);
-    const [firstQuick, secondQuick] = quickBounds;
-    assert.ok(firstQuick.right <= secondQuick.left || secondQuick.right <= firstQuick.left
-      || firstQuick.bottom <= secondQuick.top || secondQuick.bottom <= firstQuick.top);
     await freeDraftingPage.getByLabel('Display units').selectOption('mm');
     await freeDraftingPage.locator('#openCommands').click();
     await freeDraftingPage.locator('#commands').getByRole('button', { name: 'Draw distance dimension' }).click();
@@ -1800,6 +1833,20 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(dimensionProject.valid, true, dimensionProject.errors.join(' '));
     const savedDimension = dimensionProject.project.objects.find(object => object.id === dimensionId);
     assert.deepEqual([savedDimension.x1, savedDimension.x2], [0, 125]);
+    await freeDraftingPage.getByRole('button', { name: 'Drawing Setup', exact: true }).click();
+    await freeDraftingPage.getByRole('menuitem', { name: 'Fit Print Frame', exact: true }).click();
+    const quickInsert = freeDraftingPage.locator('#symbolList [data-insert="phoenix-contact-3212144"]');
+    await quickInsert.click({ modifiers: ['Shift'] });
+    await freeDraftingPage.locator('#rightPanel.open [data-symbol-scale]').waitFor();
+    await quickInsert.click({ modifiers: ['Shift'] });
+    const quickBounds = await freeDraftingPage.locator('#userDrawings > [data-object]').evaluateAll(nodes => nodes.slice(-2).map(node => {
+      const { left, right, top, bottom } = node.getBoundingClientRect();
+      return { left, right, top, bottom };
+    }));
+    assert.equal(await freeDraftingPage.locator('#userDrawings > [data-object]').count(), 5);
+    const [firstQuick, secondQuick] = quickBounds;
+    assert.ok(firstQuick.right <= secondQuick.left || secondQuick.right <= firstQuick.left
+      || firstQuick.bottom <= secondQuick.top || secondQuick.bottom <= firstQuick.top);
     await freeDraftingPage.close({ runBeforeUnload: false });
 
     const symbolPage = await context.newPage();

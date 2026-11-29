@@ -16,10 +16,10 @@
         if (distance > 0) distances.push(distance);
       }
     }
-    if (!distances.length) return 1;
-    const required = symbol.pins.length === 2
-      ? Math.max(96 / distances[0], 120 / Math.max(symbol.width, symbol.height, distances[0]))
-      : 20 / Math.min(...distances);
+    const extent = Math.max(symbol.width, symbol.height, ...distances);
+    if (!(extent > 0)) return 1;
+    const pinScale = distances.length ? (symbol.pins.length === 2 ? 96 : 20) / Math.min(...distances) : 0;
+    const required = Math.max(120 / extent, pinScale);
     const minimum = Math.max(1, required / pixelsPerUnit);
     if (snapInterval > 0) {
       // Find the common increment of the authored offsets in thousandths of a drawing unit.
