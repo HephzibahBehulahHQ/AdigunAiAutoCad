@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Pneumatic pick-and-place controls",
-  "revision": "1.23",
+  "revision": "1.24",
   "description": "Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.",
   "activeSheet": "pick-place-plc",
   "sheets": [
@@ -273,6 +273,54 @@
       "id": "pick-place-commission-x41",
       "number": "A4/018",
       "name": "PLC output group supply continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x44",
+      "number": "A4/019",
+      "name": "PLC CPU supply continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x47",
+      "number": "A4/020",
+      "name": "Vacuum switch supply continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x48",
+      "number": "A4/021",
+      "name": "Air-pressure switch supply continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x49",
+      "number": "A4/022",
+      "name": "Retracted position signal continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x50",
+      "number": "A4/023",
+      "name": "Extended position signal continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x51",
+      "number": "A4/024",
+      "name": "Operator station common feed continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x52",
+      "number": "A4/025",
+      "name": "Operator station Start request continuity checks",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "pick-place-commission-x53",
+      "number": "A4/026",
+      "name": "Operator station Stop request continuity checks",
       "projectSectionId": "A4"
     }
   ],
@@ -4938,7 +4986,7 @@
       "id": "plc-io-revision",
       "kind": "text",
       "sheetId": "pick-place-plc-io-schedule",
-      "text": "A1 hardware channel connections · Revision 1.23",
+      "text": "A1 hardware channel connections · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -5362,7 +5410,7 @@
       "id": "pick-place-commission-x33-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x33",
-      "text": "Expected CAD continuity · Revision 1.23",
+      "text": "Expected CAD continuity · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -5498,7 +5546,7 @@
       "id": "pick-place-commission-x34-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x34",
-      "text": "Expected CAD continuity · Revision 1.23",
+      "text": "Expected CAD continuity · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -5634,7 +5682,7 @@
       "id": "pick-place-commission-x29-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x29",
-      "text": "Expected CAD continuity · Revision 1.23",
+      "text": "Expected CAD continuity · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -5770,7 +5818,7 @@
       "id": "pick-place-commission-x30-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x30",
-      "text": "Expected CAD continuity · Revision 1.23",
+      "text": "Expected CAD continuity · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -5906,7 +5954,7 @@
       "id": "pick-place-commission-x37-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x37",
-      "text": "Expected CAD continuity · Revision 1.23",
+      "text": "Expected CAD continuity · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -6042,7 +6090,7 @@
       "id": "pick-place-commission-x38-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x38",
-      "text": "Expected CAD continuity · Revision 1.23",
+      "text": "Expected CAD continuity · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -6178,7 +6226,7 @@
       "id": "pick-place-commission-x41-revision",
       "kind": "text",
       "sheetId": "pick-place-commission-x41",
-      "text": "Expected CAD continuity · Revision 1.23",
+      "text": "Expected CAD continuity · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -6367,6 +6415,1478 @@
       "y": 570
     },
     {
+      "id": "pick-place-commission-x44-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "PLC CPU SUPPLY · X44",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x44-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Expected CAD continuity · Revision 1.24",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x44-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "X44 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x44-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x44-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Upstream signal or supply to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x44-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "PS1:+ ↔ X45:1",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x44-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x44-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x44-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Test point to downstream pin",
+      "x": 105,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x44-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "X45:1 ↔ A1:X10:1",
+      "x": 105,
+      "y": 334
+    },
+    {
+      "id": "pick-place-commission-x44-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 480,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x44-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 705,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x44-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Independent circuit continuity",
+      "x": 105,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x44-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "PS1:+ ↔ A1:X12:1",
+      "x": 105,
+      "y": 394
+    },
+    {
+      "id": "pick-place-commission-x44-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 480,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x44-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 705,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x44-check-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "CPU return",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x44-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "X46:1 ↔ A1:X10:2",
+      "x": 105,
+      "y": 454
+    },
+    {
+      "id": "pick-place-commission-x44-result-3-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 480,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x44-result-3-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 705,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x44-check-4",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Field switch feed",
+      "x": 105,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x44-pins-4",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "PS1:+ ↔ X9:1",
+      "x": 105,
+      "y": 514
+    },
+    {
+      "id": "pick-place-commission-x44-result-4-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 480,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x44-result-4-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "Connected",
+      "x": 705,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x44-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x44",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 570
+    },
+    {
+      "id": "pick-place-commission-x47-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "VACUUM SWITCH SUPPLY · X47",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x47-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Expected CAD continuity · Revision 1.24",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x47-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "X47 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x47-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x47-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Upstream signal or supply to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x47-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "PS1:+ ↔ X47:2",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x47-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x47-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x47-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Test point to downstream pin",
+      "x": 105,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x47-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "X47:2 ↔ X7:1",
+      "x": 105,
+      "y": 334
+    },
+    {
+      "id": "pick-place-commission-x47-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Connected",
+      "x": 480,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x47-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Connected",
+      "x": 705,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x47-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Independent circuit continuity",
+      "x": 105,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x47-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "PS1:+ ↔ X9:1",
+      "x": 105,
+      "y": 394
+    },
+    {
+      "id": "pick-place-commission-x47-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Connected",
+      "x": 480,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x47-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Connected",
+      "x": 705,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x47-check-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Vacuum feedback return",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x47-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "X8:1 ↔ A1:X10:9",
+      "x": 105,
+      "y": 454
+    },
+    {
+      "id": "pick-place-commission-x47-result-3-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Connected",
+      "x": 480,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x47-result-3-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "Connected",
+      "x": 705,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x47-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x47",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 570
+    },
+    {
+      "id": "pick-place-commission-x48-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "AIR-PRESSURE SWITCH SUPPLY · X48",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x48-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Expected CAD continuity · Revision 1.24",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x48-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "X48 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x48-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x48-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Upstream signal or supply to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x48-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "PS1:+ ↔ X48:2",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x48-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x48-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x48-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Test point to downstream pin",
+      "x": 105,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x48-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "X48:2 ↔ X9:1",
+      "x": 105,
+      "y": 334
+    },
+    {
+      "id": "pick-place-commission-x48-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Connected",
+      "x": 480,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x48-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Connected",
+      "x": 705,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x48-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Independent circuit continuity",
+      "x": 105,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x48-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "PS1:+ ↔ X7:1",
+      "x": 105,
+      "y": 394
+    },
+    {
+      "id": "pick-place-commission-x48-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Connected",
+      "x": 480,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x48-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Connected",
+      "x": 705,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x48-check-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Air-pressure feedback return",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x48-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "X10:1 ↔ A1:X10:10",
+      "x": 105,
+      "y": 454
+    },
+    {
+      "id": "pick-place-commission-x48-result-3-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Connected",
+      "x": 480,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x48-result-3-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "Connected",
+      "x": 705,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x48-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x48",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 570
+    },
+    {
+      "id": "pick-place-commission-x49-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "RETRACTED POSITION SIGNAL · X49",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x49-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Expected CAD continuity · Revision 1.24",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x49-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "X49 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x49-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x49-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Upstream signal or supply to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x49-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "B1:4 ↔ X49:2",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x49-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x49-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x49-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Test point to downstream pin",
+      "x": 105,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x49-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "X49:2 ↔ A1:X10:7",
+      "x": 105,
+      "y": 334
+    },
+    {
+      "id": "pick-place-commission-x49-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 480,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x49-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 705,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x49-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Independent circuit continuity",
+      "x": 105,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x49-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "B2:4 ↔ A1:X10:8",
+      "x": 105,
+      "y": 394
+    },
+    {
+      "id": "pick-place-commission-x49-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 480,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x49-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 705,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x49-check-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Retracted sensor feed",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x49-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "PS1:+ ↔ B1:1",
+      "x": 105,
+      "y": 454
+    },
+    {
+      "id": "pick-place-commission-x49-result-3-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 480,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x49-result-3-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 705,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x49-check-4",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Retracted sensor return",
+      "x": 105,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x49-pins-4",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "PS1:- ↔ B1:3",
+      "x": 105,
+      "y": 514
+    },
+    {
+      "id": "pick-place-commission-x49-result-4-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 480,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x49-result-4-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "Connected",
+      "x": 705,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x49-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x49",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 570
+    },
+    {
+      "id": "pick-place-commission-x50-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "EXTENDED POSITION SIGNAL · X50",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x50-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Expected CAD continuity · Revision 1.24",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x50-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "X50 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x50-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x50-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Upstream signal or supply to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x50-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "B2:4 ↔ X50:2",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x50-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x50-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x50-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Test point to downstream pin",
+      "x": 105,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x50-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "X50:2 ↔ A1:X10:8",
+      "x": 105,
+      "y": 334
+    },
+    {
+      "id": "pick-place-commission-x50-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 480,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x50-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 705,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x50-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Independent circuit continuity",
+      "x": 105,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x50-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "B1:4 ↔ A1:X10:7",
+      "x": 105,
+      "y": 394
+    },
+    {
+      "id": "pick-place-commission-x50-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 480,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x50-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 705,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x50-check-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Extended sensor feed",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x50-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "PS1:+ ↔ B2:1",
+      "x": 105,
+      "y": 454
+    },
+    {
+      "id": "pick-place-commission-x50-result-3-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 480,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x50-result-3-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 705,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x50-check-4",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Extended sensor return",
+      "x": 105,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x50-pins-4",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "PS1:- ↔ B2:3",
+      "x": 105,
+      "y": 514
+    },
+    {
+      "id": "pick-place-commission-x50-result-4-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 480,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x50-result-4-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "Connected",
+      "x": 705,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x50-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x50",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 570
+    },
+    {
+      "id": "pick-place-commission-x51-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "OPERATOR STATION COMMON FEED · X51",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x51-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Expected CAD continuity · Revision 1.24",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x51-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "X51 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x51-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x51-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Upstream signal or supply to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x51-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "PS1:+ ↔ X51:2",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x51-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x51-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x51-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Test point to downstream pin",
+      "x": 105,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x51-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "X51:2 ↔ S1:13",
+      "x": 105,
+      "y": 334
+    },
+    {
+      "id": "pick-place-commission-x51-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 480,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x51-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 705,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x51-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Independent circuit continuity",
+      "x": 105,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x51-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "A1:X10:11 ↔ S1:14",
+      "x": 105,
+      "y": 394
+    },
+    {
+      "id": "pick-place-commission-x51-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 480,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x51-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 705,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x51-check-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Stop request return",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x51-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "A1:X10:12 ↔ S2:22",
+      "x": 105,
+      "y": 454
+    },
+    {
+      "id": "pick-place-commission-x51-result-3-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 480,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x51-result-3-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 705,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x51-check-4",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Common feed at both switches",
+      "x": 105,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x51-pins-4",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "S1:13 ↔ S2:21",
+      "x": 105,
+      "y": 514
+    },
+    {
+      "id": "pick-place-commission-x51-result-4-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 480,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x51-result-4-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "Connected",
+      "x": 705,
+      "y": 490
+    },
+    {
+      "id": "pick-place-commission-x51-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x51",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 570
+    },
+    {
+      "id": "pick-place-commission-x52-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "OPERATOR STATION START REQUEST · X52",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x52-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Expected CAD continuity · Revision 1.24",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x52-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "X52 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x52-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x52-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Upstream signal or supply to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x52-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "A1:X10:11 ↔ X52:2",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x52-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x52-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x52-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Test point to downstream pin",
+      "x": 105,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x52-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "X52:2 ↔ S1:14",
+      "x": 105,
+      "y": 334
+    },
+    {
+      "id": "pick-place-commission-x52-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Connected",
+      "x": 480,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x52-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Connected",
+      "x": 705,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x52-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Independent circuit continuity",
+      "x": 105,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x52-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "A1:X10:12 ↔ S2:22",
+      "x": 105,
+      "y": 394
+    },
+    {
+      "id": "pick-place-commission-x52-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Connected",
+      "x": 480,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x52-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Connected",
+      "x": 705,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x52-check-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Start switch common feed",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x52-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "PS1:+ ↔ S1:13",
+      "x": 105,
+      "y": 454
+    },
+    {
+      "id": "pick-place-commission-x52-result-3-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Connected",
+      "x": 480,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x52-result-3-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "Connected",
+      "x": 705,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x52-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x52",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 570
+    },
+    {
+      "id": "pick-place-commission-x53-title",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "OPERATOR STATION STOP REQUEST · X53",
+      "x": 105,
+      "y": 105
+    },
+    {
+      "id": "pick-place-commission-x53-revision",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Expected CAD continuity · Revision 1.24",
+      "x": 105,
+      "y": 150
+    },
+    {
+      "id": "pick-place-commission-x53-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "X53 open",
+      "x": 705,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x53-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "All disconnects closed",
+      "x": 480,
+      "y": 205
+    },
+    {
+      "id": "pick-place-commission-x53-check-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Upstream signal or supply to test point",
+      "x": 105,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x53-pins-0",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "A1:X10:12 ↔ X53:2",
+      "x": 105,
+      "y": 274
+    },
+    {
+      "id": "pick-place-commission-x53-result-0-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Connected",
+      "x": 480,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x53-result-0-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Separated",
+      "x": 705,
+      "y": 250
+    },
+    {
+      "id": "pick-place-commission-x53-check-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Test point to downstream pin",
+      "x": 105,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x53-pins-1",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "X53:2 ↔ S2:22",
+      "x": 105,
+      "y": 334
+    },
+    {
+      "id": "pick-place-commission-x53-result-1-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Connected",
+      "x": 480,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x53-result-1-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Connected",
+      "x": 705,
+      "y": 310
+    },
+    {
+      "id": "pick-place-commission-x53-check-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Independent circuit continuity",
+      "x": 105,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x53-pins-2",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "A1:X10:11 ↔ S1:14",
+      "x": 105,
+      "y": 394
+    },
+    {
+      "id": "pick-place-commission-x53-result-2-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Connected",
+      "x": 480,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x53-result-2-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Connected",
+      "x": 705,
+      "y": 370
+    },
+    {
+      "id": "pick-place-commission-x53-check-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Stop switch common feed",
+      "x": 105,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x53-pins-3",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "PS1:+ ↔ S2:21",
+      "x": 105,
+      "y": 454
+    },
+    {
+      "id": "pick-place-commission-x53-result-3-closed",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Connected",
+      "x": 480,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x53-result-3-open",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "Connected",
+      "x": 705,
+      "y": 430
+    },
+    {
+      "id": "pick-place-commission-x53-scope",
+      "kind": "text",
+      "sheetId": "pick-place-commission-x53",
+      "text": "The checks describe the CAD model. They leave field measurements and physical isolation procedures outside this sheet.",
+      "x": 105,
+      "y": 570
+    },
+    {
       "id": "pick-place-cable-w-01-title",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
@@ -6378,7 +7898,7 @@
       "id": "pick-place-cable-w-01-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-01",
-      "text": "Field cable terminations · Revision 1.23",
+      "text": "Field cable terminations · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -6498,7 +8018,7 @@
       "id": "pick-place-cable-w-02-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-02",
-      "text": "Field cable terminations · Revision 1.23",
+      "text": "Field cable terminations · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -6618,7 +8138,7 @@
       "id": "pick-place-cable-w-03-revision",
       "kind": "text",
       "sheetId": "pick-place-cable-w-03",
-      "text": "Field cable terminations · Revision 1.23",
+      "text": "Field cable terminations · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -6770,7 +8290,7 @@
       "id": "pick-place-terminal-index-1-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-1",
-      "text": "Saved wiring · Revision 1.23",
+      "text": "Saved wiring · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -7050,7 +8570,7 @@
       "id": "pick-place-terminal-index-2-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-2",
-      "text": "Saved wiring · Revision 1.23",
+      "text": "Saved wiring · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -7330,7 +8850,7 @@
       "id": "pick-place-terminal-index-3-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-3",
-      "text": "Saved wiring · Revision 1.23",
+      "text": "Saved wiring · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -7610,7 +9130,7 @@
       "id": "pick-place-terminal-index-4-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-4",
-      "text": "Saved wiring · Revision 1.23",
+      "text": "Saved wiring · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -7890,7 +9410,7 @@
       "id": "pick-place-terminal-index-5-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-5",
-      "text": "Saved wiring · Revision 1.23",
+      "text": "Saved wiring · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -8170,7 +9690,7 @@
       "id": "pick-place-terminal-index-6-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-6",
-      "text": "Saved wiring · Revision 1.23",
+      "text": "Saved wiring · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -8450,7 +9970,7 @@
       "id": "pick-place-terminal-index-7-revision",
       "kind": "text",
       "sheetId": "pick-place-terminal-index-7",
-      "text": "Saved wiring · Revision 1.23",
+      "text": "Saved wiring · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -9782,7 +11302,7 @@
       "id": "pick-place-overview-revision",
       "kind": "text",
       "sheetId": "pick-place-overview",
-      "text": "Design reference · Revision 1.23",
+      "text": "Design reference · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -9846,7 +11366,7 @@
       "id": "pick-place-electrical-index-revision",
       "kind": "text",
       "sheetId": "pick-place-electrical-index",
-      "text": "Drawing register · Revision 1.23",
+      "text": "Drawing register · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -9872,7 +11392,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/002",
       "x": 105,
-      "y": 222
+      "y": 219.42857142857142
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-sensors-name",
@@ -9880,7 +11400,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Retracted and extended position sensing",
       "x": 215,
-      "y": 222
+      "y": 219.42857142857142
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-pilot-number",
@@ -9888,7 +11408,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/003",
       "x": 105,
-      "y": 244
+      "y": 238.85714285714286
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-pilot-name",
@@ -9896,7 +11416,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum pilot interface",
       "x": 215,
-      "y": 244
+      "y": 238.85714285714286
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-pilot-number",
@@ -9904,7 +11424,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/004",
       "x": 105,
-      "y": 266
+      "y": 258.2857142857143
     },
     {
       "id": "pick-place-electrical-index-pick-place-release-pilot-name",
@@ -9912,7 +11432,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Release pilot interface",
       "x": 215,
-      "y": 266
+      "y": 258.2857142857143
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-number",
@@ -9920,7 +11440,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/005",
       "x": 105,
-      "y": 288
+      "y": 277.7142857142857
     },
     {
       "id": "pick-place-electrical-index-pick-place-vacuum-confirmation-name",
@@ -9928,7 +11448,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum achieved switch interface",
       "x": 215,
-      "y": 288
+      "y": 277.7142857142857
     },
     {
       "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-number",
@@ -9936,7 +11456,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/006",
       "x": 105,
-      "y": 310
+      "y": 297.1428571428571
     },
     {
       "id": "pick-place-electrical-index-pick-place-air-pressure-confirmation-name",
@@ -9944,7 +11464,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Compressed-air pressure switch interface",
       "x": 215,
-      "y": 310
+      "y": 297.1428571428571
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-extend-number",
@@ -9952,7 +11472,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/007",
       "x": 105,
-      "y": 332
+      "y": 316.57142857142856
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-extend-name",
@@ -9960,7 +11480,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide extend pilot interface",
       "x": 215,
-      "y": 332
+      "y": 316.57142857142856
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-retract-number",
@@ -9968,7 +11488,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/008",
       "x": 105,
-      "y": 354
+      "y": 336
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-retract-name",
@@ -9976,7 +11496,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide retract pilot interface",
       "x": 215,
-      "y": 354
+      "y": 336
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-interlock-number",
@@ -9984,7 +11504,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/009",
       "x": 105,
-      "y": 376
+      "y": 355.42857142857144
     },
     {
       "id": "pick-place-electrical-index-pick-place-slide-interlock-name",
@@ -9992,7 +11512,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Opposite-command slide inhibit",
       "x": 215,
-      "y": 376
+      "y": 355.42857142857144
     },
     {
       "id": "pick-place-electrical-index-pick-place-control-supply-number",
@@ -10000,7 +11520,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/010",
       "x": 105,
-      "y": 398
+      "y": 374.85714285714283
     },
     {
       "id": "pick-place-electrical-index-pick-place-control-supply-name",
@@ -10008,7 +11528,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PS1 control supply and AC inlet",
       "x": 215,
-      "y": 398
+      "y": 374.85714285714283
     },
     {
       "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-number",
@@ -10016,7 +11536,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/011",
       "x": 105,
-      "y": 420
+      "y": 394.2857142857143
     },
     {
       "id": "pick-place-electrical-index-pick-place-cabinet-protective-earth-name",
@@ -10024,7 +11544,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Cabinet protective-earth distribution",
       "x": 215,
-      "y": 420
+      "y": 394.2857142857143
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-protective-earth-number",
@@ -10032,7 +11552,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/012",
       "x": 105,
-      "y": 442
+      "y": 413.71428571428567
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-protective-earth-name",
@@ -10040,7 +11560,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Remote valve and slide frame PE terminals",
       "x": 215,
-      "y": 442
+      "y": 413.71428571428567
     },
     {
       "id": "pick-place-electrical-index-pick-place-local-operator-station-number",
@@ -10048,7 +11568,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/013",
       "x": 105,
-      "y": 464
+      "y": 433.1428571428571
     },
     {
       "id": "pick-place-electrical-index-pick-place-local-operator-station-name",
@@ -10056,7 +11576,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Local start and operational stop station",
       "x": 215,
-      "y": 464
+      "y": 433.1428571428571
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-test-access-number",
@@ -10064,7 +11584,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/014",
       "x": 105,
-      "y": 486
+      "y": 452.57142857142856
     },
     {
       "id": "pick-place-electrical-index-pick-place-sensor-test-access-name",
@@ -10072,7 +11592,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Position sensor feed disconnect and test terminals",
       "x": 215,
-      "y": 486
+      "y": 452.57142857142856
     },
     {
       "id": "pick-place-electrical-index-pick-place-motion-command-test-number",
@@ -10080,7 +11600,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/015",
       "x": 105,
-      "y": 508
+      "y": 472
     },
     {
       "id": "pick-place-electrical-index-pick-place-motion-command-test-name",
@@ -10088,7 +11608,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide command disconnect and test terminals",
       "x": 215,
-      "y": 508
+      "y": 472
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-command-test-number",
@@ -10096,7 +11616,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/016",
       "x": 105,
-      "y": 530
+      "y": 491.4285714285714
     },
     {
       "id": "pick-place-electrical-index-pick-place-gripper-command-test-name",
@@ -10104,7 +11624,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum and release command disconnect and test terminals",
       "x": 215,
-      "y": 530
+      "y": 491.4285714285714
     },
     {
       "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-number",
@@ -10112,7 +11632,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/017",
       "x": 105,
-      "y": 552
+      "y": 510.85714285714283
     },
     {
       "id": "pick-place-electrical-index-pick-place-pressure-feedback-test-name",
@@ -10120,7 +11640,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Vacuum and air-pressure feedback test terminals",
       "x": 215,
-      "y": 552
+      "y": 510.85714285714283
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-number",
@@ -10128,7 +11648,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/018",
       "x": 105,
-      "y": 574
+      "y": 530.2857142857142
     },
     {
       "id": "pick-place-electrical-index-pick-place-output-supply-disconnect-name",
@@ -10136,7 +11656,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PLC output group supply disconnect and test access",
       "x": 215,
-      "y": 574
+      "y": 530.2857142857142
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-number",
@@ -10144,7 +11664,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/019",
       "x": 105,
-      "y": 596
+      "y": 549.7142857142857
     },
     {
       "id": "pick-place-electrical-index-pick-place-cpu-supply-disconnect-name",
@@ -10152,7 +11672,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "PLC CPU supply disconnect and test access",
       "x": 215,
-      "y": 596
+      "y": 549.7142857142857
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-switch-supply-number",
@@ -10160,7 +11680,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/020",
       "x": 105,
-      "y": 618
+      "y": 569.1428571428571
     },
     {
       "id": "pick-place-electrical-index-pick-place-field-switch-supply-name",
@@ -10168,7 +11688,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Field switch supply disconnects",
       "x": 215,
-      "y": 618
+      "y": 569.1428571428571
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-signal-disconnects-number",
@@ -10176,7 +11696,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/021",
       "x": 105,
-      "y": 640
+      "y": 588.5714285714286
     },
     {
       "id": "pick-place-electrical-index-pick-place-position-signal-disconnects-name",
@@ -10184,7 +11704,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Slide position signal disconnects",
       "x": 215,
-      "y": 640
+      "y": 588.5714285714286
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-number",
@@ -10192,7 +11712,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "A2/022",
       "x": 105,
-      "y": 662
+      "y": 608
     },
     {
       "id": "pick-place-electrical-index-pick-place-operator-station-disconnects-name",
@@ -10200,7 +11720,7 @@
       "sheetId": "pick-place-electrical-index",
       "text": "Operator station cable disconnects",
       "x": 215,
-      "y": 662
+      "y": 608
     },
     {
       "id": "pick-place-document-index-title",
@@ -10214,7 +11734,7 @@
       "id": "pick-place-document-index-revision",
       "kind": "text",
       "sheetId": "pick-place-document-index",
-      "text": "Drawing register · Revision 1.23",
+      "text": "Drawing register · Revision 1.24",
       "x": 105,
       "y": 150
     },
@@ -10240,7 +11760,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A3/002",
       "x": 105,
-      "y": 222
+      "y": 215.11111111111111
     },
     {
       "id": "pick-place-document-index-pick-place-layout-field-name",
@@ -10248,7 +11768,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Field equipment and connection zones",
       "x": 215,
-      "y": 222
+      "y": 215.11111111111111
     },
     {
       "id": "pick-place-document-index-pick-place-plc-io-schedule-number",
@@ -10256,7 +11776,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/001",
       "x": 105,
-      "y": 244
+      "y": 230.22222222222223
     },
     {
       "id": "pick-place-document-index-pick-place-plc-io-schedule-name",
@@ -10264,7 +11784,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Wired PLC I/O schedule",
       "x": 215,
-      "y": 244
+      "y": 230.22222222222223
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x33-number",
@@ -10272,7 +11792,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/002",
       "x": 105,
-      "y": 266
+      "y": 245.33333333333331
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x33-name",
@@ -10280,7 +11800,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Vacuum command continuity checks",
       "x": 215,
-      "y": 266
+      "y": 245.33333333333331
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x34-number",
@@ -10288,7 +11808,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/003",
       "x": 105,
-      "y": 288
+      "y": 260.44444444444446
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x34-name",
@@ -10296,7 +11816,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Release command continuity checks",
       "x": 215,
-      "y": 288
+      "y": 260.44444444444446
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x29-number",
@@ -10304,7 +11824,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/004",
       "x": 105,
-      "y": 310
+      "y": 275.55555555555554
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x29-name",
@@ -10312,7 +11832,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Slide extend command continuity checks",
       "x": 215,
-      "y": 310
+      "y": 275.55555555555554
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x30-number",
@@ -10320,7 +11840,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/005",
       "x": 105,
-      "y": 332
+      "y": 290.66666666666663
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x30-name",
@@ -10328,7 +11848,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Slide retract command continuity checks",
       "x": 215,
-      "y": 332
+      "y": 290.66666666666663
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x37-number",
@@ -10336,7 +11856,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/006",
       "x": 105,
-      "y": 354
+      "y": 305.77777777777777
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x37-name",
@@ -10344,7 +11864,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Vacuum achieved feedback continuity checks",
       "x": 215,
-      "y": 354
+      "y": 305.77777777777777
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x38-number",
@@ -10352,7 +11872,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/007",
       "x": 105,
-      "y": 376
+      "y": 320.8888888888889
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x38-name",
@@ -10360,7 +11880,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Air pressure ready feedback continuity checks",
       "x": 215,
-      "y": 376
+      "y": 320.8888888888889
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-01-number",
@@ -10368,7 +11888,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/008",
       "x": 105,
-      "y": 398
+      "y": 336
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-01-name",
@@ -10376,7 +11896,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-01 · Vacuum switch cable schedule",
       "x": 215,
-      "y": 398
+      "y": 336
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-02-number",
@@ -10384,7 +11904,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/009",
       "x": 105,
-      "y": 420
+      "y": 351.1111111111111
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-02-name",
@@ -10392,7 +11912,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-02 · Air-pressure switch cable schedule",
       "x": 215,
-      "y": 420
+      "y": 351.1111111111111
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-03-number",
@@ -10400,7 +11920,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/010",
       "x": 105,
-      "y": 442
+      "y": 366.22222222222223
     },
     {
       "id": "pick-place-document-index-pick-place-cable-w-03-name",
@@ -10408,7 +11928,7 @@
       "sheetId": "pick-place-document-index",
       "text": "W-03 · Local operator station cable schedule",
       "x": 215,
-      "y": 442
+      "y": 366.22222222222223
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-1-number",
@@ -10416,7 +11936,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/011",
       "x": 105,
-      "y": 464
+      "y": 381.3333333333333
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-1-name",
@@ -10424,7 +11944,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT1:1 to XT4:2",
       "x": 215,
-      "y": 464
+      "y": 381.3333333333333
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-2-number",
@@ -10432,7 +11952,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/012",
       "x": 105,
-      "y": 486
+      "y": 396.44444444444446
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-2-name",
@@ -10440,7 +11960,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT5:1 to XT8:2",
       "x": 215,
-      "y": 486
+      "y": 396.44444444444446
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-3-number",
@@ -10448,7 +11968,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/013",
       "x": 105,
-      "y": 508
+      "y": 411.55555555555554
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-3-name",
@@ -10456,7 +11976,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT9:1 to XT11:2",
       "x": 215,
-      "y": 508
+      "y": 411.55555555555554
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-4-number",
@@ -10464,7 +11984,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/014",
       "x": 105,
-      "y": 530
+      "y": 426.66666666666663
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-4-name",
@@ -10472,7 +11992,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT11:3 to XT13:4",
       "x": 215,
-      "y": 530
+      "y": 426.66666666666663
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-5-number",
@@ -10480,7 +12000,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/015",
       "x": 105,
-      "y": 552
+      "y": 441.77777777777777
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-5-name",
@@ -10488,7 +12008,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT14:1 to XT15:4",
       "x": 215,
-      "y": 552
+      "y": 441.77777777777777
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-6-number",
@@ -10496,7 +12016,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/016",
       "x": 105,
-      "y": 574
+      "y": 456.88888888888886
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-6-name",
@@ -10504,7 +12024,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT16:1 to XT18:2",
       "x": 215,
-      "y": 574
+      "y": 456.88888888888886
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-7-number",
@@ -10512,7 +12032,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/017",
       "x": 105,
-      "y": 596
+      "y": 472
     },
     {
       "id": "pick-place-document-index-pick-place-terminal-index-7-name",
@@ -10520,7 +12040,7 @@
       "sheetId": "pick-place-document-index",
       "text": "Terminal strip index · XT19:1 to XT20:3",
       "x": 215,
-      "y": 596
+      "y": 472
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x41-number",
@@ -10528,7 +12048,7 @@
       "sheetId": "pick-place-document-index",
       "text": "A4/018",
       "x": 105,
-      "y": 618
+      "y": 487.1111111111111
     },
     {
       "id": "pick-place-document-index-pick-place-commission-x41-name",
@@ -10536,7 +12056,135 @@
       "sheetId": "pick-place-document-index",
       "text": "PLC output group supply continuity checks",
       "x": 215,
-      "y": 618
+      "y": 487.1111111111111
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x44-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/019",
+      "x": 105,
+      "y": 502.22222222222223
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x44-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "PLC CPU supply continuity checks",
+      "x": 215,
+      "y": 502.22222222222223
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x47-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/020",
+      "x": 105,
+      "y": 517.3333333333333
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x47-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Vacuum switch supply continuity checks",
+      "x": 215,
+      "y": 517.3333333333333
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x48-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/021",
+      "x": 105,
+      "y": 532.4444444444445
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x48-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Air-pressure switch supply continuity checks",
+      "x": 215,
+      "y": 532.4444444444445
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x49-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/022",
+      "x": 105,
+      "y": 547.5555555555555
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x49-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Retracted position signal continuity checks",
+      "x": 215,
+      "y": 547.5555555555555
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x50-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/023",
+      "x": 105,
+      "y": 562.6666666666666
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x50-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Extended position signal continuity checks",
+      "x": 215,
+      "y": 562.6666666666666
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x51-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/024",
+      "x": 105,
+      "y": 577.7777777777778
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x51-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Operator station common feed continuity checks",
+      "x": 215,
+      "y": 577.7777777777778
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x52-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/025",
+      "x": 105,
+      "y": 592.8888888888889
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x52-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Operator station Start request continuity checks",
+      "x": 215,
+      "y": 592.8888888888889
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x53-number",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "A4/026",
+      "x": 105,
+      "y": 608
+    },
+    {
+      "id": "pick-place-document-index-pick-place-commission-x53-name",
+      "kind": "text",
+      "sheetId": "pick-place-document-index",
+      "text": "Operator station Stop request continuity checks",
+      "x": 215,
+      "y": 608
     }
   ],
   "crossSheetConnections": [

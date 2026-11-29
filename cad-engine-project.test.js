@@ -3500,7 +3500,14 @@ test('pneumatic pick-and-place keeps position feedback and pilot demand on disti
   const file = path.join(__dirname, 'examples/real-projects/pneumatic-pick-place.adigun.json');
   const project = engine.parseProject(fs.readFileSync(file, 'utf8')).project;
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [45, 50, 0, 0]);
+  assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [53, 50, 0, 0]);
+  for (const [index, ref] of ['x44', 'x47', 'x48', 'x49', 'x50', 'x51', 'x52', 'x53'].entries()) {
+    const sheet = project.sheets.find(sheet => sheet.id === 'pick-place-commission-' + ref);
+    assert.equal(sheet?.number, 'A4/' + String(index + 19).padStart(3, '0'));
+    const openChecks = project.objects.filter(object => object.sheetId === sheet.id && /-result-\d-open$/.test(object.id));
+    assert.equal(openChecks[0]?.text, 'Separated');
+    assert.ok(openChecks.length >= 4 && openChecks.slice(1).every(object => object.text === 'Connected'));
+  }
   const supplyCommissioning = project.sheets.find(sheet => sheet.id === 'pick-place-commission-x41');
   const cpuIsolated = structuredClone(project);
   cpuIsolated.objects.find(object => object.ref === 'X44').properties.knifePosition = 'open';
