@@ -57,7 +57,7 @@
     },
     {
       "id": "star-delta-100-sheet",
-      "title": "Star-delta 100-sheet reference package",
+      "title": "Star-delta 101-sheet reference package",
       "topologyId": "star-delta-starter",
       "path": "examples/real-projects/siemens-sew-star-delta-reference.adigun.json",
       "role": "multi-sheet-reference-package",
