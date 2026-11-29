@@ -2342,7 +2342,7 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
     assert.ok(net.pins.some(pin => pin.ref === 'A1' && pin.number === terminal));
     const sheets = ['marshalling-cabinet', 'marshalling-field', 'marshalling-proximity-test'];
     if (terminal === 'X10:4') sheets.push('marshalling-operator-station', 'marshalling-operator-test');
-    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test', 'marshalling-indicator-test', 'marshalling-transmitter-test');
+    if (terminal === 'X10:5') sheets.push('marshalling-analog-pressure', 'marshalling-field-indicator', 'marshalling-ai0-test', 'marshalling-cpu-supply-test', 'marshalling-indicator-test', 'marshalling-transmitter-test', 'marshalling-incoming-supply-test');
     assert.deepEqual([...net.sheetIds].sort(), sheets.sort());
   }
   const start = analysis.globalNets.find(net => net.pins.some(pin => pin.ref === 'S1' && pin.number === '14'));
@@ -2386,8 +2386,8 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   const scheduleRows = project.objects.filter(object => object.sheetId === 'marshalling-cable-schedule' && object.id.includes('-W-'));
   assert.equal(scheduleRows.length, 11);
   const terminalIndexRows = project.objects.filter(object => /^marshalling-terminal-index-\d+-x\d+$/.test(object.id));
-  assert.equal(terminalIndexRows.length, 48);
-  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 48);
+  assert.equal(terminalIndexRows.length, 50);
+  assert.equal(new Set(terminalIndexRows.map(object => object.id.split('-').at(-1))).size, 50);
   assert.ok(terminalIndexRows.some(object => object.text.startsWith('XT15:3 | X46 | A2/015 |')));
   const assignments = project.objects.filter(object => object.sheetId === 'marshalling-io-schedule');
   assert.equal(assignments.filter(object => /^marshalling-io-schedule-a1-x\d+-\d+$/.test(object.id)).length, 5);
@@ -2406,6 +2406,8 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.ok(isolatedCpu && fieldFeed);
   assert.notEqual(isolatedCpu, fieldFeed);
   assert.equal(findNet(opened, 'X35', '1'), isolatedCpu);
+  assert.equal(findNet(opened, 'X49', '1'), fieldFeed);
+  assert.equal(findNet(opened, 'X50', '1'), findNet(opened, 'A1', 'X10:2'));
   assert.ok(findNet(opened, 'A1', 'X10:2'));
   assert.equal(findNet(opened, 'X36', '1'), findNet(opened, 'A1', 'X10:2'));
   assert.notEqual(findNet(opened, 'X36', '1'), isolatedCpu);
