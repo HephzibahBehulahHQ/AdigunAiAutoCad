@@ -950,18 +950,19 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     pushUndo(snapshot);renderObjects();persist();refreshSelectedProperties();
     notify(obj.kind==='component-instance'?'Symbol rotation set to '+obj.rotation+'°.':'Selected object rotated 90°.');
   }
-  function mirrorSelectedObject(){
+  function mirrorSelectedObject(axis){
     const object=state.objects.find(item=>item.id===state.selected);
     if(state.selectedObjectIds.length!==1||!object||object.locked||object.kind==='wire'){
       notify('Select one unlocked drawing object or component to mirror.');return;
     }
     if(object.kind!=='component-instance'){
       if(object.rotation||object.flipY){notify('Mirror an unrotated shape without a vertical flip, or a component symbol.');return;}
-      flipObject(object.id,'x');
+      flipObject(object.id,axis||'x');
       return;
     }
     const snapshot=drawingHistoryEntry();
     const engine=window.AdigunCADEngine,oldPins=engine.worldPins(object);
+    if(axis)engine.rotateInstance(object,(axis==='y'?180:0)-2*object.rotation);
     object.mirrorX=!object.mirrorX;
     remapConnectedWireEnds(object.id,oldPins,engine.worldPins(object));
     if(rejectNewComponentOverlap(snapshot,[object.id],'Mirror'))return;
@@ -2703,7 +2704,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   shortcutHelp.innerHTML='<form method="dialog"><strong id="studioShortcutTitle">Studio shortcuts</strong><button class="tool" aria-label="Close Studio help">×</button></form>'
     +'<dl><dt>F</dt><dd>Fit drawing</dd><dt>Middle drag</dt><dd>Pan</dd><dt>Wheel</dt><dd>Zoom around the cursor</dd>'
     +'<dt>W</dt><dd>Draw wire. Click a terminal, then another terminal, bend, or wire.</dd><dt>Space</dt><dd>Switch wire elbow while routing</dd>'
-    +'<dt>R</dt><dd>Rotate one selected object 90°</dd><dt>X / Y</dt><dd>Flip supported drawing shapes</dd>'
+    +'<dt>R</dt><dd>Rotate one selected object 90°</dd><dt>X / Y</dt><dd>Mirror a component or supported shape</dd>'
     +'<dt>Ctrl+D</dt><dd>Duplicate selection</dd><dt>Ctrl+Z / Ctrl+Y</dt><dd>Undo / redo</dd></dl>';
   app.append(shortcutHelp);
   const helpButton=document.createElement('button');
@@ -3778,8 +3779,8 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     if(!command&&!e.altKey&&state.tool==='select'&&state.selectedObjectIds.length===1){
       const [id]=state.selectedObjectIds;
       if(shortcut==='r'){e.preventDefault();rotateObject(id);return;}
-      if(['x','y'].includes(shortcut)&&state.objects.some(object=>object.id===id&&object.kind!=='component-instance')){
-        e.preventDefault();flipObject(id,shortcut);return;
+      if(['x','y'].includes(shortcut)){
+        e.preventDefault();mirrorSelectedObject(shortcut);return;
       }
     }if((e.key==='Delete'||e.key==='Backspace')&&handleDeleteShortcut(e))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='f'||e.key==='F'){runAction('fit');return;}const key=e.key.toLowerCase(),tool={v:'select',w:'wire',s:'symbol',l:'line',r:'rect',c:'circle',t:'text'}[key];if(tool){e.preventDefault();tool==='symbol'?openSymbolPicker():setTool(tool);}});
   $$('[data-tree-view]').forEach(b=>b.addEventListener('click',()=>{setProjectExplorerView(b.dataset.treeView);if(b.dataset.treeView==='list')renderEditableExampleProjects($('#projectSearch').value);}));
