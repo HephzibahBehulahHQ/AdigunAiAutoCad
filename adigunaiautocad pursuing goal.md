@@ -7,7 +7,7 @@ Current implementation and measured release status are in [README.md](README.md)
 
 ### 0. Implementation and evidence
 
-Work in the selected product repository. Keep the approved [workspace reference](AdigunAiAutoCad%20Electrical%20CAD%20Workspace.png) and the original shop-floor CAD workflow. Make CAD controls change the native document or its view through the existing command system. Verify model, browser, and deployment behavior before claiming completion.
+Work in the selected product repository. Preserve the original shop-floor CAD workflow and use the current [canvas requirements](docs/specs/AdigunAiAutoCad-canvas-behavior-requirements.md) as the interface reference. Make CAD controls change the native document or its view through the existing command system. Verify model, browser, and deployment behavior before claiming completion.
 
 Use canonical corporate brand assets where authorized. The UI must retain its own implementation and identity. Do not claim affiliation, certification, or hardware validation without evidence.
 
@@ -22,7 +22,7 @@ The supplied six screenshots are visual references for electrical-engineering co
 - Reference 6 clearly shows repeated three-phase motor feeders with three phase conductors, switching/protection elements, motor terminals U/V/W and a protective-earth connection. Use this as a structural reference, not as a claimed design approval.
 
 **Workspace geometry and composition:**
-- At 1440×900 CSS pixels, the central drawing viewport must occupy at least 75% of the *available editor workspace area* in default compact mode. Define this as the region below the title/menu/toolbars, above the status rail, and between collapsed side rails; report the exact measured pixel dimensions in a Playwright assertion. Do not claim 75% of the entire browser viewport when those surrounding bars are excluded.
+- Verify that Compact Canvas fills the viewport and leaves at least 90% open with transient tools closed. Include the production BOT launcher in measurements.
 - Use a slim title/project-tab strip (24–32px), compact icon-first command toolbar (28–36px), collapsed icon rails (32–40px), and thin status rail (24–32px). Keep controls separated with consistent hit targets, spacing, visible focus, and tooltips. No icon, label, menu, or popup may overlap another control or obscure the active drawing area.
 - Project navigator and properties/inspector may expand as docked, resizable workspace panes. Docked panes are persistent editor regions, not transient popovers; opening one must resize/reflow the canvas and never cover controls or silently steal drawing input. On narrow screens, use a safe viewer or responsive layout instead of compressing the editor into an unusable state.
 - The central sheet is an editable, crisp engineering drawing with border, grid/rulers, title block, page/sheet references, device tags, pin numbers, connection points, wire/cable identifiers, terminal strips, and legible annotations. Include coherent sample content spanning sensor-to-PLC I/O, control/drive wiring, and three-phase motor feeder structure. Use generic or verified licensed symbols and explicitly illustrative assumptions; never make up vendor part numbers, ratings, certification, or suitability for construction.
@@ -30,7 +30,7 @@ The supplied six screenshots are visual references for electrical-engineering co
 - Preserve a large open canvas, fast keyboard access, screen-reader names, high contrast, visible focus, reduced motion, and tablet adaptation. Mobile may default to a safe viewer.
 
 **Original workstation requirements retained alongside the reference-specific additions:**
-- Default to a full-viewport desktop editor. At 1440×900, the central schematic canvas must occupy at least 75% of the complete viewport area in default compact mode, measured in Playwright; it must also satisfy the available-workspace measurement above. Do not use a marketing hero, giant cards, or a permanently open chat pane.
+- Default to the full-viewport compact editor. Provide the full workspace layout for the project tree and detailed engineering panels.
 - Keep the title/project strip 24–32px and the compact icon-only toolbar 28–36px, grouped for file, edit, drawing, electrical, automation, views, output, and AI. Use no persistent text labels; provide accessible tooltips, aria-labels, shortcuts, and a command palette.
 - Left collapsible icon rail: expandable project/page tree, devices, symbol libraries, layers, properties, and macros. Expanded panes are on demand, resizable, detachable where feasible, and hideable in one click.
 - Right collapsible icon rail: inspector, electrical rules, terminal strip, BOM, AI assistant, and comments. Keep Adigun BOT optional, unobtrusive, and out of the drafting path; never reserve a permanently open chat pane.
@@ -104,7 +104,7 @@ Data entities: Project, Sheet, Layer, SymbolDefinition, SymbolInstance, Pin, Net
 For each phase: implement -> run checks -> fix failures -> capture screenshots -> update docs and progress -> open/update PR -> proceed when permitted. Do not wait for routine user input. Escalate only credentials, policy conflicts, legal licensing, safety approvals or actions requiring explicit authorization.
 
 ### 7. Acceptance tests and release gates
-- At 1440×900, assert the central drawing viewport is at least 75% of the complete viewport area and meets the defined available-editor-workspace measurement in compact mode; record measured dimensions. Verify toolbar, rails, status bar, and any open transient panel are keyboard-operable, accessible, within the viewport, and non-overlapping. Compare screenshot references conceptually without copying their assets.
+- Record full-viewport Compact Canvas coverage across desktop and portrait sizes. Verify keyboard access, visible focus, non-overlapping controls, readable placements at 100% zoom, and terminal wiring.
 - Create/edit/save/reload a 10-sheet schematic with >=250 symbols and >=1000 wire segments without lost connections; verify deterministic undo/redo and project roundtrip.
 - Demonstrate net connectivity, branch junction behavior, cross-sheet references, PLC I/O and terminal indexing; include deliberate faults detected by ERC with sheet/object locations.
 - Export print-ready PDF and SVG, CSV BOM/wire/terminal reports and supported DXF subset; reimport test fixture and report unsupported constructs.
