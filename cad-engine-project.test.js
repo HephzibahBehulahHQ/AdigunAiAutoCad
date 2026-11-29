@@ -785,6 +785,19 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.deepEqual(await overviewDrawing.locator('.preview-wire').evaluateAll(nodes =>
       nodes.map(node => node.dataset.previewWire)), ['loopback-di', 'loopback-cpu']);
     assert.match(await page.locator('#overviewNet').innerText(), /A3 · X10:4 · DQ a\.0 · 6ES7222-1BH32-0XB0/);
+    const hiddenWiresPage = await browser.newPage();
+    await hiddenWiresPage.route('**/s7-1200-io-loopback.adigun.json', async route => {
+      const response = await route.fetch();
+      const project = await response.json();
+      project.layerVisibility = { ...project.layerVisibility, connections: false };
+      await route.fulfill({ response, json: project });
+    });
+    await hiddenWiresPage.goto(address);
+    const hiddenWiresPreview = hiddenWiresPage.locator('#overviewSchematic');
+    await hiddenWiresPreview.waitFor();
+    assert.equal(await hiddenWiresPreview.locator('[data-preview-wire]').count(), 0);
+    assert.equal(await hiddenWiresPreview.locator('[data-preview-device]').count(), 4);
+    await hiddenWiresPage.close();
     assert.equal(await page.locator('#app').isVisible(), false);
     await page.getByRole('link', { name: 'Launch Studio' }).click();
     await page.waitForURL(address+'#studio');

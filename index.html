@@ -1045,7 +1045,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     handleObjectDoubleClick(event,object.id);
     return true;
   }
-  function drawingObjectVisible(obj){return !obj.hidden&&state.layerVisibility[drawingLayerForObject(obj)]!==false;}
+  function drawingObjectVisible(obj,layerVisibility=state.layerVisibility){return !obj.hidden&&layerVisibility?.[drawingLayerForObject(obj)]!==false;}
   function drawingLayerForObject(obj){if(['connections','devices','annotations'].includes(obj.layer))return obj.layer;if(obj.kind==='wire')return 'connections';if(obj.kind==='component-instance'||['terminal','relay','contact','breaker','sensor','motor','plc','ground'].includes(obj.kind))return 'devices';return 'annotations';}
   function dimensionLabel(obj){
     const distance=Math.hypot(obj.x2-obj.x1,obj.y2-obj.y1)/displayUnitScale();
@@ -3822,7 +3822,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       const net=analysis.globalNets?.find(item=>item.id===output?.netId);
       const view=project.sheetViews?.[sheet?.id]||project.view;
       if(!analysis.valid||!report.valid||!net||!view||!sheet)throw new Error('The signal net could not be resolved.');
-      const objects=project.objects.filter(object=>object.sheetId===sheet.id&&!object.hidden);
+      const objects=project.objects.filter(object=>object.sheetId===sheet.id&&drawingObjectVisible(object,project.layerVisibility??{}));
       const namespace='http://www.w3.org/2000/svg';
       const paths=objects.filter(object=>object.kind==='wire').map(wire=>{
         const path=document.createElementNS(namespace,'path');
