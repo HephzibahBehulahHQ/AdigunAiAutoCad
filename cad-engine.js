@@ -4285,6 +4285,33 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       return { ...event, paths };
     });
   }
+  function dcSupplyProfile(definition) {
+    const voltage = definition?.specifications?.outputVoltage;
+    if (definition?.family !== 'power-supply-ac-dc' || voltage?.unit !== 'V DC' || !finite(voltage.value)) return null;
+    const positive = definition.symbol.pins.find(pin => pin.id === 'output-positive');
+    const negative = definition.symbol.pins.find(pin => pin.id === 'output-negative');
+    return positive && negative ? { voltage: voltage.value, positive: positive.id, negative: negative.id } : null;
+  }
+  function dcSupplyTrace(circuit, instanceId) {
+    const singleSheet = Array.isArray(circuit);
+    const objects = singleSheet ? circuit : circuit.objects;
+    const supply = objects.find(object => object.id === instanceId && object.kind === 'component-instance');
+    const profile = dcSupplyProfile(component(supply?.componentId, supply?.customSymbol));
+    if (!profile) throw new Error('Select a supported DC supply.');
+    const analysis = singleSheet ? analyze(objects) : analyzeProject(circuit);
+    if (analysis.errors.length) throw new Error(analysis.errors.join(' '));
+    const sheetId = supply.sheetId || circuit.sheets?.[0]?.id;
+    const nets = analysis.globalNets || analysis.nets;
+    const outputNet = pinId => nets.find(net => net.pins.some(pin => pin.pinId === pinId
+      && (singleSheet ? pin.instanceId === instanceId : pin.ref === supply.ref && pin.sheetId === sheetId)));
+    const positive = outputNet(profile.positive), negative = outputNet(profile.negative);
+    if (positive && positive === negative) throw new Error('The DC output and return share the same net.');
+    return {
+      voltage: profile.voltage,
+      positiveWireIds: positive?.wireIds.slice() || [],
+      returnWireIds: negative?.wireIds.slice() || []
+    };
+  }
   function validateProject(project) {
     const errors = [];
     if (!project || typeof project !== 'object') return { valid: false, errors: ['Project must be a JSON object.'] };
@@ -5337,6 +5364,8 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
     createInstance: createInstance,
     relayContactTimeline: relayContactTimeline,
     relayCircuitTimeline: relayCircuitTimeline,
+    dcSupplyProfile: dcSupplyProfile,
+    dcSupplyTrace: dcSupplyTrace,
     relayTimingProfile: relayTimingProfile,
     createPanelEnvelope: createPanelEnvelope,
     createProjectModel: createProjectModel,

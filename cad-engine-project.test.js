@@ -3150,6 +3150,16 @@ test('water-treatment dosing separates the filter pressure signals and dosing en
   assert.ok(tracedWires(relayTrace[1]).has('dosing-enable-interface:dosing-contact-no'));
   assert.ok(tracedWires(relayTrace[1]).has('dosing-enable-interface-field-test:dosing-enable-interface-field-test-x114-field'));
   assert.equal(tracedWires(relayTrace[2]).has('dosing-enable-interface:dosing-contact-no'), false);
+  const supplyTrace = engine.dcSupplyTrace(project, 'ps1');
+  assert.equal(supplyTrace.voltage, 24);
+  assert.ok(supplyTrace.positiveWireIds.includes('dosing-output-group-test:dosing-output-group-test-positive-field'));
+  assert.ok(supplyTrace.returnWireIds.includes('dosing-output-group-test:dosing-output-group-test-reference-field'));
+  assert.equal(supplyTrace.positiveWireIds.some(id => id.includes('ps1-input-l')), false);
+  const isolatedOutputGroup = structuredClone(project);
+  isolatedOutputGroup.objects.find(object => object.ref === 'X105').properties.knifePosition = 'open';
+  const isolatedTrace = engine.dcSupplyTrace(isolatedOutputGroup, 'ps1');
+  assert.equal(isolatedTrace.positiveWireIds.includes('dosing-output-group-test:dosing-output-group-test-positive-field'), false);
+  assert.deepEqual(isolatedTrace.returnWireIds, supplyTrace.returnWireIds);
   const report = engine.analyzeProject(project);
   assert.deepEqual([report.sheetCount, report.crossSheetConnectionCount, report.openEndpointCount, report.geometryErrorCount], [100, 116, 0, 0]);
   const nets = report.globalNets.map(net => net.pins.map(pin => pin.ref + ':' + pin.number).sort().join(',')).sort();
