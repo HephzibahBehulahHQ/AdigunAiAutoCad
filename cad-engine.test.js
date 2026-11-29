@@ -3694,12 +3694,12 @@ test('multi-sheet project analysis isolates coincident geometry and rejects ambi
 });
 
 
-const starDeltaReferenceRevision = 'Opening set 9.11';
+const starDeltaReferenceRevision = 'Opening set 9.12';
 const starDeltaReferenceTopology = {
   sheetCount: 100,
-  componentCount: 49,
-  wireCount: 372,
-  crossSheetConnectionCount: 38,
+  componentCount: 52,
+  wireCount: 378,
+  crossSheetConnectionCount: 41,
   globalNetCount: 44,
   openEndpointCount: 0
 };
@@ -3725,8 +3725,8 @@ test('one-hundred-sheet connected reference opening set preserves the starter an
     if (sheet.id !== 'ref-006') assert.ok(pageObjects.some(object => object.kind === 'text'), sheet.id + ' must contain editable text');
   }
   const report = engine.analyzeProject(project);
-  assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.openEndpointCount], [100,49,372,85,0]);
-  assert.deepEqual([report.crossSheetConnectionCount,report.globalNetCount,report.localOpenEndpointCount],[38,44,81]);
+  assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.openEndpointCount], [100,52,378,88,0]);
+  assert.deepEqual([report.crossSheetConnectionCount,report.globalNetCount,report.localOpenEndpointCount],[41,44,87]);
   assert.deepEqual(report.sheets.slice(0, 5).map(sheet => [sheet.analysis.componentCount, sheet.analysis.wireCount, sheet.analysis.netCount]), [
     [0,0,0],[0,0,0],[0,0,0],[0,0,0],[2,2,2]
   ]);
@@ -3745,9 +3745,9 @@ test('one-hundred-sheet connected reference opening set preserves the starter an
   const operatorPage = report.sheets[11].analysis;
   assert.deepEqual([operatorPage.componentCount,operatorPage.wireCount,operatorPage.netCount,operatorPage.openEndpointCount,operatorPage.unconnectedPinCount],[2,11,3,5,0]);
   assert.deepEqual([report.sheets[12].analysis.componentCount,report.sheets[12].analysis.wireCount,report.sheets[12].analysis.netCount],[0,0,0]);
-  assert.deepEqual([report.sheets[13].analysis.componentCount,report.sheets[13].analysis.wireCount,report.sheets[13].analysis.netCount],[1,2,1]);
-  assert.deepEqual([report.sheets[14].analysis.componentCount,report.sheets[14].analysis.wireCount,report.sheets[14].analysis.netCount],[1,2,1]);
-  assert.deepEqual([report.sheets[15].analysis.componentCount,report.sheets[15].analysis.wireCount,report.sheets[15].analysis.netCount],[1,2,1]);
+  assert.deepEqual([report.sheets[13].analysis.componentCount,report.sheets[13].analysis.wireCount,report.sheets[13].analysis.netCount],[1,3,1]);
+  assert.deepEqual([report.sheets[14].analysis.componentCount,report.sheets[14].analysis.wireCount,report.sheets[14].analysis.netCount],[1,3,1]);
+  assert.deepEqual([report.sheets[15].analysis.componentCount,report.sheets[15].analysis.wireCount,report.sheets[15].analysis.netCount],[1,3,1]);
   assert.ok(project.objects.some(object=>object.id==='doc-ref-015-input-05'&&/CPU X10:12 \/ DI a\.5.*K2 NC contact 11–12/.test(object.text)));
   assert.ok(project.objects.some(object=>object.id==='doc-ref-016-input-06'&&/CPU X10:13 \/ DI a\.6.*K2 NO output 14/.test(object.text)));
   assert.ok(project.objects.some(object=>object.id==='doc-ref-002-line-14'&&/A1\/014.*KM4 auxiliary NC.*DI a\.4/.test(object.text)));
@@ -3757,12 +3757,12 @@ test('one-hundred-sheet connected reference opening set preserves the starter an
   const bom = engine.billOfMaterials(project.objects);
   assert.equal(bom.valid, true, bom.errors.join(' '));
   assert.deepEqual(bom.rows.map(row => [row.partNumber,row.quantity]).sort((a,b)=>a[0].localeCompare(b[0])), [
-    ['2966171',1], ['3212144', 31], ['3212147',1], ['3RP2576-2NW30',1], ['3RT2026-2KB40',3], ['3RU2126-4AB0',1],
+    ['2966171',1], ['3212144', 34], ['3212147',1], ['3RP2576-2NW30',1], ['3RT2026-2KB40',3], ['3RU2126-4AB0',1],
     ['3RV2021-4AA10',1], ['6EP1332-5BA00',1], ['6ES7212-1AE40-0XB0',1], ['DRN132M4',1], ['IFB3004BBPKG/US-104',1], ['LC1D09BD',1], ['PN-400-SER14-MFRKG/US/ /V',1], ['XB5AA31',2], ['XB5AA42',2]
   ]);
   const reopened = engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid, true, reopened.errors.join(' '));
-  assert.deepEqual(engine.analyzeProject(reopened.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,0,1,1,1,0,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
+  assert.deepEqual(engine.analyzeProject(reopened.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,0,1,1,1,3,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
 });
 
 
@@ -3889,8 +3889,8 @@ test('A1/007 preserves the source-backed IFM sensor and Siemens PLC example with
   const project = parsed.project;
   const report = engine.analyzeProject(project);
   assert.equal(report.valid, true, report.errors.join(' '));
-  assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.crossSheetConnectionCount, report.openEndpointCount], [100,49,372,85,38,0]);
-  assert.deepEqual(report.sheets.slice(-90,-70).map(sheet => [sheet.analysis.componentCount,sheet.analysis.wireCount,sheet.analysis.netCount,sheet.analysis.openEndpointCount]), [[1,9,5,5],[2,11,3,5],[0,0,0,0],[1,2,1,2],[1,2,1,2],[1,2,1,2],[0,0,0,0],[1,3,1,3],[2,2,2,2],[2,4,2,4],[2,2,2,2],[1,7,3,5],[0,0,0,0],[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
+  assert.deepEqual([report.sheetCount, report.componentCount, report.wireCount, report.netCount, report.crossSheetConnectionCount, report.openEndpointCount], [100,52,378,88,41,0]);
+  assert.deepEqual(report.sheets.slice(-90,-70).map(sheet => [sheet.analysis.componentCount,sheet.analysis.wireCount,sheet.analysis.netCount,sheet.analysis.openEndpointCount]), [[1,9,5,5],[2,11,3,5],[0,0,0,0],[1,3,1,3],[1,3,1,3],[1,3,1,3],[3,3,3,3],[1,3,1,3],[2,2,2,2],[2,4,2,4],[2,2,2,2],[1,7,3,5],[0,0,0,0],[2,2,2,2],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]);
   assert.equal(report.globalNetCount,44);
   assertExampleWireAnchors(project);
   const cableRows=engine.cableScheduleCsv(project).split(/\r?\n/).filter(line=>line.startsWith('"W-B2",'));
@@ -3917,11 +3917,11 @@ test('A1/007 preserves the source-backed IFM sensor and Siemens PLC example with
   const saved = engine.parseProject(engine.serializeProject(project));
   assert.equal(saved.valid, true, saved.errors.join(' '));
   const switchedContactorNet=report.globalNets.find(net=>net.pins.some(pin=>pin.sheetId==='ref-010'&&pin.ref==='K2'&&pin.number==='14'));
-  assert.deepEqual(switchedContactorNet.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:13','ref-010:K2:14','ref-011:KM4:A1','ref-016:X18:1','ref-016:X18:2']);
-  assert.deepEqual(engine.analyzeProject(saved.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,0,1,1,1,0,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
+  assert.deepEqual(switchedContactorNet.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:13','ref-010:K2:14','ref-011:KM4:A1','ref-016:X18:1','ref-016:X18:2','ref-017:X53-3:1','ref-017:X53-3:2']);
+  assert.deepEqual(engine.analyzeProject(saved.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,0,1,1,1,3,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
   const relayNcInput=report.globalNets.find(net=>net.pins.some(pin=>pin.sheetId==='ref-010'&&pin.ref==='K2'&&pin.number==='12'));
-  assert.deepEqual(relayNcInput.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:12','ref-010:K2:12','ref-015:X17:1','ref-015:X17:2']);
-  assert.deepEqual(engine.analyzeProject(saved.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,0,1,1,1,0,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
+  assert.deepEqual(relayNcInput.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:12','ref-010:K2:12','ref-015:X17:1','ref-015:X17:2','ref-017:X53-2:1','ref-017:X53-2:2']);
+  assert.deepEqual(engine.analyzeProject(saved.project).sheets.map(sheet => sheet.analysis.netCount), [0,0,0,0,2,28,17,5,2,5,5,3,0,1,1,1,3,1,2,2,2,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]);
 });
 
 
@@ -3934,7 +3934,7 @@ test('A1/008 keeps explicit AC/PE/DC nets and visibly links SITOP outputs to the
   assert.equal(report.valid, true, report.errors.join(' '));
   const page = report.sheets.find(sheet => sheet.id === 'ref-008').analysis;
   assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount], [6,7,5,2]);
-  assert.deepEqual([report.crossSheetConnectionCount,report.localOpenEndpointCount,report.openEndpointCount],[38,81,0]);
+  assert.deepEqual([report.crossSheetConnectionCount,report.localOpenEndpointCount,report.openEndpointCount],[41,87,0]);
   const pinNet = (ref, number) => {
     const net = page.nets.find(item => item.pins.some(pin => pin.ref === ref && pin.number === number));
     assert.ok(net, `missing connected pin ${ref}:${number}`);
@@ -4016,7 +4016,7 @@ test('A1/011 routes the rated PLC relay contact to the source-backed 24 V DC con
   assert.equal(definition.electricalFunctions.contactor.coil.nominalVoltage.value,24);
   assert.match(definition.electricalFunctions.contactor.coil.suppression,/bidirectional peak-limiting diode suppressor/i);
   const net=pin=>report.globalNets.find(item=>item.pins.some(p=>p.sheetId==='ref-011'&&p.ref==='KM4'&&p.number===pin));
-  assert.deepEqual(net('A1').pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:13','ref-010:K2:14','ref-011:KM4:A1','ref-016:X18:1','ref-016:X18:2']);
+  assert.deepEqual(net('A1').pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:13','ref-010:K2:14','ref-011:KM4:A1','ref-016:X18:1','ref-016:X18:2','ref-017:X53-3:1','ref-017:X53-3:2']);
   assert.ok(net('A2').pins.some(pin=>pin.sheetId==='ref-009'&&pin.ref==='X15'));
   assert.ok(net('13').pins.some(pin=>pin.sheetId==='ref-009'&&pin.ref==='X14'));
   assert.ok(net('13').pins.some(pin=>pin.sheetId==='ref-010'&&pin.ref==='K2'&&pin.number==='11'));
@@ -4025,7 +4025,7 @@ test('A1/011 routes the rated PLC relay contact to the source-backed 24 V DC con
   assert.ok(net('21').pins.some(pin=>pin.sheetId==='ref-011'&&pin.ref==='KM4'&&pin.number==='13'));
   assert.ok(net('21').pins.some(pin=>pin.sheetId==='ref-011'&&pin.ref==='KM4'&&pin.number==='21'));
   assert.ok(net('13').pins.some(pin=>pin.sheetId==='ref-012'&&pin.ref==='S2'&&pin.number==='13'));
-  assert.deepEqual(net('22').pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:11','ref-011:KM4:22','ref-014:X16:1','ref-014:X16:2']);
+  assert.deepEqual(net('22').pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:11','ref-011:KM4:22','ref-014:X16:1','ref-014:X16:2','ref-017:X53-1:1','ref-017:X53-1:2']);
   assert.deepEqual(net('14').pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:10','ref-011:KM4:14']);
   const plus=report.globalNets.find(item=>item.pins.some(p=>p.sheetId==='ref-010'&&p.ref==='K2'&&p.number==='11'));
   assert.ok(plus.pins.some(pin=>pin.sheetId==='ref-009'&&pin.ref==='X14'));
@@ -4097,19 +4097,19 @@ test('A1/014 wires source-backed KM4 NC auxiliary contact 21–22 to PLC DI a.4'
   const parsed=engine.parseProject(fs.readFileSync(file,'utf8'));
   assert.equal(parsed.valid,true,parsed.errors.join(' '));
   const project=parsed.project,report=engine.analyzeProject(project),page=report.sheets.find(sheet=>sheet.id==='ref-014').analysis;
-  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[1,2,1,2]);
+  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[1,3,1,3]);
   const km4=project.objects.find(object=>object.sheetId==='ref-011'&&object.ref==='KM4');
   const cpu=project.objects.find(object=>object.sheetId==='ref-007'&&object.ref==='A1');
   assert.deepEqual(engine.worldPins(cpu).filter(pin=>pin.number==='X10:11').map(pin=>[pin.number,pin.name,pin.x,pin.y]),[['X10:11','DI a.4',670,454]]);
   assert.equal(engine.component(km4.componentId).electricalFunctions.contactor.auxiliaryContacts.find(contact=>contact.first==='aux-21').normalState,'closed');
   const contactNet=pin=>report.globalNets.find(net=>net.pins.some(item=>item.sheetId==='ref-011'&&item.ref==='KM4'&&item.number===pin));
   assert.ok(contactNet('21').pins.some(pin=>pin.sheetId==='ref-009'&&pin.ref==='X14'));
-  assert.deepEqual(contactNet('22').pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:11','ref-011:KM4:22','ref-014:X16:1','ref-014:X16:2']);
+  assert.deepEqual(contactNet('22').pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:11','ref-011:KM4:22','ref-014:X16:1','ref-014:X16:2','ref-017:X53-1:1','ref-017:X53-1:2']);
   assert.deepEqual(engine.crossSheetConnectors(project,'ref-007').filter(item=>item.name.includes('KM4 auxiliary NC')).map(item=>[item.name,item.targetSheetNumber,item.targetRef]),[['KM4 auxiliary NC 22 · PLC DI a.4','A1/014','X16']]);
   assert.match(fs.readFileSync(path.join(__dirname,'docs','components','siemens-s7-1200-cpu-1212c.md'),'utf8'),/Table A-50.*X10:11.*DI a\.4/s);
   const reopened=engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid,true,reopened.errors.join(' '));
-  assert.deepEqual([engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[38,44,0]);
+  assert.deepEqual([engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[41,44,0]);
 });
 
 test('A1/015 routes the source-backed Phoenix Contact K2 NC output to PLC DI a.5', () => {
@@ -4118,13 +4118,13 @@ test('A1/015 routes the source-backed Phoenix Contact K2 NC output to PLC DI a.5
   assert.equal(parsed.valid,true,parsed.errors.join(' '));
   const project=parsed.project,report=engine.analyzeProject(project);
   const page=report.sheets.find(sheet=>sheet.id==='ref-015').analysis;
-  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[1,2,1,2]);
+  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[1,3,1,3]);
   const k2=project.objects.find(object=>object.sheetId==='ref-010'&&object.ref==='K2');
   const cpu=project.objects.find(object=>object.sheetId==='ref-007'&&object.ref==='A1');
   assert.deepEqual(engine.worldPins(cpu).filter(pin=>pin.number==='X10:12').map(pin=>[pin.number,pin.name,pin.x,pin.y]),[['X10:12','DI a.5',670,472]]);
   assert.deepEqual(engine.worldPins(k2).filter(pin=>pin.number==='12').map(pin=>[pin.number,pin.x,pin.y]),[['12',670,355]]);
   const net=report.globalNets.find(item=>item.pins.some(pin=>pin.sheetId==='ref-010'&&pin.ref==='K2'&&pin.number==='12'));
-  assert.deepEqual(net.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:12','ref-010:K2:12','ref-015:X17:1','ref-015:X17:2']);
+  assert.deepEqual(net.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:12','ref-010:K2:12','ref-015:X17:1','ref-015:X17:2','ref-017:X53-2:1','ref-017:X53-2:2']);
   assert.equal(engine.component(k2.componentId).electricalFunctions.changeoverContact.normallyClosed,'contact-12');
   assert.match(fs.readFileSync(path.join(__dirname,'docs','components','phoenix-contact-2966171.md'),'utf8'),/12 \| Contact \| Normally closed contact/);
   assert.ok(project.objects.some(object=>object.id==='doc-ref-015-input-05'&&/I0\.5.*X10:12.*K2 NC contact 11–12/.test(object.text)));
@@ -4134,7 +4134,7 @@ test('A1/015 routes the source-backed Phoenix Contact K2 NC output to PLC DI a.5
   assert.ok(routed.every(wire=>wire.x1===wire.x2||wire.y1===wire.y2),'A1/015 routes must stay orthogonal');
   const reopened=engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid,true,reopened.errors.join(' '));
-  assert.deepEqual([engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[38,44,0]);
+  assert.deepEqual([engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[41,44,0]);
 });
 
 test('A1/016 documents K2 NO output 14 on PLC DI a.6 without simulating the relay state', () => {
@@ -4144,14 +4144,14 @@ test('A1/016 documents K2 NO output 14 on PLC DI a.6 without simulating the rela
   const project=parsed.project,report=engine.analyzeProject(project);
   assert.equal(project.sheets.find(sheet=>sheet.id==='ref-016').number,'A1/016');
   const page=report.sheets.find(sheet=>sheet.id==='ref-016').analysis;
-  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[1,2,1,2]);
+  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[1,3,1,3]);
   const k2=project.objects.find(object=>object.sheetId==='ref-010'&&object.ref==='K2');
   const cpu=project.objects.find(object=>object.sheetId==='ref-007'&&object.ref==='A1');
   assert.equal(engine.component(k2.componentId).electricalFunctions.changeoverContact.normallyOpen,'contact-14');
   assert.deepEqual(engine.worldPins(cpu).filter(pin=>pin.number==='X10:13').map(pin=>[pin.number,pin.name,pin.x,pin.y]),[['X10:13','DI a.6',670,490]]);
   assert.deepEqual(engine.worldPins(k2).filter(pin=>pin.number==='14').map(pin=>[pin.number,pin.x,pin.y]),[['14',670,405]]);
   const net=report.globalNets.find(item=>item.pins.some(pin=>pin.sheetId==='ref-010'&&pin.ref==='K2'&&pin.number==='14'));
-  assert.deepEqual(net.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:13','ref-010:K2:14','ref-011:KM4:A1','ref-016:X18:1','ref-016:X18:2']);
+  assert.deepEqual(net.pins.map(pin=>pin.sheetId+':'+pin.ref+':'+pin.number),['ref-007:A1:X10:13','ref-010:K2:14','ref-011:KM4:A1','ref-016:X18:1','ref-016:X18:2','ref-017:X53-3:1','ref-017:X53-3:2']);
   assert.deepEqual(engine.crossSheetConnectors(project,'ref-010').filter(item=>item.name==='K2 NO output 14 · PLC DI a.6').map(item=>[item.name,item.targetSheetNumber,item.targetRef]),[['K2 NO output 14 · PLC DI a.6','A1/016','X18']]);
   assert.match(fs.readFileSync(path.join(__dirname,'docs','components','phoenix-contact-2966171.md'),'utf8'),/14 \| Contact \| Normally open contact/);
   assert.ok(project.objects.some(object=>object.id==='doc-ref-016-input-06'&&/I0\.6.*X10:13.*K2 NO output 14/.test(object.text)));
@@ -4161,7 +4161,7 @@ test('A1/016 documents K2 NO output 14 on PLC DI a.6 without simulating the rela
   assert.ok(routed.every(wire=>wire.x1===wire.x2||wire.y1===wire.y2),'A1/016 routes must stay orthogonal');
   const reopened=engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid,true,reopened.errors.join(' '));
-  assert.deepEqual([engine.analyzeProject(reopened.project).sheetCount,engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[100,38,44,0]);
+  assert.deepEqual([engine.analyzeProject(reopened.project).sheetCount,engine.analyzeProject(reopened.project).crossSheetConnectionCount,engine.analyzeProject(reopened.project).globalNetCount,engine.analyzeProject(reopened.project).openEndpointCount],[100,41,44,0]);
 });
 
 test('A1/017 summarizes modeled PLC I/O allocations and the current I0.7 assignment', () => {
@@ -4171,7 +4171,7 @@ test('A1/017 summarizes modeled PLC I/O allocations and the current I0.7 assignm
   const project=parsed.project,report=engine.analyzeProject(project);
   assert.equal(project.sheets.find(sheet=>sheet.id==='ref-017').number,'A1/017');
   const page=report.sheets.find(sheet=>sheet.id==='ref-017').analysis;
-  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[0,0,0,0]);
+  assert.deepEqual([page.componentCount,page.wireCount,page.netCount,page.openEndpointCount],[3,3,3,3]);
   const texts=project.objects.filter(object=>object.sheetId==='ref-017'&&object.kind==='text').map(object=>object.text);
   for (const assignment of [
     /I0\.0.*X10:7.*B1:4/, /I0\.1.*X10:8.*S2 NO contact 13–14/,
@@ -4181,7 +4181,7 @@ test('A1/017 summarizes modeled PLC I/O allocations and the current I0.7 assignm
     /I0\.7.*X10:14.*F1 NO trip contact 97–98.*A1\/018/,
     /Q0\.0.*X12:3 \/ DQ a\.0.*K2 coil A1/
   ]) assert.ok(texts.some(text=>assignment.test(text)),`Missing allocation ${assignment}`);
-  assert.match(texts.at(-1),/PLC address configuration, trip\/reset behavior and signal interpretation are not modeled/i);
+  assert.match(project.objects.find(object=>object.id==='doc-ref-017-limit').text,/PLC address configuration, trip\/reset behavior and signal interpretation are not modeled/i);
   assert.ok(project.objects.some(object=>object.id==='doc-ref-002-line-17'&&/A1\/017.*PLC I\/O allocation summary.*I0\.7 overload trip.*F1:97–98/.test(object.text)));
   const reopened=engine.parseProject(engine.serializeProject(project));
   assert.equal(reopened.valid,true,reopened.errors.join(' '));

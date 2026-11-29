@@ -2945,8 +2945,8 @@ test('source-backed examples open as isolated native projects and retain editabl
   assert.equal(firstCopy.sheets.length, 100);
   assert.notEqual(firstCopy.sheets, secondCopy.sheets);
   assert.notEqual(firstCopy.objects, secondCopy.objects);
-  assert.equal(firstCopy.objects.filter(object => object.kind === 'component-instance').length, 49);
-  assert.equal(firstCopy.objects.filter(object => object.kind === 'wire').length, 372);
+  assert.equal(firstCopy.objects.filter(object => object.kind === 'component-instance').length, 52);
+  assert.equal(firstCopy.objects.filter(object => object.kind === 'wire').length, 378);
   const nets = engine.analyzeProject(firstCopy).globalNets;
   const net = (ref, number) => nets.find(item => item.pins.some(pin => pin.ref === ref && pin.number === number));
   assert.ok(net('X50-1', '1'));
@@ -2963,6 +2963,13 @@ test('source-backed examples open as isolated native projects and retain editabl
   assert.equal(net('X52-2', '1'), net('A1', 'X10:14'));
   assert.equal(net('X52-2', '1'), net('F1', '98'));
   assert.notEqual(net('X52-1', '1'), net('X52-2', '1'));
+  for (const [testRef, channel, contact, pin] of [
+    ['X53-1', 'X10:11', 'KM4', '22'], ['X53-2', 'X10:12', 'K2', '12'], ['X53-3', 'X10:13', 'K2', '14']
+  ]) {
+    assert.ok(net(testRef, '1'));
+    assert.equal(net(testRef, '1'), net('A1', channel));
+    assert.equal(net(testRef, '1'), net(contact, pin));
+  }
   assert.ok(firstCopy.crossSheetConnections.length > 0);
 
   const q1 = firstCopy.objects.find(object => object.kind === 'component-instance' && object.ref === 'Q1');
