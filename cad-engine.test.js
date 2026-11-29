@@ -26,6 +26,23 @@ test('native catalog symbols meet compact placement targets at a quarter pixel p
   assert.equal(engine.validateInstance(instance).valid, true);
 });
 
+test('compact placement aligns centered two-terminal symbols without reducing the readable span', () => {
+  for (const componentId of ['phoenix-contact-3212144', 'phoenix-contact-3209536']) {
+    const instance = engine.createInstance(componentId, 80, 160, 'X1');
+    const { symbol } = engine.component(componentId);
+    instance.symbolScale = engine.readableSymbolScale(symbol, 0.25, 80);
+    assert.equal(engine.validateInstance(instance).valid, true);
+    for (const rotation of [0, 90, 180, 270]) {
+      instance.rotation = rotation;
+      const pins = engine.worldPins(instance);
+      for (const pin of pins) {
+        for (const coordinate of [pin.x, pin.y]) assert.ok(Math.abs(coordinate / 80 - Math.round(coordinate / 80)) < 1e-8);
+      }
+      assert.ok(Math.hypot(pins[0].x - pins[1].x, pins[0].y - pins[1].y) * 0.25 >= 120);
+    }
+  }
+});
+
 test('library preview skips hidden wires and respects explicit wire layers', () => {
   const { buildWirePreview } = require('./scripts/project-library-validation.js');
   const wire = (sheetId, fields = {}) => ({ kind: 'wire', sheetId, x1: 0, y1: 0, x2: 100, y2: 0, ...fields });
