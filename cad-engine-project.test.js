@@ -2310,6 +2310,9 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   assert.ok(reference.pins.some(pin => pin.ref === 'H1' && pin.number === 'X2'));
   assert.equal(analysis.openEndpointCount, 0);
   assert.equal(engine.cableScheduleCsv(project).trim().split('\r\n').length, 23);
+  const scheduleRows = project.objects.filter(object => object.sheetId === 'marshalling-cable-schedule' && object.id.includes('-W-'));
+  assert.equal(scheduleRows.length, 11);
+  assert.ok(scheduleRows.some(object => object.text === 'W-04:1 | H1 switched output | A2/001 X25:2 | A2/006 X27:1'));
 });
 
 test('relay test bench regenerates with separate coil and indication supplies', () => {

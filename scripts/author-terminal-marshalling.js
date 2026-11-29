@@ -13,8 +13,9 @@ const protectiveEarth = 'marshalling-protective-earth';
 const pressure = 'marshalling-analog-pressure';
 const indicator = 'marshalling-field-indicator';
 const indicatorEarth = 'marshalling-indicator-earth';
+const cableSchedule = 'marshalling-cable-schedule';
 const project = {
-  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.5',
+  product: 'AdigunAiAutoCad', project: 'Controller-to-field terminal marshalling', revision: '1.6',
   description: 'Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.',
   activeSheet: cabinet,
   sheets: [
@@ -210,9 +211,30 @@ project.objects.push({ id: pressure + '-configuration', sheetId: pressure, kind:
 project.objects.push({ id: indicator + '-function', sheetId: indicator, kind: 'text', x: 105, y: 640,
   text: 'H1 indicates an energized output. The drawing leaves its PLC command and process meaning unassigned.' });
 
-const report = engine.analyzeProject(JSON.parse(engine.serializeProject(project)));
+const wiredProject = JSON.parse(engine.serializeProject(project));
+const report = engine.analyzeProject(wiredProject);
 const errors = (report.findings || []).filter(finding => finding.severity === 'error');
 if (!report.valid || report.openEndpointCount || report.geometryErrorCount || errors.length) throw Error(JSON.stringify({ errors, report: report.errors, open: report.openEndpoints }));
+const wireReport = engine.wireList(wiredProject);
+if (!wireReport.valid) throw Error(wireReport.errors.join(' '));
+const cores = new Map();
+for (const row of wireReport.rows.filter(row => row.cableId)) {
+  const key = row.cableId + ':' + row.coreId;
+  if (!cores.has(key)) cores.set(key, []);
+  cores.get(key).push(row);
+}
+const sheetNumbers = new Map(project.sheets.map(sheet => [sheet.id, sheet.number]));
+project.sheets.push({ id: cableSchedule, number: 'A4/001', name: 'Field cable core terminations', projectSectionId: 'A4' });
+const scheduleText = (id, y, text) =>
+  project.objects.push({ id, sheetId: cableSchedule, kind: 'text', x: 105, y, text });
+scheduleText(cableSchedule + '-title', 96, 'FIELD CABLE CORE TERMINATIONS');
+scheduleText(cableSchedule + '-columns', 140, 'Cable and core | Signal | Drawing and terminal at each end');
+[...cores].sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).forEach(([key, rows], index) => {
+  const ends = rows.flatMap(row => [...row.startPinRefs, ...row.endPinRefs].map(pinRef => sheetNumbers.get(row.sheetId) + ' ' + pinRef));
+  if (ends.length !== 2) throw Error('Expected two terminations for ' + key);
+  scheduleText(cableSchedule + '-' + key, 180 + 43 * index, [key, rows[0].potential, ...ends].join(' | '));
+});
+scheduleText(cableSchedule + '-scope', 690, 'Export the Cable Schedule after editing to get the current cable assignments.');
 const serialized = engine.serializeProject(project);
 if (process.argv.includes('--write')) fs.writeFileSync(file, serialized + '\n');
 else if (!isDeepStrictEqual(JSON.parse(fs.readFileSync(file, 'utf8')), JSON.parse(serialized))) throw Error('Terminal-marshalling drawing is out of date.');
