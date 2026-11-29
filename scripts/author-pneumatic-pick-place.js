@@ -23,6 +23,7 @@ const stationEarth = 'pick-place-operator-station-earth';
 const gripperEarth = 'pick-place-gripper-enclosure-earth';
 const valvePower = 'pick-place-valve-power-boundary';
 const valveSupply = 'pick-place-valve-supply-ps2';
+const valveIsolation = 'pick-place-valve-power-disconnect';
 const valveCoils = [
   ['pick-place-vacuum-coil', 'Vacuum', 'X58', 'X59'],
   ['pick-place-release-coil', 'Release', 'X60', 'X61'],
@@ -55,7 +56,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.37',
+  revision: '1.38',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -101,6 +102,7 @@ const project = {
       id, number: 'A2/' + String(index + 39).padStart(3, '0'), name: name + ' valve coil circuit', projectSectionId: 'A2'
     })),
     { id: valveSupply, number: 'A2/043', name: 'PS2 valve power supply and AC inlet', projectSectionId: 'A2' },
+    { id: valveIsolation, number: 'A2/044', name: 'Valve distribution disconnect and test access', projectSectionId: 'A2' },
     { id: ioSchedule, number: 'A4/001', name: 'Wired PLC I/O schedule', projectSectionId: 'A4' }
   ],
   objects: [],
@@ -495,14 +497,21 @@ for (const [ref, position, input, y, part] of [
       fieldPort(valveSupply, entry.ref, pin(entry, '1'), 215, y, 'left'));
   }
 }
-for (const [id, terminal, output, potential, edgeY] of [
-  ['ps2-positive', valveFeed, '+', 'Valve +24 V DC', 175],
-  ['ps2-return', valveReturn, '-', 'Valve 0 V', 410]
+const valveDisconnect = device(valveIsolation, 'X83', 'phoenix-contact-3210156', 440, 265,
+  { terminalStrip: 'XT32', position: '1', marking: 'Valve distribution disconnect', knifePosition: 'closed' });
+const valveFeedTest = terminal(valveIsolation, 'X84', 710, 265, 'XT32', '2', 'Valve distribution feed test');
+const valveReturnTest = terminal(valveIsolation, 'X85', 710, 425, 'XT32', '3', 'Valve distribution return test');
+wire(valveIsolation, 'valve-disconnect-to-test', 'Valve +24 V DC', pin(valveDisconnect, '2'), pin(valveFeedTest, '1'));
+for (const [id, targetTerminal, output, potential, edgeY, inlet, testPoint] of [
+  ['ps2-positive', valveFeed, '+', 'Valve +24 V DC', 175, valveDisconnect, valveFeedTest],
+  ['ps2-return', valveReturn, '-', 'Valve 0 V', 410, valveReturnTest, valveReturnTest]
 ]) {
   const source = pin(valvePsu, output);
-  const target = pin(terminal, '1');
-  connectSheets(id, potential, fieldPort(valveSupply, valvePsu.ref, source, 960, source.y, 'right'),
-    { ...fieldPort(valvePower, terminal.ref, target, 215, edgeY, 'left'),
+  const target = pin(targetTerminal, '1');
+  connectSheets(id + '-inlet', potential, fieldPort(valveSupply, valvePsu.ref, source, 960, source.y, 'right'),
+    fieldPort(valveIsolation, inlet.ref, pin(inlet, '1'), 215, inlet.y, 'left'));
+  connectSheets(id, potential, fieldPort(valveIsolation, testPoint.ref, pin(testPoint, '2'), 960, testPoint.y, 'right'),
+    { ...fieldPort(valvePower, targetTerminal.ref, target, 215, edgeY, 'left'),
       bends: [{ x: target.x - 25, y: target.y }, { x: target.x - 25, y: edgeY }] });
 }
 const valveFeedBus = { x: 475, y: 235 }, valveReturnBus = { x: 610, y: 360 };
@@ -634,6 +643,7 @@ for (const [sheetId, title, text] of [
   [gripperEarth, 'GRIPPER ENCLOSURE PROTECTIVE EARTH · XT29', 'X77 continues incoming PE from XT11 to the enclosure boundary and the gripper coil earth terminals.'],
   [valvePower, 'VALVE POWER DISTRIBUTION · XT30', 'XT30 receives PS2 24 V DC for the valve coils. The DC supply and return remain separate from PS1.'],
   [valveSupply, 'VALVE POWER SUPPLY · PS2 AND XT31', 'XT31 shows the PS2 AC inlet and PE reference. Upstream protection, supply source, and conductor sizing remain unassigned.'],
+  [valveIsolation, 'VALVE DISTRIBUTION TEST ACCESS · XT32', 'X83 opens the valve supply feed. X84 and X85 expose the distribution-side feed and return.'],
   ...valveCoils.map(([sheet, name, , command], index) => [sheet, name.toUpperCase() + ' VALVE WINDING · Y' + (index + 1),
     command + ' carries the switched feed. The 4527 winding returns to XT30 and its earth terminal connects to the PE net.'])
 ]) {
@@ -729,6 +739,9 @@ const commissioningCases = [
   ]],
   ['X75', 'Slide valve status feed', 'PS1:+', 'X75:2', 'X68:1', 'PS1:+', 'X66:1', [
     ['Slide status return', 'A1:X10:14', 'X69:1', true]
+  ]],
+  ['X83', 'Valve distribution supply', 'PS2:+', 'X84:1', 'X78:1', 'PS1:+', 'A1:X10:1', [
+    ['Valve winding return', 'PS2:-', 'Y4:2', true], ['Valve winding PE', 'PS2:PE', 'Y4:PE', true]
   ]]
 ];
 function pinNetIndex(model) {
@@ -742,7 +755,7 @@ const wiredProject = JSON.parse(engine.serializeProject(project));
 const closedNets = pinNetIndex(wiredProject);
 for (const [index, [disconnect, functionName, plcPin, testPin, fieldPin, otherPlcPin, otherFieldPin, extraChecks = []]] of commissioningCases.entries()) {
   const sheetId = 'pick-place-commission-' + disconnect.toLowerCase();
-  const sheetNumber = index < 6 ? index + 2 : index < 15 ? index + 12 : index + 25;
+  const sheetNumber = index < 6 ? index + 2 : index < 15 ? index + 12 : index < 19 ? index + 25 : index + 26;
   project.sheets.push({ id: sheetId, number: 'A4/' + String(sheetNumber).padStart(3, '0'),
     name: functionName + ' continuity checks', projectSectionId: 'A4' });
   const opened = structuredClone(wiredProject);
@@ -869,7 +882,7 @@ const panelLayouts = [
     ['Vacuum switch and gripper windings', ['XT4', 'Y1', 'Y2']],
     ['Air-pressure switch interface', ['XT5']],
     ['Remote bonding and valve terminals', ['XT11', 'XT22', 'XT23', 'XT29', 'XT30']],
-    ['Remote valve status and power supply', ['XT24', 'XT25', 'PS2', 'XT31']]
+    ['Remote valve status and power supply', ['XT24', 'XT25', 'PS2', 'XT31', 'XT32']]
   ], 'Conceptual field locations. Cable routes, final mounting and valve hardware are unassigned.']
 ];
 const symbolsByRef = new Map(wiredProject.objects.filter(object => object.componentId).map(object => [object.ref, object]));
