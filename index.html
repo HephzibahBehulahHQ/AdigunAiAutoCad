@@ -2484,6 +2484,14 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     for(const wire of state.objects){
       if(wire.kind!=='wire'||wire.locked||!drawingObjectVisible(wire))continue;
       const route=window.AdigunCADEngine.wireRoutePoints(wire);
+      for(let index=1;index<route.length-1;index++){
+        const vertex=route[index];
+        if([route[0],route.at(-1)].some(end=>end.x===vertex.x&&end.y===vertex.y))continue;
+        const offset=Math.hypot(point.x-vertex.x,point.y-vertex.y);
+        if(offset>=distance)continue;
+        distance=offset;
+        target={x:vertex.x,y:vertex.y,junctionHost:wire,route,index,atVertex:true};
+      }
       for(let index=1;index<route.length;index++){
         const a=route[index-1],b=route[index];
         const vertical=a.x===b.x;
@@ -2546,7 +2554,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     wire.pinAttachments={start:wireStart.attachment||null,end:end.attachment||null};
     pushUndo();
     if(end.junctionHost){
-      end.route.splice(end.index,0,{x:end.x,y:end.y,junction:true});
+      end.route.splice(end.index,end.atVertex?1:0,{x:end.x,y:end.y,junction:true});
       end.junctionHost.bends=end.route.filter((node,index,route)=>!index||node.x!==route[index-1].x||node.y!==route[index-1].y).slice(1,-1);
     }
     state.objects.push(wire);

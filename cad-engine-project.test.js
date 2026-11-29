@@ -1268,6 +1268,15 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await wiringPage.mouse.move(dragEnd.x, dragEnd.y, { steps: 8 });
     await wiringPage.mouse.up();
     assert.equal(await wiringPage.locator('#userDrawings [data-wire-junction]').count(), 1);
+    await wiringPage.keyboard.press('Control+z');
+    assert.equal(await wiringPage.locator('#userDrawings [data-wire-junction]').count(), 0);
+    const bendStart = await terminalClickPoint(terminalIds[1], 1);
+    await wiringPage.mouse.click(bendStart.x, bendStart.y);
+    await clickDrawingPoint(280, 200);
+    const bendJunction = wiringPage.locator('#userDrawings [data-wire-junction]');
+    assert.equal(await bendJunction.count(), 1, 'wire can attach at an existing elbow');
+    assert.equal(await bendJunction.getAttribute('cx'), '280');
+    assert.equal(await bendJunction.getAttribute('cy'), '200');
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
