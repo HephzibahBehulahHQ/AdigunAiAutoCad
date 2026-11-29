@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.5",
+  "revision": "1.6",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -46,6 +46,12 @@
       "number": "A2/007",
       "name": "XT7 indicator enclosure protective earth",
       "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-cable-schedule",
+      "number": "A4/001",
+      "name": "Field cable core terminations",
+      "projectSectionId": "A4"
     }
   ],
   "objects": [
@@ -2931,6 +2937,118 @@
       "x": 105,
       "y": 640,
       "text": "H1 indicates an energized output. The drawing leaves its PLC command and process meaning unassigned."
+    },
+    {
+      "id": "marshalling-cable-schedule-title",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "FIELD CABLE CORE TERMINATIONS"
+    },
+    {
+      "id": "marshalling-cable-schedule-columns",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 140,
+      "text": "Cable and core | Signal | Drawing and terminal at each end"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-01:1",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 180,
+      "text": "W-01:1 | Sensor +24 V | A2/001 X1:1:1 | A2/002 X5:1:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-01:2",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 223,
+      "text": "W-01:2 | Sensor return | A2/001 X1:2:1 | A2/002 X5:2:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-01:3",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 266,
+      "text": "W-01:3 | B1 switching signal | A2/001 X2:1 | A2/002 X6:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-02:1",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 309,
+      "text": "W-02:1 | Sensor +24 V | A2/001 X7:1 | A2/003 X10:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-02:2",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 352,
+      "text": "W-02:2 | Start request | A2/001 X8:1 | A2/003 X11:2"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-02:3",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 395,
+      "text": "W-02:3 | Operational stop request | A2/001 X9:1 | A2/003 X12:2"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-03:1",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 438,
+      "text": "W-03:1 | External +24 V | A2/001 X19:2 | A2/005 X22:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-03:2",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 481,
+      "text": "W-03:2 | Sensor return | A2/001 X20:2 | A2/005 X23:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-03:3",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 524,
+      "text": "W-03:3 | B2 analog voltage | A2/001 X21:2 | A2/005 X24:2"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-04:1",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 567,
+      "text": "W-04:1 | H1 switched output | A2/001 X25:2 | A2/006 X27:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-04:2",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 610,
+      "text": "W-04:2 | Sensor return | A2/001 X26:2 | A2/006 X28:2"
+    },
+    {
+      "id": "marshalling-cable-schedule-scope",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 690,
+      "text": "Export the Cable Schedule after editing to get the current cable assignments."
     }
   ],
   "crossSheetConnections": [
