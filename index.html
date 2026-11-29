@@ -342,7 +342,7 @@
     notify('Saved '+symbol.name+' to Project symbols.');
   }
   for(const symbol of symbolCatalog)symbolNames[symbol.id]=symbol.name;
-  const menuCommands=[['Copy source example sheet link','copy-example-link',''],['Save project locally','save','Ctrl S'],['Save project as…','save-as','Ctrl Shift S'],['Open project or drawing','open','Ctrl O'],['Export print frame as SVG','export-svg',''],['Export full drawing as SVG','export-drawing-svg',''],['Export selection as SVG','export-selection-svg',''],['Export region as SVG','export-region-svg',''],['Export current sheet as DXF','export-dxf',''],['Print drawing','print','Ctrl P'],['Print project set','print-project-set',''],['Fit drawing to view','fit','F'],['Fit selection','fit-selection',''],['Fit print frame','fit-frame',''],['Go to origin','origin',''],['Toggle print frame','print-frame',''],['Toggle dark drawing paper','theme',''],['Toggle compact canvas','maximize',''],['Insert electrical symbol','symbol-picker','S'],['Create project symbol from selection','create-project-symbol',''],['Draw distance dimension','dimension',''],['Show object properties','inspector','']];
+  const menuCommands=[["Align component terminals to grid","align-component-terminals"],['Copy source example sheet link','copy-example-link',''],['Save project locally','save','Ctrl S'],['Save project as…','save-as','Ctrl Shift S'],['Open project or drawing','open','Ctrl O'],['Export print frame as SVG','export-svg',''],['Export full drawing as SVG','export-drawing-svg',''],['Export selection as SVG','export-selection-svg',''],['Export region as SVG','export-region-svg',''],['Export current sheet as DXF','export-dxf',''],['Print drawing','print','Ctrl P'],['Print project set','print-project-set',''],['Fit drawing to view','fit','F'],['Fit selection','fit-selection',''],['Fit print frame','fit-frame',''],['Go to origin','origin',''],['Toggle print frame','print-frame',''],['Toggle dark drawing paper','theme',''],['Toggle compact canvas','maximize',''],['Insert electrical symbol','symbol-picker','S'],['Create project symbol from selection','create-project-symbol',''],['Draw distance dimension','dimension',''],['Show object properties','inspector','']];
   function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove('show'),2600);status.textContent=message;}
   function persist(){if(initializing)return;dirty=true;scheduleBrowserDraft();}
   function projectTitleBlockHeight(height){return Math.min(62,height*.21);}
@@ -404,6 +404,29 @@
       x:offset(anchor?.kind==='wire'?anchor.x1:anchor?.x,direction.x),
       y:offset(anchor?.kind==='wire'?anchor.y1:anchor?.y,direction.y)
     };
+  }
+  function alignSelectedComponentTerminals(){
+    const interval=compactSnapInterval();
+    if(!interval){notify('Open Compact Canvas to align component terminals to its grid.');return;}
+    const selected=new Set(state.selectedObjectIds);
+    const components=state.objects.filter(object=>selected.has(object.id)&&object.kind==='component-instance');
+    if(!components.length){notify('Select components to align their terminals.');return;}
+    if(components.some(object=>object.locked)){notify('Unlock the selected components before aligning their terminals.');return;}
+    const snapshot=drawingHistoryEntry();
+    const engine=window.AdigunCADEngine;
+    for(const object of components){
+      const oldPins=engine.worldPins(object);
+      const location=snapObjectPoint(object);
+      engine.moveInstance(object,location.x,location.y);
+      object.pinGridInterval=interval;
+      remapConnectedWireEnds(object.id,oldPins,engine.worldPins(object));
+    }
+    if(rejectNewComponentOverlap(snapshot,components.map(object=>object.id),'Terminal alignment'))return;
+    pushUndo(snapshot);
+    renderObjects();
+    refreshSelectedProperties();
+    persist();
+    notify('Selected component terminals aligned to the Compact Canvas grid.');
   }
   function gridSnapEnabled(){return workspace.classList.contains('maximized')||state.snap;}
   function displayUnit(){return currentDraftingSheet()?.displayUnits==='in'?'in':'mm';}
@@ -3435,7 +3458,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       list.append(button);
     }
   }
-  function runAction(action){switch(action){case'copy-example-link':void copySourceExampleSheetLink();break;case'save':saveLocal();break;case'save-as':saveProjectAs();break;case'open':$('#openFile').click();break;case'print':printActiveSheet();break;case'print-project-set':printProjectSet();break;case'undo':undo();break;case'redo':redo();break;case'fit':fitDraftingView('drawing');break;case'fit-selection':fitDraftingView('selection');break;case'fit-frame':fitDraftingView('frame');break;case'origin':fitDraftingView('origin');break;case'print-frame':togglePrintFrame();break;case'zoom-in':setZoom(state.zoom+10);break;case'zoom-out':setZoom(state.zoom-10);break;case'theme':state.theme=state.theme==='light'?'dark':'light';applyDrawingTheme();applyView();persist();notify(`Drawing paper set to ${state.theme} mode.`);break;case'maximize':toggleCompactCanvas();break;case'export-svg':exportSvg();break;case'export-drawing-svg':exportSvg('drawing');break;case'export-selection-svg':exportSvg('selection');break;case'export-region-svg':beginRegionExport();break;case'export-dxf':void exportDxf();break;case'symbol-picker':openSymbolPicker();break;case'create-project-symbol':createSymbolFromSelection();break;case'dimension':setTool('dimension');break;case'settings':openDraftingSettings();break;case'new':$('#newProjectDialog').showModal();break;case'palette':toggleColorPalette();break;case'fill-toggle':setShapeFill(!state.fillEnabled);break;}}
+  function runAction(action){switch(action){case'align-component-terminals':alignSelectedComponentTerminals();break;case'copy-example-link':void copySourceExampleSheetLink();break;case'save':saveLocal();break;case'save-as':saveProjectAs();break;case'open':$('#openFile').click();break;case'print':printActiveSheet();break;case'print-project-set':printProjectSet();break;case'undo':undo();break;case'redo':redo();break;case'fit':fitDraftingView('drawing');break;case'fit-selection':fitDraftingView('selection');break;case'fit-frame':fitDraftingView('frame');break;case'origin':fitDraftingView('origin');break;case'print-frame':togglePrintFrame();break;case'zoom-in':setZoom(state.zoom+10);break;case'zoom-out':setZoom(state.zoom-10);break;case'theme':state.theme=state.theme==='light'?'dark':'light';applyDrawingTheme();applyView();persist();notify(`Drawing paper set to ${state.theme} mode.`);break;case'maximize':toggleCompactCanvas();break;case'export-svg':exportSvg();break;case'export-drawing-svg':exportSvg('drawing');break;case'export-selection-svg':exportSvg('selection');break;case'export-region-svg':beginRegionExport();break;case'export-dxf':void exportDxf();break;case'symbol-picker':openSymbolPicker();break;case'create-project-symbol':createSymbolFromSelection();break;case'dimension':setTool('dimension');break;case'settings':openDraftingSettings();break;case'new':$('#newProjectDialog').showModal();break;case'palette':toggleColorPalette();break;case'fill-toggle':setShapeFill(!state.fillEnabled);break;}}
   function setShapeFill(enabled){
     const fill=enabled?state.fillColor:'none';
     const targets=state.objects.filter(object=>state.selectedObjectIds.includes(object.id)&&drawingObjectVisible(object)

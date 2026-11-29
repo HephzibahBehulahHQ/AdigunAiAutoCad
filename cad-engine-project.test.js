@@ -1399,6 +1399,21 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     });
     await wiringPage.waitForFunction(() => document.querySelector('#toast').textContent.includes('Project Compact grid.adigun.json opened.'));
     assert.equal(await wiringPage.locator('#gridSpacing').textContent(), savedCompactGrid);
+    await pin(terminalIds[0], 1).click();
+    await wiringPage.keyboard.press('Control+k');
+    await wiringPage.getByRole('button', { name: 'Align component terminals to grid' }).click();
+    assert.match(await wiringPage.locator('#toast').innerText(), /terminals aligned to the Compact Canvas grid/);
+    const alignedStart = await pin(terminalIds[0], 2).evaluate(node => {
+      const inverse = document.querySelector('#userDrawings').getScreenCTM().inverse();
+      const position = new DOMPoint(node.cx.baseVal.value, node.cy.baseVal.value)
+        .matrixTransform(node.getScreenCTM()).matrixTransform(inverse);
+      return [position.x, position.y];
+    });
+    const wireStartCoords = (await reopenedWire.getAttribute('d')).match(/^M([^ ]+) ([^L]+)/).slice(1).map(Number);
+    alignedStart.forEach((coordinate, axis) => {
+      assert.ok(Math.abs(coordinate / interval - Math.round(coordinate / interval)) < 0.001);
+      assert.ok(Math.abs(coordinate - wireStartCoords[axis]) < 0.001);
+    });
     await wiringPage.close({ runBeforeUnload: false });
 
     const panelPage = await context.newPage();
