@@ -1011,11 +1011,12 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     assert.equal(viewportSize.width, viewportSize.wrapWidth);
     assert.equal(viewportSize.height, viewportSize.wrapHeight);
     assert.ok(Math.abs(viewportSize.cameraAspect - viewportSize.width / viewportSize.height) < 0.005);
-    const clickDrawingPoint = async (x, y) => {
-      const point = await wiringPage.locator('#userDrawings').evaluate((node, coordinates) => {
+    const drawingScreenPoint = (x, y) => wiringPage.locator('#userDrawings').evaluate((node, coordinates) => {
         const transformed = new DOMPoint(...coordinates).matrixTransform(node.getScreenCTM());
         return { x: transformed.x, y: transformed.y };
       }, [x, y]);
+    const clickDrawingPoint = async (x, y) => {
+      const point = await drawingScreenPoint(x, y);
       await wiringPage.mouse.click(point.x, point.y);
     };
     const symbol = wiringPage.locator('#symbolList [data-insert="phoenix-contact-3212144"]');
@@ -1157,7 +1158,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await wiringPage.getByRole('button', { name: 'Draw wire' }).click();
     await pin(terminalIds[1], 2).click();
     assert.equal(await wiringPage.evaluate(() => document.activeElement.id), 'drawing');
-    const elbowTarget = await terminalClickPoint(terminalIds[2], 2);
+    const elbowTarget = await drawingScreenPoint(250, 165);
     await wiringPage.mouse.move(elbowTarget.x, elbowTarget.y);
     const elbowPreview = wiringPage.locator('[data-wire-preview]');
     const defaultRoute = await elbowPreview.getAttribute('d');
