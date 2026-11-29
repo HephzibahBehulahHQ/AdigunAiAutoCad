@@ -1,7 +1,7 @@
 {
   "product": "AdigunAiAutoCad",
   "project": "Controller-to-field terminal marshalling",
-  "revision": "1.9",
+  "revision": "1.10",
   "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
   "activeSheet": "marshalling-cabinet",
   "sheets": [
@@ -57,6 +57,12 @@
       "id": "marshalling-pressure-disconnect",
       "number": "A2/009",
       "name": "XT9 pressure signal disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-ai0-test",
+      "number": "A2/010",
+      "name": "XT10 PLC-side AI0 voltage test terminals",
       "projectSectionId": "A2"
     },
     {
@@ -2011,7 +2017,14 @@
           "instanceId": "a1",
           "pinId": "x11-1"
         }
-      }
+      },
+      "bends": [
+        {
+          "x": 1000,
+          "y": 264,
+          "junction": true
+        }
+      ]
     },
     {
       "schemaVersion": 1,
@@ -2169,7 +2182,14 @@
           "pinId": "level-1-right"
         },
         "end": null
-      }
+      },
+      "bends": [
+        {
+          "x": 735,
+          "y": 350,
+          "junction": true
+        }
+      ]
     },
     {
       "id": "transducer-feed-1",
@@ -2937,6 +2957,138 @@
       }
     },
     {
+      "id": "ai0-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-pressure-disconnect",
+      "x": 735,
+      "y": 350,
+      "x1": 735,
+      "y1": 350,
+      "x2": 735,
+      "y2": 445,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "ai0-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-pressure-disconnect",
+      "x": 735,
+      "y": 445,
+      "x1": 735,
+      "y1": 445,
+      "x2": 845,
+      "y2": 445,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x33",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X33",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT10",
+        "position": "1",
+        "marking": "AI0 after X32",
+        "comment": ""
+      },
+      "sheetId": "marshalling-ai0-test"
+    },
+    {
+      "id": "ai0-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-ai0-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x33",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "2m-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1000,
+      "y": 264,
+      "x1": 1000,
+      "y1": 264,
+      "x2": 1000,
+      "y2": 298,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "2m-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1000,
+      "y": 298,
+      "x1": 1000,
+      "y1": 298,
+      "x2": 1160,
+      "y2": 298,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x34",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X34",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT10",
+        "position": "2",
+        "marking": "2M analog common",
+        "comment": ""
+      },
+      "sheetId": "marshalling-ai0-test"
+    },
+    {
+      "id": "2m-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-ai0-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x34",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
       "id": "marshalling-cabinet-title",
       "sheetId": "marshalling-cabinet",
       "kind": "text",
@@ -3147,6 +3299,30 @@
     {
       "id": "marshalling-pressure-disconnect-scope",
       "sheetId": "marshalling-pressure-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-ai0-test-title",
+      "sheetId": "marshalling-ai0-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT10 · PLC-SIDE AI0 VOLTAGE TEST"
+    },
+    {
+      "id": "marshalling-ai0-test-note",
+      "sheetId": "marshalling-ai0-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X33 follows AI0 downstream of X32. X34 provides the separate 2M reference."
+    },
+    {
+      "id": "marshalling-ai0-test-scope",
+      "sheetId": "marshalling-ai0-test",
       "kind": "text",
       "x": 105,
       "y": 602,
@@ -3398,14 +3574,22 @@
       "kind": "text",
       "x": 135,
       "y": 484,
-      "text": "A2/005 X24:2 · A2/009 X32:1 · A2/009 X32:2"
+      "text": "A2/005 X24:2 · A2/009 X32:1 · A2/009 X32:2 · A2/010 X33:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x11-2-pins-8",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 509,
+      "text": "A2/010 X33:2"
     },
     {
       "id": "marshalling-io-schedule-a1-x12-3",
       "sheetId": "marshalling-io-schedule",
       "kind": "text",
       "x": 105,
-      "y": 530,
+      "y": 555,
       "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X12:3 | DQ a.0"
     },
     {
@@ -3413,7 +3597,7 @@
       "sheetId": "marshalling-io-schedule",
       "kind": "text",
       "x": 135,
-      "y": 555,
+      "y": 580,
       "text": "A2/001 X25:1 · A2/001 X25:2 · A2/006 H1:X1 · A2/006 X27:1"
     },
     {
@@ -3421,7 +3605,7 @@
       "sheetId": "marshalling-io-schedule",
       "kind": "text",
       "x": 135,
-      "y": 580,
+      "y": 605,
       "text": "A2/006 X27:2"
     },
     {
@@ -3429,7 +3613,7 @@
       "sheetId": "marshalling-io-schedule",
       "kind": "text",
       "x": 105,
-      "y": 626,
+      "y": 651,
       "text": "Export the PLC I/O list after editing to get the current channel assignments."
     }
   ],
@@ -4038,6 +4222,70 @@
             "direction": "left",
             "targetSheetId": "marshalling-protective-earth",
             "targetRef": "X29"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai0-test",
+      "name": "AI0 after X32",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-pressure-disconnect",
+          "wireId": "ai0-test-branch-2",
+          "point": {
+            "x": 845,
+            "y": 445
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-ai0-test",
+            "targetRef": "X33"
+          }
+        },
+        {
+          "sheetId": "marshalling-ai0-test",
+          "wireId": "ai0-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-pressure-disconnect",
+            "targetRef": "X32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2m-test",
+      "name": "2M analog common",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "2m-test-branch-2",
+          "point": {
+            "x": 1160,
+            "y": 298
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-ai0-test",
+            "targetRef": "X34"
+          }
+        },
+        {
+          "sheetId": "marshalling-ai0-test",
+          "wireId": "2m-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "A1"
           }
         }
       ]
