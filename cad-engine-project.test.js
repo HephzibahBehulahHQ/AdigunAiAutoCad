@@ -2313,6 +2313,18 @@ test('terminal-marshalling project regenerates and keeps its three field cable c
   const scheduleRows = project.objects.filter(object => object.sheetId === 'marshalling-cable-schedule' && object.id.includes('-W-'));
   assert.equal(scheduleRows.length, 11);
   assert.ok(scheduleRows.some(object => object.text === 'W-04:1 | H1 switched output | A2/001 X25:2 | A2/006 X27:1'));
+  const openedProject = structuredClone(project);
+  openedProject.objects.find(object => object.ref === 'X31').properties.knifePosition = 'open';
+  const opened = engine.analyzeProject(openedProject);
+  assert.equal(opened.valid, true);
+  assert.equal(opened.openEndpointCount, 0);
+  const findNet = (result, ref, number) => result.globalNets.find(net => net.pins.some(pin => pin.ref === ref && pin.number === number));
+  assert.equal(findNet(analysis, 'A1', 'X10:1'), feed);
+  const isolatedCpu = findNet(opened, 'A1', 'X10:1');
+  const fieldFeed = findNet(opened, 'B2', '1');
+  assert.ok(isolatedCpu && fieldFeed);
+  assert.notEqual(isolatedCpu, fieldFeed);
+  assert.equal(fieldFeed, findNet(opened, 'A1', 'X12:1'));
 });
 
 test('relay test bench regenerates with separate coil and indication supplies', () => {

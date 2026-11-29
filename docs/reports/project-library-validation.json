@@ -1286,7 +1286,7 @@
       "briefId": "44",
       "role": "standalone-example",
       "path": "examples/real-projects/terminal-marshalling.adigun.json",
-      "revision": "1.6",
+      "revision": "1.7",
       "status": "passed",
       "checks": {
         "projectSchema": true,
@@ -1303,8 +1303,8 @@
       },
       "releaseScale": {
         "qualified": false,
-        "additionalAuthoredSheetsRequired": 92,
-        "additionalConnectedSheetsRequired": 63,
+        "additionalAuthoredSheetsRequired": 91,
+        "additionalConnectedSheetsRequired": 62,
         "sheetIdsWithoutElectricalConnectivity": [
           "marshalling-cable-schedule"
         ]
@@ -1312,36 +1312,36 @@
       "wirePreview": {
         "sheetId": "marshalling-cabinet",
         "sheetName": "Controller and XT1 terminals",
-        "segments": "33,7,47,7 47,7,47,13 47,13,51,13 33,12,42,12 42,12,42,15 42,15,51,15 15,18,33,18 33,18,33,19 33,19,51,19 15,21,33,21 33,21,33,20 33,20,51,20 49,15,49,20 49,20,49,22 49,22,51,22 15,30,36,30 36,30,36,24 36,24,51,24 8,18,0,18 8,21,0,21 8,30,0,30 30,18,30,14 30,14,15,14 15,34,39,34 39,34,39,26 39,26,51,26 15,38,41,38 41,38,41,27 41,27,51,27 8,14,0,14 8,34,0,34 8,38,0,38 8,55,0,55 38,7,38,0 38,0,84,0 84,0,84,5 84,5,84,7 84,7,85,7 36,12,36,3 36,3,81,3 81,3,81,10 81,10,85,10 81,10,81,12 81,12,81,13 81,13,77,13 77,15,85,15 92,7,100,7 92,10,100,10 92,15,100,15 84,5,83,5 83,5,83,25 83,25,77,25 81,12,81,22 81,22,81,26 81,26,77,26 81,22,85,22 77,28,85,28 92,28,100,28 92,22,100,22"
+        "segments": "33,7,44,7 51,13,45,13 33,12,42,12 42,12,42,15 42,15,51,15 15,18,33,18 33,18,33,19 33,19,51,19 15,21,33,21 33,21,33,20 33,20,51,20 49,15,49,20 49,20,49,22 49,22,51,22 15,30,36,30 36,30,36,24 36,24,51,24 8,18,0,18 8,21,0,21 8,30,0,30 30,18,30,14 30,14,15,14 15,34,39,34 39,34,39,26 39,26,51,26 15,38,41,38 41,38,41,27 41,27,51,27 8,14,0,14 8,34,0,34 8,38,0,38 8,55,0,55 38,7,38,0 38,0,84,0 84,0,84,5 84,5,84,7 84,7,85,7 36,12,36,3 36,3,81,3 81,3,81,10 81,10,85,10 81,10,81,12 81,12,81,13 81,13,77,13 77,15,85,15 92,7,100,7 92,10,100,10 92,15,100,15 84,5,83,5 83,5,83,25 83,25,77,25 81,12,81,22 81,22,81,26 81,26,77,26 81,22,85,22 77,28,85,28 92,28,100,28 92,22,100,22"
       },
-      "topologySha256": "a5d5187b921adbf9f6ef7b1a4ed3f26990c5f1f00532bbadfe049399a220565d",
-      "electricalStructureSha256": "a0edaea9aa7175ff07bc5dd653d2f7a05be2d214e241d55f7823c7c66142113a",
+      "topologySha256": "cc36a3b0ecd6fe1a9e78a3077de570f0dcb3c79ecda795c2e6ac6041be86ba6c",
+      "electricalStructureSha256": "db0d94edf3bc3f0e5670b9d2572cddffb06b1849af3cc8853c1ddf86885760d0",
       "csvSha256": {
-        "bom": "a7627579ddefa5067955a446d125058025430d30f5d48eb43766fde40a0cab61",
-        "wires": "e9656413d1e6f296ea8dd701dca825e6c99fb5ae43b1bbae8ad9b12ff036b96d",
-        "terminals": "ab4e7848b21f24419d5fb4b37a535a22b3bb1a08be08f4f845b6f78c2ef529c9",
-        "plcIo": "1027f0e985eae584630547e3b948828e72593c761a2702de12e2b2d5dab8be49",
-        "cables": "671db0469d70751819c20ac4ce60e1262af8c05a17f8b2019cf972cc573b4c00",
-        "devices": "44e88b0cb5b18d7c4d300e2886604d4e2f1f0890bdc1e1b327e161f6dd4e943c",
-        "sheets": "e08e197624b6d3acdd75b84781f14b64119cbf4d52afe7e10fcc72caf444f052"
+        "bom": "4e6254a8a0df4547ad67dcd584bc14a48435a1827383f8ad8dea47a249b83006",
+        "wires": "9c55de8a34eabb8762f3937265aea8faf3ad8a5892c99c0e4bbce0c348ee28e0",
+        "terminals": "36da76d39e6ce1de304a95f2dc92f3d016850ed4238e69c80714b4c1d67d711a",
+        "plcIo": "a676d7d83b8e91ebaf5599409a19f1272d2e086e90c45446d9c563a4086a9039",
+        "cables": "10d8a34669ddd1d66709802601f45bde1371f82c7f9a1318637274caf1ccfa8e",
+        "devices": "6f97ec16fc379b273fe40e386be06bef93b2172372445fffe7bd36f2b0a2630f",
+        "sheets": "4cc1660fbcbcb5c319caa28be29cbb827054f7388f78e4c220a769f427a6dcdc"
       },
       "metrics": {
-        "sheetCount": 8,
-        "authoredSheetCount": 8,
-        "connectedSheetCount": 7,
-        "contentObjectCount": 181,
+        "sheetCount": 9,
+        "authoredSheetCount": 9,
+        "connectedSheetCount": 8,
+        "contentObjectCount": 186,
         "emptyContentSheetIds": [],
         "repeatedContentSheets": [],
-        "componentCount": 36,
-        "wireCount": 106,
-        "netCount": 24,
+        "componentCount": 37,
+        "wireCount": 107,
+        "netCount": 26,
         "globalNetCount": 9,
-        "crossSheetConnectionCount": 15,
+        "crossSheetConnectionCount": 17,
         "openEndpointCount": 0,
         "geometryErrorCount": 0,
-        "bomRowCount": 9,
-        "wireListRowCount": 106,
-        "terminalListRowCount": 64
+        "bomRowCount": 10,
+        "wireListRowCount": 107,
+        "terminalListRowCount": 66
       },
       "errors": []
     },
