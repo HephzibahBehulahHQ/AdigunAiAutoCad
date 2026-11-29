@@ -4173,13 +4173,19 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
 
   function validPlcScenario(definition, scenario) {
     if (definition?.id !== 'siemens-6es7212-1ae40-0xb0' || !scenario || typeof scenario !== 'object') return false;
-    const { output, input, secondInput, operator, durationMs, scanMs, delayMs, secondDurationMs, seriesResistanceOhms } = scenario;
+    const { output, input, secondInput, operator, durationMs, scanMs, delayMs, secondDurationMs, seriesResistanceOhms,
+      inputSource, secondInputSource } = scenario;
     const channel = (terminal, type) => definition.symbol.pins.some(pin => pin.localNumber === terminal && plcChannelType(pin) === type);
     return channel(output, 'DQ') && (input === '' || channel(input, 'DI'))
       && (secondInput === '' || input !== '' && secondInput !== input && channel(secondInput, 'DI'))
       && ['and', 'or'].includes(operator) && [durationMs, scanMs, secondDurationMs].every(value => finite(value) && value > 0)
       && finite(delayMs) && delayMs >= 0
+      && (inputSource === undefined || inputSource === '' || input !== '' && Boolean(plcFieldTerminal(inputSource)))
+      && (secondInputSource === undefined || secondInputSource === '' || secondInput !== '' && Boolean(plcFieldTerminal(secondInputSource)))
       && (seriesResistanceOhms === null || finite(seriesResistanceOhms) && seriesResistanceOhms >= 0);
+  }
+  function plcFieldTerminal(source) {
+    return typeof source === 'string' ? /^([^:\s]{1,32}):([^:\s]{1,32})$/.exec(source) : null;
   }
 
   function moveInstance(instance, x, y) {
@@ -5283,12 +5289,14 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       transitions: transitions.map(transition => ({ ...transition, terminal: inputTerminal }))
     });
   }
-  function plcDigitalRule(project, plcId, { inputs, operator, outputTerminal, scanMs, transitions }) {
+  function plcDigitalRule(project, plcId, { inputs, operator, outputTerminal, scanMs, transitions, sourceTerminations = [] }) {
     if (!finite(scanMs) || scanMs <= 0) throw new Error('Scan interval must be a positive number.');
     if (!Array.isArray(transitions)) throw new Error('Input transitions must be an array.');
     const arity = { follow: 1, and: 2, or: 2 };
     if (!Object.hasOwn(arity, operator) || !Array.isArray(inputs) || inputs.length !== arity[operator]
       || new Set(inputs).size !== inputs.length) throw new Error('Choose distinct inputs for the selected PLC rule.');
+    if (!Array.isArray(sourceTerminations) || sourceTerminations.length > inputs.length
+      || sourceTerminations.some(value => value !== '' && !plcFieldTerminal(value))) throw new Error('Enter field terminals as reference:pin.');
     const scans = new Map();
     const lastTimes = new Map();
     for (const transition of transitions) {
@@ -5314,9 +5322,9 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       active = next;
       outputTransitions.push({ timeMs, energized: active });
     }
-    return { ...plcOutputTimeline(project, plcId, outputTerminal, outputTransitions, inputs), outputTransitions };
+    return { ...plcOutputTimeline(project, plcId, outputTerminal, outputTransitions, inputs, sourceTerminations), outputTransitions };
   }
-  function plcOutputTimeline(project, plcId, terminal, transitions, inputTerminals = []) {
+  function plcOutputTimeline(project, plcId, terminal, transitions, inputTerminals = [], sourceTerminations = []) {
     const plc = project.objects.find(object => object.id === plcId && object.kind === 'component-instance');
     if (plc?.componentId !== 'siemens-6es7212-1ae40-0xb0') throw new Error('Select a supported CPU 1212C DC/DC/DC.');
     const definition = component(plc.componentId);
@@ -5336,7 +5344,7 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
         && netAt(object, profile.positive) === cpuFeed && netAt(object, profile.negative) === cpuReturn;
     });
     if (!supply) throw new Error('The PLC CPU and output group need connected 24 V and return paths.');
-    for (const inputTerminal of inputTerminals) {
+    for (const [index, inputTerminal] of inputTerminals.entries()) {
       const input = definition.symbol.pins.find(pin => pin.localNumber === inputTerminal && plcChannelType(pin) === 'DI');
       if (!input) throw new Error('Select a PLC digital input.');
       if (netAt(plc, 'x10-6') !== cpuReturn) throw new Error('Connect the PLC digital input reference to the supply return.');
@@ -5344,6 +5352,17 @@ function withPanelEnvelope(definition, measurements, evidence, scope = 'Manufact
       if (!inputNet?.pins.some(pin => pin.instanceId !== plc.id) || inputNet === cpuFeed || inputNet === cpuReturn) {
         throw new Error('The scenario needs a wired digital input that is separate from the supply rails.');
       }
+      const sourceTerminal = sourceTerminations[index];
+      if (!sourceTerminal) continue;
+      const parsed = plcFieldTerminal(sourceTerminal);
+      if (!parsed) throw new Error('Enter a field terminal as reference:pin.');
+      const [, ref, number] = parsed;
+      const candidates = project.objects.filter(object => object.kind === 'component-instance' && object.ref === ref);
+      const source = candidates.length === 1 ? candidates[0] : null;
+      const def = component(source?.componentId, source?.customSymbol);
+      const pin = def && isTerminalDefinition(def) && def.symbol.pins.find(pin => pin.localNumber === number);
+      if (!pin) throw new Error('Field terminal '+sourceTerminal+' is missing or ambiguous.');
+      if (netAt(source, pin.id) !== inputNet) throw new Error(sourceTerminal+' has no continuity to '+inputTerminal+'.');
     }
     const command = netAt(plc, output.id);
     if (command === groupFeed || command === groupReturn) throw new Error('The output is tied directly to a supply rail.');

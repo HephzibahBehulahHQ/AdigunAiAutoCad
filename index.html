@@ -2123,9 +2123,11 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
           +def.symbol.pins.filter(pin=>/^DQ /.test(pin.name)).map(pin=>'<option value="'+escapeHtml(pin.localNumber)+'">'+escapeHtml(pin.name+' · '+pin.localNumber)+'</option>').join('')
           +'</select></label><label class="property-row"><span>Pulse trigger</span><select data-plc-input><option value="">Manual output</option>'
           +inputOptions
-          +'</select></label><label class="property-row"><span>Pulse duration (ms)</span><input data-plc-duration type="number" min="0.001" step="any" value="20"></label>'
+          +'</select></label><label class="property-row"><span>Input field terminal</span><input data-plc-input-source maxlength="65" placeholder="Optional, e.g. X6:2"></label>'
+          +'<label class="property-row"><span>Pulse duration (ms)</span><input data-plc-duration type="number" min="0.001" step="any" value="20"></label>'
           +'<label class="property-row"><span>Scenario scan interval (ms)</span><input data-plc-scan type="number" min="0.001" step="any" value="10"></label>'
           +'<details><summary>Second input and logic rule</summary><label class="property-row"><span>Second input</span><select data-plc-input-two><option value="">None</option>'+inputOptions+'</select></label>'
+          +'<label class="property-row"><span>Second input field terminal</span><input data-plc-input-source-two maxlength="65" placeholder="Optional, e.g. X8:2"></label>'
           +'<label class="property-row"><span>Logic rule</span><select data-plc-operator><option value="and">AND</option><option value="or">OR</option></select></label>'
           +'<label class="property-row"><span>Second input delay (ms)</span><input data-plc-delay type="number" min="0" step="any" value="10"></label>'
           +'<label class="property-row"><span>Second pulse duration (ms)</span><input data-plc-duration-two type="number" min="0.001" step="any" value="20"></label></details>'
@@ -2155,6 +2157,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   }
   function plcScenarioFields(block){
     const names={output:'output',input:'input',secondInput:'input-two',operator:'operator',
+      inputSource:'input-source',secondInputSource:'input-source-two',
       durationMs:'duration',scanMs:'scan',delayMs:'delay',secondDurationMs:'duration-two',seriesResistanceOhms:'series-resistance'};
     return Object.fromEntries(Object.entries(names).map(([key,attribute])=>[key,block.querySelector('[data-plc-'+attribute+']')]));
   }
@@ -2241,7 +2244,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
       const output=block.querySelector('output');
       const fields=plcScenarioFields(block);
       const scenario=Object.fromEntries(Object.entries(fields).map(([name,field])=>[
-        name, field.type==='number'?(field.value===''?null:field.valueAsNumber):field.value
+        name, field.type==='number'?(field.value===''?null:field.valueAsNumber):field.value.trim()
       ]));
       const validation=window.AdigunCADEngine.validateInstance({...object,plcScenario:scenario});
       if(!validation.valid){output.textContent=validation.errors.join(' ');return;}
@@ -2266,13 +2269,17 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
         const scan=block.querySelector('[data-plc-scan]');
         if(input&&!scan.reportValidity())return;
         const second=block.querySelector('[data-plc-input-two]').value;
+        const inputSource=block.querySelector('[data-plc-input-source]').value.trim();
+        const secondSource=block.querySelector('[data-plc-input-source-two]').value.trim();
         const rule=block.querySelector('[data-plc-operator]').value;
         const delay=block.querySelector('[data-plc-delay]'),secondDuration=block.querySelector('[data-plc-duration-two]');
         if(second&&!input)throw new Error('Choose the first input before testing a two-input rule.');
+        if(inputSource&&!input||secondSource&&!second)throw new Error('Choose a PLC input for each field terminal.');
         if(second&&(!delay.reportValidity()||!secondDuration.reportValidity()))return;
         const pulse=(terminal,start,length)=>[{terminal,timeMs:start,active:true},{terminal,timeMs:start+length,active:false}];
         const result=input?engine.plcDigitalRule(project,plc.dataset.runPlcPulse,{
           inputs:second?[input,second]:[input],operator:second?rule:'follow',outputTerminal:terminal,scanMs:scan.valueAsNumber,
+          sourceTerminations:second?[inputSource,secondSource]:[inputSource],
           transitions:[...pulse(input,1,duration.valueAsNumber),...(second?pulse(second,1+delay.valueAsNumber,secondDuration.valueAsNumber):[])]
         }):engine.plcOutputPulse(project,plc.dataset.runPlcPulse,terminal,duration.valueAsNumber);
         const trace=result.outputTransitions?terminal+' follows '+(second?input+' '+rule.toUpperCase()+' '+second:input)+' at scan boundaries · '
