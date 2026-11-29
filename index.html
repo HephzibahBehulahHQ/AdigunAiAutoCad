@@ -1486,7 +1486,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const engine=window.AdigunCADEngine;
     const symbol=engine.component(item.componentId,item.customSymbol)?.symbol;
     const pixelsPerUnit=Math.abs(userDrawings.getScreenCTM()?.a||0)*100/state.zoom;
-    return engine.readableSymbolScale(symbol,pixelsPerUnit);
+    return engine.readableSymbolScale(symbol,pixelsPerUnit,compactSnapInterval());
   }
   function insertCatalogSymbol(id,quick=false){
     const item=catalogItemById(id);

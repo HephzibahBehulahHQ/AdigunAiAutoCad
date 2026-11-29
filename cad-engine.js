@@ -7,7 +7,7 @@
     : root.AdigunTerminalCatalog;
   const COMPONENT_SCHEMA_VERSION = 1;
   const MAX_SYMBOL_SCALE = 16;
-  function readableSymbolScale(symbol, pixelsPerUnit) {
+  function readableSymbolScale(symbol, pixelsPerUnit, snapInterval) {
     if (!symbol || !(pixelsPerUnit > 0)) return 1;
     const distances = [];
     for (const [index, pin] of symbol.pins.entries()) {
@@ -20,7 +20,17 @@
     const required = symbol.pins.length === 2
       ? Math.max(96 / distances[0], 120 / Math.max(symbol.width, symbol.height, distances[0]))
       : 20 / Math.min(...distances);
-    return Math.max(1, Math.min(MAX_SYMBOL_SCALE, Math.ceil(required / pixelsPerUnit * 1000) / 1000));
+    const minimum = Math.max(1, required / pixelsPerUnit);
+    if (symbol.pins.length === 2 && snapInterval > 0) {
+      const [first, second] = symbol.pins;
+      const centered = first.x === -second.x && first.y === -second.y;
+      if (centered && (first.x === 0 || first.y === 0)) {
+        const halfSpan = distances[0] / 2;
+        const alignedScale = Math.ceil(minimum * halfSpan / snapInterval) * snapInterval / halfSpan;
+        if (alignedScale <= MAX_SYMBOL_SCALE) return alignedScale;
+      }
+    }
+    return Math.min(MAX_SYMBOL_SCALE, Math.ceil(minimum * 1000) / 1000);
   }
   const PROJECT_FORMAT = 'adigun-ai-autocad-workspace';
   const PROJECT_VERSION = 2;
