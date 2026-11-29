@@ -27,7 +27,7 @@ const ioSchedule = 'pick-place-plc-io-schedule';
 const project = {
   product: 'AdigunAiAutoCad',
   project: 'Pneumatic pick-and-place controls',
-  revision: '1.16',
+  revision: '1.17',
   description: 'Native PLC wiring for slide position sensing and isolated vacuum, release, and slide motion pilot interfaces.',
   activeSheet: cabinet,
   sheets: [
@@ -530,6 +530,35 @@ for (const [index, [id, title, zones, scope]] of panelLayouts.entries()) {
       text(ref + '-ref', ref, itemX + 7, y + 65);
       text(ref + '-sheet', symbol ? drawingNumbers.get(symbol.sheetId) : strip.sheet, itemX + 7, y + 87);
     }
+  }
+}
+
+const overview = { id: 'pick-place-overview', number: 'A1/001', name: 'Project overview and design boundary', projectSectionId: 'A1' };
+const electricalIndex = { id: 'pick-place-electrical-index', number: 'A1/002', name: 'Electrical drawing index', projectSectionId: 'A1' };
+const documentIndex = { id: 'pick-place-document-index', number: 'A1/003', name: 'Layout and documentation index', projectSectionId: 'A1' };
+project.sheets.unshift(overview, electricalIndex, documentIndex);
+function addFrontMatterText(sheet, id, text, x, y) {
+  project.objects.push({ id: sheet.id + '-' + id, kind: 'text', sheetId: sheet.id, text, x, y });
+}
+addFrontMatterText(overview, 'title', project.project.toUpperCase(), 105, 105);
+addFrontMatterText(overview, 'revision', 'Design reference · Revision ' + project.revision, 105, 150);
+const overviewNotes = [
+  'PS1 supplies the 24 V DC control circuit. A1 reads position, feedback and operator requests.',
+  'K1–K4 provide isolated dry-contact pilot requests. K5 and K6 inhibit the opposite slide command.',
+  'W-01, W-02 and W-03 carry the external vacuum, air-pressure and operator-station signals.',
+  'A1/002 lists the electrical drawings. A1/003 lists the mounting zones and derived reports.',
+  'PLC sequencing, valve hardware, protective device selection and field dimensions are unassigned.',
+  'The operational stop is a PLC request. Safety functions and field acceptance are outside this design.'
+];
+overviewNotes.forEach((note, index) => addFrontMatterText(overview, 'note-' + index, note, 105, 215 + index * 49));
+for (const [indexSheet, sections] of [[electricalIndex, ['A2']], [documentIndex, ['A3', 'A4']]]) {
+  addFrontMatterText(indexSheet, 'title', indexSheet.name.toUpperCase(), 105, 105);
+  addFrontMatterText(indexSheet, 'revision', 'Drawing register · Revision ' + project.revision, 105, 150);
+  const entries = project.sheets.filter(sheet => sections.includes(sheet.projectSectionId));
+  for (const [index, sheet] of entries.entries()) {
+    const y = 200 + index * 23;
+    addFrontMatterText(indexSheet, sheet.id + '-number', sheet.number, 105, y);
+    addFrontMatterText(indexSheet, sheet.id + '-name', sheet.name, 215, y);
   }
 }
 
