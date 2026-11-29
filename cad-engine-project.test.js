@@ -655,6 +655,21 @@ async function verifyToolbar(toolbarPage, address) {
   await toolbarPage.keyboard.press('Escape');
   await toolbarPage.locator('#maximize').click();
   assert.equal(await toolbarPage.locator('#workspace').evaluate(node => node.classList.contains('maximized')), true);
+  await toolbarPage.addStyleTag({ path: path.join(__dirname, 'cloudflare/product-bot-ui.css') });
+  await toolbarPage.addScriptTag({ type: 'module', url: address + 'cloudflare/product-bot-ui.mjs' });
+  const bot = toolbarPage.getByRole('button', { name: 'Open Adigun BOT' });
+  const settingsIcon = toolbarPage.locator('#compactUtilities [data-action="settings"] svg');
+  const glyphs = toolbarPage.locator('#studioComponentDock svg');
+  assert.equal(await glyphs.count(), 4);
+  for (const glyph of await glyphs.all()) {
+    const style = await glyph.evaluate(svg => {
+      const { fill, stroke, color } = getComputedStyle(svg);
+      return { fill, stroke, color };
+    });
+    assert.equal(style.fill, 'none');
+    assert.equal(style.stroke, style.color);
+    assert.notEqual(style.stroke, 'rgb(0, 0, 0)');
+  }
   const standardViewport = toolbarPage.viewportSize();
   for (const viewport of [
     { width: 1920, height: 1080 }, { width: 1400, height: 900 },
@@ -664,13 +679,19 @@ async function verifyToolbar(toolbarPage, address) {
     await toolbarPage.setViewportSize(viewport);
     const dock = await toolbarPage.locator('#studioComponentDock').boundingBox();
     const simulation = await toolbarPage.locator('#studioContinuity').boundingBox();
-    assert.ok(dock && simulation);
+    const launcher = await bot.boundingBox();
+    const gear = await settingsIcon.boundingBox();
+    assert.ok(dock && simulation && launcher && gear);
+    assert.ok(gear.width <= 18 && gear.height <= 18 && gear.y >= 0,
+      'Settings stays toolbar-sized at ' + viewport.width + 'px');
+    assert.ok(simulation.x + simulation.width <= launcher.x,
+      'BOT does not obscure the continuity controls at ' + viewport.width + 'px');
     assert.ok(dock.height <= 76);
     assert.ok(dock.x + dock.width <= simulation.x || dock.y + dock.height <= simulation.y,
       'the component dock and simulation controls do not overlap at ' + viewport.width + 'px');
     const layout = await toolbarPage.evaluate(() => {
       const drawing = document.querySelector('#drawing').getBoundingClientRect();
-      const selectors = ['.topbar', '.editor-tabs', '#studioComponentDock', '#studioContinuity',
+      const selectors = ['.topbar', '.editor-tabs', '#studioComponentDock', '#studioContinuity', '.adigun-bot-launch',
         '.canvas-status #coordinates', '.canvas-status .status-chip'];
       // Sum the clipped rectangles as a conservative upper bound, even if they overlap.
       const covered = [...document.querySelectorAll(selectors.join(','))].reduce((area, control) => {
