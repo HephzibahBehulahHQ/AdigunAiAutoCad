@@ -328,8 +328,8 @@
 }
 @media print { .studio-chrome-menu { display: none; } }
 @media screen {
-  #sheetTabs { overflow: visible; width: max-content; }
-  .workspace.maximized #sheetTabs { width: max-content; max-width: calc(100vw - 36px); }
+  #sheetTabs { overflow: visible; }
+  .workspace.maximized #sheetTabs:has(.compact-sheet-picker:not([hidden])) { width: max-content; max-width: calc(100vw - 36px); }
   #sheetTabs > .document-tab[data-sheet]:not([aria-selected="true"]) { display: none; }
   #sheetTabs > .document-tab[data-sheet] { min-width: 0; flex-shrink: 1; }
   #sheetTabs > .compact-sheet-picker { position: relative; flex: none; }
