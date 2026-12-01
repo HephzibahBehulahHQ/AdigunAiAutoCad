@@ -249,6 +249,12 @@
     #app.floating-studio .dark-paper #userDrawings [data-layer="connections"][stroke="#164eac"] {stroke:#09ed43}
     #app.floating-studio .dark-paper #userDrawings [data-layer="devices"] [stroke="#164eac"],
     #app.floating-studio .dark-paper #userDrawings [data-layer="devices"][stroke="#164eac"] {stroke:#f3f7ff}
+    @media(max-width:1200px) {
+      #app.floating-studio:has(.workspace.maximized) {--studio-toolbar-top:59px;--studio-status-top:110px}
+      #app.floating-studio:has(.workspace.maximized) > .topbar {height:35px}
+      #app.floating-studio #compactUtilities:not([hidden]) {top:48px}
+      #app.floating-studio:has(.workspace.maximized) > .canvas-status :is(#coordinates,.status-chip) {min-height:26px}
+    }
     @media(max-width:1100px) {
       #app.floating-studio #studioComponentDock {bottom:72px}
     }
@@ -259,8 +265,12 @@
     }
     @media(max-width:640px) {
       #app.floating-studio:has(.workspace.maximized) {--studio-toolbar-top:48px;--studio-status-top:86px}
-      #app.floating-studio:has(.workspace.maximized) > .topbar {top:6px;height:34px}
-      #app.floating-studio:has(.workspace.maximized) > .toolbar {height:32px}
+      #app.floating-studio:has(.workspace.maximized) > .topbar {top:6px;height:28px}
+      #app.floating-studio:has(.workspace.maximized) > .toolbar {height:32px;display:none}
+      #app.floating-studio:has(.workspace.maximized.tools-open) > .toolbar {display:flex}
+      #app.floating-studio:has(.workspace.maximized) #compactUtilities [aria-label="Show compact drawing tools"] {display:grid}
+      #app.floating-studio:has(.workspace.maximized) > .canvas-status #coordinates {display:none}
+      #app.floating-studio:has(.workspace.maximized) > .canvas-status :is(#coordinates,.status-chip) {min-height:22px}
       #app.floating-studio #compactUtilities:not([hidden]) {top:41px;height:32px}
     }
   }
