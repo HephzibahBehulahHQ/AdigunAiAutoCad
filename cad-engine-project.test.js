@@ -599,15 +599,22 @@ async function verifyPlcLoopback(page,address){
 
 async function verifyFullWorkspacePlacement(page, address) {
   await page.goto(address+'#studio');
-  await page.getByRole('button', { name: 'Open full workspace' }).click();
+  const canvas = page.locator('#drawing');
+  const initialBounds = await canvas.boundingBox();
+  assert.deepEqual(initialBounds, { x: 0, y: 0, ...page.viewportSize() });
+  assert.equal(await page.getByRole('toolbar', { name: 'Drawing commands' }).isVisible(), true);
+  assert.equal(await page.locator('#sidepanel').isVisible(), false);
+  await page.getByRole('button', { name: 'Symbol library', exact: true }).click();
+  assert.equal(await page.locator('#sidepanel').isVisible(), true);
+  assert.deepEqual(await canvas.boundingBox(), initialBounds);
   const terminal = engine.catalogItem('phoenix-contact-3212144');
   const relay = engine.catalog().find(item => engine.component(item.id).manufacturerPartNumber === '20.21.9.024.4000');
   assert.ok(relay, 'the pictured Finder relay is in the catalog');
+  const terminalPoints = [];
   for (const [part, column] of [[terminal, 0.28], [relay, 0.72]]) {
     await page.locator('#symbolSearch').fill(engine.component(part.id).manufacturerPartNumber);
     await page.locator('#symbolList [data-insert="' + part.id + '"]').click();
-    const canvas = await page.locator('#drawing').boundingBox();
-    await page.mouse.click(canvas.x + canvas.width * column, canvas.y + canvas.height * 0.45);
+    await page.mouse.click(initialBounds.width * column, initialBounds.height * 0.45);
     const placed = page.locator('#userDrawings > .selected-object[data-object]');
     await placed.waitFor();
     const geometry = await placed.evaluate(node => {
@@ -618,12 +625,24 @@ async function verifyFullWorkspacePlacement(page, address) {
         Math.hypot(other.x - pin.x, other.y - pin.y)));
       const labels = [...node.querySelectorAll('text')].map(label =>
         Number.parseFloat(getComputedStyle(label).fontSize) * Math.abs(transform.a));
-      return { minPinSpan: Math.min(...distances), smallestLabel: Math.min(...labels) };
+      return { minPinSpan: Math.min(...distances), smallestLabel: Math.min(...labels), pins: pins.map(pin => pin.toJSON()) };
     });
     assert.equal(await page.locator('#zoomValue').textContent(), '100%');
     assert.ok(geometry.minPinSpan >= (part === terminal ? 96 : 20), JSON.stringify(geometry));
     assert.ok(geometry.smallestLabel >= 9, JSON.stringify(geometry));
+    assert.equal(await page.locator('#rightPanel').isVisible(), true);
+    assert.deepEqual(await canvas.boundingBox(), initialBounds);
+    terminalPoints.push(geometry.pins);
   }
+  await page.getByRole('button', { name: 'Draw wire', exact: true }).click();
+  await page.getByRole("button", { name: "Collapse sidebar", exact: true }).click();
+  await page.locator("#closeRightPanel").click();
+  for (const pins of terminalPoints) {
+    const target = pins.find(({ x, y }) => x > 40 && x < initialBounds.width - 40 && y > 180 && y < initialBounds.height - 80);
+    assert.ok(target, "a real terminal is visible on the default canvas");
+    await page.mouse.click(target.x, target.y);
+  }
+  assert.equal(await page.locator('#userDrawings path[data-layer="connections"]').count(), 1);
   await page.close({ runBeforeUnload: false });
 }
 
@@ -775,8 +794,9 @@ async function verifyToolbar(toolbarPage, address) {
   assert.equal(Number.parseInt(await zoom.innerText(), 10), zoomBefore + 10);
   await tool('Zoom out').click();
   assert.equal(Number.parseInt(await zoom.innerText(), 10), zoomBefore);
+  const wasDark = await toolbarPage.locator('#drawingWrap').evaluate(node => node.classList.contains('dark-paper'));
   await tool('Toggle drawing paper theme').click();
-  assert.equal(await toolbarPage.locator('#drawingWrap').evaluate(node => node.classList.contains('dark-paper')), true);
+  assert.equal(await toolbarPage.locator('#drawingWrap').evaluate(node => node.classList.contains('dark-paper')), !wasDark);
   await tool('Toggle drawing paper theme').click();
   await tool('Toggle drawing grid').click();
   assert.equal(await tool('Toggle drawing grid').getAttribute('aria-pressed'), 'false');
@@ -2098,7 +2118,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await disconnectGlyph.locator('path[d="M-12 0L12 -11"]').waitFor({ state: 'attached' });
     await disconnectPage.getByRole('button', { name: 'Electrical', exact: true }).click();
     await disconnectPage.getByRole('menuitem', { name: 'Electrical Checks', exact: true }).click();
-    assert.equal(await disconnectPage.getByRole('button', { name: 'Open compact canvas' }).isVisible(), true);
+    assert.equal(await disconnectPage.getByRole('button', { name: 'Open full workspace' }).isVisible(), true);
     await disconnectPage.getByText('INFO · ERC-OPEN-DISCONNECT · X14 is modeled with its knife open.', { exact: true }).click();
     await disconnectPage.locator('[data-finding-object="x14"]').click();
     assert.equal(await knifePosition.inputValue(), 'open');

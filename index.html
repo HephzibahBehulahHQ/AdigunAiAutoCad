@@ -164,6 +164,116 @@
   #studioShortcutHelp dd{margin:0}
   @media(max-width:840px){.overview-hero,.overview-cards{grid-template-columns:1fr}.studio-back span{display:none}}
   @media(prefers-reduced-motion:reduce){.preview-wire{animation:none;stroke-dasharray:none;stroke-width:5}}
+  @media screen {
+    #app.floating-studio:has(.workspace.maximized) {
+      --studio-surface:#0b192aeb;
+      --studio-edge:#2b465c;
+      --studio-toolbar-top:82px;
+      --studio-status-top:136px;
+      min-height:0;
+      isolation:isolate;
+      background:#070e1f;
+    }
+    #app.floating-studio:has(.workspace.maximized) > .topbar,
+    #app.floating-studio:has(.workspace.maximized) > .toolbar,
+    #app.floating-studio .workspace.maximized :is(.rail,.sidepanel,.editor-tabs,#rightPanel),
+    #app.floating-studio :is(#studioComponentDock,#studioContinuity) {
+      border:1px solid var(--studio-edge);
+      border-radius:10px;
+      background:var(--studio-surface);
+      box-shadow:0 4px 16px #0004;
+    }
+    #app.floating-studio:has(.workspace.maximized) > .topbar {
+      inset:10px 18px auto;
+      height:56px;
+      gap:8px;
+    }
+    #app.floating-studio .topnav {margin-left:4px}
+    #app.floating-studio #compactUtilities:not([hidden]) {
+      position:absolute;
+      top:71px;
+      right:0;
+      height:44px;
+      padding:0 6px;
+      border:1px solid var(--studio-edge);
+      border-radius:10px;
+      background:var(--studio-surface);
+    }
+    #app.floating-studio:has(.workspace.maximized) > .toolbar {
+      inset:var(--studio-toolbar-top) 172px auto 18px;
+      display:flex;
+      width:max-content;
+      max-width:calc(100% - 190px);
+      height:44px;
+    }
+    #app.floating-studio:has(.workspace.maximized) > .canvas-status {
+      top:var(--studio-status-top);
+      left:18px;
+      max-width:calc(100vw - 36px);
+    }
+    #app.floating-studio:has(.workspace.maximized) > .canvas-status :is(#coordinates,.status-chip) {
+      min-height:32px;
+      border-radius:9px;
+      background:var(--studio-surface);
+    }
+    #app.floating-studio .workspace.maximized > .rail {
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      height:max-content;
+      max-height:calc(100% - 185px);
+      visibility:visible;
+      pointer-events:auto;
+    }
+    #app.floating-studio .workspace.maximized > .rail.left {left:4px}
+    #app.floating-studio .workspace.maximized > .rail.right {right:4px}
+    #app.floating-studio .workspace.maximized > .sidepanel:not([hidden]),
+    #app.floating-studio .workspace.maximized #rightPanel.open:not(.context-inspector) {
+      position:absolute;
+      display:grid;
+      top:182px;
+      bottom:78px;
+      width:min(270px,calc(100vw - 55px));
+      min-height:0;
+      visibility:visible;
+      pointer-events:auto;
+      z-index:5;
+    }
+    #app.floating-studio .workspace.maximized > .sidepanel:not([hidden]) {left:43px;right:auto}
+    #app.floating-studio .workspace.maximized #rightPanel.open:not(.context-inspector) {left:auto;right:43px}
+    #app.floating-studio .workspace.maximized .editor-tabs {left:18px;bottom:24px}
+    #app.floating-studio .workspace.maximized .mobile-note,
+    #app.floating-studio:has(.workspace.maximized) #compactUtilities [aria-label="Show compact drawing tools"] {display:none}
+    #app.floating-studio #studioComponentDock {bottom:24px}
+    #app.floating-studio #studioContinuity {right:60px;bottom:24px}
+    #app.floating-studio .dark-paper #userDrawings [data-layer="connections"][stroke="#164eac"] {stroke:#09ed43}
+    #app.floating-studio .dark-paper #userDrawings [data-layer="devices"] [stroke="#164eac"],
+    #app.floating-studio .dark-paper #userDrawings [data-layer="devices"][stroke="#164eac"] {stroke:#f3f7ff}
+    @media(max-width:1200px) {
+      #app.floating-studio:has(.workspace.maximized) {--studio-toolbar-top:59px;--studio-status-top:110px}
+      #app.floating-studio:has(.workspace.maximized) > .topbar {height:35px}
+      #app.floating-studio #compactUtilities:not([hidden]) {top:48px}
+      #app.floating-studio:has(.workspace.maximized) > .canvas-status :is(#coordinates,.status-chip) {min-height:26px}
+    }
+    @media(max-width:1100px) {
+      #app.floating-studio #studioComponentDock {bottom:72px}
+    }
+    @media(max-width:850px) {
+      #app.floating-studio:has(.workspace.maximized) > .topbar {inset-inline:8px}
+      #app.floating-studio:has(.workspace.maximized) > .toolbar {inset-inline:8px 153px;max-width:calc(100% - 161px)}
+      #app.floating-studio:has(.workspace.maximized) > .canvas-status {left:8px}
+    }
+    @media(max-width:640px) {
+      #app.floating-studio:has(.workspace.maximized) {--studio-toolbar-top:48px;--studio-status-top:86px}
+      #app.floating-studio:has(.workspace.maximized) > .topbar {top:6px;height:28px}
+      #app.floating-studio:has(.workspace.maximized) > .toolbar {height:32px;display:none}
+      #app.floating-studio:has(.workspace.maximized.tools-open) > .toolbar {display:flex}
+      #app.floating-studio:has(.workspace.maximized) #compactUtilities [aria-label="Show compact drawing tools"] {display:grid}
+      #app.floating-studio:has(.workspace.maximized) > .canvas-status #coordinates {display:none}
+      #app.floating-studio:has(.workspace.maximized) > .canvas-status :is(#coordinates,.status-chip) {min-height:22px}
+      #app.floating-studio #compactUtilities:not([hidden]) {top:41px;height:32px}
+    }
+  }
   @media print{#overview,.studio-back,#studioComponentDock,#compactUtilities,#studioContinuity{display:none!important}}
 </style>
 </head>
@@ -283,8 +393,9 @@
 <script src="./cad-dxf.js"></script>
 <script>(()=>{
   const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
+  const floatingLayout = new URLSearchParams(location.search).get('layout') !== 'full';
   const app=$('#app'), workspace=$('#workspace'), drawing=$('#drawing'), wrap=$('#drawingWrap'), stage=$('#canvasStage'), userDrawings=$('#userDrawings'), toast=$('#toast'), status=$('#statusText');
-  const state={projectModel:null,projectName:'Control cabinet',sheet:'control',zoom:100,theme:'light',grid:true,snap:true,ortho:false,osnap:true,tool:'select',selected:null,selectedObjectIds:[],pendingComponentId:null,pendingMoveObjectId:null,objects:[],undo:[],redo:[],drawing:false,pan:null,strokeColor:'#164eac',fillColor:'#f8fafc',fillEnabled:false,layerVisibility:{connections:true,devices:true,annotations:true},view:{x:0,y:0,w:1200,h:760},sheets:[],sheetLabels:Object.create(null),crossSheetConnections:[],clipboardObject:null,sheetObjects:Object.create(null),sheetViews:Object.create(null)};
+  const state={projectModel:null,projectName:'Control cabinet',sheet:'control',zoom:100,theme:floatingLayout?'dark':'light',grid:true,snap:true,ortho:false,osnap:true,tool:'select',selected:null,selectedObjectIds:[],pendingComponentId:null,pendingMoveObjectId:null,objects:[],undo:[],redo:[],drawing:false,pan:null,strokeColor:'#164eac',fillColor:'#f8fafc',fillEnabled:false,layerVisibility:{connections:true,devices:true,annotations:true},view:{x:0,y:0,w:1200,h:760},sheets:[],sheetLabels:Object.create(null),crossSheetConnections:[],clipboardObject:null,sheetObjects:Object.create(null),sheetViews:Object.create(null)};
   let dirty=false,initializing=true,projectSaveHandle=null;
   let exampleSource=null;
   let wireStart=null,wirePreview=null,wireReconnection=null,wireClick=null,wireBends=[];
@@ -458,10 +569,28 @@
     pattern.setAttribute('x',transform.x);
     pattern.setAttribute('y',transform.y);
     const dark=state.theme==='dark';
+    $('#gridSpacing').textContent=compactInterval?'Compact snap: '+Number(compactInterval.toFixed(3))+' mm'
+      :'Grid: '+(sheet?.gridIntervalMm??10)+' mm · Snap: '+savedSnapInterval()+' mm';
     if(pattern.children.length!==2){
       pattern.replaceChildren(...[0,1].map(()=>document.createElementNS('http://www.w3.org/2000/svg','path')));
       for(const line of pattern.children)line.setAttribute('fill','none');
     }
+    if(floatingLayout&&workspace.classList.contains('maximized')&&!printingSheet){
+      const [minorDots,majorDot]=pattern.children;
+      const inset=pixel;
+      pattern.setAttribute('x',transform.x-inset);
+      pattern.setAttribute('y',transform.y-inset);
+      minorDots.setAttribute('d',[[minor,0],[0,minor],[minor,minor]].map(([x,y])=>'M'+(x+inset)+' '+(y+inset)+'h.001').join(''));
+      majorDot.setAttribute('d','M'+inset+' '+inset+'h.001');
+      for(const [dot,color,width,opacity] of [[minorDots,dark?'#21455b':'#9db3c7',1,minorOpacity],[majorDot,dark?'#2e6381':'#68869e',1.8,1]]){
+        dot.setAttribute('stroke',color);
+        dot.setAttribute('stroke-width',width*pixel);
+        dot.setAttribute('stroke-linecap','round');
+        dot.setAttribute('opacity',opacity);
+      }
+      return;
+    }
+    for(const line of pattern.children)line.removeAttribute('stroke-linecap');
     const [minorLine,majorLine]=pattern.children;
     minorLine.setAttribute('d','M'+minor+' 0V'+major+'M0 '+minor+'H'+major);
     minorLine.setAttribute('stroke',dark?'#24323e':'#e7edf2');
@@ -470,8 +599,6 @@
     majorLine.setAttribute('d','M'+major+' 0H0V'+major);
     majorLine.setAttribute('stroke',dark?'#394b5c':'#ccd8e4');
     majorLine.setAttribute('stroke-width',pixel);
-    $('#gridSpacing').textContent=compactInterval?'Compact snap: '+Number(compactInterval.toFixed(3))+' mm'
-      :'Grid: '+(sheet?.gridIntervalMm??10)+' mm · Snap: '+savedSnapInterval()+' mm';
   }
   function renderDraftingRulers(view){
     if(printingSheet||!drawing.clientWidth){draftingRulers.replaceChildren();return;}
@@ -524,6 +651,7 @@
     const grid=$('#viewportGrid');
     for(const [attribute,value] of [['x',view.x],['y',view.y],['width',view.w],['height',view.h]])grid.setAttribute(attribute,value);
     grid.style.display=state.grid&&!printingSheet?'':'none';
+    $('#sheetBackground').style.fill=floatingLayout&&!printingSheet?'none':'';
     const sheet=currentDraftingSheet();
     const frameVisible=sheet?.showPrintFrame===true;
     $('#customSheetFrame').style.display=frameVisible?'block':'none';
@@ -882,7 +1010,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function undo(){applyDrawingHistory(state.undo,state.redo,'Drawing command undone.');}
   function redo(){applyDrawingHistory(state.redo,state.undo,'Drawing command restored.');}
   let renderedWirePins=[],wirePinsSorted=false;
-  function nearbyWirePin(point,radius=state.osnap?12:0){
+  function nearbyWirePin(point,radius=state.osnap?(floatingLayout?14:12):0){
     if(!(radius>0)||!renderedWirePins.length)return null;
     const screen=userDrawings.getScreenCTM();
     if(!screen)return null;
@@ -1544,7 +1672,9 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     const engine=window.AdigunCADEngine;
     const symbol=engine.component(item.componentId,item.customSymbol)?.symbol;
     const pixelsPerUnit=Math.abs(userDrawings.getScreenCTM()?.a||0)*100/state.zoom;
-    return engine.readableSymbolScale(symbol,pixelsPerUnit,compactSnapInterval());
+    const interval=compactSnapInterval();
+    const floating=app.classList.contains("floating-studio")&&workspace.classList.contains("maximized");
+    return engine.readableSymbolScale(symbol,pixelsPerUnit,floating&&symbol?.pins.length!==2?null:interval);
   }
   function insertCatalogSymbol(id,quick=false){
     const item=catalogItemById(id);
@@ -3056,10 +3186,14 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     syncSidebar();
   }
   function showFullWorkspace(){
-    if(workspace.classList.contains('maximized'))toggleCompactCanvas();
+    if(!floatingLayout&&workspace.classList.contains('maximized'))toggleCompactCanvas();
   }
   function toggleCompactCanvas(){
     const compact=workspace.classList.toggle('maximized');
+    if(floatingLayout&&!compact&&!compactSidebarMedia.matches){
+      sidebarExpanded=true;
+      syncSidebar();
+    }
     compactSnapIntervals.clear();
     const layoutButton=$('#maximize');
     const layoutLabel=compact?'Open full workspace':'Open compact canvas';
@@ -3188,7 +3322,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   function applyDrawingTheme(){
     const dark=state.theme==='dark';
     wrap.classList.toggle('dark-paper',dark);
-    drawing.style.background=dark?'#17202a':'#fff';
+    drawing.style.background=dark?(floatingLayout?'#070e1f':'#17202a'):'#fff';
     $('[data-action="theme"]').setAttribute('aria-pressed',String(dark));
   }
   function openDraftingSettings(){
@@ -4326,7 +4460,12 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
     document.documentElement.classList.toggle('studio-open',inStudio);
     if(inStudio&&!studioLayoutInitialized){
       studioLayoutInitialized=true;
-      if(params.get('layout')!=='full')toggleCompactCanvas();
+      if(floatingLayout){
+        app.classList.add('floating-studio');
+        sidebarExpanded=false;
+        syncSidebar();
+        toggleCompactCanvas();
+      }
     }
     document.title=inStudio?'Adigun Electrical Studio — Editor':'Adigun Electrical Studio';
   }
