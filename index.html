@@ -275,6 +275,58 @@
     }
   }
   @media print{#overview,.studio-back,#studioComponentDock,#compactUtilities,#studioContinuity{display:none!important}}
+
+@media screen {
+  html.studio-open .studio-chrome-menu {
+    position: fixed;
+    right: 18px;
+    bottom: 86px;
+    z-index: 51;
+    border: 1px solid var(--studio-edge, #2b465c);
+    border-radius: 9px;
+    background: var(--studio-surface, #0b192a);
+    color: #e8f1ff;
+  }
+  .studio-chrome-menu > summary { cursor: pointer; list-style: none; padding: 8px 11px; }
+  .studio-chrome-menu > summary::-webkit-details-marker { display: none; }
+  .studio-chrome-menu > div {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    right: 0;
+    display: grid;
+    gap: 5px;
+    width: max-content;
+    max-height: calc(100vh - 135px);
+    overflow: auto;
+    padding: 9px;
+    border: 1px solid var(--studio-edge, #2b465c);
+    border-radius: 8px;
+    background: var(--studio-surface, #0b192a);
+  }
+  .studio-chrome-menu label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .studio-chrome-menu button { padding: 5px; border: 1px solid var(--studio-edge, #2b465c); border-radius: 5px; }
+  html.studio-open #app[data-hidden-chrome~="header"] .topbar > :not(.topnav, #compactUtilities),
+  html.studio-open #app[data-hidden-chrome~="menus"] .topnav,
+  html.studio-open #app[data-hidden-chrome~="header"][data-hidden-chrome~="menus"][data-hidden-chrome~="utilities"] > .topbar,
+  html.studio-open #app[data-hidden-chrome~="tools"] > .toolbar,
+  html.studio-open #app[data-hidden-chrome~="library"] #workspace > :is(.rail.left, .sidepanel),
+  html.studio-open #app[data-hidden-chrome~="properties"] :is(.rail.right, #rightPanel),
+  html.studio-open #app[data-hidden-chrome~="sheets"] #sheetTabs,
+  html.studio-open #app[data-hidden-chrome~="status"] > .canvas-status,
+  html.studio-open #app[data-hidden-chrome~="utilities"] #compactUtilities,
+  html.studio-open #app[data-hidden-chrome~="palette"] #studioComponentDock,
+  html.studio-open #app[data-hidden-chrome~="simulation"] #studioContinuity { display: none !important; }
+}
+@media screen {
+  html.studio-open #app[data-hidden-chrome~="header"][data-hidden-chrome~="menus"] > .topbar {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: none;
+  }
+  html.studio-open #app[data-hidden-chrome~="header"][data-hidden-chrome~="menus"] #compactUtilities { pointer-events: auto; }
+}
+@media print { .studio-chrome-menu { display: none; } }
 </style>
 </head>
 <body>
@@ -379,6 +431,23 @@
     <aside class="rail right" aria-label="Inspector tools"><button data-tip="Properties" aria-label="Properties" aria-pressed="false" data-inspector="Properties"><svg><use href="#i-list"/></svg></button><button data-tip="Electrical checks" aria-label="Electrical checks" aria-pressed="false" data-inspector="Electrical checks"><svg><use href="#i-check"/></svg></button><button data-tip="Layers and visibility" aria-label="Layers and visibility" aria-pressed="false" data-inspector="Layers and visibility"><svg><use href="#i-layers"/></svg></button><button data-tip="Bill of materials" aria-label="Bill of materials" aria-pressed="false" data-inspector="Bill of materials"><svg><use href="#i-file"/></svg></button></aside>
   </div>
   <footer class="canvas-status"><span class="ready-dot" aria-hidden="true"></span><span id="statusText">Ready · browser-local workspace</span><span class="grow"></span><span class="desktop-only" id="coordinates">X: 420.250&nbsp; Y: 118.750</span><span class="status-chip desktop-only" id="gridSpacing">Grid</span><button class="status-chip" id="zoomValue" aria-label="Current zoom" aria-haspopup="true" aria-expanded="false" title="Choose zoom level">100%</button><div id="zoomMenu" class="zoom-menu" hidden role="menu" aria-label="Zoom presets"><button data-zoom-preset="10">10%</button><button data-zoom-preset="20">20%</button><button data-zoom-preset="50">50%</button><button data-zoom-preset="100">100%</button><button data-zoom-preset="150">150%</button><button data-zoom-preset="250">250%</button><button data-zoom-preset="fit">Fit sheet</button></div><span class="status-chip desktop-only" id="draftingMode">Model · mm</span></footer>
+  <details class="studio-chrome-menu">
+    <summary>Canvas panels</summary>
+    <div>
+      <label><input type="checkbox" value="header" checked> Header</label>
+      <label><input type="checkbox" value="menus" checked> Menus</label>
+      <label><input type="checkbox" value="tools" checked> Toolbar</label>
+      <label><input type="checkbox" value="library" checked> Project and component panels</label>
+      <label><input type="checkbox" value="properties" checked> Inspector panels</label>
+      <label><input type="checkbox" value="sheets" checked> Sheet tabs</label>
+      <label><input type="checkbox" value="status" checked> Canvas indicators</label>
+      <label><input type="checkbox" value="utilities" checked> Canvas shortcuts</label>
+      <label><input type="checkbox" value="palette" checked> Component dock</label>
+      <label><input type="checkbox" value="simulation" checked> Simulation controls</label>
+      <button type="button" data-chrome-all="hide">Hide all</button>
+      <button type="button" data-chrome-all="restore">Restore all</button>
+    </div>
+  </details>
 </main>
 <dialog id="draftToolsDialog" aria-labelledby="draftToolsTitle"><div class="dialog-head"><span id="draftToolsTitle">More tools</span><span class="grow"></span><button id="closeDraftTools" aria-label="Close more tools">×</button></div><div class="draft-tools-dialog-list" id="draftToolsList"></div></dialog><dialog id="commands" aria-label="Command palette"><div class="dialog-head"><span>Command palette</span><span class="grow"></span><button id="closeCommands" aria-label="Close command palette">Esc</button></div><div class="dialog-body"><input class="palette-search" id="commandSearch" placeholder="Type a command…" aria-label="Search commands"><div class="command-list" id="commandList"></div></div><div class="dialog-footer">Use ↑ ↓ to move · Enter to run · Esc to close</div></dialog>
 <dialog id="newProjectDialog" aria-label="Create project"><div class="dialog-head"><span>New project</span><span class="grow"></span><button id="closeNewProject" aria-label="Close dialog">×</button></div><div class="dialog-body"><label class="property-row" style="display:grid;gap:6px">Project or editable copy name<input id="newProjectName" class="palette-search" value="Control cabinet" maxlength="80" aria-label="Project or editable copy name"></label><button class="command-item" id="createProject"><span>＋</span><span>Create project</span></button><p class="notice">A new browser-local drawing is created on this device. No cloud account or sync service is connected.</p><div class="inspector-title" style="margin-top:12px">Blank engineering project template</div><div class="notice" id="blankProjectTemplate" aria-label="Blank engineering project template">A1 · General information<br>A2 · Electrical design<br>A3 · Panel layout and installation<br>A4 · Final documentation</div><p class="notice">Creates the project sections only. Add each editable sheet with that section’s + button.</p></div></dialog>
@@ -395,6 +464,19 @@
   const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
   const floatingLayout = new URLSearchParams(location.search).get('layout') !== 'full';
   const app=$('#app'), workspace=$('#workspace'), drawing=$('#drawing'), wrap=$('#drawingWrap'), stage=$('#canvasStage'), userDrawings=$('#userDrawings'), toast=$('#toast'), status=$('#statusText');
+  const chromeMenu=app.querySelector('.studio-chrome-menu');
+  const chromeInputs=[...chromeMenu.querySelectorAll('input[type="checkbox"]')];
+  function syncStudioChrome(){
+    app.dataset.hiddenChrome=chromeInputs.filter(input=>!input.checked).map(input=>input.value).join(' ');
+  }
+  chromeMenu.addEventListener('change',syncStudioChrome);
+  chromeMenu.addEventListener('click',event=>{
+    const button=event.target.closest('[data-chrome-all]');
+    if(!button)return;
+    for(const input of chromeInputs)input.checked=button.dataset.chromeAll==='restore';
+    syncStudioChrome();
+    chromeMenu.open=false;
+  });
   const state={projectModel:null,projectName:'Control cabinet',sheet:'control',zoom:100,theme:floatingLayout?'dark':'light',grid:true,snap:true,ortho:false,osnap:true,tool:'select',selected:null,selectedObjectIds:[],pendingComponentId:null,pendingMoveObjectId:null,objects:[],undo:[],redo:[],drawing:false,pan:null,strokeColor:'#164eac',fillColor:'#f8fafc',fillEnabled:false,layerVisibility:{connections:true,devices:true,annotations:true},view:{x:0,y:0,w:1200,h:760},sheets:[],sheetLabels:Object.create(null),crossSheetConnections:[],clipboardObject:null,sheetObjects:Object.create(null),sheetViews:Object.create(null)};
   let dirty=false,initializing=true,projectSaveHandle=null;
   let exampleSource=null;
