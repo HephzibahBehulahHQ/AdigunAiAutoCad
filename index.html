@@ -327,6 +327,21 @@
   html.studio-open #app[data-hidden-chrome~="header"][data-hidden-chrome~="menus"] #compactUtilities { pointer-events: auto; }
 }
 @media print { .studio-chrome-menu { display: none; } }
+@media screen {
+  #sheetTabs { overflow: visible; width: max-content; }
+  .workspace.maximized #sheetTabs { width: max-content; max-width: calc(100vw - 36px); }
+  #sheetTabs > .document-tab[data-sheet]:not([aria-selected="true"]) { display: none; }
+  #sheetTabs > .document-tab[data-sheet] { min-width: 0; flex-shrink: 1; }
+  #sheetTabs > .compact-sheet-picker { position: relative; flex: none; }
+  .compact-sheet-picker[hidden] { display: none; }
+  .compact-sheet-picker summary { list-style: none; cursor: pointer; white-space: nowrap; padding: 5px 8px; }
+  .compact-sheet-picker summary::-webkit-details-marker { display:none; }
+  .compact-sheet-picker > div { position: absolute; z-index: 20; left: 0; bottom: calc(100% + 6px); display:grid; min-width: 150px; width: max-content; max-width: min(320px,74vw); max-height: 45vh; overflow:auto; padding: 5px; background:#0b192a; border: 1px solid #2b465c; border-radius: 8px; box-shadow:0 6px 16px #0007; }
+  .compact-sheet-picker button { text-align:left; padding:6px; border-radius:4px; }
+  .compact-sheet-picker button[aria-current], .compact-sheet-picker button:hover { background:#173952; }
+  .workspace:not(.maximized) .compact-sheet-picker > div { top: calc(100% + 6px); bottom:auto; }
+  .workspace:not(.maximized) #sheetTabs { z-index: 7; }
+}
 </style>
 </head>
 <body>
@@ -464,6 +479,39 @@
   const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
   const floatingLayout = new URLSearchParams(location.search).get('layout') !== 'full';
   const app=$('#app'), workspace=$('#workspace'), drawing=$('#drawing'), wrap=$('#drawingWrap'), stage=$('#canvasStage'), userDrawings=$('#userDrawings'), toast=$('#toast'), status=$('#statusText');
+  const sheetStrip=$('#sheetTabs');
+  const sheetPicker=document.createElement('details');
+  sheetPicker.className='compact-sheet-picker';
+  sheetPicker.innerHTML='<summary aria-label="Open sheet list"></summary><div role="group" aria-label="Open sheets"></div>';
+  sheetStrip.append(sheetPicker);
+  const sheetSummary=sheetPicker.querySelector('summary');
+  const sheetChoices=sheetPicker.querySelector('div');
+  function refreshSheetPicker(){
+    const tabs=[...sheetStrip.querySelectorAll('.document-tab[data-sheet]:not([hidden])')];
+    sheetPicker.hidden=!tabs.length;
+    sheetSummary.textContent=tabs.length+(tabs.length===1?' sheet ▾':' sheets ▾');
+    sheetSummary.setAttribute('aria-label','Open sheet list, '+tabs.length+' open');
+    sheetChoices.replaceChildren(...tabs.map(tab=>{
+      const choice=document.createElement('button');
+      choice.type='button';
+      choice.textContent=tab.textContent.replace(/×\s*$/,'').trim();
+      if(tab.getAttribute('aria-selected')==='true')choice.setAttribute('aria-current','page');
+      choice.addEventListener('click',()=>{
+        tab.click();
+        sheetPicker.open=false;
+        sheetSummary.focus();
+      });
+      return choice;
+    }));
+  }
+  new MutationObserver(records=>{
+    if(records.some(record=>!sheetPicker.contains(record.target)))refreshSheetPicker();
+  }).observe(sheetStrip,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-selected','hidden']});
+  sheetPicker.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){event.preventDefault();sheetPicker.open=false;sheetSummary.focus();}
+  });
+  document.addEventListener('pointerdown',event=>{if(!sheetPicker.contains(event.target))sheetPicker.open=false;});
+  refreshSheetPicker();
   const chromeMenu=app.querySelector('.studio-chrome-menu');
   const chromeInputs=[...chromeMenu.querySelectorAll('input[type="checkbox"]')];
   function syncStudioChrome(){
