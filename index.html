@@ -341,6 +341,11 @@
   .compact-sheet-picker button[aria-current], .compact-sheet-picker button:hover { background:#173952; }
   .workspace:not(.maximized) .compact-sheet-picker > div { top: calc(100% + 6px); bottom:auto; }
   .workspace:not(.maximized) #sheetTabs { z-index: 7; }
+  @media(max-width:640px) {
+.workspace.maximized #sheetTabs:has(.compact-sheet-picker:not([hidden])) { max-width: 154px; }
+#sheetTabs > .document-tab[data-sheet] { overflow:hidden; padding-inline:5px; }
+.compact-sheet-picker summary { padding-inline:5px; }
+  }
 }
 </style>
 </head>
