@@ -328,8 +328,8 @@
 }
 @media print { .studio-chrome-menu { display: none; } }
 @media screen {
-  #sheetTabs { overflow: visible; width: max-content; }
-  .workspace.maximized #sheetTabs { width: max-content; max-width: calc(100vw - 36px); }
+  #sheetTabs { overflow: visible; }
+  .workspace.maximized #sheetTabs:has(.compact-sheet-picker:not([hidden])) { width: max-content; max-width: calc(100vw - 36px); }
   #sheetTabs > .document-tab[data-sheet]:not([aria-selected="true"]) { display: none; }
   #sheetTabs > .document-tab[data-sheet] { min-width: 0; flex-shrink: 1; }
   #sheetTabs > .compact-sheet-picker { position: relative; flex: none; }
@@ -341,6 +341,11 @@
   .compact-sheet-picker button[aria-current], .compact-sheet-picker button:hover { background:#173952; }
   .workspace:not(.maximized) .compact-sheet-picker > div { top: calc(100% + 6px); bottom:auto; }
   .workspace:not(.maximized) #sheetTabs { z-index: 7; }
+  @media(max-width:640px) {
+.workspace.maximized #sheetTabs:has(.compact-sheet-picker:not([hidden])) { max-width: 154px; }
+#sheetTabs > .document-tab[data-sheet] { overflow:hidden; padding-inline:5px; }
+.compact-sheet-picker summary { padding-inline:5px; }
+  }
 }
 </style>
 </head>
