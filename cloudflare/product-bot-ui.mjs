@@ -1,8 +1,8 @@
 const COPY = {
-  en: { open: "Open Adigun BOT", close: "Close Adigun BOT", title: "Adigun BOT", intro: "Ask about this CAD workspace or electrical drawing concepts. I cannot see or edit your drawing.", placeholder: "Ask about a tool or concept…", send: "Send", thinking: "Thinking…", error: "The copilot is unavailable right now. Try again shortly.", you: "You", bot: "Adigun BOT" },
-  de: { open: "Adigun BOT öffnen", close: "Adigun BOT schließen", title: "Adigun BOT", intro: "Frage zu diesem CAD-Arbeitsbereich oder zu elektrischen Zeichnungen. Ich kann deine Zeichnung nicht sehen oder bearbeiten.", placeholder: "Frage zu einem Werkzeug oder Konzept…", send: "Senden", thinking: "Denke nach…", error: "Der Copilot ist gerade nicht verfügbar. Bitte versuche es später erneut.", you: "Du", bot: "Adigun BOT" },
-  yo: { open: "Ṣí Adigun BOT", close: "Pa Adigun BOT", title: "Adigun BOT", intro: "Béèrè nípa ibi iṣẹ́ CAD yìí tàbí àwòrán iná. N kò lè rí tàbí tún àwòrán rẹ ṣe.", placeholder: "Béèrè nípa irinṣẹ́ tàbí èrò…", send: "Ránṣẹ́", thinking: "Mo ń ronú…", error: "Olùrànlọ́wọ́ kò sí báyìí. Gbìyànjú lẹ́ẹ̀kan sí i.", you: "Ìwọ", bot: "Adigun BOT" },
-  pcm: { open: "Open Adigun BOT", close: "Close Adigun BOT", title: "Adigun BOT", intro: "Ask about this CAD workspace or electrical drawing. I no fit see or edit your drawing.", placeholder: "Ask about tool or idea…", send: "Send", thinking: "I dey think…", error: "The copilot no dey available now. Try again small time.", you: "You", bot: "Adigun BOT" },
+  en: { open: "Open Adigun BOT", close: "Close Adigun BOT", title: "Adigun BOT", intro: "Try summary, check drawing, undo, redo, fit drawing, new project or open symbols for local tools. General questions use the hosted guide; it cannot inspect your drawing.", placeholder: "Ask about a tool or concept…", send: "Send", thinking: "Thinking…", error: "The copilot is unavailable right now. Try again shortly.", you: "You", bot: "Adigun BOT" },
+  de: { open: "Adigun BOT öffnen", close: "Adigun BOT schließen", title: "Adigun BOT", intro: "Lokale Befehle: summary, check drawing, undo, redo, fit drawing, new project, open symbols. Allgemeine Fragen nutzt die gehostete Hilfe ohne Zugriff auf deine Zeichnung.", placeholder: "Frage zu einem Werkzeug oder Konzept…", send: "Senden", thinking: "Denke nach…", error: "Der Copilot ist gerade nicht verfügbar. Bitte versuche es später erneut.", you: "Du", bot: "Adigun BOT" },
+  yo: { open: "Ṣí Adigun BOT", close: "Pa Adigun BOT", title: "Adigun BOT", intro: "Àṣẹ agbègbè: summary, check drawing, undo, redo, fit drawing, new project, open symbols. Ìrànlọ́wọ́ lórí ayélujára kò rí àwòrán rẹ.", placeholder: "Béèrè nípa irinṣẹ́ tàbí èrò…", send: "Ránṣẹ́", thinking: "Mo ń ronú…", error: "Olùrànlọ́wọ́ kò sí báyìí. Gbìyànjú lẹ́ẹ̀kan sí i.", you: "Ìwọ", bot: "Adigun BOT" },
+  pcm: { open: "Open Adigun BOT", close: "Close Adigun BOT", title: "Adigun BOT", intro: "Try local commands: summary, check drawing, undo, redo, fit drawing, new project, open symbols. Online guide no dey see your drawing.", placeholder: "Ask about tool or idea…", send: "Send", thinking: "I dey think…", error: "The copilot no dey available now. Try again small time.", you: "You", bot: "Adigun BOT" },
 };
 const WINDOW_COPY = {
   en: { minimize: "Minimize Adigun BOT", maximize: "Maximize Adigun BOT", restore: "Restore Adigun BOT", move: "Move Adigun BOT window with arrow keys" },
@@ -237,6 +237,10 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const text = input.value.trim();
   if (!text || busy) return;
+  const local=window.AdigunCADCopilot?.run(text);
+  if(local!==null&&local!==undefined){input.value="";bubble("user",text);bubble("assistant",local);return;}
+  if(/^(?:summary|drawing|check|undo|redo|fit|new project|open symbols|select visible|clear selection)\b/i.test(text)){bubble("user",text);bubble("assistant","Try summary, check drawing, undo, redo, fit drawing, fit selection, new project, open symbols, select visible or clear selection. Local drawing requests are not sent to the hosted assistant.");input.value="";return;}
+
   busy = true;
   input.value = "";
   messages.push({ role: "user", content: text });

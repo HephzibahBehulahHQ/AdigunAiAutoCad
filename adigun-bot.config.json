@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "product": "AdigunAiAutoCad",
+  "independentRuntime": true,
+  "taskLanguage": "en",
+  "context": [
+    "native active sheet",
+    "objects",
+    "selection",
+    "history",
+    "source-backed connectivity analysis"
+  ],
+  "tools": [
+    {
+      "name": "native_drawing_action",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "check drawing",
+              "undo",
+              "redo",
+              "fit drawing",
+              "fit selection",
+              "new project",
+              "open symbols",
+              "select visible",
+              "clear selection"
+            ]
+          }
+        }
+      },
+      "confirmationRequired": false
+    }
+  ],
+  "boundaries": [
+    "respects native inert account gate",
+    "no arbitrary script execution",
+    "local drawing requests excluded from hosted history",
+    "no physical operation or code compliance certification",
+    "new project opens native form; user completes fields"
+  ]
+}

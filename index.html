@@ -4614,6 +4614,29 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   addEventListener('hashchange',updateRoute);
   addEventListener('popstate',updateRoute);
   updateRoute();
+  // Product-owned local tools: explicit native actions only, never model-provided code.
+  window.AdigunCADCopilot={run(text){
+    const request=String(text).trim().toLowerCase();
+    const supported=/^(summary|drawing summary|check drawing|undo|redo|fit drawing|fit selection|new project|open symbols|select visible|clear selection)$/;
+    if(!supported.test(request))return null;
+    if(workspace.inert||workspace.closest('[inert]'))return 'Open the workspace through the normal account or guest access flow first.';
+    if(request==='summary'||request==='drawing summary'){
+      const report=window.AdigunCADEngine.analyze(state.objects);
+      return 'Sheet '+state.sheet+': '+state.objects.length+' objects, '+report.componentCount+' component instances, '+report.wireCount+' wires. '+state.undo.length+' undo steps. These are drawing model counts, not a physical installation assessment.';
+    }
+    if(request==='check drawing'){
+      const report=window.AdigunCADEngine.analyze(state.objects);openInspector('Electrical checks');
+      return report.componentCount+' components; '+report.wireCount+' wires; '+report.openEndpointCount+' open wire endpoints; '+report.unconnectedPinCount+' unconnected component pins. '+report.errors.map(issue=>issue.message).join(' ')+' Review the native Electrical checks panel. This model does not certify code compliance.';
+    }
+    if(request==='undo'||request==='redo'){
+      if(!(request==='undo'?state.undo:state.redo).length)return 'There is no '+request+' step.';
+      runAction(request);return 'Restored the native '+request+' state on sheet '+state.sheet+'.';
+    }
+    if(request==='select visible'){const objects=state.objects.filter(drawingObjectVisible);setSelection(objects.map(object=>object.id),true);return 'Selected '+objects.length+' visible objects.';}
+    if(request==='clear selection'){setSelection([],true);return 'Cleared the native selection.';}
+    const actions={'fit drawing':'fit','fit selection':'fit-selection','new project':'new','open symbols':'symbol-picker'};
+    runAction(actions[request]);return request==='new project'?'Opened the native new-project form. Review and complete its fields to create the project.':request==='open symbols'?'Opened the native source-backed symbol picker. Select a symbol and place it using the editor.':'Adjusted the native drafting view. No drawing objects were changed.';
+  }};
   window.addEventListener('beforeunload',e=>{flushBrowserDraft();if(!dirty)return;e.preventDefault();e.returnValue='';});
 })();
     {
