@@ -68,6 +68,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   cad-engine:
     runs-on: ubuntu-latest
@@ -102,4 +106,5 @@ jobs:
         with:
           name: cad-editor-verification
           path: ${{ runner.temp }}/cad-screenshots
+          retention-days: 1
 
