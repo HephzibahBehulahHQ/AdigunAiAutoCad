@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 const root = new URL("../", import.meta.url);
 const output = new URL("../.wrangler/account-assets/", import.meta.url);
 const assets = [
+  ".well-known/hb-product.json",
   "index.html", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
   "service-worker.js", "CNAME", ".nojekyll",
   "docs/reports/project-library-validation.json",
