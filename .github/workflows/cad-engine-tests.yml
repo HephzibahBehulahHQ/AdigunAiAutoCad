@@ -3,6 +3,7 @@ name: Verify electrical CAD model
 on:
   pull_request:
     paths:
+      - ".well-known/**"
       - "cloudflare/**"
       - "tests/product-account-worker.test.mjs"
       - "tests/product-bot.test.mjs"
@@ -35,6 +36,7 @@ on:
   push:
     branches: [main]
     paths:
+      - ".well-known/**"
       - "cloudflare/**"
       - "tests/product-account-worker.test.mjs"
       - "tests/product-bot.test.mjs"
