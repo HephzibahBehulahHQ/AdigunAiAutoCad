@@ -289,3 +289,18 @@ body[data-hb-direct] #bot-launcher {
 
 
 #hb-company-header.hb-company-bar{position:sticky;top:0}body.hb-studio-mode>#app{height:100%!important;width:100%;min-width:0;min-height:0;grid-row:2}body.hb-studio-mode #app>.studio-canvas-hud,body.hb-studio-mode #app>.canvas-status,body.hb-studio-mode #app>.studio-chrome-menu,body.hb-studio-mode #compactUtilities{position:absolute!important}.hb-product-eyebrow{font:700 11px ui-monospace,monospace;letter-spacing:.13em;color:#8ff8ec}body.hb-studio-mode #app>.topbar .brandmark{display:none}.overview-nav{display:none}
+@media(max-width:640px){
+ body.hb-studio-mode #app>.topbar{gap:5px;padding-inline:6px;max-width:calc(100% - 16px)}
+ body.hb-studio-mode .topbar .studio-back span{display:none}
+ body.hb-studio-mode .topbar .brandname{font-size:11px}
+ body.hb-studio-mode .topbar .brand-meta{display:none}
+ body.hb-studio-mode #openCommands{min-width:30px;width:30px;padding:4px;justify-content:center}
+ body.hb-studio-mode #openCommands>span,body.hb-studio-mode #openCommands>kbd{display:none}
+}
+@media(max-width:350px){
+ body.hb-studio-mode #app>.topbar{gap:3px;padding-inline:4px}
+ body.hb-studio-mode .topbar .brandname{font-size:10px}
+ body.hb-studio-mode .topbar .studio-back{padding:3px;min-width:20px}
+ body.hb-studio-mode #cadLanguage{font-size:9px;max-width:48px;min-width:0}
+ body.hb-studio-mode .cad-account-launch{min-width:34px!important;width:34px;padding:5px;justify-content:center}
+}
