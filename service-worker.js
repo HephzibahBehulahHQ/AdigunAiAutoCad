@@ -3,7 +3,7 @@
 const shellCacheName = 'adigun-editor-shell-v2';
 const scope = new URL(self.registration.scope);
 const editorUrl = new URL('index.html', scope).href;
-const scripts = ['hb-shell.js?v=84806650170c719e', 'hb-shell.css?v=ed3a8961916088d1', 'hb-official.jpg', 'terminal-catalog.js', 'cad-engine.js', 'cad-dxf.js', 'vendor/dxf-parser-1.1.2.js', 'vendor/dxf-writer-2.8.9.mjs'].map(path => new URL(path, scope).href);
+const scripts = ['hb-shell.js?v=84806650170c719e', 'hb-shell.css?v=96be55f3a0e04442', 'hb-official.jpg', 'terminal-catalog.js', 'cad-engine.js', 'cad-dxf.js', 'vendor/dxf-parser-1.1.2.js', 'vendor/dxf-writer-2.8.9.mjs'].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(shellCacheName).then(cache => cache.addAll([editorUrl, ...scripts])));

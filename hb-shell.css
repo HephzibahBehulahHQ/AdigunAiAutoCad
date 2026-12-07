@@ -304,3 +304,8 @@ body[data-hb-direct] #bot-launcher {
  body.hb-studio-mode #cadLanguage{font-size:9px;max-width:48px;min-width:0}
  body.hb-studio-mode .cad-account-launch{min-width:34px!important;width:34px;padding:5px;justify-content:center}
 }
+@media(max-width:640px){
+ /* Product identity remains in the fixed footer; keep native commands and account controls visible. */
+ body.hb-studio-mode #app>.topbar>div:has(>.brandname){display:none!important}
+ body.hb-studio-mode #app #cadLanguage{width:48px!important;max-width:48px!important;min-width:0!important}
+}
