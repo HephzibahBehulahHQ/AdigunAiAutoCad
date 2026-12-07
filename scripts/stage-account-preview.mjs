@@ -5,7 +5,7 @@ const root = new URL("../", import.meta.url);
 const output = new URL("../.wrangler/account-assets/", import.meta.url);
 const assets = [
   ".well-known/hb-product.json",
-  "index.html", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
+  "index.html", "hb-shell.js", "hb-shell.css", "hb-official.jpg", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
   "service-worker.js", "CNAME", ".nojekyll",
   "docs/reports/project-library-validation.json",
 
@@ -72,6 +72,8 @@ const version = createHash("sha256")
   .update(await readFile(new URL("cloudflare/product-account-ui.css", root)))
   .update(await readFile(new URL("cloudflare/product-bot-ui.mjs", root)))
   .update(await readFile(new URL("cloudflare/product-bot-ui.css", root)))
+  .update(await readFile(new URL("hb-shell.js", root)))
+  .update(await readFile(new URL("hb-shell.css", root)))
   .digest("hex").slice(0, 12);
 await writeFile(index, (html.slice(0, toolbarEnd) + accountButton + html.slice(toolbarEnd))
   .replace("</head>", `<link rel="stylesheet" href="./product-account-ui.css?v=${version}">\n<link rel="stylesheet" href="./product-bot-ui.css?v=${version}">\n</head>`)
