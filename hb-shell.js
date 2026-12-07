@@ -82,6 +82,14 @@
   enter.addEventListener("click",event=>{if(!document.body.classList.contains("hb-studio-mode")||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();history.pushState(null,"",location.pathname);window.dispatchEvent(new PopStateEvent("popstate"));});
   document.body.prepend(header);
   document.body.append(footer);
+  // Reuse the native section so its captured elements, events and chat state survive.
+  const dockBot = () => {
+    const bot = document.querySelector("section.adigun-bot");
+    if (bot && bot.parentElement !== socials) socials.append(bot);
+  };
+  new MutationObserver(dockBot).observe(document.body, { childList: true, subtree: true });
+  dockBot();
+
   let nativeResizeFrame;
   function resizeNativeWorkspace() {
     cancelAnimationFrame(nativeResizeFrame);

@@ -309,3 +309,8 @@ body[data-hb-direct] #bot-launcher {
  body.hb-studio-mode #app>.topbar>div:has(>.brandname){display:none!important}
  body.hb-studio-mode #app #cadLanguage{width:48px!important;max-width:48px!important;min-width:0!important}
 }
+
+#hb-company-footer .adigun-bot{position:static;right:auto;bottom:auto;z-index:auto;display:flex;align-items:center;flex:none;margin-left:3px}
+#hb-company-footer .adigun-bot-launch{width:30px;min-width:30px;height:30px;min-height:30px;padding:3px;gap:0;border-radius:7px;box-shadow:none}
+#hb-company-footer .adigun-bot-launch span{display:none}
+#hb-company-footer .adigun-bot-launch svg{width:20px;height:20px}
