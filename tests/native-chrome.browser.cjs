@@ -1,0 +1,73 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { chromium } = require('playwright');
+(async () => {
+  const root = path.resolve(__dirname, '..');
+  const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mjs': 'text/javascript' };
+  const server = http.createServer((request, response) => {
+    const pathname = new URL(request.url, 'http://localhost').pathname;
+    const file = path.resolve(root, pathname === '/' ? 'index.html' : '.' + pathname);
+    if (!file.startsWith(root + path.sep)) return response.writeHead(403).end();
+    fs.readFile(file, (error, data) => {
+      if (error) return response.writeHead(404).end();
+      response.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' });
+      response.end(data);
+    });
+  });
+  let browser;
+  try {
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    browser = await chromium.launch({ args: ['--no-sandbox'] });
+    const page = await browser.newPage();
+    page.on('dialog', dialog => dialog.accept());
+    const address = 'http://127.0.0.1:' + server.address().port + '/';
+    for (const [width, height] of [[1440,900],[390,844],[320,568],[568,320],[844,390]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(address);
+      await page.locator('#hbLanguage').selectOption('de');
+      await page.locator('#overviewSchematic').waitFor();
+      assert.match(await page.locator('#overview-title').innerText(), /Schaltkreis/);
+      const previousTheme = await page.locator('html').getAttribute('data-hb-theme');
+      await page.locator('#hbTheme').click();
+      const theme = await page.locator('html').getAttribute('data-hb-theme');
+      assert.notEqual(theme, previousTheme);
+      await page.locator('#hbTrace').click();
+      assert.equal(await page.locator('#hbTrace').getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('#overviewSchematic .preview-wire').count(), 2);
+      await page.waitForTimeout(500);
+      const geometry = await page.evaluate(() => {
+        const footer = document.querySelector('#hb-company-footer').getBoundingClientRect();
+        const schematic = document.querySelector('#overviewSchematic').getBoundingClientRect();
+        return { bottom: footer.bottom, svgHeight: schematic.height, height: document.documentElement.scrollHeight, width: document.documentElement.scrollWidth };
+      });
+      assert(geometry.bottom <= height + 1 && geometry.svgHeight > 50 && geometry.height <= height && geometry.width <= width, JSON.stringify(geometry));
+      await page.reload();
+      await page.locator('#hbLanguage').waitFor();
+      assert.equal(await page.locator('#hbLanguage').inputValue(), 'de');
+      assert.equal(await page.locator('html').getAttribute('data-hb-theme'), theme);
+      await page.locator('#hbLanguage').selectOption('en');
+      await page.locator('#hb-company-header .hb-studio-link').click();
+      await page.locator('#openCommands').click();
+      await page.locator('#commandSearch').fill('fit drawing');
+      await page.locator('#commandList [data-search="fit drawing to view"]').click();
+      assert.equal(await page.locator('#commands').evaluate(node => node.open), false);
+      const search = await page.locator('#openCommands').boundingBox();
+      assert(search && search.x >= 0 && search.x + search.width <= width && search.y + search.height <= height);
+      if (width === 1440) {
+        await page.getByRole('button', { name: 'Open full workspace' }).click();
+        const drawing = await page.locator('#drawing').boundingBox();
+        assert(drawing && drawing.height > height * .55, 'expanded workspace must retain a real drawing area');
+      }
+      await page.locator('#hb-company-header .hb-studio-link').click();
+      await page.locator('#hbReferenceOpen').click();
+      assert(await page.locator('#hbReference').evaluate(node => node.open));
+      await page.locator('#hbReference>button').click();
+      console.log('Native chrome passed ' + width + '×' + height);
+    }
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

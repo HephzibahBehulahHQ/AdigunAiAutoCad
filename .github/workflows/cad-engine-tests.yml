@@ -8,6 +8,7 @@ on:
       - "tests/product-account-worker.test.mjs"
       - "tests/product-bot.test.mjs"
       - "tests/product-template.test.mjs"
+      - "tests/native-chrome.browser.cjs"
       - "supabase/migrations/**"
       - "scripts/stage-account-preview.mjs"
       - "wrangler.toml"
@@ -20,7 +21,9 @@ on:
       - ".github/workflows/cad-engine-tests.yml"
       - ".github/workflows/cloudflare-worker.yml"
       - "index.html"
+      - "media/**"
       - "hb-shell.js"
+      - "hb-controls.js"
       - "hb-shell.css"
       - "hb-official.jpg"
       - "service-worker.js"
@@ -44,6 +47,7 @@ on:
       - "tests/product-account-worker.test.mjs"
       - "tests/product-bot.test.mjs"
       - "tests/product-template.test.mjs"
+      - "tests/native-chrome.browser.cjs"
       - "supabase/migrations/**"
       - "scripts/stage-account-preview.mjs"
       - "wrangler.toml"
@@ -56,6 +60,7 @@ on:
       - ".github/workflows/cad-engine-tests.yml"
       - ".github/workflows/cloudflare-worker.yml"
       - "index.html"
+      - "media/**"
       - "service-worker.js"
       - "cad-dxf.js"
       - "vendor/**"
@@ -96,6 +101,8 @@ jobs:
         env:
           CAD_BROWSER_WORKFLOW: "1"
           CAD_SCREENSHOT_DIR: ${{ runner.temp }}/cad-screenshots
+      - name: Verify native chrome and persistent controls
+        run: node tests/native-chrome.browser.cjs
       - name: Check component bank inventory
         run: node scripts/export-component-bank.js
       - name: Check generated project-library validation report

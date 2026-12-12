@@ -5,8 +5,9 @@ const root = new URL("../", import.meta.url);
 const output = new URL("../.wrangler/account-assets/", import.meta.url);
 const assets = [
   ".well-known/hb-product.json",
-  "index.html", "hb-shell.js", "hb-shell.css", "hb-official.jpg", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
+  "index.html", "hb-controls.js", "hb-shell.js", "hb-shell.css", "hb-official.jpg", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
   "service-worker.js", "CNAME", ".nojekyll",
+  "media/autocad-native-studio.mp4", "media/autocad-native-studio-poster.png", "media/autocad-native-studio.vtt",
   "docs/reports/project-library-validation.json",
 
   "examples/real-projects/library.json",
@@ -87,3 +88,5 @@ for (const asset of ["product-account-ui.mjs", "product-account-ui.css", "produc
   await copyFile(new URL("cloudflare/" + asset, root), new URL(asset, output));
 }
 
+
+if (/^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA || "")) await writeFile(new URL("release.json", output), JSON.stringify({commit:process.env.GITHUB_SHA})+"\n");
