@@ -349,6 +349,7 @@
 }
 </style>
 <script defer src="./hb-shell.js?v=0bc5b0b2a7df567c"></script>
+<script defer src="./hb-controls.js"></script>
 <link rel="stylesheet" href="./hb-shell.css?v=d3725f2265d3f2e9">
 <link rel="icon" href="./hb-official.jpg"></head>
 <body>
@@ -3455,6 +3456,12 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   continuityRun.addEventListener('click',()=>setContinuityRunning(!continuityRunning));
   continuityHud.querySelector('[data-continuity-reset]').addEventListener('click',resetContinuity);
   function applyDrawingTheme(){
+    if(!applyDrawingTheme.initialized){
+      applyDrawingTheme.initialized=true;
+      try{const saved=localStorage.getItem('adigunaiautocad-theme');if(saved==='light'||saved==='dark')state.theme=saved;}catch{}
+    }
+    document.documentElement.dataset.hbTheme=state.theme;
+    try{localStorage.setItem('adigunaiautocad-theme',state.theme);}catch{}
     const dark=state.theme==='dark';
     wrap.classList.toggle('dark-paper',dark);
     drawing.style.background=dark?(floatingLayout?'#070e1f':'#17202a'):'#fff';
@@ -4614,6 +4621,7 @@ function renderCustomSheetNavigation(){if(state.projectModel){$('#newSheet').hid
   addEventListener('hashchange',updateRoute);
   addEventListener('popstate',updateRoute);
   updateRoute();
+  window.addEventListener('hb-theme-toggle',()=>runAction('theme'));
   window.addEventListener('beforeunload',e=>{flushBrowserDraft();if(!dirty)return;e.preventDefault();e.returnValue='';});
 })();
     {
