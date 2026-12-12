@@ -51,6 +51,7 @@ const { chromium } = require('playwright');
       await page.locator('#hb-company-header .hb-studio-link').click();
       await page.locator('#openCommands').click();
       await page.locator('#commandSearch').fill('fit drawing');
+      assert.equal(await page.locator('#commandList .command-item:not([hidden])').count(), 1, 'typing must filter real native command results');
       await page.locator('#commandList [data-search="fit drawing to view"]').click();
       assert.equal(await page.locator('#commands').evaluate(node => node.open), false);
       const search = await page.locator('#openCommands').boundingBox();
