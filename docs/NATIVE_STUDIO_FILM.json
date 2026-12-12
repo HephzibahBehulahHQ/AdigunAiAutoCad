@@ -66,5 +66,5 @@
     "terminal-catalog.js": "7b339681c2d28e442fb2cfaaa475c0f07b0e8957713dc7f019f13f68e4da9708",
     "examples/real-projects/s7-1200-io-loopback.adigun.json": "beae0f28b269ebafff5a7c4fd5b5e119be0847d4d5370f699f70a49aa942283e"
   },
-  "captureNote": "Final desktop native interface captured after expanded-workspace grid fix. Subsequent change compacts native toolbar only below 1100px and updates asset version queries; recorded 1440px interface and real models unchanged. Follow-up repairs the existing command-palette selector from a single element to a list; film does not use this palette and its recorded interface/workflow is unchanged. Final portrait-only disclosure anchor correction below430px does not change the recorded desktop viewport."
+  "captureNote": "Final desktop native interface captured after expanded-workspace grid fix. Subsequent change compacts native toolbar only below 1100px and updates asset version queries; recorded 1440px interface and real models unchanged. Follow-up repairs the existing command-palette selector from a single element to a list; film does not use this palette and its recorded interface/workflow is unchanged. Final portrait-only disclosure anchor correction below430px does not change the recorded desktop viewport. Existing BOT popup position-clamp follow-up changes no recorded workflow or model."
 }

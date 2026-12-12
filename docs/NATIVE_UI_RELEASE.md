@@ -7,3 +7,5 @@ The shared landing language selector delegates to the existing native locale sel
 The default overview reserves space for the company header and a compact official-links footer. Longer reference material and the native workflow film open in an explicit closable dialog. The existing compact native canvas remains the default; Open full workspace is an existing user choice. Native command search opens genuine tools. Production account controls use the existing Worker gateway and authorised server trial; no browser-local substitute is introduced.
 
 This scoped interface release does not claim completion of the broader formal 50-project / 5000-qualifying-sheet client library target. Existing validation reports remain authoritative. Native examples and component-bank sources are preserved.
+
+The existing native BOT window now clamps its full bounds after viewport changes, so remembered desktop positions cannot place Close outside a rotated phone viewport. This change only affects window positioning; no assistant request or AI-service behavior is changed.

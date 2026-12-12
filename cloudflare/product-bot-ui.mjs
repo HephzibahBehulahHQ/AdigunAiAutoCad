@@ -80,8 +80,8 @@ function saveWindowState() {
 function clampPosition(left, top) {
   const rect = panel.getBoundingClientRect();
   return {
-    left: Math.min(Math.max(0, left), Math.max(0, innerWidth - Math.min(rect.width, 80))),
-    top: Math.min(Math.max(0, top), Math.max(0, innerHeight - Math.min(rect.height, 56))),
+    left: Math.min(Math.max(0, left), Math.max(0, innerWidth - rect.width)),
+    top: Math.min(Math.max(0, top), Math.max(0, innerHeight - rect.height)),
   };
 }
 

@@ -48,6 +48,22 @@ const { chromium } = require('playwright');
       assert.equal(await page.locator('#hbLanguage').inputValue(), 'de');
       assert.equal(await page.locator('html').getAttribute('data-hb-theme'), theme);
       await page.locator('#hbLanguage').selectOption('en');
+      await page.addStyleTag({ url: address + 'cloudflare/product-bot-ui.css' });
+      await page.addScriptTag({ type: 'module', url: address + 'cloudflare/product-bot-ui.mjs' });
+      await page.locator('.adigun-bot-launch').click();
+      await page.waitForTimeout(300);
+      const popup = await page.locator('#adigun-bot-panel').boundingBox();
+      assert(popup && popup.x >= 0 && popup.y >= 0 && popup.x + popup.width <= width + 1 && popup.y + popup.height <= height + 1, 'remembered native popup must fit the current viewport');
+      await page.locator('#adigun-bot-panel [data-close]').click();
+      assert.equal(await page.locator('#adigun-bot-panel').isVisible(), false);
+      if (width === 1440) {
+        await page.setViewportSize({ width: 844, height: 390 });
+        await page.locator('.adigun-bot-launch').click();
+        const rotated = await page.locator('#adigun-bot-panel').boundingBox();
+        assert(rotated && rotated.x >= 0 && rotated.y >= 0 && rotated.x + rotated.width <= 845 && rotated.y + rotated.height <= 391, 'a closed desktop popup must reopen fully visible after rotation');
+        await page.locator('#adigun-bot-panel [data-close]').click();
+        await page.setViewportSize({ width, height });
+      }
       await page.locator('#hb-company-header .hb-studio-link').click();
       await page.locator('#openCommands').click();
       await page.locator('#commandSearch').fill('fit drawing');
