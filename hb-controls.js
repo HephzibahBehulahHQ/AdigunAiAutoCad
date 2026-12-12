@@ -23,6 +23,12 @@
   language.onchange=()=>{nativeLanguage.value=language.value;nativeLanguage.dispatchEvent(new Event('change',{bubbles:true}));};
   const guide=document.querySelector('.overview-guide');const dialog=document.createElement('dialog');dialog.id='hbReference';
   const close=document.createElement('button');close.type='button';close.onclick=()=>dialog.close();dialog.append(close,guide);document.body.append(dialog);
+  const film=document.createElement('section');
+  const filmTitle=document.createElement('h2');filmTitle.textContent='Native S7-1200 workflow';
+  const video=document.createElement('video');video.controls=true;video.preload='none';video.poster='./media/autocad-native-studio-poster.png';video.src='./media/autocad-native-studio.mp4';video.setAttribute('playsinline','');
+  const captions=document.createElement('track');captions.kind='captions';captions.srclang='en';captions.label='English';captions.src='./media/autocad-native-studio.vtt';captions.default=true;video.append(captions);
+  const download=document.createElement('a');download.href=video.src;download.download='autocad-native-studio.mp4';download.textContent='Download native workflow film (MP4)';
+  film.append(filmTitle,video,download);dialog.append(film);dialog.addEventListener('close',()=>video.pause());
   const help=document.createElement('button');help.type='button';help.id='hbReferenceOpen';help.onclick=()=>dialog.showModal();document.querySelector('#hb-company-footer').insertBefore(help,document.querySelector('.hb-social-links'));
   function update(){
     const c=copy[nativeLanguage.value]||copy.en;

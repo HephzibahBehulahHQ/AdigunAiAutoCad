@@ -10,6 +10,7 @@ on:
       - ".github/workflows/cloudflare-worker.yml"
       - "scripts/stage-account-preview.mjs"
       - "index.html"
+      - "media/**"
       - "hb-shell.js"
       - "hb-controls.js"
       - "hb-shell.css"

@@ -7,6 +7,7 @@ const assets = [
   ".well-known/hb-product.json",
   "index.html", "hb-controls.js", "hb-shell.js", "hb-shell.css", "hb-official.jpg", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
   "service-worker.js", "CNAME", ".nojekyll",
+  "media/autocad-native-studio.mp4", "media/autocad-native-studio-poster.png", "media/autocad-native-studio.vtt",
   "docs/reports/project-library-validation.json",
 
   "examples/real-projects/library.json",
