@@ -54,6 +54,14 @@ const { chromium } = require('playwright');
       assert.equal(await page.locator('#commandList .command-item:not([hidden])').count(), 1, 'typing must filter real native command results');
       await page.locator('#commandList [data-search="fit drawing to view"]').click();
       assert.equal(await page.locator('#commands').evaluate(node => node.open), false);
+      if (width <= 430) {
+        const clear = await page.evaluate(() => {
+          const menu = document.querySelector('.studio-chrome-menu').getBoundingClientRect();
+          const dock = document.querySelector('#studioComponentDock').getBoundingClientRect();
+          return menu.bottom <= dock.top || menu.top >= dock.bottom || menu.right <= dock.left || menu.left >= dock.right;
+        });
+        assert(clear, 'Canvas panels must not cover quick component controls');
+      }
       const search = await page.locator('#openCommands').boundingBox();
       assert(search && search.x >= 0 && search.x + search.width <= width && search.y + search.height <= height);
       if (width === 1440) {
