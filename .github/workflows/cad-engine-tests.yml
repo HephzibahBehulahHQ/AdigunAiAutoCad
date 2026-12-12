@@ -21,6 +21,7 @@ on:
       - ".github/workflows/cloudflare-worker.yml"
       - "index.html"
       - "hb-shell.js"
+      - "hb-controls.js"
       - "hb-shell.css"
       - "hb-official.jpg"
       - "service-worker.js"

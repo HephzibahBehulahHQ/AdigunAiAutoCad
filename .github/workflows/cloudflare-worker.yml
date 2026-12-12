@@ -11,6 +11,7 @@ on:
       - "scripts/stage-account-preview.mjs"
       - "index.html"
       - "hb-shell.js"
+      - "hb-controls.js"
       - "hb-shell.css"
       - "hb-official.jpg"
       - "terminal-catalog.js"
