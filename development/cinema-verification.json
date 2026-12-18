@@ -1,0 +1,63 @@
+{
+  "scope": "Cinematic frontend, real native CadEngine-derived S7 connectivity, source-backed JSON export and unchanged local Studio entry. Optional live account/BOT and cross-user services are not certified.",
+  "checks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "actualCabinet1080": true,
+      "ownNative1440x900": true,
+      "pauseLocaleScenePersistence": true,
+      "fourLanguagesThemes": true,
+      "actualProjects": 14,
+      "nativeTraceTwoWiresThreePins": true,
+      "realIoRows": 50,
+      "zoomReset": true,
+      "nativeDocumentUnchanged": true,
+      "nativeControlsFit": true,
+      "skipFocusMovieContinues": true,
+      "nativeEntryReturn": true,
+      "allControlsHit": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "actualCabinet1080": true,
+      "ownNative1440x900": true,
+      "pauseLocaleScenePersistence": true,
+      "fourLanguagesThemes": true,
+      "actualProjects": 14,
+      "nativeTraceTwoWiresThreePins": true,
+      "realIoRows": 50,
+      "zoomReset": true,
+      "nativeDocumentUnchanged": true,
+      "nativeControlsFit": true,
+      "skipFocusMovieContinues": true,
+      "nativeEntryReturn": true,
+      "allControlsHit": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "actualCabinet1080": true,
+      "ownNative1440x900": true,
+      "pauseLocaleScenePersistence": true,
+      "fourLanguagesThemes": true,
+      "actualProjects": 14,
+      "nativeTraceTwoWiresThreePins": true,
+      "realIoRows": 50,
+      "zoomReset": true,
+      "nativeDocumentUnchanged": true,
+      "nativeControlsFit": true,
+      "skipFocusMovieContinues": true,
+      "nativeEntryReturn": true,
+      "allControlsHit": true
+    },
+    {
+      "reducedMotionInitiallyPaused": true,
+      "userExplicitPlayWorks": true,
+      "dynamicReducedMotionPauses": true
+    }
+  ],
+  "errors": [],
+  "status": "passed"
+}
