@@ -5,7 +5,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 (async () => {
   const root = path.resolve(__dirname, '..');
-  const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mjs': 'text/javascript' };
+  const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mjs': 'text/javascript', '.webm':'video/webm', '.mp4':'video/mp4', '.png':'image/png', '.jpg':'image/jpeg', '.vtt':'text/vtt', '.txt':'text/plain' };
   const server = http.createServer((request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     const file = path.resolve(root, pathname === '/' ? 'index.html' : '.' + pathname);

@@ -464,6 +464,7 @@ async function verifyDraftShortcuts(page,address){
   await click(150,280);
   await click(280,266);
   await page.keyboard.up('Control');
+  await page.waitForFunction(()=>JSON.stringify([...document.querySelectorAll('#userDrawings .selected-object')].map(node=>node.dataset.object).sort())===JSON.stringify(['arrange-1','arrange-2','arrange-3'])).catch(async error=>{console.error('Native alignment selection',await page.evaluate(()=>({selected:[...document.querySelectorAll('#userDrawings .selected-object')].map(n=>n.dataset.object),classes:document.body.className,overviewHidden:document.querySelector('#overview').hidden,view:document.querySelector('#drawing').getAttribute('viewBox')})));await page.screenshot({path:require('node:os').tmpdir()+'/aiautocad-native-align-failure.png'});throw error;});
   await button('Align top edges').click();
   assert.match(await object('arrange-2').getAttribute('d'),/^M140 266/);
   await button('Distribute horizontally').click();
@@ -882,7 +883,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
 }, async () => {
   const { chromium } = require('playwright');
   const root = path.resolve(__dirname);
-  const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
+  const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.css': 'text/css; charset=utf-8', '.webm': 'video/webm', '.mp4': 'video/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.vtt': 'text/vtt', '.txt': 'text/plain' };
   let shellOutage = false;
   const outageRequests = new Set();
   const server = http.createServer((request, response) => {
@@ -922,6 +923,11 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       });
     });
     const address = 'http://127.0.0.1:' + server.address().port + '/';
+    for(const asset of ['hb-shell.css','cinema.css']){
+      const response=await fetch(new URL(asset,address));
+      assert.equal(response.status,200,'Native browser test must serve its actual stylesheets');
+      assert.match(response.headers.get('content-type')||'',/^text\/css(?:;|$)/,'Native browser styles must use the real hosting MIME type: '+asset);
+    }
     const page = await context.newPage();
     await page.route('**/s7-1200-io-loopback.adigun.json', route => route.fulfill({ status: 503 }), { times: 1 });
     await page.goto(address);
