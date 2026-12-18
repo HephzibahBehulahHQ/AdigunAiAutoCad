@@ -39,7 +39,7 @@
     const enter=header.querySelector('.hb-studio-link');enter.textContent=document.body.classList.contains('hb-studio-mode')?c[4]:c[3];
     trace.textContent=c[trace.getAttribute('aria-pressed')==='true'?9:8];explanation.textContent=c[13];
     document.querySelector('#overviewSchematic').setAttribute('aria-label',c[12]);
-    help.textContent=c[10];close.textContent=c[11];dialog.setAttribute('aria-label',c[10]);document.querySelector('#guide-title').textContent=c[14];
+    help.textContent=c[10];help.title=c[10];help.setAttribute("aria-label",c[10]);close.textContent=c[11];dialog.setAttribute('aria-label',c[10]);document.querySelector('#guide-title').textContent=c[14];
   }
   nativeLanguage.addEventListener('change',update);
   new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-hb-theme','lang']});

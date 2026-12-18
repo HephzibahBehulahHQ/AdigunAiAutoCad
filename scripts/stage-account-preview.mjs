@@ -76,6 +76,7 @@ const version = createHash("sha256")
   .update(await readFile(new URL("cloudflare/product-bot-ui.css", root)))
   .update(await readFile(new URL("cinema.js", root)))
   .update(await readFile(new URL("cinema.css", root)))
+  .update(await readFile(new URL("hb-controls.js", root)))
   .update(await readFile(new URL("hb-shell.js", root)))
   .update(await readFile(new URL("hb-shell.css", root)))
   .digest("hex").slice(0, 12);

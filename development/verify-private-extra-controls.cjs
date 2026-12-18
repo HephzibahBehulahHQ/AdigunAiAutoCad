@@ -1,0 +1,16 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+(async()=>{
+ const site=await require('./private-site-transport.cjs').read(),origin=new URL(site.url).origin;
+ const browser=await chromium.launch({...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{}),args:['--no-sandbox']});
+ const report={scope:'Actual owner-private cinematic extra controls only; no native account/backend certification',checks:[],unexpectedOrigins:[]};
+ try{
+  const context=await browser.newContext({serviceWorkers:'block'});
+  await context.route('**/*',r=>{if(new URL(r.request().url()).origin!==origin){report.unexpectedOrigins.push(r.request().url());return r.abort();}return site.remote(r.request()).then(response=>r.fulfill(response));});
+  const page=await context.newPage();await page.goto(site.url);await page.locator('body.cinema-home').waitFor();
+  await page.locator('.cinema-dock button').nth(6).click();const credits=page.getByRole('dialog',{name:'About and credits',exact:true});assert(await credits.getByRole('link',{name:'Pixabay159674',exact:true}).isVisible());
+  const newPage=context.waitForEvent('page');await credits.getByRole('link',{name:'Pixabay Content License',exact:true}).click();const licence=await newPage;await licence.waitForLoadState('domcontentloaded');assert.match(await licence.locator('body').innerText(),/Pixabay|Content License/);assert.equal(new URL(licence.url()).origin,origin);await licence.close();await credits.locator('.cinema-dialog-head button').click();report.checks.push('Info and actual local licence document open/close');
+  await page.locator('.cinema-dock button').nth(2).click();await page.locator('#cinemaSearch .cinema-projects a').first().waitFor();await page.locator('#cinemaSearch input').fill('no-such-project-zzzz');assert.equal(await page.locator('#cinemaSearch .cinema-projects a').count(),0);await page.locator('#cinemaSearch .cinema-dialog-head button').click();await page.locator('.cinema-dock button').nth(4).click();assert.equal(await page.locator('#cinemaSearch input').inputValue(),'');assert.equal(await page.locator('#cinemaSearch .cinema-projects a').count(),14);await page.keyboard.press('Escape');report.checks.push('Native-project grid clears previous search and opens all14 real projects');
+  await page.locator('.cinema-dock button').nth(5).click();assert(await page.evaluate(()=>document.fullscreenEnabled));const fullscreen=page.getByRole('button',{name:'Fullscreen',exact:true});await fullscreen.click();await page.waitForFunction(()=>document.fullscreenElement===document.documentElement);await fullscreen.click();await page.waitForFunction(()=>!document.fullscreenElement);await page.locator('#cinemaSettings .cinema-dialog-head button').click();report.checks.push('Real browser fullscreen enters/exits from user controls');assert.deepEqual(report.unexpectedOrigins,[]);report.status='passed';await context.close();
+ }finally{await browser.close();report.status||='failed';fs.writeFileSync(path.join(__dirname,'private-extra-controls-verification.json'),JSON.stringify(report,null,2)+'\n');}
+ console.log(JSON.stringify(report));
+})().catch(e=>{console.error(e);process.exitCode=1;});

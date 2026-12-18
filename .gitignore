@@ -34,3 +34,5 @@ credentials.json
 /dist/
 /.openai/
 /.npm-cache/
+
+/preview-source.json

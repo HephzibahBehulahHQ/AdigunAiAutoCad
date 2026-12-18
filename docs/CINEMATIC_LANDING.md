@@ -32,3 +32,10 @@ A local test may set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium` to 
 ## Separate existing native sidebar repair
 
 Serving correct CSS MIME types in the full native browser test exposed the same original641×560 sidebar defect in both the baseline and cinematic candidate: Common parts tabs extended below the sidebar. A bounded short-workspace rule reserves sufficient Symbols/Macros row space when both native panels are open; Project Explorer stays internally scrollable and smaller panels retain overflow access. Native engines, models, formats, account and BOT source remain unchanged. All original collection-tab/layout assertions are retained. This is separate from the cinematic layout.
+
+
+## Responsive native controls and cinematic dialog dismissal
+
+At widths up to700px the existing native footer keeps every original destination and handler as a compact icon with its full accessible name and tooltip, including the original guide and BOT launcher. At up to430px only the duplicate grid-spacing status chip is suppressed in a maximized drawing; the actual Drawing Settings control/value and native zoom remain available. The unchanged90% open-canvas threshold is checked inside the real available application frame between the visible company header/footer.
+
+Each new cinematic dialog supports a single Escape, its close icon and backdrop dismissal, returning focus to the opening icon. Escape also closes a populated search input. This handling is scoped to these dialogs and does not alter native Studio keyboard shortcuts.

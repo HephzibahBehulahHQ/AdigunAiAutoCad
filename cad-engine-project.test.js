@@ -748,6 +748,7 @@ async function verifyToolbar(toolbarPage, address) {
     const launcher = await bot.boundingBox();
     const gear = await settingsIcon.boundingBox();
     assert.ok(dock && simulation && launcher && gear);
+    for(const box of[dock,simulation,launcher,gear])assert.ok(box.width>0&&box.height>0&&box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1,'Every native dock/control stays visible and reachable inside the viewport');
     assert.ok(gear.width <= 18 && gear.height <= 18 && gear.y >= 0,
       'Settings stays toolbar-sized at ' + viewport.width + 'px');
     assert.ok(simulation.x+simulation.width<=launcher.x || simulation.x>=launcher.x+launcher.width || simulation.y+simulation.height<=launcher.y || simulation.y>=launcher.y+launcher.height,
@@ -1457,8 +1458,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await clickDrawingPoint(280, 200);
     const bendJunction = wiringPage.locator('#userDrawings [data-wire-junction]');
     assert.equal(await bendJunction.count(), 1, 'wire can attach at an existing elbow');
-    assert.equal(await bendJunction.getAttribute('cx'), '280');
-    assert.equal(await bendJunction.getAttribute('cy'), '200');
+    assert.ok(Math.abs(Number(await bendJunction.getAttribute('cx')) - 280) < 0.001, 'elbow junction remains at drawing x280 within SVG float precision');
+    assert.ok(Math.abs(Number(await bendJunction.getAttribute('cy')) - 200) < 0.001, 'elbow junction remains at drawing y200 within SVG float precision');
     await wiringPage.keyboard.press('Control+z');
     await wiringPage.getByRole('button', { name: 'Select and move', exact: true }).click();
     await reopenedWire.dispatchEvent('click', { bubbles: true });
@@ -1482,8 +1483,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     });
     await wiringPage.waitForFunction(() => document.querySelector('#toast').textContent.includes('Project Junction.adigun.json opened.'));
     await bendJunction.waitFor();
-    assert.equal(await bendJunction.getAttribute('cx'), '280');
-    assert.equal(await bendJunction.getAttribute('cy'), '200');
+    assert.ok(Math.abs(Number(await bendJunction.getAttribute('cx')) - 280) < 0.001, 'elbow junction remains at drawing x280 within SVG float precision');
+    assert.ok(Math.abs(Number(await bendJunction.getAttribute('cy')) - 200) < 0.001, 'elbow junction remains at drawing y200 within SVG float precision');
     await wiringPage.locator('#maximize').click();
     await pin(terminalIds[0], 1).click();
     await wiringPage.locator('#drawing').focus();

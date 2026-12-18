@@ -1,0 +1,10 @@
+{
+  "scope": "Actual owner-private cinematic extra controls only; no native account/backend certification",
+  "checks": [
+    "Info and actual local licence document open/close",
+    "Native-project grid clears previous search and opens all14 real projects",
+    "Real browser fullscreen enters/exits from user controls"
+  ],
+  "unexpectedOrigins": [],
+  "status": "passed"
+}

@@ -59,5 +59,7 @@
     }
   ],
   "errors": [],
+  "baseURL": "http://127.0.0.1:33999/",
+  "transport": "Actual local product HTTP; outside origins blocked",
   "status": "passed"
 }
