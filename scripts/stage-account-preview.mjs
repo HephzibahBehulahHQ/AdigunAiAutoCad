@@ -5,8 +5,9 @@ const root = new URL("../", import.meta.url);
 const output = new URL("../.wrangler/account-assets/", import.meta.url);
 const assets = [
   ".well-known/hb-product.json",
-  "index.html", "hb-controls.js", "hb-shell.js", "hb-shell.css", "hb-official.jpg", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
+  "index.html", "cinema.js", "cinema.css", "hb-controls.js", "hb-shell.js", "hb-shell.css", "hb-official.jpg", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
   "service-worker.js", "CNAME", ".nojekyll",
+  "media/open-cabinet-inspection.webm", "media/open-cabinet-inspection.mp4", "media/open-cabinet-inspection.jpg", "media/open-cabinet-inspection.provenance.json", "media/Pixabay-license-reference.txt", "media/autocad-native-studio.webm", "media/native-film-provenance.json",
   "media/autocad-native-studio.mp4", "media/autocad-native-studio-poster.png", "media/autocad-native-studio.vtt",
   "docs/reports/project-library-validation.json",
 
@@ -73,6 +74,8 @@ const version = createHash("sha256")
   .update(await readFile(new URL("cloudflare/product-account-ui.css", root)))
   .update(await readFile(new URL("cloudflare/product-bot-ui.mjs", root)))
   .update(await readFile(new URL("cloudflare/product-bot-ui.css", root)))
+  .update(await readFile(new URL("cinema.js", root)))
+  .update(await readFile(new URL("cinema.css", root)))
   .update(await readFile(new URL("hb-shell.js", root)))
   .update(await readFile(new URL("hb-shell.css", root)))
   .digest("hex").slice(0, 12);

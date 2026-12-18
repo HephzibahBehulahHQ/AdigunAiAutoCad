@@ -35,7 +35,8 @@
     nav.setAttribute("aria-label", "Hephzibah Behulah brands");
     for (const [icon, name] of brands) {
       const a = make("a", "hb-brand-link");
-      a.href = company + "/products?brand=" + name;
+      a.href = company + "/brands/" + name.toLowerCase();
+      a.target = "_blank"; a.rel = "noreferrer";
       a.title = name;
       a.setAttribute("aria-label", name);
       const mark = make("span", "hb-brand-icon", icon);
