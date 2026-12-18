@@ -339,6 +339,25 @@ body.hb-studio-mode #app>#studioComponentDock,body.hb-studio-mode #app>#studioCo
   }
   body.hb-studio-mode #sidepanel #symbolsPanel{overflow-y:auto}
 }
+
+/* Keep every existing native footer destination on screen instead of placing
+   the BOT launcher beyond a horizontally overflowing text row. */
+@media(max-width:700px){
+  body.hb-studio-mode #hb-company-footer{padding:3px 4px;gap:2px;overflow:visible}
+  body.hb-studio-mode #hb-company-footer .hb-footer-identity{display:grid;place-items:center;flex:none;width:24px;min-width:24px;height:28px;font-size:0}
+  body.hb-studio-mode #hb-company-footer .hb-footer-identity::before{content:"";width:24px;height:18px;background:url('./hb-official.jpg') center/contain no-repeat}
+  body.hb-studio-mode #hbReferenceOpen{display:grid;place-items:center;flex:none;width:24px;min-width:24px;height:28px;min-height:28px;padding:0;font-size:0}
+  body.hb-studio-mode #hbReferenceOpen::after{content:"";width:17px;height:17px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
+  body.hb-studio-mode #hb-company-footer .hb-social-links{display:flex;flex:1 1 auto;gap:1px;margin:0;justify-content:center;overflow:visible}
+  body.hb-studio-mode #hb-company-footer .hb-social-link{display:grid;place-items:center;flex:none;box-sizing:border-box;width:24px;min-width:24px;height:28px;min-height:28px;padding:0;font-size:12px}
+  body.hb-studio-mode #hb-company-footer .hb-social-icon{display:inline}
+  body.hb-studio-mode #hb-company-footer .adigun-bot{margin-left:0}
+  body.hb-studio-mode #hb-company-footer .adigun-bot-launch{box-sizing:border-box;width:28px;min-width:28px;height:28px;min-height:28px;padding:2px}
+}
+@media(max-width:430px){
+  /* The real grid interval remains editable/readable in Drawing Settings. */
+  body.hb-studio-mode #app.floating-studio:has(.workspace.maximized) > .canvas-status #gridSpacing{display:none}
+}
 #hbReference video{display:block;width:100%;height:auto;max-height:65dvh;background:#07101e}
 
 html[data-hb-theme=light] #hb-company-header :is(#hbLanguage,#hbTheme,.hb-studio-link){background:#fff;color:#142a43}

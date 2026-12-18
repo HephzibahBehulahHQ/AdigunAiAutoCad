@@ -1,6 +1,6 @@
 {
   "product": "AdigunAiAutoCad",
-  "canonicalSource": "14451d8d3c4c3e9602a9e795a560339aa06f644f",
+  "canonicalSource": "aa5c4fc4a84fda91208434ca5e3195f2d931f82e",
   "canonicalRepository": "HephzibahBehulahHQ/AdigunAiAutoCad",
   "scope": "Independent owner-private static native frontend review, not configured account/BOT/report-stream services. All preview runtime files are local. Full canonical backend/source/inventories stay preserved in the product repository.",
   "files": [
@@ -22,7 +22,7 @@
     },
     {
       "path": "cinema.js",
-      "sha256": "c465e1108dd50fb3a63d146ac1ad244bbf6aab041da2dd1df3d7904eb3577d39"
+      "sha256": "94d42b314fa2bb765773935f98135bc565ffcb8e7237edf52a576de4b74a2a25"
     },
     {
       "path": "docs/HELP.md",
@@ -98,7 +98,7 @@
     },
     {
       "path": "hb-controls.js",
-      "sha256": "57e43b1b77f05331896ba95eb17b02f064f70c6ef8f0bcdb6873b6a4102139c4"
+      "sha256": "a039d8e6f7a0f5dfc321e2eab3b4737720970c653fbe5bda7aab85612d411875"
     },
     {
       "path": "hb-official.jpg",
@@ -106,15 +106,15 @@
     },
     {
       "path": "hb-shell.css",
-      "sha256": "c7c747f169d7086ca7fbc8244c41119533e48fdf822b7f402689deab94ff2007"
+      "sha256": "8d167c2810d089055a10aea94efcc12eae4b5d535fe5a96125f0d79310bd594e"
     },
     {
       "path": "hb-shell.js",
-      "sha256": "b1ef0dc940809a92ce1ced990503924772bd5046b0df4cea87a5c93346772156"
+      "sha256": "eae5a26c46b78524def83889a475a96790a55a0983f20cd6b05b6c3b51e2b365"
     },
     {
       "path": "index.html",
-      "sha256": "f37e0672c527703f9a20b64efb82b956a6f6d43bec38eec4602727a303f2fb75"
+      "sha256": "fc253d391089dce728b31cc9f9e1361ef47bfcad6ecd6a0f7bcd6b777bb2c8ea"
     },
     {
       "path": "media/Pixabay-license-reference.txt",
@@ -158,7 +158,7 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "da745ff35895fb5bdf46332f521306cd4203a95a2f474ae504ff18fd9342496d"
+      "sha256": "7422d110df27390d531847d28e1231ef80135271cd5da8169139fc2e54ef364d"
     },
     {
       "path": "terminal-catalog.js",
