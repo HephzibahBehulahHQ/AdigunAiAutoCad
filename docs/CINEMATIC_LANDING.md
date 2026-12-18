@@ -28,3 +28,7 @@ Production still uses the existing Worker and its staged account/BOT integration
 - `node scripts/product-release-gate.mjs --manifest=development/product-release-evidence.json` checks record structure; adding `--release` must reject pending evidence.
 
 A local test may set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium` to use the existing system browser. Required CI retains its original pinned Playwright/Chromium installation and every native/auth/export assertion. Test fixtures are not production service certification.
+
+## Separate existing native sidebar repair
+
+Serving correct CSS MIME types in the full native browser test exposed the same original641×560 sidebar defect in both the baseline and cinematic candidate: Common parts tabs extended below the sidebar. A bounded short-workspace rule reserves sufficient Symbols/Macros row space when both native panels are open; Project Explorer stays internally scrollable and smaller panels retain overflow access. Native engines, models, formats, account and BOT source remain unchanged. All original collection-tab/layout assertions are retained. This is separate from the cinematic layout.

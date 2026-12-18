@@ -330,6 +330,15 @@ html[data-hb-theme=light] #overview{background:#edf3f8;color:#142a43}html[data-h
 @media(max-width:700px){.overview-hero>div>.studio-pill{display:none!important}}
 
 body.hb-studio-mode #app>#studioComponentDock,body.hb-studio-mode #app>#studioContinuity{position:absolute!important}
+
+/* Existing native short-workspace fix: keep component collection tabs inside
+   the sidebar when Project Explorer and Symbols/Macros are both open. */
+@media(max-height:650px){
+  body.hb-studio-mode #sidepanel:has(#projectPanel:not([hidden])):has(#symbolsPanel:not([hidden])){
+    grid-template-rows:minmax(60px,1fr) minmax(min(235px,calc(100% - 60px)),2fr);
+  }
+  body.hb-studio-mode #sidepanel #symbolsPanel{overflow-y:auto}
+}
 #hbReference video{display:block;width:100%;height:auto;max-height:65dvh;background:#07101e}
 
 html[data-hb-theme=light] #hb-company-header :is(#hbLanguage,#hbTheme,.hb-studio-link){background:#fff;color:#142a43}
