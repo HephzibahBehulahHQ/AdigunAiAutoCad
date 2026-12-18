@@ -600,11 +600,25 @@ async function verifyPlcLoopback(page,address){
   await page.close({runBeforeUnload:false});
 }
 
+async function assertNativeCompanyFrame(page) {
+  const geometry=await page.evaluate(()=>{
+    const pick=selector=>{const n=document.querySelector(selector),r=n.getBoundingClientRect(),c=getComputedStyle(n);return{x:r.x,y:r.y,width:r.width,height:r.height,visible:r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'};};
+    return{header:pick('#hb-company-header'),app:pick('#app'),footer:pick('#hb-company-footer'),viewport:{width:innerWidth,height:innerHeight}};
+  });
+  const{header,app,footer,viewport}=geometry;
+  assert(header.visible&&footer.visible&&app.visible,'Existing company chrome and native frame must all be visible');
+  assert(header.height>=30&&footer.height>=28&&app.height>=viewport.height*.6,'Native frame may not shrink to a token area');
+  assert(Math.abs(header.x)<=1&&Math.abs(header.y)<=1&&Math.abs(header.width-viewport.width)<=1,JSON.stringify(geometry));
+  assert(Math.abs(app.x)<=1&&Math.abs(app.width-viewport.width)<=1&&Math.abs(app.y-header.y-header.height)<=1,JSON.stringify(geometry));
+  assert(Math.abs(footer.x)<=1&&Math.abs(footer.width-viewport.width)<=1&&Math.abs(footer.y-app.y-app.height)<=1&&Math.abs(footer.y+footer.height-viewport.height)<=1,JSON.stringify(geometry));
+  return{x:app.x,y:app.y,width:app.width,height:app.height};
+}
+
 async function verifyFullWorkspacePlacement(page, address) {
   await page.goto(address+'#studio');
   const canvas = page.locator('#drawing');
   const initialBounds = await canvas.boundingBox();
-  assert.deepEqual(initialBounds, { x: 0, y: 0, ...page.viewportSize() });
+  assert.deepEqual(initialBounds,await assertNativeCompanyFrame(page),'Native canvas fills the real frame between visible company bars');
   assert.equal(await page.getByRole('toolbar', { name: 'Drawing commands' }).isVisible(), true);
   assert.equal(await page.locator('#sidepanel').isVisible(), false);
   await page.getByRole('button', { name: 'Symbol library', exact: true }).click();
@@ -617,7 +631,7 @@ async function verifyFullWorkspacePlacement(page, address) {
   for (const [part, column] of [[terminal, 0.28], [relay, 0.72]]) {
     await page.locator('#symbolSearch').fill(engine.component(part.id).manufacturerPartNumber);
     await page.locator('#symbolList [data-insert="' + part.id + '"]').click();
-    await page.mouse.click(initialBounds.width * column, initialBounds.height * 0.45);
+    await page.mouse.click(initialBounds.x+initialBounds.width * column, initialBounds.y+initialBounds.height * 0.45);
     const placed = page.locator('#userDrawings > .selected-object[data-object]');
     await placed.waitFor();
     const geometry = await placed.evaluate(node => {
@@ -641,7 +655,7 @@ async function verifyFullWorkspacePlacement(page, address) {
   await page.getByRole("button", { name: "Collapse sidebar", exact: true }).click();
   await page.locator("#closeRightPanel").click();
   for (const pins of terminalPoints) {
-    const target = pins.find(({ x, y }) => x > 40 && x < initialBounds.width - 40 && y > 180 && y < initialBounds.height - 80);
+    const target = pins.find(({ x, y }) => x > initialBounds.x+40 && x < initialBounds.x+initialBounds.width - 40 && y > initialBounds.y+180 && y < initialBounds.y+initialBounds.height - 80);
     assert.ok(target, "a real terminal is visible on the default canvas");
     await page.mouse.click(target.x, target.y);
   }
@@ -736,29 +750,31 @@ async function verifyToolbar(toolbarPage, address) {
     assert.ok(dock && simulation && launcher && gear);
     assert.ok(gear.width <= 18 && gear.height <= 18 && gear.y >= 0,
       'Settings stays toolbar-sized at ' + viewport.width + 'px');
-    assert.ok(simulation.x + simulation.width <= launcher.x,
-      'BOT does not obscure the continuity controls at ' + viewport.width + 'px');
+    assert.ok(simulation.x+simulation.width<=launcher.x || simulation.x>=launcher.x+launcher.width || simulation.y+simulation.height<=launcher.y || simulation.y>=launcher.y+launcher.height,
+      'BOT and continuity controls have no two-dimensional overlap at ' + viewport.width + 'px');
     assert.ok(dock.height <= 76);
     assert.ok(dock.x + dock.width <= simulation.x || dock.y + dock.height <= simulation.y,
       'the component dock and simulation controls do not overlap at ' + viewport.width + 'px');
+    await assertNativeCompanyFrame(toolbarPage);
     const layout = await toolbarPage.evaluate(() => {
       const drawing = document.querySelector('#drawing').getBoundingClientRect();
+      const frame = document.querySelector('#app').getBoundingClientRect();
       const selectors = ['.topbar', '.editor-tabs', '#studioComponentDock', '#studioContinuity', '.adigun-bot-launch',
         '.canvas-status #coordinates', '.canvas-status .status-chip'];
       // Sum the clipped rectangles as a conservative upper bound, even if they overlap.
       const covered = [...document.querySelectorAll(selectors.join(','))].reduce((area, control) => {
         const box = control.getBoundingClientRect();
-        const width = Math.max(0, Math.min(box.right, innerWidth) - Math.max(box.left, 0));
-        const height = Math.max(0, Math.min(box.bottom, innerHeight) - Math.max(box.top, 0));
+        const width = Math.max(0, Math.min(box.right, drawing.right) - Math.max(box.left, drawing.left));
+        const height = Math.max(0, Math.min(box.bottom, drawing.bottom) - Math.max(box.top, drawing.top));
         return area + width * height;
       }, 0);
       return {
-        fullViewport: drawing.left === 0 && drawing.top === 0
-          && drawing.width === innerWidth && drawing.height === innerHeight,
-        openRatio: 1 - covered / (innerWidth * innerHeight)
+        fullViewport: drawing.left === frame.left && drawing.top === frame.top
+          && drawing.width === frame.width && drawing.height === frame.height,
+        openRatio: 1 - covered / (drawing.width * drawing.height)
       };
     });
-    assert.ok(layout.fullViewport, 'drawing fills ' + viewport.width + '×' + viewport.height);
+    assert.ok(layout.fullViewport, 'drawing fills the native frame at ' + viewport.width + '×' + viewport.height);
     assert.ok(layout.openRatio >= 0.9,
       `${viewport.width}×${viewport.height} has ${(100 * layout.openRatio).toFixed(1)}% open canvas`);
   }
