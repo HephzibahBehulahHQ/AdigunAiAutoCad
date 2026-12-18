@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "product": "AdigunAiAutoCad",
+  "instruction": "Product-local thirteen-gate record for this cinematic preview. All gates pending until concrete evidence/review. Original strict client library-scale release remains open; no account/backend or hardware certification is claimed.",
+  "gates": [
+    {
+      "id": "cinematic-clean",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "educational-product-truth",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "native-learning",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "functional-controls",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "native-studio-data",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "four-languages-themes",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "standalone-files-build",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "backend-ownership",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "privacy-auth",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "licensed-media",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "responsive-accessibility-motion",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "free-services",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    },
+    {
+      "id": "interactive-owner-review",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "Replace with product-specific scope, actual commands, human review and local evidence paths. Do not mark passed from a screenshot or another product\u2019s results.",
+      "evidence": []
+    }
+  ],
+  "postRelease": {
+    "status": "pending",
+    "requiredEvidence": "Exact deployed source revision, existing publisher result and actual public route/core behavior; record only after release."
+  }
+}

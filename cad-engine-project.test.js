@@ -464,6 +464,7 @@ async function verifyDraftShortcuts(page,address){
   await click(150,280);
   await click(280,266);
   await page.keyboard.up('Control');
+  await page.waitForFunction(()=>JSON.stringify([...document.querySelectorAll('#userDrawings .selected-object')].map(node=>node.dataset.object).sort())===JSON.stringify(['arrange-1','arrange-2','arrange-3'])).catch(async error=>{console.error('Native alignment selection',await page.evaluate(()=>({selected:[...document.querySelectorAll('#userDrawings .selected-object')].map(n=>n.dataset.object),classes:document.body.className,overviewHidden:document.querySelector('#overview').hidden,view:document.querySelector('#drawing').getAttribute('viewBox')})));await page.screenshot({path:require('node:os').tmpdir()+'/aiautocad-native-align-failure.png'});throw error;});
   await button('Align top edges').click();
   assert.match(await object('arrange-2').getAttribute('d'),/^M140 266/);
   await button('Distribute horizontally').click();
@@ -495,6 +496,7 @@ async function verifyDraftShortcuts(page,address){
 
 async function verifyPlcLoopback(page,address){
   await page.goto(address);
+  await page.locator('.cinema-dock button').first().click();
   const previewWire=page.locator('#overviewSchematic [data-preview-wire="loopback-di"]');
   await previewWire.waitFor();
   const previewRoute=await previewWire.getAttribute('d');
@@ -513,7 +515,8 @@ async function verifyPlcLoopback(page,address){
   const savedPath=await wire.getAttribute('d');
   await page.getByRole('link',{name:'Back to Overview'}).click();
   await page.waitForURL(address);
-  await page.getByRole('link',{name:'Launch Studio'}).click();
+  if(await page.locator('#cinemaLesson').evaluate(n=>n.open))await page.locator('#cinemaLesson .cinema-dialog-head button').click();
+  await page.locator('.cinema-enter').click();
   await page.waitForURL(address+'#studio');
   assert.equal(await wire.getAttribute('d'),savedPath,'switching views preserves the unsaved route');
   await page.keyboard.press('Control+Shift+S');
@@ -597,11 +600,25 @@ async function verifyPlcLoopback(page,address){
   await page.close({runBeforeUnload:false});
 }
 
+async function assertNativeCompanyFrame(page) {
+  const geometry=await page.evaluate(()=>{
+    const pick=selector=>{const n=document.querySelector(selector),r=n.getBoundingClientRect(),c=getComputedStyle(n);return{x:r.x,y:r.y,width:r.width,height:r.height,visible:r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'};};
+    return{header:pick('#hb-company-header'),app:pick('#app'),footer:pick('#hb-company-footer'),viewport:{width:innerWidth,height:innerHeight}};
+  });
+  const{header,app,footer,viewport}=geometry;
+  assert(header.visible&&footer.visible&&app.visible,'Existing company chrome and native frame must all be visible');
+  assert(header.height>=30&&footer.height>=28&&app.height>=viewport.height*.6,'Native frame may not shrink to a token area');
+  assert(Math.abs(header.x)<=1&&Math.abs(header.y)<=1&&Math.abs(header.width-viewport.width)<=1,JSON.stringify(geometry));
+  assert(Math.abs(app.x)<=1&&Math.abs(app.width-viewport.width)<=1&&Math.abs(app.y-header.y-header.height)<=1,JSON.stringify(geometry));
+  assert(Math.abs(footer.x)<=1&&Math.abs(footer.width-viewport.width)<=1&&Math.abs(footer.y-app.y-app.height)<=1&&Math.abs(footer.y+footer.height-viewport.height)<=1,JSON.stringify(geometry));
+  return{x:app.x,y:app.y,width:app.width,height:app.height};
+}
+
 async function verifyFullWorkspacePlacement(page, address) {
   await page.goto(address+'#studio');
   const canvas = page.locator('#drawing');
   const initialBounds = await canvas.boundingBox();
-  assert.deepEqual(initialBounds, { x: 0, y: 0, ...page.viewportSize() });
+  assert.deepEqual(initialBounds,await assertNativeCompanyFrame(page),'Native canvas fills the real frame between visible company bars');
   assert.equal(await page.getByRole('toolbar', { name: 'Drawing commands' }).isVisible(), true);
   assert.equal(await page.locator('#sidepanel').isVisible(), false);
   await page.getByRole('button', { name: 'Symbol library', exact: true }).click();
@@ -614,7 +631,7 @@ async function verifyFullWorkspacePlacement(page, address) {
   for (const [part, column] of [[terminal, 0.28], [relay, 0.72]]) {
     await page.locator('#symbolSearch').fill(engine.component(part.id).manufacturerPartNumber);
     await page.locator('#symbolList [data-insert="' + part.id + '"]').click();
-    await page.mouse.click(initialBounds.width * column, initialBounds.height * 0.45);
+    await page.mouse.click(initialBounds.x+initialBounds.width * column, initialBounds.y+initialBounds.height * 0.45);
     const placed = page.locator('#userDrawings > .selected-object[data-object]');
     await placed.waitFor();
     const geometry = await placed.evaluate(node => {
@@ -638,7 +655,7 @@ async function verifyFullWorkspacePlacement(page, address) {
   await page.getByRole("button", { name: "Collapse sidebar", exact: true }).click();
   await page.locator("#closeRightPanel").click();
   for (const pins of terminalPoints) {
-    const target = pins.find(({ x, y }) => x > 40 && x < initialBounds.width - 40 && y > 180 && y < initialBounds.height - 80);
+    const target = pins.find(({ x, y }) => x > initialBounds.x+40 && x < initialBounds.x+initialBounds.width - 40 && y > initialBounds.y+180 && y < initialBounds.y+initialBounds.height - 80);
     assert.ok(target, "a real terminal is visible on the default canvas");
     await page.mouse.click(target.x, target.y);
   }
@@ -731,31 +748,34 @@ async function verifyToolbar(toolbarPage, address) {
     const launcher = await bot.boundingBox();
     const gear = await settingsIcon.boundingBox();
     assert.ok(dock && simulation && launcher && gear);
+    for(const box of[dock,simulation,launcher,gear])assert.ok(box.width>0&&box.height>0&&box.x>=0&&box.y>=0&&box.x+box.width<=viewport.width+1&&box.y+box.height<=viewport.height+1,'Every native dock/control stays visible and reachable inside the viewport');
     assert.ok(gear.width <= 18 && gear.height <= 18 && gear.y >= 0,
       'Settings stays toolbar-sized at ' + viewport.width + 'px');
-    assert.ok(simulation.x + simulation.width <= launcher.x,
-      'BOT does not obscure the continuity controls at ' + viewport.width + 'px');
+    assert.ok(simulation.x+simulation.width<=launcher.x || simulation.x>=launcher.x+launcher.width || simulation.y+simulation.height<=launcher.y || simulation.y>=launcher.y+launcher.height,
+      'BOT and continuity controls have no two-dimensional overlap at ' + viewport.width + 'px');
     assert.ok(dock.height <= 76);
     assert.ok(dock.x + dock.width <= simulation.x || dock.y + dock.height <= simulation.y,
       'the component dock and simulation controls do not overlap at ' + viewport.width + 'px');
+    await assertNativeCompanyFrame(toolbarPage);
     const layout = await toolbarPage.evaluate(() => {
       const drawing = document.querySelector('#drawing').getBoundingClientRect();
+      const frame = document.querySelector('#app').getBoundingClientRect();
       const selectors = ['.topbar', '.editor-tabs', '#studioComponentDock', '#studioContinuity', '.adigun-bot-launch',
         '.canvas-status #coordinates', '.canvas-status .status-chip'];
       // Sum the clipped rectangles as a conservative upper bound, even if they overlap.
       const covered = [...document.querySelectorAll(selectors.join(','))].reduce((area, control) => {
         const box = control.getBoundingClientRect();
-        const width = Math.max(0, Math.min(box.right, innerWidth) - Math.max(box.left, 0));
-        const height = Math.max(0, Math.min(box.bottom, innerHeight) - Math.max(box.top, 0));
+        const width = Math.max(0, Math.min(box.right, drawing.right) - Math.max(box.left, drawing.left));
+        const height = Math.max(0, Math.min(box.bottom, drawing.bottom) - Math.max(box.top, drawing.top));
         return area + width * height;
       }, 0);
       return {
-        fullViewport: drawing.left === 0 && drawing.top === 0
-          && drawing.width === innerWidth && drawing.height === innerHeight,
-        openRatio: 1 - covered / (innerWidth * innerHeight)
+        fullViewport: drawing.left === frame.left && drawing.top === frame.top
+          && drawing.width === frame.width && drawing.height === frame.height,
+        openRatio: 1 - covered / (drawing.width * drawing.height)
       };
     });
-    assert.ok(layout.fullViewport, 'drawing fills ' + viewport.width + '×' + viewport.height);
+    assert.ok(layout.fullViewport, 'drawing fills the native frame at ' + viewport.width + '×' + viewport.height);
     assert.ok(layout.openRatio >= 0.9,
       `${viewport.width}×${viewport.height} has ${(100 * layout.openRatio).toFixed(1)}% open canvas`);
   }
@@ -880,7 +900,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
 }, async () => {
   const { chromium } = require('playwright');
   const root = path.resolve(__dirname);
-  const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
+  const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.css': 'text/css; charset=utf-8', '.webm': 'video/webm', '.mp4': 'video/mp4', '.png': 'image/png', '.jpg': 'image/jpeg', '.vtt': 'text/vtt', '.txt': 'text/plain' };
   let shellOutage = false;
   const outageRequests = new Set();
   const server = http.createServer((request, response) => {
@@ -904,7 +924,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
   let browser;
   try {
     await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
-    browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH} : {}), args: ['--no-sandbox'] });
     const context = await browser.newContext();
     await context.addInitScript(() => {
       window.__savedProjectWrites = [];
@@ -920,10 +940,16 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       });
     });
     const address = 'http://127.0.0.1:' + server.address().port + '/';
+    for(const asset of ['hb-shell.css','cinema.css']){
+      const response=await fetch(new URL(asset,address));
+      assert.equal(response.status,200,'Native browser test must serve its actual stylesheets');
+      assert.match(response.headers.get('content-type')||'',/^text\/css(?:;|$)/,'Native browser styles must use the real hosting MIME type: '+asset);
+    }
     const page = await context.newPage();
     await page.route('**/s7-1200-io-loopback.adigun.json', route => route.fulfill({ status: 503 }), { times: 1 });
     await page.goto(address);
-    await page.getByRole('heading', { name: /Draw the circuit/ }).waitFor();
+    await page.getByRole('heading', {name:'AdigunAiAutoCad',exact:true}).waitFor();
+    await page.locator('.cinema-dock button').first().click();
     const retryOverview = page.getByRole('button', { name: 'Retry preview' });
     await retryOverview.click();
     const overviewDrawing = page.locator('#overviewSchematic');
@@ -948,13 +974,15 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       await route.fulfill({ response, json: project });
     });
     await hiddenWiresPage.goto(address);
+    await hiddenWiresPage.locator('.cinema-dock button').first().click();
     const hiddenWiresPreview = hiddenWiresPage.locator('#overviewSchematic');
     await hiddenWiresPreview.waitFor();
     assert.equal(await hiddenWiresPreview.locator('[data-preview-wire]').count(), 0);
     assert.equal(await hiddenWiresPreview.locator('[data-preview-device]').count(), 4);
     await hiddenWiresPage.close();
     assert.equal(await page.locator('#app').isVisible(), false);
-    await page.getByRole('link', { name: 'Launch Studio' }).click();
+    if(await page.locator('#cinemaLesson').evaluate(n=>n.open))await page.locator('#cinemaLesson .cinema-dialog-head button').click();
+    await page.locator('.cinema-enter').click();
     await page.waitForURL(address+'#studio');
     assert.equal(context.pages().length, 1);
     await page.getByRole('link', { name: 'Back to Overview' }).click();
@@ -1031,7 +1059,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await page.locator('#newProjectName').fill('Browser local save test');
     await page.locator('#createProject').click();
     await page.getByRole('link', { name: 'Back to Overview' }).click();
-    await page.getByRole('link', { name: 'Launch Studio' }).click();
+    if(await page.locator('#cinemaLesson').evaluate(n=>n.open))await page.locator('#cinemaLesson .cinema-dialog-head button').click();
+    await page.locator('.cinema-enter').click();
     assert.match(await page.locator('#projectTree').innerText(), /Browser local save test/);
     assert.equal(await page.locator('#customSheetFrame').isVisible(), false, 'creating a project shows model space without a paper rectangle');
     assert.match(await page.locator('#draftingContext').innerText(), /Browser local save test · Add a sheet/);
@@ -1429,15 +1458,18 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await clickDrawingPoint(280, 200);
     const bendJunction = wiringPage.locator('#userDrawings [data-wire-junction]');
     assert.equal(await bendJunction.count(), 1, 'wire can attach at an existing elbow');
-    assert.equal(await bendJunction.getAttribute('cx'), '280');
-    assert.equal(await bendJunction.getAttribute('cy'), '200');
+    assert.ok(Number.isFinite(Number(await bendJunction.getAttribute('cx'))) && Math.abs(Number(await bendJunction.getAttribute('cx')) - 280) <= 0.001, 'elbow junction remains at drawing x280 within SVG float precision');
+    assert.ok(Number.isFinite(Number(await bendJunction.getAttribute('cy'))) && Math.abs(Number(await bendJunction.getAttribute('cy')) - 200) <= 0.001, 'elbow junction remains at drawing y200 within SVG float precision');
     await wiringPage.keyboard.press('Control+z');
     await wiringPage.getByRole('button', { name: 'Select and move', exact: true }).click();
     await reopenedWire.dispatchEvent('click', { bubbles: true });
     await wiringPage.getByRole('button', { name: 'Reconnect end' }).click();
     await clickDrawingPoint(280, 200);
     assert.equal(await bendJunction.count(), 1, 'reconnecting an endpoint creates a junction');
-    assert.match(await reopenedWire.getAttribute('d'), /L280 200$/);
+    const reconnectEnd = (await reopenedWire.getAttribute('d')).match(/L([-+\d.eE]+) ([-+\d.eE]+)$/);
+    assert.ok(reconnectEnd, 'reconnected wire retains a final line endpoint');
+    assert.ok(Number.isFinite(Number(reconnectEnd[1])) && Math.abs(Number(reconnectEnd[1]) - 280) <= 0.001, 'reconnected endpoint remains at drawing x280 within SVG float precision');
+    assert.ok(Number.isFinite(Number(reconnectEnd[2])) && Math.abs(Number(reconnectEnd[2]) - 200) <= 0.001, 'reconnected endpoint remains at drawing y200 within SVG float precision');
     assert.match(await wiringPage.locator('#toast').innerText(), /joined to the existing wire/);
     await wiringPage.keyboard.press('Control+Shift+S');
     await wiringPage.waitForFunction(() => window.__savedProjectWrites.length === 3);
@@ -1454,8 +1486,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     });
     await wiringPage.waitForFunction(() => document.querySelector('#toast').textContent.includes('Project Junction.adigun.json opened.'));
     await bendJunction.waitFor();
-    assert.equal(await bendJunction.getAttribute('cx'), '280');
-    assert.equal(await bendJunction.getAttribute('cy'), '200');
+    assert.ok(Number.isFinite(Number(await bendJunction.getAttribute('cx'))) && Math.abs(Number(await bendJunction.getAttribute('cx')) - 280) <= 0.001, 'elbow junction remains at drawing x280 within SVG float precision');
+    assert.ok(Number.isFinite(Number(await bendJunction.getAttribute('cy'))) && Math.abs(Number(await bendJunction.getAttribute('cy')) - 200) <= 0.001, 'elbow junction remains at drawing y200 within SVG float precision');
     await wiringPage.locator('#maximize').click();
     await pin(terminalIds[0], 1).click();
     await wiringPage.locator('#drawing').focus();

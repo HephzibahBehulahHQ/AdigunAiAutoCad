@@ -35,7 +35,8 @@
     nav.setAttribute("aria-label", "Hephzibah Behulah brands");
     for (const [icon, name] of brands) {
       const a = make("a", "hb-brand-link");
-      a.href = company + "/products?brand=" + name;
+      a.href = company + "/brands/" + name.toLowerCase();
+      a.target = "_blank"; a.rel = "noreferrer";
       a.title = name;
       a.setAttribute("aria-label", name);
       const mark = make("span", "hb-brand-icon", icon);
@@ -65,6 +66,8 @@
   footer.id = "hb-company-footer";
   const footerIdentity = make("a", "hb-footer-identity", "HB · ADIGUNAIAUTOCAD");
   footerIdentity.href = company + "/";
+  footerIdentity.title = "Hephzibah Behulah · AdigunAiAutoCad";
+  footerIdentity.setAttribute("aria-label", footerIdentity.title);
   footer.append(footerIdentity, brandNav());
   const socials = make("nav", "hb-social-links");
   socials.setAttribute("aria-label", "Company contact and social links");
@@ -86,6 +89,8 @@
   const dockBot = () => {
     const bot = document.querySelector("section.adigun-bot");
     if (bot && bot.parentElement !== socials) socials.append(bot);
+    const launcher=bot?.querySelector(".adigun-bot-launch");
+    if(launcher) launcher.title=launcher.getAttribute("aria-label")||"Adigun BOT";
   };
   new MutationObserver(dockBot).observe(document.body, { childList: true, subtree: true });
   dockBot();

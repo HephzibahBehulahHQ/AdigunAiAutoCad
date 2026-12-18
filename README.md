@@ -1,10 +1,18 @@
 # AdigunAiAutoCad
 
-Browser-based electrical CAD for drafting, wiring, and documenting native multi-sheet projects. The Studio overview previews the live S7-1200 loopback drawing and its model-derived I/O connections.
+Browser-based electrical CAD for drafting, wiring, and documenting native multi-sheet projects. The on-demand learning view renders the actual native S7-1200 loopback drawing and its model-derived I/O connections.
 
 [Open Studio](https://adigunaiautocad.hephzibahbehulah.com/#studio) · [Example library](examples/real-projects/README.md) · [Workspace help](docs/HELP.md)
 
 Studio opens in Compact Canvas at `/#studio`. The overview at `/` and Studio switch in the same tab. The bottom dock places four common symbols. Open the full workspace for Project Explorer, Symbols / Macros, and the complete Properties panel. Both layouts use readable sizing for newly placed symbols at 100% zoom. Double-click a part for contextual instance properties.
+
+## Cinematic entrance
+
+The product opens on a locally bundled electrical-cabinet inspection movie, with minimal title/entry, functional brand links, an icon dock and a slim footer. Settings switches to the preserved own S7-1200 workflow film, changes the native language/theme and controls motion. Explicit scene and pause choices stay in this browser. Search opens actual local example projects.
+
+The book icon opens the actual CadEngine-derived S7-1200 drawing: trace the real DQ a.0 net, zoom/reset its viewport and export the native model-derived PLC I/O JSON. Detailed lesson steps are expandable in English, German, Yoruba and Nigerian Pidgin. Open the editable drawing for the real native placement/wiring tools; the bounded lesson does not modify your Studio document or simulate physical PLC execution.
+
+See [cinematic scope and media](docs/CINEMATIC_LANDING.md). The private static review has no optional account/BOT service or streamed inventory-report endpoint; the original canonical Worker, server trial, account/BOT restrictions and full-report streaming remain unchanged. The strict client-library-scale release is still open.
 
 ## Production baseline
 

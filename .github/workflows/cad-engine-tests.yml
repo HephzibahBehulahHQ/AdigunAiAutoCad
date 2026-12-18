@@ -9,6 +9,9 @@ on:
       - "tests/product-bot.test.mjs"
       - "tests/product-template.test.mjs"
       - "tests/native-chrome.browser.cjs"
+      - "development/verify-cinema.cjs"
+      - "scripts/product-release-gate.mjs"
+      - "development/product-release-evidence.json"
       - "supabase/migrations/**"
       - "scripts/stage-account-preview.mjs"
       - "wrangler.toml"
@@ -21,6 +24,8 @@ on:
       - ".github/workflows/cad-engine-tests.yml"
       - ".github/workflows/cloudflare-worker.yml"
       - "index.html"
+      - "cinema.js"
+      - "cinema.css"
       - "media/**"
       - "hb-shell.js"
       - "hb-controls.js"
@@ -48,6 +53,9 @@ on:
       - "tests/product-bot.test.mjs"
       - "tests/product-template.test.mjs"
       - "tests/native-chrome.browser.cjs"
+      - "development/verify-cinema.cjs"
+      - "scripts/product-release-gate.mjs"
+      - "development/product-release-evidence.json"
       - "supabase/migrations/**"
       - "scripts/stage-account-preview.mjs"
       - "wrangler.toml"
@@ -60,6 +68,8 @@ on:
       - ".github/workflows/cad-engine-tests.yml"
       - ".github/workflows/cloudflare-worker.yml"
       - "index.html"
+      - "cinema.js"
+      - "cinema.css"
       - "media/**"
       - "service-worker.js"
       - "cad-dxf.js"
@@ -103,6 +113,10 @@ jobs:
           CAD_SCREENSHOT_DIR: ${{ runner.temp }}/cad-screenshots
       - name: Verify native chrome and persistent controls
         run: node tests/native-chrome.browser.cjs
+      - name: Verify cinematic native frontend interactions
+        run: node development/verify-cinema.cjs
+      - name: Validate local cinematic gate records (pending scopes stay pending)
+        run: node scripts/product-release-gate.mjs --manifest=development/product-release-evidence.json
       - name: Check component bank inventory
         run: node scripts/export-component-bank.js
       - name: Check generated project-library validation report
