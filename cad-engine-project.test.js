@@ -495,6 +495,7 @@ async function verifyDraftShortcuts(page,address){
 
 async function verifyPlcLoopback(page,address){
   await page.goto(address);
+  await page.locator('.cinema-dock button').first().click();
   const previewWire=page.locator('#overviewSchematic [data-preview-wire="loopback-di"]');
   await previewWire.waitFor();
   const previewRoute=await previewWire.getAttribute('d');
@@ -513,7 +514,8 @@ async function verifyPlcLoopback(page,address){
   const savedPath=await wire.getAttribute('d');
   await page.getByRole('link',{name:'Back to Overview'}).click();
   await page.waitForURL(address);
-  await page.getByRole('link',{name:'Launch Studio'}).click();
+  if(await page.locator('#cinemaLesson').evaluate(n=>n.open))await page.locator('#cinemaLesson .cinema-dialog-head button').click();
+  await page.locator('.cinema-enter').click();
   await page.waitForURL(address+'#studio');
   assert.equal(await wire.getAttribute('d'),savedPath,'switching views preserves the unsaved route');
   await page.keyboard.press('Control+Shift+S');
@@ -904,7 +906,7 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
   let browser;
   try {
     await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
-    browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+    browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH} : {}), args: ['--no-sandbox'] });
     const context = await browser.newContext();
     await context.addInitScript(() => {
       window.__savedProjectWrites = [];
@@ -923,7 +925,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     const page = await context.newPage();
     await page.route('**/s7-1200-io-loopback.adigun.json', route => route.fulfill({ status: 503 }), { times: 1 });
     await page.goto(address);
-    await page.getByRole('heading', { name: /Draw the circuit/ }).waitFor();
+    await page.getByRole('heading', {name:'AdigunAiAutoCad',exact:true}).waitFor();
+    await page.locator('.cinema-dock button').first().click();
     const retryOverview = page.getByRole('button', { name: 'Retry preview' });
     await retryOverview.click();
     const overviewDrawing = page.locator('#overviewSchematic');
@@ -948,13 +951,15 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
       await route.fulfill({ response, json: project });
     });
     await hiddenWiresPage.goto(address);
+    await hiddenWiresPage.locator('.cinema-dock button').first().click();
     const hiddenWiresPreview = hiddenWiresPage.locator('#overviewSchematic');
     await hiddenWiresPreview.waitFor();
     assert.equal(await hiddenWiresPreview.locator('[data-preview-wire]').count(), 0);
     assert.equal(await hiddenWiresPreview.locator('[data-preview-device]').count(), 4);
     await hiddenWiresPage.close();
     assert.equal(await page.locator('#app').isVisible(), false);
-    await page.getByRole('link', { name: 'Launch Studio' }).click();
+    if(await page.locator('#cinemaLesson').evaluate(n=>n.open))await page.locator('#cinemaLesson .cinema-dialog-head button').click();
+    await page.locator('.cinema-enter').click();
     await page.waitForURL(address+'#studio');
     assert.equal(context.pages().length, 1);
     await page.getByRole('link', { name: 'Back to Overview' }).click();
@@ -1031,7 +1036,8 @@ test('browser workflow creates, edits, saves, closes, and reopens a native proje
     await page.locator('#newProjectName').fill('Browser local save test');
     await page.locator('#createProject').click();
     await page.getByRole('link', { name: 'Back to Overview' }).click();
-    await page.getByRole('link', { name: 'Launch Studio' }).click();
+    if(await page.locator('#cinemaLesson').evaluate(n=>n.open))await page.locator('#cinemaLesson .cinema-dialog-head button').click();
+    await page.locator('.cinema-enter').click();
     assert.match(await page.locator('#projectTree').innerText(), /Browser local save test/);
     assert.equal(await page.locator('#customSheetFrame').isVisible(), false, 'creating a project shows model space without a paper rectangle');
     assert.match(await page.locator('#draftingContext').innerText(), /Browser local save test · Add a sheet/);
