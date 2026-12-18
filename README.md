@@ -1,6 +1,6 @@
 # AdigunAiAutoCad
 
-Browser-based electrical CAD for drafting, wiring, and documenting native multi-sheet projects. The Studio overview previews the live S7-1200 loopback drawing and its model-derived I/O connections.
+Browser-based electrical CAD for drafting, wiring, and documenting native multi-sheet projects. The on-demand learning view renders the actual native S7-1200 loopback drawing and its model-derived I/O connections.
 
 [Open Studio](https://adigunaiautocad.hephzibahbehulah.com/#studio) · [Example library](examples/real-projects/README.md) · [Workspace help](docs/HELP.md)
 
