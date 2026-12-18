@@ -1,0 +1,386 @@
+{
+  "product": "AdigunAiAutoCad",
+  "sourceMerge": "845785c53dd269d6aa2526f7ca56d64247c09845",
+  "baseURL": "https://adigunaiautocad.hephzibahbehulah.com/",
+  "transport": "Actual public HTTPS with normal curl CA verification; no certificate-ignore or auth fixture",
+  "scope": "All retained production staged frontend/native/media/account/BOT/release files. Large generated inventory streams independently verified by original publisher, not copied into this byte proof.",
+  "files": [
+    {
+      "path": "hb-controls.js",
+      "bytes": 6166,
+      "sha256": "a039d8e6f7a0f5dfc321e2eab3b4737720970c653fbe5bda7aab85612d411875",
+      "expectedSha256": "a039d8e6f7a0f5dfc321e2eab3b4737720970c653fbe5bda7aab85612d411875",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "hb-shell.css",
+      "bytes": 17132,
+      "sha256": "8d167c2810d089055a10aea94efcc12eae4b5d535fe5a96125f0d79310bd594e",
+      "expectedSha256": "8d167c2810d089055a10aea94efcc12eae4b5d535fe5a96125f0d79310bd594e",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "service-worker.js",
+      "bytes": 1859,
+      "sha256": "4d10188d525a2aa0ac413fe0c01f33caa6bf159a97ccb5d8b9ba0a6f881cc21d",
+      "expectedSha256": "4d10188d525a2aa0ac413fe0c01f33caa6bf159a97ccb5d8b9ba0a6f881cc21d",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "release.json",
+      "bytes": 54,
+      "sha256": "d8952762def893973ec580094fd4be8ca12b963a84bf7bce1b85a629aebcc436",
+      "expectedSha256": "d8952762def893973ec580094fd4be8ca12b963a84bf7bce1b85a629aebcc436",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "index.html",
+      "bytes": 444410,
+      "sha256": "134206efad118793d1ec83fc22c88122231218107f0fab5680f89002f50b04cc",
+      "expectedSha256": "134206efad118793d1ec83fc22c88122231218107f0fab5680f89002f50b04cc",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "product-bot-ui.mjs",
+      "bytes": 14049,
+      "sha256": "4ff86c9f095fdd0a29b12b3a4fe89c43ac1d1b3f1096d968aba42e1467f0529c",
+      "expectedSha256": "4ff86c9f095fdd0a29b12b3a4fe89c43ac1d1b3f1096d968aba42e1467f0529c",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "hb-shell.js",
+      "bytes": 5889,
+      "sha256": "eae5a26c46b78524def83889a475a96790a55a0983f20cd6b05b6c3b51e2b365",
+      "expectedSha256": "eae5a26c46b78524def83889a475a96790a55a0983f20cd6b05b6c3b51e2b365",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "product-account-ui.css",
+      "bytes": 1201,
+      "sha256": "ab1bfd798e9056bed3c611af0d8f7c96a9c02b2ddfc81c90d2b639a6357f0ed6",
+      "expectedSha256": "ab1bfd798e9056bed3c611af0d8f7c96a9c02b2ddfc81c90d2b639a6357f0ed6",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "product-bot-ui.css",
+      "bytes": 4505,
+      "sha256": "5f4d2470a7bc8451571379206e0760a375a1aa7bf2810359de72674a05a6655d",
+      "expectedSha256": "5f4d2470a7bc8451571379206e0760a375a1aa7bf2810359de72674a05a6655d",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "terminal-catalog.js",
+      "bytes": 693132,
+      "sha256": "7b339681c2d28e442fb2cfaaa475c0f07b0e8957713dc7f019f13f68e4da9708",
+      "expectedSha256": "7b339681c2d28e442fb2cfaaa475c0f07b0e8957713dc7f019f13f68e4da9708",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "product-account-ui.mjs",
+      "bytes": 8379,
+      "sha256": "69d183ef1dbd143494aefd86d3ada28a36bd5e983d1de03e98dc6403fa65b43b",
+      "expectedSha256": "69d183ef1dbd143494aefd86d3ada28a36bd5e983d1de03e98dc6403fa65b43b",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "cinema.css",
+      "bytes": 10431,
+      "sha256": "01d5700670d1bdb9cc3cb974cd120710b181cb236365da7f0bcac596b6239287",
+      "expectedSha256": "01d5700670d1bdb9cc3cb974cd120710b181cb236365da7f0bcac596b6239287",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "cad-engine.js",
+      "bytes": 391568,
+      "sha256": "100ca5ec3127b7d55a9b50f19e975678d871c8d6080566018747859a7ae99fdc",
+      "expectedSha256": "100ca5ec3127b7d55a9b50f19e975678d871c8d6080566018747859a7ae99fdc",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "cinema.js",
+      "bytes": 18021,
+      "sha256": "94d42b314fa2bb765773935f98135bc565ffcb8e7237edf52a576de4b74a2a25",
+      "expectedSha256": "94d42b314fa2bb765773935f98135bc565ffcb8e7237edf52a576de4b74a2a25",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "cad-dxf.js",
+      "bytes": 11636,
+      "sha256": "9cda2e8ba6a243ca93c4b3ebdbe8e40dd0345651a0c01f10f82885624eea7dd1",
+      "expectedSha256": "9cda2e8ba6a243ca93c4b3ebdbe8e40dd0345651a0c01f10f82885624eea7dd1",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "hb-official.jpg",
+      "bytes": 54461,
+      "sha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95",
+      "expectedSha256": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "vendor/dxf-parser-LICENSE.txt",
+      "bytes": 1091,
+      "sha256": "b9fdd72619cea18548304541f16373c51377af655e9f89bfdc6cc3eab419fe2c",
+      "expectedSha256": "b9fdd72619cea18548304541f16373c51377af655e9f89bfdc6cc3eab419fe2c",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "vendor/dxf-writer-LICENSE.txt",
+      "bytes": 1080,
+      "sha256": "086db713046d8cfd75d35b36e396c91cb6049b301c7ebd2e7ca3e21de5862207",
+      "expectedSha256": "086db713046d8cfd75d35b36e396c91cb6049b301c7ebd2e7ca3e21de5862207",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "vendor/loglevel-LICENSE.txt",
+      "bytes": 1053,
+      "sha256": "670938953c9a91c1b66881d8b3f1a167276e2f32d05d8ba7d9aebde1d15177e1",
+      "expectedSha256": "670938953c9a91c1b66881d8b3f1a167276e2f32d05d8ba7d9aebde1d15177e1",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "vendor/dxf-writer-2.8.9.mjs",
+      "bytes": 106940,
+      "sha256": "4dab4b27f259c731527e483d350833ade67fb5998ec236282999565ca9a9f71f",
+      "expectedSha256": "4dab4b27f259c731527e483d350833ade67fb5998ec236282999565ca9a9f71f",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "vendor/dxf-parser-1.1.2.js",
+      "bytes": 25384,
+      "sha256": "445dd62529369a4ef32520d8b6232031ea8af01f1029b08b2d876ff6b7807b7b",
+      "expectedSha256": "445dd62529369a4ef32520d8b6232031ea8af01f1029b08b2d876ff6b7807b7b",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/Pixabay-license-reference.txt",
+      "bytes": 1799,
+      "sha256": "a4604bc287ec1ebd210bab78d40d620e624925ca4a30ed4ad91c289d9caf1c6d",
+      "expectedSha256": "a4604bc287ec1ebd210bab78d40d620e624925ca4a30ed4ad91c289d9caf1c6d",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/open-cabinet-inspection.mp4",
+      "bytes": 1585336,
+      "sha256": "d7105c175ff547d1cb03527d2c7016b7ee9f1c8f597ff0bb4315fda352dfcd98",
+      "expectedSha256": "d7105c175ff547d1cb03527d2c7016b7ee9f1c8f597ff0bb4315fda352dfcd98",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/autocad-native-studio.vtt",
+      "bytes": 617,
+      "sha256": "2fe959f6d42fd0c64a5b12a6fdd40aa72094cc848593a4e560645eae79d622c6",
+      "expectedSha256": "2fe959f6d42fd0c64a5b12a6fdd40aa72094cc848593a4e560645eae79d622c6",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/native-film-provenance.json",
+      "bytes": 4951,
+      "sha256": "4998c8270ce9bc18298b5822045de88ae53e008d1bd3fa72c07e0ea68e222eab",
+      "expectedSha256": "4998c8270ce9bc18298b5822045de88ae53e008d1bd3fa72c07e0ea68e222eab",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/autocad-native-studio.webm",
+      "bytes": 1801245,
+      "sha256": "3d85de2accbb4bec46f98a7538fd0b77ef5d7a5d39785fdf6c880c468f046e13",
+      "expectedSha256": "3d85de2accbb4bec46f98a7538fd0b77ef5d7a5d39785fdf6c880c468f046e13",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/open-cabinet-inspection.webm",
+      "bytes": 633023,
+      "sha256": "9fb6eec0b13286f3841581a1b0102b7bf240d30a2109fb29093845da8029e55d",
+      "expectedSha256": "9fb6eec0b13286f3841581a1b0102b7bf240d30a2109fb29093845da8029e55d",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/open-cabinet-inspection.provenance.json",
+      "bytes": 2434,
+      "sha256": "b5ab83d4814d4dcf5776cc0af9e7b82bcb53bd0b1b7a4599f7b48ed864d86526",
+      "expectedSha256": "b5ab83d4814d4dcf5776cc0af9e7b82bcb53bd0b1b7a4599f7b48ed864d86526",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/autocad-native-studio-poster.png",
+      "bytes": 292583,
+      "sha256": "38758468ae4b649a464e1ed4cae0700e10aeb3f2f86dde3e1be6b4279cebbb4f",
+      "expectedSha256": "38758468ae4b649a464e1ed4cae0700e10aeb3f2f86dde3e1be6b4279cebbb4f",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/autocad-native-studio.mp4",
+      "bytes": 1424655,
+      "sha256": "46de0c813cc881e84f6bc9eacac389a106a3b7725737c64d746b136637b279e4",
+      "expectedSha256": "46de0c813cc881e84f6bc9eacac389a106a3b7725737c64d746b136637b279e4",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "media/open-cabinet-inspection.jpg",
+      "bytes": 105219,
+      "sha256": "442e124c5a7631bc27b4b201f15a4b7928cf75d748b1e45776e795ef4e446cb4",
+      "expectedSha256": "442e124c5a7631bc27b4b201f15a4b7928cf75d748b1e45776e795ef4e446cb4",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": ".well-known/hb-product.json",
+      "bytes": 277,
+      "sha256": "7c4cd929a86385e10b18956dd60d694c4c514777145c39f27e970a4b722920dc",
+      "expectedSha256": "7c4cd929a86385e10b18956dd60d694c4c514777145c39f27e970a4b722920dc",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/ifm-ifs204-siemens-s7-1200-sensor-input.adigun.json",
+      "bytes": 5424,
+      "sha256": "affa0d9cb08160e6ef6815fd01d372adb2c41747a467071caed06e252a4ac584",
+      "expectedSha256": "affa0d9cb08160e6ef6815fd01d372adb2c41747a467071caed06e252a4ac584",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/irrigation-controller.adigun.json",
+      "bytes": 90578,
+      "sha256": "fae356696427ddb8a6aed55ac6a91fc3bc3dd5eccddcd205fa177931d3426b33",
+      "expectedSha256": "fae356696427ddb8a6aed55ac6a91fc3bc3dd5eccddcd205fa177931d3426b33",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/pneumatic-pick-place.adigun.json",
+      "bytes": 743191,
+      "sha256": "c0b09d8778d6d838e3f93af8eb002db34faefa475707ac3dae38e6d2007900c7",
+      "expectedSha256": "c0b09d8778d6d838e3f93af8eb002db34faefa475707ac3dae38e6d2007900c7",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/24v-relay-contactor-control.adigun.json",
+      "bytes": 173096,
+      "sha256": "cae1d0c234e2becdcc2be430d3b46a14bb0848baafcc84d19c011665e88491d7",
+      "expectedSha256": "cae1d0c234e2becdcc2be430d3b46a14bb0848baafcc84d19c011665e88491d7",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/terminal-marshalling.adigun.json",
+      "bytes": 178806,
+      "sha256": "509245a0a88af54e8513d233760c8e7f329431e14db2da97e477658f520a6691",
+      "expectedSha256": "509245a0a88af54e8513d233760c8e7f329431e14db2da97e477658f520a6691",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/sitop-24v-dc-distribution.adigun.json",
+      "bytes": 707522,
+      "sha256": "317fdf34719e2d24b191137325bd5297621644e0f30be23fee5fd0a13be7ded0",
+      "expectedSha256": "317fdf34719e2d24b191137325bd5297621644e0f30be23fee5fd0a13be7ded0",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/library.json",
+      "bytes": 13012,
+      "sha256": "d6855ce45653d591740e14f8ed14ba0dbdfb7315a3b741fefed873e4ab96125c",
+      "expectedSha256": "d6855ce45653d591740e14f8ed14ba0dbdfb7315a3b741fefed873e4ab96125c",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/water-treatment-dosing.adigun.json",
+      "bytes": 468525,
+      "sha256": "c862cf7121b89b8e6038276e388df1acca48a675f8f44dbf538c3a343f39f70c",
+      "expectedSha256": "c862cf7121b89b8e6038276e388df1acca48a675f8f44dbf538c3a343f39f70c",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/relay-test-bench.adigun.json",
+      "bytes": 75934,
+      "sha256": "d869eb1d92293d3cf438d7206419320e157ed19b404d78318c1906cae9f5e4c1",
+      "expectedSha256": "d869eb1d92293d3cf438d7206419320e157ed19b404d78318c1906cae9f5e4c1",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/siemens-schneider-sew-dol-reference.adigun.json",
+      "bytes": 341461,
+      "sha256": "5e66772e34a002fc0a71f678f9fec2d562bf4440e2061e1334507c35fc8c9f9a",
+      "expectedSha256": "5e66772e34a002fc0a71f678f9fec2d562bf4440e2061e1334507c35fc8c9f9a",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/siemens-sew-star-delta-reference.adigun.json",
+      "bytes": 431594,
+      "sha256": "ff17e8eb87052c203da9aac82b45bf0275ade7c4b344c13e08996c09239b245f",
+      "expectedSha256": "ff17e8eb87052c203da9aac82b45bf0275ade7c4b344c13e08996c09239b245f",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/siemens-sew-star-delta-starter.adigun.json",
+      "bytes": 108153,
+      "sha256": "34964ebb85ee135c993861407b01a9c16cbb33cc70d01c5108c71bcf9736fdf9",
+      "expectedSha256": "34964ebb85ee135c993861407b01a9c16cbb33cc70d01c5108c71bcf9736fdf9",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/siemens-3rm12-reversing-starter.adigun.json",
+      "bytes": 306810,
+      "sha256": "b30c2fc43ebc34c1322ca01d5ca33e6fc28bd3b88b5b85dd838865e249ae6122",
+      "expectedSha256": "b30c2fc43ebc34c1322ca01d5ca33e6fc28bd3b88b5b85dd838865e249ae6122",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/siemens-schneider-sew-dol-starter.adigun.json",
+      "bytes": 19103,
+      "sha256": "a89923ce6c96fccd8eca46d7b78a6838981f78f7420f100dd79e7dc56d7b5794",
+      "expectedSha256": "a89923ce6c96fccd8eca46d7b78a6838981f78f7420f100dd79e7dc56d7b5794",
+      "match": true,
+      "error": null
+    },
+    {
+      "path": "examples/real-projects/s7-1200-io-loopback.adigun.json",
+      "bytes": 10817,
+      "sha256": "beae0f28b269ebafff5a7c4fd5b5e119be0847d4d5370f699f70a49aa942283e",
+      "expectedSha256": "beae0f28b269ebafff5a7c4fd5b5e119be0847d4d5370f699f70a49aa942283e",
+      "match": true,
+      "error": null
+    }
+  ],
+  "status": "passed"
+}

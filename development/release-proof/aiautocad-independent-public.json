@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-18T02:47:15.982962+00:00",
+  "files": [
+    {
+      "path": "cinema.js",
+      "sha256": "94d42b314fa2bb765773935f98135bc565ffcb8e7237edf52a576de4b74a2a25",
+      "matches": true
+    },
+    {
+      "path": "cinema.css",
+      "sha256": "01d5700670d1bdb9cc3cb974cd120710b181cb236365da7f0bcac596b6239287",
+      "matches": true
+    },
+    {
+      "path": "cad-engine.js",
+      "sha256": "100ca5ec3127b7d55a9b50f19e975678d871c8d6080566018747859a7ae99fdc",
+      "matches": true
+    },
+    {
+      "path": "media/open-cabinet-inspection.webm",
+      "sha256": "9fb6eec0b13286f3841581a1b0102b7bf240d30a2109fb29093845da8029e55d",
+      "matches": true
+    },
+    {
+      "path": "media/open-cabinet-inspection.provenance.json",
+      "sha256": "b5ab83d4814d4dcf5776cc0af9e7b82bcb53bd0b1b7a4599f7b48ed864d86526",
+      "matches": true
+    }
+  ],
+  "scope": "Actual public normal-CA HTTPS byte comparison; no account or access headers."
+}
