@@ -1,0 +1,70 @@
+{
+  "url": "http://localhost:5195/",
+  "baseline": "e2e27d2f231cb544e83099624861ccea9572b168",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "captions": [
+    {
+      "time": 1.425,
+      "text": "Open the real S7-1200 loopback drawing in the native CAD Studio."
+    },
+    {
+      "time": 4.804,
+      "text": "Select the existing A2 digital input module."
+    },
+    {
+      "time": 9.064,
+      "text": "Move the module one step: the attached electrical wire follows its terminal."
+    },
+    {
+      "time": 11.212,
+      "text": "Save the editable native project, including the moved component and wire attachments."
+    },
+    {
+      "time": 13.436,
+      "text": "Export the PLC I/O CSV calculated from the actual connected project."
+    },
+    {
+      "time": 15.483,
+      "text": "Return to the educational overview. The source example is unchanged."
+    }
+  ],
+  "before": "M882 298L835 298L835 520L445 520L445 328L522 328",
+  "after": "M882 298L835 298L835 520L445 520L445 328L522 328L522 330.5",
+  "exportProject": "Copy of Siemens S7-1200 digital I/O loopback",
+  "notes": "Actual locally served product candidate, baseline e2e27d2 plus scoped UI fixes. Native engine and source example unchanged. Production trial verified separately. Cursor follows actual pointer events; no mocked API, model replacement or generated narration.",
+  "duration": 18.28,
+  "sourceHashes": {
+    "index.html": "30df41412de641f34c8d172755d3ea617ad5a0c0ec88b1e894f468c2ef1d44df",
+    "hb-shell.css": "7b14fcab3586fbf28c9a8db91a0dbb800ec01735e3cf79689d850c5a4d58b390",
+    "hb-controls.js": "57e43b1b77f05331896ba95eb17b02f064f70c6ef8f0bcdb6873b6a4102139c4",
+    "cad-engine.js": "100ca5ec3127b7d55a9b50f19e975678d871c8d6080566018747859a7ae99fdc",
+    "terminal-catalog.js": "7b339681c2d28e442fb2cfaaa475c0f07b0e8957713dc7f019f13f68e4da9708",
+    "examples/real-projects/s7-1200-io-loopback.adigun.json": "beae0f28b269ebafff5a7c4fd5b5e119be0847d4d5370f699f70a49aa942283e"
+  },
+  "assets": {
+    "autocad-native-studio.mp4": {
+      "bytes": 1424655,
+      "sha256": "46de0c813cc881e84f6bc9eacac389a106a3b7725737c64d746b136637b279e4"
+    },
+    "autocad-native-studio-poster.png": {
+      "bytes": 292583,
+      "sha256": "38758468ae4b649a464e1ed4cae0700e10aeb3f2f86dde3e1be6b4279cebbb4f"
+    },
+    "autocad-native-studio.vtt": {
+      "bytes": 617,
+      "sha256": "2fe959f6d42fd0c64a5b12a6fdd40aa72094cc848593a4e560645eae79d622c6"
+    }
+  },
+  "finalSourceHashes": {
+    "index.html": "b56ee50bb1a020e9bf29a3dc85dc577ccbfec0adee19c207c42f6a7cacbc4979",
+    "hb-shell.css": "27e79eb272d6306fb646c9dc15816124f744740452f60a895f1ee9e88ab22487",
+    "hb-controls.js": "57e43b1b77f05331896ba95eb17b02f064f70c6ef8f0bcdb6873b6a4102139c4",
+    "cad-engine.js": "100ca5ec3127b7d55a9b50f19e975678d871c8d6080566018747859a7ae99fdc",
+    "terminal-catalog.js": "7b339681c2d28e442fb2cfaaa475c0f07b0e8957713dc7f019f13f68e4da9708",
+    "examples/real-projects/s7-1200-io-loopback.adigun.json": "beae0f28b269ebafff5a7c4fd5b5e119be0847d4d5370f699f70a49aa942283e"
+  },
+  "captureNote": "Final desktop native interface captured after expanded-workspace grid fix. Subsequent change compacts native toolbar only below 1100px and updates asset version queries; recorded 1440px interface and real models unchanged. Follow-up repairs the existing command-palette selector from a single element to a list; film does not use this palette and its recorded interface/workflow is unchanged. Final portrait-only disclosure anchor correction below430px does not change the recorded desktop viewport. Existing BOT popup position-clamp follow-up changes no recorded workflow or model."
+}

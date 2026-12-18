@@ -1,0 +1,3220 @@
+{
+  "product": "AdigunAiAutoCad",
+  "project": "Relay changeover test bench",
+  "revision": "1.9",
+  "description": "Manual coil actuation, dry contact indication, and separate coil, contact and supply diagnostics for an industrial relay test fixture.",
+  "activeSheet": "bench-coil-actuation",
+  "sheets": [
+    {
+      "id": "bench-coil-actuation",
+      "number": "A2/001",
+      "name": "Manual relay coil actuation",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-contact-indication",
+      "number": "A2/002",
+      "name": "Dry changeover contact indication",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-coil-test-access",
+      "number": "A2/003",
+      "name": "XT3 relay coil voltage test access",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-contact-test-access",
+      "number": "A2/004",
+      "name": "XT4 NC and NO output test access",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-supply-check",
+      "number": "A2/005",
+      "name": "XT5 independent supply presence checks",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-indicator-disconnect",
+      "number": "A2/006",
+      "name": "XT2 indicator supply disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-switched-indicator-check",
+      "number": "A2/007",
+      "name": "XT6 switched indicator voltage check",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-coil-power-supply",
+      "number": "A2/008",
+      "name": "PS1 coil supply and incoming power boundary",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-protective-earth",
+      "number": "A2/009",
+      "name": "XT8 cabinet and indicator protective-earth boundaries",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-indicator-supply-inlet",
+      "number": "A2/010",
+      "name": "XT9 external indicator supply inlet",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "bench-indication-matrix",
+      "number": "A4/001",
+      "name": "Expected relay bench indicator states",
+      "projectSectionId": "A4"
+    }
+  ],
+  "objects": [
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x1",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X1",
+      "x": 300,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "1",
+        "marking": "Coil supply +24 V",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-actuation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x2",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X2",
+      "x": 300,
+      "y": 240,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "2",
+        "marking": "Coil supply 0 V",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-actuation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "s1",
+      "componentId": "schneider-electric-xb5aa31",
+      "ref": "S1",
+      "x": 500,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "",
+        "marking": "Energize relay under test",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-actuation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "k1",
+      "componentId": "phoenix-contact-2966171",
+      "ref": "K1",
+      "x": 720,
+      "y": 345,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "",
+        "marking": "Relay under test",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-actuation"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x14",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X14",
+      "x": 400,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "3",
+        "marking": "Coil supply disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "bench-coil-actuation"
+    },
+    {
+      "id": "coil-feed",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 335,
+      "y": 320,
+      "x1": 335,
+      "y1": 320,
+      "x2": 365,
+      "y2": 320,
+      "potential": "Coil supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x1",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x14",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "coil-feed-switched-terminal",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 435,
+      "y": 320,
+      "x1": 435,
+      "y1": 320,
+      "x2": 445,
+      "y2": 320,
+      "potential": "Coil supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x14",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "s1",
+          "pinId": "contact-13"
+        }
+      }
+    },
+    {
+      "id": "coil-command",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 555,
+      "y": 320,
+      "x1": 555,
+      "y1": 320,
+      "x2": 650,
+      "y2": 365,
+      "potential": "Switched coil supply",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 365
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "s1",
+          "pinId": "contact-14"
+        },
+        "end": {
+          "instanceId": "k1",
+          "pinId": "coil-a1"
+        }
+      }
+    },
+    {
+      "id": "coil-return",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 335,
+      "y": 240,
+      "x1": 335,
+      "y1": 240,
+      "x2": 650,
+      "y2": 325,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 625,
+          "y": 240
+        },
+        {
+          "x": 625,
+          "y": 325
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x2",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "k1",
+          "pinId": "coil-a2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "ps1",
+      "componentId": "siemens-sitop-psu100c-6ep1332-5ba00",
+      "ref": "PS1",
+      "x": 560,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "marking": "Bench coil supply",
+        "position": "",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-power-supply"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x18",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X18",
+      "x": 315,
+      "y": 240,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT7",
+        "position": "1",
+        "marking": "Incoming L",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-power-supply"
+    },
+    {
+      "id": "ps1-input-l",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "wire",
+      "x": 350,
+      "y": 240,
+      "x1": 350,
+      "y1": 240,
+      "x2": 470,
+      "y2": 300,
+      "potential": "Incoming L",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 405,
+          "y": 240
+        },
+        {
+          "x": 405,
+          "y": 300
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x18",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "ps1",
+          "pinId": "line-l"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x19",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X19",
+      "x": 315,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT7",
+        "position": "2",
+        "marking": "Incoming N",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-power-supply"
+    },
+    {
+      "id": "ps1-input-n",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "wire",
+      "x": 350,
+      "y": 330,
+      "x1": 350,
+      "y1": 330,
+      "x2": 470,
+      "y2": 330,
+      "potential": "Incoming N",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x19",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "ps1",
+          "pinId": "line-n"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x20",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X20",
+      "x": 315,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT7",
+        "position": "3",
+        "marking": "PE",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-power-supply"
+    },
+    {
+      "id": "ps1-input-pe",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "wire",
+      "x": 350,
+      "y": 420,
+      "x1": 350,
+      "y1": 420,
+      "x2": 470,
+      "y2": 360,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 405,
+          "y": 420
+        },
+        {
+          "x": 405,
+          "y": 360
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x20",
+          "pinId": "connection-2"
+        },
+        "end": {
+          "instanceId": "ps1",
+          "pinId": "line-pe"
+        }
+      }
+    },
+    {
+      "id": "ps1-coil-feed-send",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "wire",
+      "x": 650,
+      "y": 300,
+      "x1": 650,
+      "y1": 300,
+      "x2": 865,
+      "y2": 300,
+      "potential": "Coil supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "ps1",
+          "pinId": "output-positive"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "ps1-coil-feed-receive",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 165,
+      "y": 320,
+      "x1": 165,
+      "y1": 320,
+      "x2": 265,
+      "y2": 320,
+      "potential": "Coil supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x1",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "ps1-coil-return-send",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "wire",
+      "x": 650,
+      "y": 360,
+      "x1": 650,
+      "y1": 360,
+      "x2": 865,
+      "y2": 360,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "ps1",
+          "pinId": "output-negative"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "ps1-coil-return-receive",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 165,
+      "y": 240,
+      "x1": 165,
+      "y1": 240,
+      "x2": 265,
+      "y2": 240,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x2",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x21",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X21",
+      "x": 300,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT8",
+        "position": "1",
+        "marking": "Incoming bench PE",
+        "comment": ""
+      },
+      "sheetId": "bench-protective-earth"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x22",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X22",
+      "x": 720,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT8",
+        "position": "2",
+        "marking": "Bench cabinet PE boundary",
+        "comment": ""
+      },
+      "sheetId": "bench-protective-earth"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x23",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X23",
+      "x": 720,
+      "y": 425,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT8",
+        "position": "3",
+        "marking": "Indicator enclosure PE boundary",
+        "comment": ""
+      },
+      "sheetId": "bench-protective-earth"
+    },
+    {
+      "id": "bench-pe-send",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "wire",
+      "x": 380,
+      "y": 420,
+      "x1": 380,
+      "y1": 420,
+      "x2": 380,
+      "y2": 470,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "bench-pe-receive",
+      "sheetId": "bench-protective-earth",
+      "kind": "wire",
+      "x": 165,
+      "y": 300,
+      "x1": 165,
+      "y1": 300,
+      "x2": 265,
+      "y2": 300,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x21",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "id": "bench-pe-trunk",
+      "sheetId": "bench-protective-earth",
+      "kind": "wire",
+      "x": 335,
+      "y": 300,
+      "x1": 335,
+      "y1": 300,
+      "x2": 520,
+      "y2": 300,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x21",
+          "pinId": "connection-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "bench-cabinet-pe",
+      "sheetId": "bench-protective-earth",
+      "kind": "wire",
+      "x": 520,
+      "y": 300,
+      "x1": 520,
+      "y1": 300,
+      "x2": 685,
+      "y2": 300,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x22",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "id": "bench-indicator-pe",
+      "sheetId": "bench-protective-earth",
+      "kind": "wire",
+      "x": 520,
+      "y": 300,
+      "x1": 520,
+      "y1": 300,
+      "x2": 685,
+      "y2": 425,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 520,
+          "y": 425
+        }
+      ],
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x23",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x3",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X3",
+      "x": 370,
+      "y": 310,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT2",
+        "position": "1",
+        "marking": "Indicator supply +24 V",
+        "comment": ""
+      },
+      "sheetId": "bench-indicator-disconnect"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x15",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X15",
+      "x": 625,
+      "y": 310,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT2",
+        "position": "3",
+        "marking": "Indicator supply disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "bench-indicator-disconnect"
+    },
+    {
+      "id": "indicator-disconnect-feed",
+      "sheetId": "bench-indicator-disconnect",
+      "kind": "wire",
+      "x": 405,
+      "y": 310,
+      "x1": 405,
+      "y1": 310,
+      "x2": 590,
+      "y2": 310,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x3",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "x15",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x4",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X4",
+      "x": 890,
+      "y": 335,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT2",
+        "position": "2",
+        "marking": "Indicator supply 0 V",
+        "comment": ""
+      },
+      "sheetId": "bench-contact-indication"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h1",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H1",
+      "x": 710,
+      "y": 285,
+      "rotation": 0,
+      "properties": {
+        "marking": "Normally closed path",
+        "comment": ""
+      },
+      "sheetId": "bench-contact-indication"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h2",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H2",
+      "x": 710,
+      "y": 385,
+      "rotation": 0,
+      "properties": {
+        "marking": "Normally open path",
+        "comment": ""
+      },
+      "sheetId": "bench-contact-indication"
+    },
+    {
+      "id": "fixture-core-1-relay",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 790,
+      "y": 345,
+      "x1": 790,
+      "y1": 345,
+      "x2": 970,
+      "y2": 345,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k1",
+          "pinId": "contact-11"
+        },
+        "end": null
+      },
+      "cableId": "W-T01",
+      "coreId": "1"
+    },
+    {
+      "id": "fixture-core-1-indicator",
+      "sheetId": "bench-indicator-disconnect",
+      "kind": "wire",
+      "x": 955,
+      "y": 310,
+      "x1": 955,
+      "y1": 310,
+      "x2": 660,
+      "y2": 310,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x15",
+          "pinId": "level-1-right"
+        }
+      },
+      "cableId": "W-T01",
+      "coreId": "1"
+    },
+    {
+      "id": "fixture-core-2-relay",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 790,
+      "y": 320,
+      "x1": 790,
+      "y1": 320,
+      "x2": 970,
+      "y2": 320,
+      "potential": "Normally closed indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k1",
+          "pinId": "contact-12"
+        },
+        "end": null
+      },
+      "cableId": "W-T01",
+      "coreId": "2"
+    },
+    {
+      "id": "fixture-core-2-indicator",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 210,
+      "y": 285,
+      "x1": 210,
+      "y1": 285,
+      "x2": 683,
+      "y2": 285,
+      "potential": "Normally closed indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "h1",
+          "pinId": "x1"
+        }
+      },
+      "cableId": "W-T01",
+      "coreId": "2"
+    },
+    {
+      "id": "fixture-core-3-relay",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 790,
+      "y": 370,
+      "x1": 790,
+      "y1": 370,
+      "x2": 970,
+      "y2": 370,
+      "potential": "Normally open indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "k1",
+          "pinId": "contact-14"
+        },
+        "end": null
+      },
+      "cableId": "W-T01",
+      "coreId": "3"
+    },
+    {
+      "id": "fixture-core-3-indicator",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 210,
+      "y": 385,
+      "x1": 210,
+      "y1": 385,
+      "x2": 683,
+      "y2": 385,
+      "potential": "Normally open indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "h2",
+          "pinId": "x1"
+        }
+      },
+      "cableId": "W-T01",
+      "coreId": "3"
+    },
+    {
+      "id": "h1-return",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 737,
+      "y": 285,
+      "x1": 737,
+      "y1": 285,
+      "x2": 795,
+      "y2": 335,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 795,
+          "y": 285
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1",
+          "pinId": "x2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "h2-return",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 737,
+      "y": 385,
+      "x1": 737,
+      "y1": 385,
+      "x2": 795,
+      "y2": 335,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 795,
+          "y": 385
+        }
+      ],
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h2",
+          "pinId": "x2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "indicator-return",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 795,
+      "y": 335,
+      "x1": 795,
+      "y1": 335,
+      "x2": 855,
+      "y2": 335,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x4",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h6",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H6",
+      "x": 605,
+      "y": 340,
+      "rotation": 0,
+      "properties": {
+        "marking": "Switched indicator voltage",
+        "comment": ""
+      },
+      "sheetId": "bench-switched-indicator-check"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x16",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X16",
+      "x": 370,
+      "y": 340,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT6",
+        "position": "1",
+        "marking": "Indicator supply +24 V",
+        "comment": ""
+      },
+      "sheetId": "bench-switched-indicator-check"
+    },
+    {
+      "id": "switched-indicator-feed-send",
+      "sheetId": "bench-indicator-disconnect",
+      "kind": "wire",
+      "x": 780,
+      "y": 310,
+      "x1": 780,
+      "y1": 310,
+      "x2": 780,
+      "y2": 425,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "switched-indicator-feed-receive",
+      "sheetId": "bench-switched-indicator-check",
+      "kind": "wire",
+      "x": 215,
+      "y": 340,
+      "x1": 215,
+      "y1": 340,
+      "x2": 335,
+      "y2": 340,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x16",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "switched-indicator-feed-lamp",
+      "sheetId": "bench-switched-indicator-check",
+      "kind": "wire",
+      "x": 405,
+      "y": 340,
+      "x1": 405,
+      "y1": 340,
+      "x2": 578,
+      "y2": 340,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x16",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h6",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x17",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X17",
+      "x": 840,
+      "y": 340,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT6",
+        "position": "2",
+        "marking": "Indicator supply 0 V",
+        "comment": ""
+      },
+      "sheetId": "bench-switched-indicator-check"
+    },
+    {
+      "id": "switched-indicator-reference-send",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 840,
+      "y": 335,
+      "x1": 840,
+      "y1": 335,
+      "x2": 840,
+      "y2": 468,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "switched-indicator-reference-receive",
+      "sheetId": "bench-switched-indicator-check",
+      "kind": "wire",
+      "x": 1010,
+      "y": 340,
+      "x1": 1010,
+      "y1": 340,
+      "x2": 875,
+      "y2": 340,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x17",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "switched-indicator-reference-lamp",
+      "sheetId": "bench-switched-indicator-check",
+      "kind": "wire",
+      "x": 805,
+      "y": 340,
+      "x1": 805,
+      "y1": 340,
+      "x2": 632,
+      "y2": 340,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x17",
+          "pinId": "level-1-left"
+        },
+        "end": {
+          "instanceId": "h6",
+          "pinId": "x2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x5",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X5",
+      "x": 370,
+      "y": 340,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT3",
+        "position": "1",
+        "marking": "Coil A1 voltage test point",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-test-access"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x6",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X6",
+      "x": 850,
+      "y": 340,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT3",
+        "position": "2",
+        "marking": "Coil A2 voltage test point",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-test-access"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h3",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H3",
+      "x": 605,
+      "y": 340,
+      "rotation": 0,
+      "properties": {
+        "marking": "Coil voltage indication",
+        "comment": ""
+      },
+      "sheetId": "bench-coil-test-access"
+    },
+    {
+      "id": "coil-test-feed-send",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 610,
+      "y": 365,
+      "x1": 610,
+      "y1": 365,
+      "x2": 610,
+      "y2": 455,
+      "potential": "Switched coil supply",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "coil-test-feed-receive",
+      "sheetId": "bench-coil-test-access",
+      "kind": "wire",
+      "x": 210,
+      "y": 340,
+      "x1": 210,
+      "y1": 340,
+      "x2": 335,
+      "y2": 340,
+      "potential": "Switched coil supply",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x5",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "coil-test-feed-lamp",
+      "sheetId": "bench-coil-test-access",
+      "kind": "wire",
+      "x": 405,
+      "y": 340,
+      "x1": 405,
+      "y1": 340,
+      "x2": 578,
+      "y2": 340,
+      "potential": "Switched coil supply",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x5",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h3",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "id": "coil-test-return-send",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 455,
+      "y": 240,
+      "x1": 455,
+      "y1": 240,
+      "x2": 455,
+      "y2": 165,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "coil-test-return-receive",
+      "sheetId": "bench-coil-test-access",
+      "kind": "wire",
+      "x": 1000,
+      "y": 340,
+      "x1": 1000,
+      "y1": 340,
+      "x2": 885,
+      "y2": 340,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x6",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "coil-test-return-lamp",
+      "sheetId": "bench-coil-test-access",
+      "kind": "wire",
+      "x": 815,
+      "y": 340,
+      "x1": 815,
+      "y1": 340,
+      "x2": 632,
+      "y2": 340,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x6",
+          "pinId": "level-1-left"
+        },
+        "end": {
+          "instanceId": "h3",
+          "pinId": "x2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x7",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X7",
+      "x": 540,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT4",
+        "position": "1",
+        "marking": "Normally closed indication",
+        "comment": ""
+      },
+      "sheetId": "bench-contact-test-access"
+    },
+    {
+      "id": "nc-test-send",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 420,
+      "y": 285,
+      "x1": 420,
+      "y1": 285,
+      "x2": 420,
+      "y2": 245,
+      "potential": "Normally closed indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "nc-test-receive",
+      "sheetId": "bench-contact-test-access",
+      "kind": "wire",
+      "x": 220,
+      "y": 265,
+      "x1": 220,
+      "y1": 265,
+      "x2": 505,
+      "y2": 265,
+      "potential": "Normally closed indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x7",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x8",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X8",
+      "x": 540,
+      "y": 340,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT4",
+        "position": "2",
+        "marking": "Normally open indication",
+        "comment": ""
+      },
+      "sheetId": "bench-contact-test-access"
+    },
+    {
+      "id": "no-test-send",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 420,
+      "y": 385,
+      "x1": 420,
+      "y1": 385,
+      "x2": 420,
+      "y2": 440,
+      "potential": "Normally open indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "no-test-receive",
+      "sheetId": "bench-contact-test-access",
+      "kind": "wire",
+      "x": 220,
+      "y": 340,
+      "x1": 220,
+      "y1": 340,
+      "x2": 505,
+      "y2": 340,
+      "potential": "Normally open indication",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x8",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x9",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X9",
+      "x": 540,
+      "y": 415,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT4",
+        "position": "3",
+        "marking": "Indicator supply 0 V",
+        "comment": ""
+      },
+      "sheetId": "bench-contact-test-access"
+    },
+    {
+      "id": "contact-reference-send",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 820,
+      "y": 335,
+      "x1": 820,
+      "y1": 335,
+      "x2": 820,
+      "y2": 455,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "contact-reference-receive",
+      "sheetId": "bench-contact-test-access",
+      "kind": "wire",
+      "x": 220,
+      "y": 415,
+      "x1": 220,
+      "y1": 415,
+      "x2": 505,
+      "y2": 415,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x9",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h4",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H4",
+      "x": 605,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "marking": "Coil supply present",
+        "comment": ""
+      },
+      "sheetId": "bench-supply-check"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h5",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H5",
+      "x": 605,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "marking": "Indicator supply present",
+        "comment": ""
+      },
+      "sheetId": "bench-supply-check"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x10",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X10",
+      "x": 370,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT5",
+        "position": "1",
+        "marking": "Coil supply +24 V",
+        "comment": ""
+      },
+      "sheetId": "bench-supply-check"
+    },
+    {
+      "id": "coil-supply-plus-send",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 350,
+      "y": 320,
+      "x1": 350,
+      "y1": 320,
+      "x2": 350,
+      "y2": 405,
+      "potential": "Coil supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "coil-supply-plus-receive",
+      "sheetId": "bench-supply-check",
+      "kind": "wire",
+      "x": 215,
+      "y": 265,
+      "x1": 215,
+      "y1": 265,
+      "x2": 335,
+      "y2": 265,
+      "potential": "Coil supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x10",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "coil-supply-plus-lamp",
+      "sheetId": "bench-supply-check",
+      "kind": "wire",
+      "x": 405,
+      "y": 265,
+      "x1": 405,
+      "y1": 265,
+      "x2": 578,
+      "y2": 265,
+      "potential": "Coil supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x10",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h4",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x11",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X11",
+      "x": 840,
+      "y": 265,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT5",
+        "position": "2",
+        "marking": "Coil supply 0 V",
+        "comment": ""
+      },
+      "sheetId": "bench-supply-check"
+    },
+    {
+      "id": "coil-supply-minus-send",
+      "sheetId": "bench-coil-actuation",
+      "kind": "wire",
+      "x": 540,
+      "y": 240,
+      "x1": 540,
+      "y1": 240,
+      "x2": 540,
+      "y2": 185,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "coil-supply-minus-receive",
+      "sheetId": "bench-supply-check",
+      "kind": "wire",
+      "x": 1010,
+      "y": 265,
+      "x1": 1010,
+      "y1": 265,
+      "x2": 875,
+      "y2": 265,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x11",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "coil-supply-minus-lamp",
+      "sheetId": "bench-supply-check",
+      "kind": "wire",
+      "x": 805,
+      "y": 265,
+      "x1": 805,
+      "y1": 265,
+      "x2": 632,
+      "y2": 265,
+      "potential": "Coil supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x11",
+          "pinId": "level-1-left"
+        },
+        "end": {
+          "instanceId": "h4",
+          "pinId": "x2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x12",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X12",
+      "x": 370,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT5",
+        "position": "3",
+        "marking": "Indicator supply +24 V",
+        "comment": ""
+      },
+      "sheetId": "bench-supply-check"
+    },
+    {
+      "id": "indicator-supply-plus-send",
+      "sheetId": "bench-indicator-disconnect",
+      "kind": "wire",
+      "x": 335,
+      "y": 310,
+      "x1": 335,
+      "y1": 310,
+      "x2": 215,
+      "y2": 310,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x3",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "indicator-supply-plus-receive",
+      "sheetId": "bench-supply-check",
+      "kind": "wire",
+      "x": 215,
+      "y": 390,
+      "x1": 215,
+      "y1": 390,
+      "x2": 335,
+      "y2": 390,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x12",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "indicator-supply-plus-lamp",
+      "sheetId": "bench-supply-check",
+      "kind": "wire",
+      "x": 405,
+      "y": 390,
+      "x1": 405,
+      "y1": 390,
+      "x2": 578,
+      "y2": 390,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x12",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "h5",
+          "pinId": "x1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x13",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X13",
+      "x": 840,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT5",
+        "position": "4",
+        "marking": "Indicator supply 0 V",
+        "comment": ""
+      },
+      "sheetId": "bench-supply-check"
+    },
+    {
+      "id": "indicator-supply-minus-send",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 925,
+      "y": 335,
+      "x1": 925,
+      "y1": 335,
+      "x2": 1030,
+      "y2": 335,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x4",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "indicator-supply-minus-receive",
+      "sheetId": "bench-supply-check",
+      "kind": "wire",
+      "x": 1010,
+      "y": 390,
+      "x1": 1010,
+      "y1": 390,
+      "x2": 875,
+      "y2": 390,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x13",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "indicator-supply-minus-lamp",
+      "sheetId": "bench-supply-check",
+      "kind": "wire",
+      "x": 805,
+      "y": 390,
+      "x1": 805,
+      "y1": 390,
+      "x2": 632,
+      "y2": 390,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x13",
+          "pinId": "level-1-left"
+        },
+        "end": {
+          "instanceId": "h5",
+          "pinId": "x2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x24",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X24",
+      "x": 465,
+      "y": 255,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT9",
+        "position": "1",
+        "marking": "Indicator supply +24 V",
+        "comment": ""
+      },
+      "sheetId": "bench-indicator-supply-inlet"
+    },
+    {
+      "id": "indicator-inlet-feed-send",
+      "sheetId": "bench-indicator-supply-inlet",
+      "kind": "wire",
+      "x": 500,
+      "y": 255,
+      "x1": 500,
+      "y1": 255,
+      "x2": 950,
+      "y2": 255,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x24",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "indicator-inlet-feed-receive",
+      "sheetId": "bench-indicator-disconnect",
+      "kind": "wire",
+      "x": 215,
+      "y": 190,
+      "x1": 215,
+      "y1": 190,
+      "x2": 280,
+      "y2": 310,
+      "potential": "Indicator supply +24 V",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 280,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x25",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X25",
+      "x": 465,
+      "y": 355,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT9",
+        "position": "2",
+        "marking": "Indicator supply 0 V",
+        "comment": ""
+      },
+      "sheetId": "bench-indicator-supply-inlet"
+    },
+    {
+      "id": "indicator-inlet-return-send",
+      "sheetId": "bench-indicator-supply-inlet",
+      "kind": "wire",
+      "x": 500,
+      "y": 355,
+      "x1": 500,
+      "y1": 355,
+      "x2": 950,
+      "y2": 355,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x25",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "indicator-inlet-return-receive",
+      "sheetId": "bench-contact-indication",
+      "kind": "wire",
+      "x": 1030,
+      "y": 190,
+      "x1": 1030,
+      "y1": 190,
+      "x2": 960,
+      "y2": 335,
+      "potential": "Indicator supply 0 V",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 960,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "bench-indicator-supply-inlet-note-0",
+      "sheetId": "bench-indicator-supply-inlet",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · XT9 INDICATOR SUPPLY INLET"
+    },
+    {
+      "id": "bench-indicator-supply-inlet-note-1",
+      "sheetId": "bench-indicator-supply-inlet",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "XT9:1 and XT9:2 bring the external 24 V DC indicator supply to X3 and X4."
+    },
+    {
+      "id": "bench-indicator-supply-inlet-note-2",
+      "sheetId": "bench-indicator-supply-inlet",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "The indicator return stays separate from the PS1 coil return. The external source remains unassigned."
+    },
+    {
+      "id": "bench-coil-actuation-note-0",
+      "sheetId": "bench-coil-actuation",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · COIL ACTUATION"
+    },
+    {
+      "id": "bench-coil-actuation-note-1",
+      "sheetId": "bench-coil-actuation",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "X14 disconnects the S1 feed. With X14 closed, S1 applies the XT1 coil supply to K1 A1."
+    },
+    {
+      "id": "bench-coil-actuation-note-2",
+      "sheetId": "bench-coil-actuation",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "W-T01 takes K1 common, normally closed and normally open terminals to the indication sheet."
+    },
+    {
+      "id": "bench-contact-indication-note-0",
+      "sheetId": "bench-contact-indication",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · CHANGEOVER INDICATION"
+    },
+    {
+      "id": "bench-contact-indication-note-1",
+      "sheetId": "bench-contact-indication",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "With indicator power available, H1 shows the NC path at rest and H2 shows the NO path when K1 operates."
+    },
+    {
+      "id": "bench-contact-indication-note-2",
+      "sheetId": "bench-contact-indication",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "XT2 is the independent indicator supply. The drawing leaves source hardware, protection and test procedure unassigned."
+    },
+    {
+      "id": "bench-coil-test-access-note-0",
+      "sheetId": "bench-coil-test-access",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · XT3 COIL VOLTAGE TEST ACCESS"
+    },
+    {
+      "id": "bench-coil-test-access-note-1",
+      "sheetId": "bench-coil-test-access",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "XT3 provides access to the commanded coil voltage between K1 A1 and A2."
+    },
+    {
+      "id": "bench-coil-test-access-note-2",
+      "sheetId": "bench-coil-test-access",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "H3 indicates voltage at the test terminals. H1 and H2 on A2/002 show the resulting contact paths."
+    },
+    {
+      "id": "bench-contact-test-access-note-0",
+      "sheetId": "bench-contact-test-access",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · XT4 CONTACT OUTPUT TEST ACCESS"
+    },
+    {
+      "id": "bench-contact-test-access-note-1",
+      "sheetId": "bench-contact-test-access",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "XT4:1 and XT4:2 expose the powered NC and NO paths respectively. XT4:3 is their indicator supply reference."
+    },
+    {
+      "id": "bench-contact-test-access-note-2",
+      "sheetId": "bench-contact-test-access",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "This sheet leaves test equipment and measured values unassigned."
+    },
+    {
+      "id": "bench-supply-check-note-0",
+      "sheetId": "bench-supply-check",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · XT5 INDEPENDENT SUPPLY CHECKS"
+    },
+    {
+      "id": "bench-supply-check-note-1",
+      "sheetId": "bench-supply-check",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "H4 checks the incoming coil supply upstream of S1. H5 checks the separate indicator supply."
+    },
+    {
+      "id": "bench-supply-check-note-2",
+      "sheetId": "bench-supply-check",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "The two returns remain independent. Lamp illumination indicates local voltage at each branch."
+    },
+    {
+      "id": "bench-indicator-disconnect-note-0",
+      "sheetId": "bench-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · INDICATOR SUPPLY DISCONNECT"
+    },
+    {
+      "id": "bench-indicator-disconnect-note-1",
+      "sheetId": "bench-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "X15 opens the indicator feed to K1 common. H5 monitors the supply upstream of X15."
+    },
+    {
+      "id": "bench-indicator-disconnect-note-2",
+      "sheetId": "bench-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "The coil is on a separate supply. The drawing does not establish a physical isolation procedure."
+    },
+    {
+      "id": "bench-switched-indicator-check-note-0",
+      "sheetId": "bench-switched-indicator-check",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · XT6 SWITCHED INDICATOR VOLTAGE"
+    },
+    {
+      "id": "bench-switched-indicator-check-note-1",
+      "sheetId": "bench-switched-indicator-check",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "H6 monitors the feed downstream of X15. H5 on A2/005 monitors the upstream supply."
+    },
+    {
+      "id": "bench-switched-indicator-check-note-2",
+      "sheetId": "bench-switched-indicator-check",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "XT6 provides local test access across the switched feed and its independent return."
+    },
+    {
+      "id": "bench-coil-power-supply-note-0",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · PS1 COIL SUPPLY"
+    },
+    {
+      "id": "bench-coil-power-supply-note-1",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "PS1 feeds the coil circuit through XT1. The separate indicator supply remains external."
+    },
+    {
+      "id": "bench-coil-power-supply-note-2",
+      "sheetId": "bench-coil-power-supply",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "XT7 marks incoming L, N and PE. Incoming source, protection, and conductor sizing remain unassigned."
+    },
+    {
+      "id": "bench-protective-earth-note-0",
+      "sheetId": "bench-protective-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · XT8 PROTECTIVE-EARTH BOUNDARIES"
+    },
+    {
+      "id": "bench-protective-earth-note-1",
+      "sheetId": "bench-protective-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 510,
+      "text": "XT8 routes PE from XT7 to the bench cabinet and indicator enclosure terminal boundaries."
+    },
+    {
+      "id": "bench-protective-earth-note-2",
+      "sheetId": "bench-protective-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "Physical bonding, rail installation and protective-conductor sizing remain unassigned."
+    },
+    {
+      "id": "bench-matrix-0-0",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Case",
+      "x": 105,
+      "y": 215
+    },
+    {
+      "id": "bench-matrix-0-1",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "X14",
+      "x": 380,
+      "y": 215
+    },
+    {
+      "id": "bench-matrix-0-2",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "S1",
+      "x": 485,
+      "y": 215
+    },
+    {
+      "id": "bench-matrix-0-3",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "X15",
+      "x": 600,
+      "y": 215
+    },
+    {
+      "id": "bench-matrix-0-4",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "H3",
+      "x": 710,
+      "y": 215
+    },
+    {
+      "id": "bench-matrix-0-5",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "H6",
+      "x": 760,
+      "y": 215
+    },
+    {
+      "id": "bench-matrix-0-6",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "H1",
+      "x": 810,
+      "y": 215
+    },
+    {
+      "id": "bench-matrix-0-7",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "H2",
+      "x": 860,
+      "y": 215
+    },
+    {
+      "id": "bench-matrix-1-0",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Rest",
+      "x": 105,
+      "y": 257
+    },
+    {
+      "id": "bench-matrix-1-1",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Closed",
+      "x": 380,
+      "y": 257
+    },
+    {
+      "id": "bench-matrix-1-2",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Released",
+      "x": 485,
+      "y": 257
+    },
+    {
+      "id": "bench-matrix-1-3",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Closed",
+      "x": 600,
+      "y": 257
+    },
+    {
+      "id": "bench-matrix-1-4",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 710,
+      "y": 257
+    },
+    {
+      "id": "bench-matrix-1-5",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "On",
+      "x": 760,
+      "y": 257
+    },
+    {
+      "id": "bench-matrix-1-6",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "On",
+      "x": 810,
+      "y": 257
+    },
+    {
+      "id": "bench-matrix-1-7",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 860,
+      "y": 257
+    },
+    {
+      "id": "bench-matrix-2-0",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Coil command",
+      "x": 105,
+      "y": 299
+    },
+    {
+      "id": "bench-matrix-2-1",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Closed",
+      "x": 380,
+      "y": 299
+    },
+    {
+      "id": "bench-matrix-2-2",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Pressed",
+      "x": 485,
+      "y": 299
+    },
+    {
+      "id": "bench-matrix-2-3",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Closed",
+      "x": 600,
+      "y": 299
+    },
+    {
+      "id": "bench-matrix-2-4",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "On",
+      "x": 710,
+      "y": 299
+    },
+    {
+      "id": "bench-matrix-2-5",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "On",
+      "x": 760,
+      "y": 299
+    },
+    {
+      "id": "bench-matrix-2-6",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 810,
+      "y": 299
+    },
+    {
+      "id": "bench-matrix-2-7",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "On",
+      "x": 860,
+      "y": 299
+    },
+    {
+      "id": "bench-matrix-3-0",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Coil feed open",
+      "x": 105,
+      "y": 341
+    },
+    {
+      "id": "bench-matrix-3-1",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Open",
+      "x": 380,
+      "y": 341
+    },
+    {
+      "id": "bench-matrix-3-2",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Pressed",
+      "x": 485,
+      "y": 341
+    },
+    {
+      "id": "bench-matrix-3-3",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Closed",
+      "x": 600,
+      "y": 341
+    },
+    {
+      "id": "bench-matrix-3-4",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 710,
+      "y": 341
+    },
+    {
+      "id": "bench-matrix-3-5",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "On",
+      "x": 760,
+      "y": 341
+    },
+    {
+      "id": "bench-matrix-3-6",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "On",
+      "x": 810,
+      "y": 341
+    },
+    {
+      "id": "bench-matrix-3-7",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 860,
+      "y": 341
+    },
+    {
+      "id": "bench-matrix-4-0",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Indicator feed open, at rest",
+      "x": 105,
+      "y": 383
+    },
+    {
+      "id": "bench-matrix-4-1",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Closed",
+      "x": 380,
+      "y": 383
+    },
+    {
+      "id": "bench-matrix-4-2",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Released",
+      "x": 485,
+      "y": 383
+    },
+    {
+      "id": "bench-matrix-4-3",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Open",
+      "x": 600,
+      "y": 383
+    },
+    {
+      "id": "bench-matrix-4-4",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 710,
+      "y": 383
+    },
+    {
+      "id": "bench-matrix-4-5",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 760,
+      "y": 383
+    },
+    {
+      "id": "bench-matrix-4-6",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 810,
+      "y": 383
+    },
+    {
+      "id": "bench-matrix-4-7",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 860,
+      "y": 383
+    },
+    {
+      "id": "bench-matrix-5-0",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Indicator feed open, commanded",
+      "x": 105,
+      "y": 425
+    },
+    {
+      "id": "bench-matrix-5-1",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Closed",
+      "x": 380,
+      "y": 425
+    },
+    {
+      "id": "bench-matrix-5-2",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Pressed",
+      "x": 485,
+      "y": 425
+    },
+    {
+      "id": "bench-matrix-5-3",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Open",
+      "x": 600,
+      "y": 425
+    },
+    {
+      "id": "bench-matrix-5-4",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "On",
+      "x": 710,
+      "y": 425
+    },
+    {
+      "id": "bench-matrix-5-5",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 760,
+      "y": 425
+    },
+    {
+      "id": "bench-matrix-5-6",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 810,
+      "y": 425
+    },
+    {
+      "id": "bench-matrix-5-7",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "text": "Off",
+      "x": 860,
+      "y": 425
+    },
+    {
+      "id": "bench-indication-matrix-title",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "x": 105,
+      "y": 110,
+      "text": "RELAY TEST BENCH · EXPECTED INDICATOR STATES"
+    },
+    {
+      "id": "bench-indication-matrix-assumptions",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "x": 105,
+      "y": 160,
+      "text": "Assumes both supplies are available, wiring follows A2/001–A2/008, and K1 operates normally."
+    },
+    {
+      "id": "bench-indication-matrix-reference",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "x": 105,
+      "y": 503,
+      "text": "H3: coil voltage. H6: switched indicator voltage. H1: NC output. H2: NO output."
+    },
+    {
+      "id": "bench-indication-matrix-scope",
+      "sheetId": "bench-indication-matrix",
+      "kind": "text",
+      "x": 105,
+      "y": 550,
+      "text": "Expected steady states only. No measurements, timing verification, or commissioning results are recorded."
+    }
+  ],
+  "crossSheetConnections": [
+    {
+      "id": "ps1-coil-feed",
+      "name": "Coil supply +24 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-power-supply",
+          "wireId": "ps1-coil-feed-send",
+          "point": {
+            "x": 865,
+            "y": 300
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "X1"
+          }
+        },
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "ps1-coil-feed-receive",
+          "point": {
+            "x": 165,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-coil-power-supply",
+            "targetRef": "PS1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ps1-coil-return",
+      "name": "Coil supply 0 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-power-supply",
+          "wireId": "ps1-coil-return-send",
+          "point": {
+            "x": 865,
+            "y": 360
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "X2"
+          }
+        },
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "ps1-coil-return-receive",
+          "point": {
+            "x": 165,
+            "y": 240
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-coil-power-supply",
+            "targetRef": "PS1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bench-pe",
+      "name": "Bench protective earth",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-power-supply",
+          "wireId": "bench-pe-send",
+          "point": {
+            "x": 380,
+            "y": 470
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-protective-earth",
+            "targetRef": "X21"
+          }
+        },
+        {
+          "sheetId": "bench-protective-earth",
+          "wireId": "bench-pe-receive",
+          "point": {
+            "x": 165,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-coil-power-supply",
+            "targetRef": "X20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture-core-1",
+      "name": "W-T01:1 · Indicator supply +24 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "fixture-core-1-relay",
+          "point": {
+            "x": 970,
+            "y": 345
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-indicator-disconnect",
+            "targetRef": "X15"
+          }
+        },
+        {
+          "sheetId": "bench-indicator-disconnect",
+          "wireId": "fixture-core-1-indicator",
+          "point": {
+            "x": 955,
+            "y": 310
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "K1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture-core-2",
+      "name": "W-T01:2 · Normally closed indication",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "fixture-core-2-relay",
+          "point": {
+            "x": 970,
+            "y": 320
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-contact-indication",
+            "targetRef": "H1"
+          }
+        },
+        {
+          "sheetId": "bench-contact-indication",
+          "wireId": "fixture-core-2-indicator",
+          "point": {
+            "x": 210,
+            "y": 285
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "K1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixture-core-3",
+      "name": "W-T01:3 · Normally open indication",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "fixture-core-3-relay",
+          "point": {
+            "x": 970,
+            "y": 370
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-contact-indication",
+            "targetRef": "H2"
+          }
+        },
+        {
+          "sheetId": "bench-contact-indication",
+          "wireId": "fixture-core-3-indicator",
+          "point": {
+            "x": 210,
+            "y": 385
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "K1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "switched-indicator-feed",
+      "name": "XT6 Indicator supply +24 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-indicator-disconnect",
+          "wireId": "switched-indicator-feed-send",
+          "point": {
+            "x": 780,
+            "y": 425
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-switched-indicator-check",
+            "targetRef": "X16"
+          }
+        },
+        {
+          "sheetId": "bench-switched-indicator-check",
+          "wireId": "switched-indicator-feed-receive",
+          "point": {
+            "x": 215,
+            "y": 340
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-indicator-disconnect",
+            "targetRef": "X15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "switched-indicator-reference",
+      "name": "XT6 Indicator supply 0 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-contact-indication",
+          "wireId": "switched-indicator-reference-send",
+          "point": {
+            "x": 840,
+            "y": 468
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-switched-indicator-check",
+            "targetRef": "X17"
+          }
+        },
+        {
+          "sheetId": "bench-switched-indicator-check",
+          "wireId": "switched-indicator-reference-receive",
+          "point": {
+            "x": 1010,
+            "y": 340
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-contact-indication",
+            "targetRef": "X4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coil-test-feed",
+      "name": "XT3 Switched coil supply",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "coil-test-feed-send",
+          "point": {
+            "x": 610,
+            "y": 455
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-coil-test-access",
+            "targetRef": "X5"
+          }
+        },
+        {
+          "sheetId": "bench-coil-test-access",
+          "wireId": "coil-test-feed-receive",
+          "point": {
+            "x": 210,
+            "y": 340
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "K1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coil-test-return",
+      "name": "XT3 Coil supply 0 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "coil-test-return-send",
+          "point": {
+            "x": 455,
+            "y": 165
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-coil-test-access",
+            "targetRef": "X6"
+          }
+        },
+        {
+          "sheetId": "bench-coil-test-access",
+          "wireId": "coil-test-return-receive",
+          "point": {
+            "x": 1000,
+            "y": 340
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "K1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nc-test",
+      "name": "XT4 Normally closed indication",
+      "endpoints": [
+        {
+          "sheetId": "bench-contact-indication",
+          "wireId": "nc-test-send",
+          "point": {
+            "x": 420,
+            "y": 245
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-contact-test-access",
+            "targetRef": "X7"
+          }
+        },
+        {
+          "sheetId": "bench-contact-test-access",
+          "wireId": "nc-test-receive",
+          "point": {
+            "x": 220,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-contact-indication",
+            "targetRef": "H1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-test",
+      "name": "XT4 Normally open indication",
+      "endpoints": [
+        {
+          "sheetId": "bench-contact-indication",
+          "wireId": "no-test-send",
+          "point": {
+            "x": 420,
+            "y": 440
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-contact-test-access",
+            "targetRef": "X8"
+          }
+        },
+        {
+          "sheetId": "bench-contact-test-access",
+          "wireId": "no-test-receive",
+          "point": {
+            "x": 220,
+            "y": 340
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-contact-indication",
+            "targetRef": "H2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact-reference",
+      "name": "XT4 Indicator supply 0 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-contact-indication",
+          "wireId": "contact-reference-send",
+          "point": {
+            "x": 820,
+            "y": 455
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-contact-test-access",
+            "targetRef": "X9"
+          }
+        },
+        {
+          "sheetId": "bench-contact-test-access",
+          "wireId": "contact-reference-receive",
+          "point": {
+            "x": 220,
+            "y": 415
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-contact-indication",
+            "targetRef": "X4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coil-supply-plus",
+      "name": "XT5 Coil supply +24 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "coil-supply-plus-send",
+          "point": {
+            "x": 350,
+            "y": 405
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-supply-check",
+            "targetRef": "X10"
+          }
+        },
+        {
+          "sheetId": "bench-supply-check",
+          "wireId": "coil-supply-plus-receive",
+          "point": {
+            "x": 215,
+            "y": 265
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "coil-supply-minus",
+      "name": "XT5 Coil supply 0 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-coil-actuation",
+          "wireId": "coil-supply-minus-send",
+          "point": {
+            "x": 540,
+            "y": 185
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-supply-check",
+            "targetRef": "X11"
+          }
+        },
+        {
+          "sheetId": "bench-supply-check",
+          "wireId": "coil-supply-minus-receive",
+          "point": {
+            "x": 1010,
+            "y": 265
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-coil-actuation",
+            "targetRef": "X2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-supply-plus",
+      "name": "XT5 Indicator supply +24 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-indicator-disconnect",
+          "wireId": "indicator-supply-plus-send",
+          "point": {
+            "x": 215,
+            "y": 310
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-supply-check",
+            "targetRef": "X12"
+          }
+        },
+        {
+          "sheetId": "bench-supply-check",
+          "wireId": "indicator-supply-plus-receive",
+          "point": {
+            "x": 215,
+            "y": 390
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-indicator-disconnect",
+            "targetRef": "X3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-supply-minus",
+      "name": "XT5 Indicator supply 0 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-contact-indication",
+          "wireId": "indicator-supply-minus-send",
+          "point": {
+            "x": 1030,
+            "y": 335
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-supply-check",
+            "targetRef": "X13"
+          }
+        },
+        {
+          "sheetId": "bench-supply-check",
+          "wireId": "indicator-supply-minus-receive",
+          "point": {
+            "x": 1010,
+            "y": 390
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-contact-indication",
+            "targetRef": "X4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-inlet-feed",
+      "name": "XT9 Indicator supply +24 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-indicator-supply-inlet",
+          "wireId": "indicator-inlet-feed-send",
+          "point": {
+            "x": 950,
+            "y": 255
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-indicator-disconnect",
+            "targetRef": "X3"
+          }
+        },
+        {
+          "sheetId": "bench-indicator-disconnect",
+          "wireId": "indicator-inlet-feed-receive",
+          "point": {
+            "x": 215,
+            "y": 190
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "bench-indicator-supply-inlet",
+            "targetRef": "X24"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-inlet-return",
+      "name": "XT9 Indicator supply 0 V",
+      "endpoints": [
+        {
+          "sheetId": "bench-indicator-supply-inlet",
+          "wireId": "indicator-inlet-return-send",
+          "point": {
+            "x": 950,
+            "y": 355
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-contact-indication",
+            "targetRef": "X4"
+          }
+        },
+        {
+          "sheetId": "bench-contact-indication",
+          "wireId": "indicator-inlet-return-receive",
+          "point": {
+            "x": 1030,
+            "y": 190
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "bench-indicator-supply-inlet",
+            "targetRef": "X25"
+          }
+        }
+      ]
+    }
+  ],
+  "format": "adigun-ai-autocad-workspace",
+  "version": 2,
+  "componentSchemaVersion": 1,
+  "netSchemaVersion": 1
+}

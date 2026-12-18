@@ -1,0 +1,4617 @@
+{
+  "product": "Adigun AI AutoCAD",
+  "project": "Star-delta starter · Siemens SIRIUS / SEW DRN132M4",
+  "revision": "1.0",
+  "status": "Source-backed static wiring example; protection coordination and installation suitability require qualified engineering review. Coil, contactor, overload and timer states are not simulated. Preliminary editable A3/001 panel arrangement added; 500 × 400 mm backplate and component positions are project assumptions.",
+  "format": "adigun-ai-autocad-workspace",
+  "version": 2,
+  "componentSchemaVersion": 1,
+  "netSchemaVersion": 1,
+  "activeSheet": "star-delta",
+  "theme": "light",
+  "zoom": 50,
+  "view": {
+    "x": 0,
+    "y": 0,
+    "w": 2100,
+    "h": 1600
+  },
+  "sheets": [
+    {
+      "id": "star-delta",
+      "number": "A1/004",
+      "name": "Star-delta motor starter",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "star-delta-panel-layout",
+      "number": "A3/001",
+      "name": "Preliminary star-delta panel arrangement",
+      "projectSectionId": "A3",
+      "paperSize": "A3",
+      "orientation": "landscape",
+      "scale": "Diagrammatic — manufacturer dimensions labeled",
+      "description": "Editable preliminary front-view layout. Enclosure dimensions and device positions are project assumptions; component dimensions are manufacturer data.",
+      "notes": "Educational example only; not construction-ready."
+    }
+  ],
+  "sheetLabels": {},
+  "sheetViews": {},
+  "objects": [
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-ddae81d8-771b-401e-b727-3829547e769e",
+      "componentId": "phoenix-contact-3212144",
+      "ref": "X1",
+      "x": 100,
+      "y": 260,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "X1",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-b922fbcd-e96a-4db7-bd26-524cbf6aeb2c",
+      "componentId": "phoenix-contact-3212144",
+      "ref": "X2",
+      "x": 100,
+      "y": 400,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "X2",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-451419e7-f26e-4d59-b007-d6e056efb7fc",
+      "componentId": "phoenix-contact-3212144",
+      "ref": "X3",
+      "x": 100,
+      "y": 540,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "X3",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+      "componentId": "siemens-3rv2021-4aa10",
+      "ref": "Q1",
+      "x": 360,
+      "y": 400,
+      "rotation": 0,
+      "properties": {
+        "overloadSettingA": null,
+        "terminalStrip": "",
+        "position": "Q1",
+        "marking": "Adjustment not selected",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+      "componentId": "siemens-3rt2026-2kb40",
+      "ref": "KM1",
+      "x": 620,
+      "y": 400,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "KM1",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+      "componentId": "siemens-3ru2126-4ab0",
+      "ref": "F1",
+      "x": 880,
+      "y": 400,
+      "rotation": 0,
+      "properties": {
+        "overloadSettingA": null,
+        "terminalStrip": "",
+        "position": "F1",
+        "marking": "Adjustment not selected",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+      "componentId": "sew-eurodrive-drn132m4",
+      "ref": "M1",
+      "x": 1150,
+      "y": 520,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "M1",
+        "marking": "7.5kW; 15.2A; 400V 50Hz",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+      "componentId": "siemens-3rt2026-2kb40",
+      "ref": "KM2",
+      "x": 1450,
+      "y": 400,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "KM2",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+      "componentId": "siemens-3rt2026-2kb40",
+      "ref": "KM3",
+      "x": 1700,
+      "y": 400,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "KM3",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+      "componentId": "siemens-3rp2576-2nw30",
+      "ref": "K1",
+      "x": 1420,
+      "y": 730,
+      "rotation": 0,
+      "properties": {
+        "delaySeconds": null,
+        "terminalStrip": "",
+        "position": "K1",
+        "marking": "3–60 s; setting not selected",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-3dfa6aa3-3690-44c7-8f63-08d98c0d8e21",
+      "componentId": "schneider-electric-xb5aa42",
+      "ref": "S0",
+      "x": 450,
+      "y": 960,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "S0",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-c126138c-1c2e-475c-adc9-eca5a402cc73",
+      "componentId": "schneider-electric-xb5aa31",
+      "ref": "S1",
+      "x": 700,
+      "y": 960,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "S1",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-7ca12a53-015f-42b0-9c52-0012b810dd21",
+      "componentId": "phoenix-contact-3212144",
+      "ref": "X4",
+      "x": 1150,
+      "y": 820,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "PE",
+        "position": "X4",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-b09e116c-d526-4f42-85df-d33874799caa",
+      "componentId": "phoenix-contact-3212144",
+      "ref": "X5",
+      "x": 1650,
+      "y": 820,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT2",
+        "position": "X5",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "cmp-ea552722-3ec8-452e-ae17-6fc92f647c46",
+      "componentId": "phoenix-contact-3212144",
+      "ref": "X6",
+      "x": 1850,
+      "y": 820,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT2",
+        "position": "X6",
+        "marking": "",
+        "comment": "Source-backed static example; confirm protection coordination and installation before use."
+      },
+      "sheetId": "star-delta"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w1",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 65,
+      "y1": 260,
+      "x2": 70,
+      "y2": 260,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ddae81d8-771b-401e-b727-3829547e769e",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w2",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 70,
+      "y1": 260,
+      "x2": 75,
+      "y2": 260,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w3",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 75,
+      "y1": 260,
+      "x2": 75,
+      "y2": 1200,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w4",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 135,
+      "y1": 260,
+      "x2": 130,
+      "y2": 260,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ddae81d8-771b-401e-b727-3829547e769e",
+          "pinId": "connection-2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w5",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 130,
+      "y1": 260,
+      "x2": 125,
+      "y2": 260,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w6",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 125,
+      "y1": 260,
+      "x2": 125,
+      "y2": 1200,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w7",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 310,
+      "y1": 310,
+      "x2": 310,
+      "y2": 295,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "line-l1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w8",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 310,
+      "y1": 295,
+      "x2": 315,
+      "y2": 295,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w9",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 315,
+      "y1": 295,
+      "x2": 315,
+      "y2": 1200,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w10",
+      "sheetId": "star-delta",
+      "name": "L1",
+      "x1": 75,
+      "y1": 1200,
+      "x2": 315,
+      "y2": 1200,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w11",
+      "sheetId": "star-delta",
+      "name": "Q1-L1",
+      "x1": 310,
+      "y1": 490,
+      "x2": 280,
+      "y2": 490,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "load-t1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w12",
+      "sheetId": "star-delta",
+      "name": "Q1-L1",
+      "x1": 280,
+      "y1": 490,
+      "x2": 285,
+      "y2": 490,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w13",
+      "sheetId": "star-delta",
+      "name": "Q1-L1",
+      "x1": 285,
+      "y1": 490,
+      "x2": 285,
+      "y2": 1212,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w14",
+      "sheetId": "star-delta",
+      "name": "Q1-L1",
+      "x1": 570,
+      "y1": 345,
+      "x2": 570,
+      "y2": 320,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-l1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w15",
+      "sheetId": "star-delta",
+      "name": "Q1-L1",
+      "x1": 570,
+      "y1": 320,
+      "x2": 575,
+      "y2": 320,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w16",
+      "sheetId": "star-delta",
+      "name": "Q1-L1",
+      "x1": 575,
+      "y1": 320,
+      "x2": 575,
+      "y2": 1212,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w17",
+      "sheetId": "star-delta",
+      "name": "Q1-L1",
+      "x1": 285,
+      "y1": 1212,
+      "x2": 575,
+      "y2": 1212,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w18",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 65,
+      "y1": 400,
+      "x2": 70,
+      "y2": 400,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b922fbcd-e96a-4db7-bd26-524cbf6aeb2c",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w19",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 70,
+      "y1": 400,
+      "x2": 80,
+      "y2": 400,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w20",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 80,
+      "y1": 400,
+      "x2": 80,
+      "y2": 1224,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w21",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 135,
+      "y1": 400,
+      "x2": 130,
+      "y2": 400,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b922fbcd-e96a-4db7-bd26-524cbf6aeb2c",
+          "pinId": "connection-2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w22",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 130,
+      "y1": 400,
+      "x2": 140,
+      "y2": 400,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w23",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 140,
+      "y1": 400,
+      "x2": 140,
+      "y2": 1224,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w24",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 360,
+      "y1": 310,
+      "x2": 360,
+      "y2": 295,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "line-l2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w25",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 360,
+      "y1": 295,
+      "x2": 365,
+      "y2": 295,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w26",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 365,
+      "y1": 295,
+      "x2": 365,
+      "y2": 1224,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w27",
+      "sheetId": "star-delta",
+      "name": "L2",
+      "x1": 80,
+      "y1": 1224,
+      "x2": 365,
+      "y2": 1224,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w28",
+      "sheetId": "star-delta",
+      "name": "Q1-L2",
+      "x1": 360,
+      "y1": 490,
+      "x2": 360,
+      "y2": 520,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "load-t2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w29",
+      "sheetId": "star-delta",
+      "name": "Q1-L2",
+      "x1": 360,
+      "y1": 520,
+      "x2": 355,
+      "y2": 520,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w30",
+      "sheetId": "star-delta",
+      "name": "Q1-L2",
+      "x1": 355,
+      "y1": 520,
+      "x2": 355,
+      "y2": 1236,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w31",
+      "sheetId": "star-delta",
+      "name": "Q1-L2",
+      "x1": 620,
+      "y1": 345,
+      "x2": 620,
+      "y2": 320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-l2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w32",
+      "sheetId": "star-delta",
+      "name": "Q1-L2",
+      "x1": 620,
+      "y1": 320,
+      "x2": 625,
+      "y2": 320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w33",
+      "sheetId": "star-delta",
+      "name": "Q1-L2",
+      "x1": 625,
+      "y1": 320,
+      "x2": 625,
+      "y2": 1236,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w34",
+      "sheetId": "star-delta",
+      "name": "Q1-L2",
+      "x1": 355,
+      "y1": 1236,
+      "x2": 625,
+      "y2": 1236,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w35",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 65,
+      "y1": 540,
+      "x2": 70,
+      "y2": 540,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-451419e7-f26e-4d59-b007-d6e056efb7fc",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w36",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 70,
+      "y1": 540,
+      "x2": 60,
+      "y2": 540,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w37",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 60,
+      "y1": 540,
+      "x2": 60,
+      "y2": 1248,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w38",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 135,
+      "y1": 540,
+      "x2": 130,
+      "y2": 540,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-451419e7-f26e-4d59-b007-d6e056efb7fc",
+          "pinId": "connection-2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w39",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 130,
+      "y1": 540,
+      "x2": 120,
+      "y2": 540,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w40",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 120,
+      "y1": 540,
+      "x2": 120,
+      "y2": 1248,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w41",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 410,
+      "y1": 310,
+      "x2": 410,
+      "y2": 295,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "line-l3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w42",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 410,
+      "y1": 295,
+      "x2": 415,
+      "y2": 295,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w43",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 415,
+      "y1": 295,
+      "x2": 415,
+      "y2": 1248,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w44",
+      "sheetId": "star-delta",
+      "name": "L3",
+      "x1": 60,
+      "y1": 1248,
+      "x2": 415,
+      "y2": 1248,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w45",
+      "sheetId": "star-delta",
+      "name": "Q1-L3",
+      "x1": 410,
+      "y1": 490,
+      "x2": 440,
+      "y2": 490,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-cce68b85-c2d1-4e9e-bcc4-2b8d50a4c647",
+          "pinId": "load-t3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w46",
+      "sheetId": "star-delta",
+      "name": "Q1-L3",
+      "x1": 440,
+      "y1": 490,
+      "x2": 445,
+      "y2": 490,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w47",
+      "sheetId": "star-delta",
+      "name": "Q1-L3",
+      "x1": 445,
+      "y1": 490,
+      "x2": 445,
+      "y2": 1260,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w48",
+      "sheetId": "star-delta",
+      "name": "Q1-L3",
+      "x1": 670,
+      "y1": 345,
+      "x2": 670,
+      "y2": 320,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-l3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w49",
+      "sheetId": "star-delta",
+      "name": "Q1-L3",
+      "x1": 670,
+      "y1": 320,
+      "x2": 675,
+      "y2": 320,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w50",
+      "sheetId": "star-delta",
+      "name": "Q1-L3",
+      "x1": 675,
+      "y1": 320,
+      "x2": 675,
+      "y2": 1260,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w51",
+      "sheetId": "star-delta",
+      "name": "Q1-L3",
+      "x1": 445,
+      "y1": 1260,
+      "x2": 675,
+      "y2": 1260,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w52",
+      "sheetId": "star-delta",
+      "name": "line-overload-L1",
+      "x1": 570,
+      "y1": 455,
+      "x2": 570,
+      "y2": 480,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-t1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w53",
+      "sheetId": "star-delta",
+      "name": "line-overload-L1",
+      "x1": 570,
+      "y1": 480,
+      "x2": 565,
+      "y2": 480,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w54",
+      "sheetId": "star-delta",
+      "name": "line-overload-L1",
+      "x1": 565,
+      "y1": 480,
+      "x2": 565,
+      "y2": 1272,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w55",
+      "sheetId": "star-delta",
+      "name": "line-overload-L1",
+      "x1": 830,
+      "y1": 310,
+      "x2": 830,
+      "y2": 295,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "line-l1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w56",
+      "sheetId": "star-delta",
+      "name": "line-overload-L1",
+      "x1": 830,
+      "y1": 295,
+      "x2": 835,
+      "y2": 295,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w57",
+      "sheetId": "star-delta",
+      "name": "line-overload-L1",
+      "x1": 835,
+      "y1": 295,
+      "x2": 835,
+      "y2": 1272,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w58",
+      "sheetId": "star-delta",
+      "name": "line-overload-L1",
+      "x1": 565,
+      "y1": 1272,
+      "x2": 835,
+      "y2": 1272,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w59",
+      "sheetId": "star-delta",
+      "name": "line-overload-L2",
+      "x1": 620,
+      "y1": 455,
+      "x2": 620,
+      "y2": 480,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-t2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w60",
+      "sheetId": "star-delta",
+      "name": "line-overload-L2",
+      "x1": 620,
+      "y1": 480,
+      "x2": 615,
+      "y2": 480,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w61",
+      "sheetId": "star-delta",
+      "name": "line-overload-L2",
+      "x1": 615,
+      "y1": 480,
+      "x2": 615,
+      "y2": 1284,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w62",
+      "sheetId": "star-delta",
+      "name": "line-overload-L2",
+      "x1": 880,
+      "y1": 310,
+      "x2": 880,
+      "y2": 295,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "line-l2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w63",
+      "sheetId": "star-delta",
+      "name": "line-overload-L2",
+      "x1": 880,
+      "y1": 295,
+      "x2": 885,
+      "y2": 295,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w64",
+      "sheetId": "star-delta",
+      "name": "line-overload-L2",
+      "x1": 885,
+      "y1": 295,
+      "x2": 885,
+      "y2": 1284,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w65",
+      "sheetId": "star-delta",
+      "name": "line-overload-L2",
+      "x1": 615,
+      "y1": 1284,
+      "x2": 885,
+      "y2": 1284,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w66",
+      "sheetId": "star-delta",
+      "name": "line-overload-L3",
+      "x1": 670,
+      "y1": 455,
+      "x2": 670,
+      "y2": 480,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "power-t3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w67",
+      "sheetId": "star-delta",
+      "name": "line-overload-L3",
+      "x1": 670,
+      "y1": 480,
+      "x2": 665,
+      "y2": 480,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w68",
+      "sheetId": "star-delta",
+      "name": "line-overload-L3",
+      "x1": 665,
+      "y1": 480,
+      "x2": 665,
+      "y2": 1296,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w69",
+      "sheetId": "star-delta",
+      "name": "line-overload-L3",
+      "x1": 930,
+      "y1": 310,
+      "x2": 930,
+      "y2": 295,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "line-l3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w70",
+      "sheetId": "star-delta",
+      "name": "line-overload-L3",
+      "x1": 930,
+      "y1": 295,
+      "x2": 935,
+      "y2": 295,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w71",
+      "sheetId": "star-delta",
+      "name": "line-overload-L3",
+      "x1": 935,
+      "y1": 295,
+      "x2": 935,
+      "y2": 1296,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w72",
+      "sheetId": "star-delta",
+      "name": "line-overload-L3",
+      "x1": 665,
+      "y1": 1296,
+      "x2": 935,
+      "y2": 1296,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w73",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 830,
+      "y1": 490,
+      "x2": 800,
+      "y2": 490,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "load-t1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w74",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 800,
+      "y1": 490,
+      "x2": 805,
+      "y2": 490,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w75",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 805,
+      "y1": 490,
+      "x2": 805,
+      "y2": 1308,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w76",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 1100,
+      "y1": 460,
+      "x2": 1100,
+      "y2": 445,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-u1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w77",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 1100,
+      "y1": 445,
+      "x2": 1105,
+      "y2": 445,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w78",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 1105,
+      "y1": 445,
+      "x2": 1105,
+      "y2": 1308,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w79",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 1500,
+      "y1": 455,
+      "x2": 1500,
+      "y2": 480,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-t3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w80",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 1500,
+      "y1": 480,
+      "x2": 1505,
+      "y2": 480,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w81",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 1505,
+      "y1": 480,
+      "x2": 1505,
+      "y2": 1308,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w82",
+      "sheetId": "star-delta",
+      "name": "U1-delta",
+      "x1": 805,
+      "y1": 1308,
+      "x2": 1505,
+      "y2": 1308,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w83",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 880,
+      "y1": 490,
+      "x2": 880,
+      "y2": 520,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "load-t2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w84",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 880,
+      "y1": 520,
+      "x2": 875,
+      "y2": 520,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w85",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 875,
+      "y1": 520,
+      "x2": 875,
+      "y2": 1320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w86",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 1150,
+      "y1": 460,
+      "x2": 1150,
+      "y2": 445,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-v1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w87",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 1150,
+      "y1": 445,
+      "x2": 1155,
+      "y2": 445,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w88",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 1155,
+      "y1": 445,
+      "x2": 1155,
+      "y2": 1320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w89",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 1400,
+      "y1": 455,
+      "x2": 1400,
+      "y2": 480,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-t1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w90",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 1400,
+      "y1": 480,
+      "x2": 1405,
+      "y2": 480,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w91",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 1405,
+      "y1": 480,
+      "x2": 1405,
+      "y2": 1320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w92",
+      "sheetId": "star-delta",
+      "name": "V1-delta",
+      "x1": 875,
+      "y1": 1320,
+      "x2": 1405,
+      "y2": 1320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w93",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 930,
+      "y1": 490,
+      "x2": 960,
+      "y2": 490,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "load-t3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w94",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 960,
+      "y1": 490,
+      "x2": 965,
+      "y2": 490,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w95",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 965,
+      "y1": 490,
+      "x2": 965,
+      "y2": 1332,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w96",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 1200,
+      "y1": 460,
+      "x2": 1200,
+      "y2": 445,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-w1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w97",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 1200,
+      "y1": 445,
+      "x2": 1205,
+      "y2": 445,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w98",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 1205,
+      "y1": 445,
+      "x2": 1205,
+      "y2": 1332,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w99",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 1450,
+      "y1": 455,
+      "x2": 1450,
+      "y2": 480,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-t2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w100",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 1450,
+      "y1": 480,
+      "x2": 1455,
+      "y2": 480,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w101",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 1455,
+      "y1": 480,
+      "x2": 1455,
+      "y2": 1332,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w102",
+      "sheetId": "star-delta",
+      "name": "W1-delta",
+      "x1": 965,
+      "y1": 1332,
+      "x2": 1455,
+      "y2": 1332,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w103",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1100,
+      "y1": 580,
+      "x2": 1100,
+      "y2": 595,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-u2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w104",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1100,
+      "y1": 595,
+      "x2": 1095,
+      "y2": 595,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w105",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1095,
+      "y1": 595,
+      "x2": 1095,
+      "y2": 1344,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w106",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1400,
+      "y1": 345,
+      "x2": 1400,
+      "y2": 320,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-l1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w107",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1400,
+      "y1": 320,
+      "x2": 1395,
+      "y2": 320,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w108",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1395,
+      "y1": 320,
+      "x2": 1395,
+      "y2": 1344,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w109",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1650,
+      "y1": 345,
+      "x2": 1650,
+      "y2": 320,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-l1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w110",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1650,
+      "y1": 320,
+      "x2": 1655,
+      "y2": 320,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w111",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1655,
+      "y1": 320,
+      "x2": 1655,
+      "y2": 1344,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w112",
+      "sheetId": "star-delta",
+      "name": "U2-star-delta",
+      "x1": 1095,
+      "y1": 1344,
+      "x2": 1655,
+      "y2": 1344,
+      "stroke": "#8b4513",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w113",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1150,
+      "y1": 580,
+      "x2": 1150,
+      "y2": 595,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-v2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w114",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1150,
+      "y1": 595,
+      "x2": 1145,
+      "y2": 595,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w115",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1145,
+      "y1": 595,
+      "x2": 1145,
+      "y2": 1356,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w116",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1450,
+      "y1": 345,
+      "x2": 1450,
+      "y2": 320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-l2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w117",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1450,
+      "y1": 320,
+      "x2": 1445,
+      "y2": 320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w118",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1445,
+      "y1": 320,
+      "x2": 1445,
+      "y2": 1356,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w119",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1700,
+      "y1": 345,
+      "x2": 1700,
+      "y2": 320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-l2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w120",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1700,
+      "y1": 320,
+      "x2": 1705,
+      "y2": 320,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w121",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1705,
+      "y1": 320,
+      "x2": 1705,
+      "y2": 1356,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w122",
+      "sheetId": "star-delta",
+      "name": "V2-star-delta",
+      "x1": 1145,
+      "y1": 1356,
+      "x2": 1705,
+      "y2": 1356,
+      "stroke": "#20242a",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w123",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1200,
+      "y1": 580,
+      "x2": 1200,
+      "y2": 595,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "winding-w2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w124",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1200,
+      "y1": 595,
+      "x2": 1195,
+      "y2": 595,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w125",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1195,
+      "y1": 595,
+      "x2": 1195,
+      "y2": 1368,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w126",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1500,
+      "y1": 345,
+      "x2": 1500,
+      "y2": 320,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "power-l3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w127",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1500,
+      "y1": 320,
+      "x2": 1510,
+      "y2": 320,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w128",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1510,
+      "y1": 320,
+      "x2": 1510,
+      "y2": 1368,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w129",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1750,
+      "y1": 345,
+      "x2": 1750,
+      "y2": 320,
+      "stroke": "#737373",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-l3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w130",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1750,
+      "y1": 320,
+      "x2": 1755,
+      "y2": 320,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w131",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1755,
+      "y1": 320,
+      "x2": 1755,
+      "y2": 1368,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w132",
+      "sheetId": "star-delta",
+      "name": "W2-star-delta",
+      "x1": 1195,
+      "y1": 1368,
+      "x2": 1755,
+      "y2": 1368,
+      "stroke": "#737373",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w133",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1650,
+      "y1": 455,
+      "x2": 1650,
+      "y2": 480,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-t1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w134",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1650,
+      "y1": 480,
+      "x2": 1645,
+      "y2": 480,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w135",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1645,
+      "y1": 480,
+      "x2": 1645,
+      "y2": 1380,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w136",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1700,
+      "y1": 455,
+      "x2": 1700,
+      "y2": 480,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-t2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w137",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1700,
+      "y1": 480,
+      "x2": 1695,
+      "y2": 480,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w138",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1695,
+      "y1": 480,
+      "x2": 1695,
+      "y2": 1380,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w139",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1750,
+      "y1": 455,
+      "x2": 1750,
+      "y2": 480,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "power-t3"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w140",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1750,
+      "y1": 480,
+      "x2": 1745,
+      "y2": 480,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w141",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1745,
+      "y1": 480,
+      "x2": 1745,
+      "y2": 1380,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w142",
+      "sheetId": "star-delta",
+      "name": "star-point",
+      "x1": 1645,
+      "y1": 1380,
+      "x2": 1745,
+      "y2": 1380,
+      "stroke": "#4f46e5",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w143",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1210,
+      "y1": 520,
+      "x2": 1225,
+      "y2": 520,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-9fe27210-1bb7-4515-951f-0ee432fc5902",
+          "pinId": "protective-earth"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w144",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1225,
+      "y1": 520,
+      "x2": 1230,
+      "y2": 520,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w145",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1230,
+      "y1": 520,
+      "x2": 1230,
+      "y2": 1392,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w146",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1115,
+      "y1": 820,
+      "x2": 1120,
+      "y2": 820,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-7ca12a53-015f-42b0-9c52-0012b810dd21",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w147",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1120,
+      "y1": 820,
+      "x2": 1125,
+      "y2": 820,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w148",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1125,
+      "y1": 820,
+      "x2": 1125,
+      "y2": 1392,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w149",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1185,
+      "y1": 820,
+      "x2": 1180,
+      "y2": 820,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-7ca12a53-015f-42b0-9c52-0012b810dd21",
+          "pinId": "connection-2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w150",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1180,
+      "y1": 820,
+      "x2": 1175,
+      "y2": 820,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w151",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1175,
+      "y1": 820,
+      "x2": 1175,
+      "y2": 1392,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w152",
+      "sheetId": "star-delta",
+      "name": "PE",
+      "x1": 1125,
+      "y1": 1392,
+      "x2": 1230,
+      "y2": 1392,
+      "stroke": "#15803d",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w153",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1615,
+      "y1": 820,
+      "x2": 1620,
+      "y2": 820,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b09e116c-d526-4f42-85df-d33874799caa",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w154",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1620,
+      "y1": 820,
+      "x2": 1625,
+      "y2": 820,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w155",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1625,
+      "y1": 820,
+      "x2": 1625,
+      "y2": 1404,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w156",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1685,
+      "y1": 820,
+      "x2": 1680,
+      "y2": 820,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b09e116c-d526-4f42-85df-d33874799caa",
+          "pinId": "connection-2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w157",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1680,
+      "y1": 820,
+      "x2": 1675,
+      "y2": 820,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w158",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1675,
+      "y1": 820,
+      "x2": 1675,
+      "y2": 1404,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w159",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 395,
+      "y1": 960,
+      "x2": 380,
+      "y2": 960,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-3dfa6aa3-3690-44c7-8f63-08d98c0d8e21",
+          "pinId": "contact-21"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w160",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 380,
+      "y1": 960,
+      "x2": 385,
+      "y2": 960,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w161",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 385,
+      "y1": 960,
+      "x2": 385,
+      "y2": 1404,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w162",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1495,
+      "y1": 705,
+      "x2": 1515,
+      "y2": 705,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "contact-common-17"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w163",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1515,
+      "y1": 705,
+      "x2": 1520,
+      "y2": 705,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w164",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 1520,
+      "y1": 705,
+      "x2": 1520,
+      "y2": 1404,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w165",
+      "sheetId": "star-delta",
+      "name": "24V-control",
+      "x1": 385,
+      "y1": 1404,
+      "x2": 1675,
+      "y2": 1404,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w166",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 505,
+      "y1": 960,
+      "x2": 520,
+      "y2": 960,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-3dfa6aa3-3690-44c7-8f63-08d98c0d8e21",
+          "pinId": "contact-22"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w167",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 520,
+      "y1": 960,
+      "x2": 525,
+      "y2": 960,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w168",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 525,
+      "y1": 960,
+      "x2": 525,
+      "y2": 1416,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w169",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 645,
+      "y1": 960,
+      "x2": 630,
+      "y2": 960,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-c126138c-1c2e-475c-adc9-eca5a402cc73",
+          "pinId": "contact-13"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w170",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 630,
+      "y1": 960,
+      "x2": 635,
+      "y2": 960,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w171",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 635,
+      "y1": 960,
+      "x2": 635,
+      "y2": 1416,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w172",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 720,
+      "y1": 345,
+      "x2": 720,
+      "y2": 320,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "aux-13"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w173",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 720,
+      "y1": 320,
+      "x2": 725,
+      "y2": 320,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w174",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 725,
+      "y1": 320,
+      "x2": 725,
+      "y2": 1416,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w175",
+      "sheetId": "star-delta",
+      "name": "stop-latch-input",
+      "x1": 525,
+      "y1": 1416,
+      "x2": 725,
+      "y2": 1416,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w176",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 755,
+      "y1": 960,
+      "x2": 770,
+      "y2": 960,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-c126138c-1c2e-475c-adc9-eca5a402cc73",
+          "pinId": "contact-14"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w177",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 770,
+      "y1": 960,
+      "x2": 775,
+      "y2": 960,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w178",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 775,
+      "y1": 960,
+      "x2": 775,
+      "y2": 1428,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w179",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 720,
+      "y1": 455,
+      "x2": 720,
+      "y2": 480,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "aux-14"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w180",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 720,
+      "y1": 480,
+      "x2": 715,
+      "y2": 480,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w181",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 715,
+      "y1": 480,
+      "x2": 715,
+      "y2": 1428,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w182",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 970,
+      "y1": 380,
+      "x2": 960,
+      "y2": 380,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "aux-95"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w183",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 960,
+      "y1": 380,
+      "x2": 955,
+      "y2": 380,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w184",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 955,
+      "y1": 380,
+      "x2": 955,
+      "y2": 1428,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w185",
+      "sheetId": "star-delta",
+      "name": "start-seal-output",
+      "x1": 715,
+      "y1": 1428,
+      "x2": 955,
+      "y2": 1428,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w186",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 970,
+      "y1": 395,
+      "x2": 960,
+      "y2": 395,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-6d8a901d-98ae-4054-88e1-06afaea9ffb0",
+          "pinId": "aux-96"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w187",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 960,
+      "y1": 395,
+      "x2": 950,
+      "y2": 395,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w188",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 950,
+      "y1": 395,
+      "x2": 950,
+      "y2": 1440,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w189",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 500,
+      "y1": 375,
+      "x2": 485,
+      "y2": 375,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "coil-a1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w190",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 485,
+      "y1": 375,
+      "x2": 490,
+      "y2": 375,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w191",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 490,
+      "y1": 375,
+      "x2": 490,
+      "y2": 1440,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w192",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 1345,
+      "y1": 705,
+      "x2": 1330,
+      "y2": 705,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "supply-a1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w193",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 1330,
+      "y1": 705,
+      "x2": 1335,
+      "y2": 705,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w194",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 1335,
+      "y1": 705,
+      "x2": 1335,
+      "y2": 1440,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w195",
+      "sheetId": "star-delta",
+      "name": "overload-control",
+      "x1": 490,
+      "y1": 1440,
+      "x2": 1335,
+      "y2": 1440,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w196",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1815,
+      "y1": 820,
+      "x2": 1820,
+      "y2": 820,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ea552722-3ec8-452e-ae17-6fc92f647c46",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w197",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1820,
+      "y1": 820,
+      "x2": 1825,
+      "y2": 820,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w198",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1825,
+      "y1": 820,
+      "x2": 1825,
+      "y2": 1452,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w199",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1885,
+      "y1": 820,
+      "x2": 1880,
+      "y2": 820,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ea552722-3ec8-452e-ae17-6fc92f647c46",
+          "pinId": "connection-2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w200",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1880,
+      "y1": 820,
+      "x2": 1875,
+      "y2": 820,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w201",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1875,
+      "y1": 820,
+      "x2": 1875,
+      "y2": 1452,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w202",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 500,
+      "y1": 425,
+      "x2": 485,
+      "y2": 425,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-b5ae44d2-0210-4e32-903c-da073ac70c27",
+          "pinId": "coil-a2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w203",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 485,
+      "y1": 425,
+      "x2": 480,
+      "y2": 425,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w204",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 480,
+      "y1": 425,
+      "x2": 480,
+      "y2": 1452,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w205",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1345,
+      "y1": 755,
+      "x2": 1330,
+      "y2": 755,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "supply-a2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w206",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1330,
+      "y1": 755,
+      "x2": 1325,
+      "y2": 755,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w207",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1325,
+      "y1": 755,
+      "x2": 1325,
+      "y2": 1452,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w208",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1330,
+      "y1": 425,
+      "x2": 1315,
+      "y2": 425,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "coil-a2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w209",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1315,
+      "y1": 425,
+      "x2": 1320,
+      "y2": 425,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w210",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1320,
+      "y1": 425,
+      "x2": 1320,
+      "y2": 1452,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w211",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1580,
+      "y1": 425,
+      "x2": 1565,
+      "y2": 425,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "coil-a2"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w212",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1565,
+      "y1": 425,
+      "x2": 1570,
+      "y2": 425,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w213",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 1570,
+      "y1": 425,
+      "x2": 1570,
+      "y2": 1452,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w214",
+      "sheetId": "star-delta",
+      "name": "0V-control",
+      "x1": 480,
+      "y1": 1452,
+      "x2": 1875,
+      "y2": 1452,
+      "stroke": "#1d4ed8",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w215",
+      "sheetId": "star-delta",
+      "name": "timer-star-interlock",
+      "x1": 1495,
+      "y1": 730,
+      "x2": 1515,
+      "y2": 730,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "star-output-18"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w216",
+      "sheetId": "star-delta",
+      "name": "timer-star-interlock",
+      "x1": 1515,
+      "y1": 730,
+      "x2": 1525,
+      "y2": 730,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w217",
+      "sheetId": "star-delta",
+      "name": "timer-star-interlock",
+      "x1": 1525,
+      "y1": 730,
+      "x2": 1525,
+      "y2": 1464,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w218",
+      "sheetId": "star-delta",
+      "name": "timer-star-interlock",
+      "x1": 1595,
+      "y1": 345,
+      "x2": 1610,
+      "y2": 345,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "aux-21"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w219",
+      "sheetId": "star-delta",
+      "name": "timer-star-interlock",
+      "x1": 1610,
+      "y1": 345,
+      "x2": 1605,
+      "y2": 345,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w220",
+      "sheetId": "star-delta",
+      "name": "timer-star-interlock",
+      "x1": 1605,
+      "y1": 345,
+      "x2": 1605,
+      "y2": 1464,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w221",
+      "sheetId": "star-delta",
+      "name": "timer-star-interlock",
+      "x1": 1525,
+      "y1": 1464,
+      "x2": 1605,
+      "y2": 1464,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w222",
+      "sheetId": "star-delta",
+      "name": "delta-NC-star-coil",
+      "x1": 1595,
+      "y1": 455,
+      "x2": 1610,
+      "y2": 455,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "aux-22"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w223",
+      "sheetId": "star-delta",
+      "name": "delta-NC-star-coil",
+      "x1": 1610,
+      "y1": 455,
+      "x2": 1600,
+      "y2": 455,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w224",
+      "sheetId": "star-delta",
+      "name": "delta-NC-star-coil",
+      "x1": 1600,
+      "y1": 455,
+      "x2": 1600,
+      "y2": 1476,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w225",
+      "sheetId": "star-delta",
+      "name": "delta-NC-star-coil",
+      "x1": 1580,
+      "y1": 375,
+      "x2": 1565,
+      "y2": 375,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "coil-a1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w226",
+      "sheetId": "star-delta",
+      "name": "delta-NC-star-coil",
+      "x1": 1565,
+      "y1": 375,
+      "x2": 1560,
+      "y2": 375,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w227",
+      "sheetId": "star-delta",
+      "name": "delta-NC-star-coil",
+      "x1": 1560,
+      "y1": 375,
+      "x2": 1560,
+      "y2": 1476,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w228",
+      "sheetId": "star-delta",
+      "name": "delta-NC-star-coil",
+      "x1": 1560,
+      "y1": 1476,
+      "x2": 1600,
+      "y2": 1476,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w229",
+      "sheetId": "star-delta",
+      "name": "timer-delta-interlock",
+      "x1": 1495,
+      "y1": 755,
+      "x2": 1515,
+      "y2": 755,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-26019294-f36c-4d00-80ea-be2fe68ef09d",
+          "pinId": "delta-output-28"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w230",
+      "sheetId": "star-delta",
+      "name": "timer-delta-interlock",
+      "x1": 1515,
+      "y1": 755,
+      "x2": 1530,
+      "y2": 755,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w231",
+      "sheetId": "star-delta",
+      "name": "timer-delta-interlock",
+      "x1": 1530,
+      "y1": 755,
+      "x2": 1530,
+      "y2": 1488,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w232",
+      "sheetId": "star-delta",
+      "name": "timer-delta-interlock",
+      "x1": 1845,
+      "y1": 345,
+      "x2": 1860,
+      "y2": 345,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "aux-21"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w233",
+      "sheetId": "star-delta",
+      "name": "timer-delta-interlock",
+      "x1": 1860,
+      "y1": 345,
+      "x2": 1865,
+      "y2": 345,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w234",
+      "sheetId": "star-delta",
+      "name": "timer-delta-interlock",
+      "x1": 1865,
+      "y1": 345,
+      "x2": 1865,
+      "y2": 1488,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w235",
+      "sheetId": "star-delta",
+      "name": "timer-delta-interlock",
+      "x1": 1530,
+      "y1": 1488,
+      "x2": 1865,
+      "y2": 1488,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w236",
+      "sheetId": "star-delta",
+      "name": "star-NC-delta-coil",
+      "x1": 1845,
+      "y1": 455,
+      "x2": 1860,
+      "y2": 455,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-0affe669-bc3a-4466-b70c-8b9e2d4f8807",
+          "pinId": "aux-22"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w237",
+      "sheetId": "star-delta",
+      "name": "star-NC-delta-coil",
+      "x1": 1860,
+      "y1": 455,
+      "x2": 1855,
+      "y2": 455,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w238",
+      "sheetId": "star-delta",
+      "name": "star-NC-delta-coil",
+      "x1": 1855,
+      "y1": 455,
+      "x2": 1855,
+      "y2": 1500,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w239",
+      "sheetId": "star-delta",
+      "name": "star-NC-delta-coil",
+      "x1": 1330,
+      "y1": 375,
+      "x2": 1315,
+      "y2": 375,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "cmp-ba87eecb-d968-41db-b9c1-fbff90c0533e",
+          "pinId": "coil-a1"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w240",
+      "sheetId": "star-delta",
+      "name": "star-NC-delta-coil",
+      "x1": 1315,
+      "y1": 375,
+      "x2": 1310,
+      "y2": 375,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w241",
+      "sheetId": "star-delta",
+      "name": "star-NC-delta-coil",
+      "x1": 1310,
+      "y1": 375,
+      "x2": 1310,
+      "y2": 1500,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "wire",
+      "id": "sd-w242",
+      "sheetId": "star-delta",
+      "name": "star-NC-delta-coil",
+      "x1": 1310,
+      "y1": 1500,
+      "x2": 1855,
+      "y2": 1500,
+      "stroke": "#d31313",
+      "strokeWidth": 1.6
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-backplate",
+      "x": 60,
+      "y": 40,
+      "x2": 1060,
+      "y2": 840,
+      "stroke": "#17628c",
+      "fill": "none",
+      "strokeWidth": 2,
+      "projectAssumption": true,
+      "assumedInsideWidthMm": 500,
+      "assumedInsideHeightMm": 400,
+      "comment": "Illustrative usable backplate envelope only; no enclosure selected."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-title",
+      "x": 60,
+      "y": 28,
+      "text": "PRELIMINARY STAR–DELTA PANEL FRONT VIEW",
+      "stroke": "#0f3b57"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-envelope-label",
+      "x": 80,
+      "y": 65,
+      "text": "Assumed usable backplate: 500 × 400 mm · project assumption only",
+      "stroke": "#0f3b57",
+      "projectAssumption": true
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-scale-note",
+      "x": 80,
+      "y": 88,
+      "text": "Diagrammatic view. Front-face component dimensions are listed from manufacturer sources; print scale is not guaranteed.",
+      "stroke": "#475569"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "line",
+      "id": "star-delta-layout-rail-main",
+      "x1": 135,
+      "y1": 500,
+      "x2": 800,
+      "y2": 500,
+      "stroke": "#64748b",
+      "strokeWidth": 1.5,
+      "comment": "Proposed 35 mm DIN rail location and length; project assumption."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-rail-main-label",
+      "x": 135,
+      "y": 520,
+      "text": "Proposed 35 mm DIN rail · placement assumed",
+      "stroke": "#475569"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "line",
+      "id": "star-delta-layout-rail-terminal",
+      "x1": 135,
+      "y1": 790,
+      "x2": 800,
+      "y2": 790,
+      "stroke": "#64748b",
+      "strokeWidth": 1.5,
+      "comment": "Proposed NS 35 rail location and length; project assumption."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-rail-terminal-label",
+      "x": 135,
+      "y": 812,
+      "text": "Proposed terminal DIN rail · placement assumed",
+      "stroke": "#475569"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-q1-footprint",
+      "x": 150,
+      "y": 306,
+      "x2": 240,
+      "y2": 500,
+      "stroke": "#134e75",
+      "fill": "#f0f9ff",
+      "strokeWidth": 2,
+      "deviceTag": "Q1",
+      "manufacturer": "Siemens",
+      "manufacturerPartNumber": "3RV2021-4AA10",
+      "manufacturerDimensionsMm": {
+        "width": 45,
+        "height": 97,
+        "depth": 97
+      },
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RV2021-4AA10",
+      "projectAssumption": true,
+      "representation": "Editable diagrammatic layout footprint; canonical electrical component is on A2/0001.",
+      "comment": "Siemens data sheet requires at 400 V: 30 mm up/down and 9 mm side clearance for live or grounded parts. Clearance zones are not drawn to scale."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-q1-label",
+      "x": 156,
+      "y": 354,
+      "text": "Q1 · 3RV2021-4AA10",
+      "stroke": "#0f3b57",
+      "deviceTag": "Q1",
+      "manufacturerPartNumber": "3RV2021-4AA10",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RV2021-4AA10"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-q1-dims",
+      "x": 156,
+      "y": 378,
+      "text": "45 W × 97 H × 97 D mm · manufacturer",
+      "stroke": "#0f3b57",
+      "deviceTag": "Q1"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-km1-footprint",
+      "x": 330,
+      "y": 296,
+      "x2": 420,
+      "y2": 500,
+      "stroke": "#134e75",
+      "fill": "#f0f9ff",
+      "strokeWidth": 2,
+      "deviceTag": "KM1",
+      "manufacturer": "Siemens",
+      "manufacturerPartNumber": "3RT2026-2KB40",
+      "manufacturerDimensionsMm": {
+        "width": 45,
+        "height": 102,
+        "depth": 107
+      },
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RT2026-2KB40",
+      "projectAssumption": true,
+      "representation": "Editable diagrammatic layout footprint; canonical electrical component is on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-km1-label",
+      "x": 336,
+      "y": 344,
+      "text": "KM1 · 3RT2026-2KB40",
+      "stroke": "#0f3b57",
+      "deviceTag": "KM1",
+      "manufacturerPartNumber": "3RT2026-2KB40",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RT2026-2KB40"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-km1-dims",
+      "x": 336,
+      "y": 368,
+      "text": "45 W × 102 H × 107 D mm · manufacturer",
+      "stroke": "#0f3b57",
+      "deviceTag": "KM1"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-f1-footprint",
+      "x": 330,
+      "y": 500,
+      "x2": 420,
+      "y2": 670,
+      "stroke": "#155e75",
+      "fill": "#ecfeff",
+      "strokeWidth": 2,
+      "deviceTag": "F1",
+      "manufacturer": "Siemens",
+      "manufacturerPartNumber": "3RU2126-4AB0",
+      "manufacturerDimensionsMm": {
+        "width": 45,
+        "height": 85,
+        "depth": 85
+      },
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RU2126-4AB0",
+      "projectAssumption": true,
+      "representation": "Editable diagrammatic overload-relay footprint. Verify the selected contactor pairing and mounting instructions.",
+      "comment": "Shown under KM1 as a preliminary attachment proposal; not a verified assembly or clearance envelope."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-f1-label",
+      "x": 336,
+      "y": 548,
+      "text": "F1 · 3RU2126-4AB0",
+      "stroke": "#0f3b57",
+      "deviceTag": "F1",
+      "manufacturerPartNumber": "3RU2126-4AB0",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RU2126-4AB0"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-f1-dims",
+      "x": 336,
+      "y": 572,
+      "text": "45 W × 85 H × 85 D mm · manufacturer",
+      "stroke": "#0f3b57",
+      "deviceTag": "F1"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-km2-footprint",
+      "x": 450,
+      "y": 296,
+      "x2": 540,
+      "y2": 500,
+      "stroke": "#134e75",
+      "fill": "#f0f9ff",
+      "strokeWidth": 2,
+      "deviceTag": "KM2",
+      "manufacturer": "Siemens",
+      "manufacturerPartNumber": "3RT2026-2KB40",
+      "manufacturerDimensionsMm": {
+        "width": 45,
+        "height": 102,
+        "depth": 107
+      },
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RT2026-2KB40",
+      "projectAssumption": true,
+      "representation": "Editable diagrammatic layout footprint; canonical electrical component is on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-km2-label",
+      "x": 456,
+      "y": 344,
+      "text": "KM2 · 3RT2026-2KB40",
+      "stroke": "#0f3b57",
+      "deviceTag": "KM2",
+      "manufacturerPartNumber": "3RT2026-2KB40",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RT2026-2KB40"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-km2-dims",
+      "x": 456,
+      "y": 368,
+      "text": "45 W × 102 H × 107 D mm · manufacturer",
+      "stroke": "#0f3b57",
+      "deviceTag": "KM2"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-km3-footprint",
+      "x": 570,
+      "y": 296,
+      "x2": 660,
+      "y2": 500,
+      "stroke": "#134e75",
+      "fill": "#f0f9ff",
+      "strokeWidth": 2,
+      "deviceTag": "KM3",
+      "manufacturer": "Siemens",
+      "manufacturerPartNumber": "3RT2026-2KB40",
+      "manufacturerDimensionsMm": {
+        "width": 45,
+        "height": 102,
+        "depth": 107
+      },
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RT2026-2KB40",
+      "projectAssumption": true,
+      "representation": "Editable diagrammatic layout footprint; canonical electrical component is on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-km3-label",
+      "x": 576,
+      "y": 344,
+      "text": "KM3 · 3RT2026-2KB40",
+      "stroke": "#0f3b57",
+      "deviceTag": "KM3",
+      "manufacturerPartNumber": "3RT2026-2KB40",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RT2026-2KB40"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-km3-dims",
+      "x": 576,
+      "y": 368,
+      "text": "45 W × 102 H × 107 D mm · manufacturer",
+      "stroke": "#0f3b57",
+      "deviceTag": "KM3"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-k1-footprint",
+      "x": 720,
+      "y": 300,
+      "x2": 765,
+      "y2": 500,
+      "stroke": "#475569",
+      "fill": "#f0f9ff",
+      "strokeWidth": 2,
+      "deviceTag": "K1",
+      "manufacturer": "Siemens",
+      "manufacturerPartNumber": "3RP2576-2NW30",
+      "manufacturerDimensionsMm": {
+        "width": 22.5,
+        "height": 100,
+        "depth": 90
+      },
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RP25762NW30",
+      "projectAssumption": true,
+      "representation": "Editable diagrammatic layout footprint; canonical electrical component is on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-k1-label",
+      "x": 726,
+      "y": 348,
+      "text": "K1 · 3RP2576-2NW30",
+      "stroke": "#0f3b57",
+      "deviceTag": "K1",
+      "manufacturerPartNumber": "3RP2576-2NW30",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RP25762NW30"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-k1-dims",
+      "x": 726,
+      "y": 372,
+      "text": "22.5 W × 100 H × 90 D mm · manufacturer",
+      "stroke": "#0f3b57",
+      "deviceTag": "K1"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-x1-footprint",
+      "x": 150,
+      "y": 639,
+      "x2": 174.4,
+      "y2": 790,
+      "stroke": "#a16207",
+      "fill": "#fff7ed",
+      "strokeWidth": 2,
+      "deviceTag": "X1",
+      "manufacturer": "Phoenix Contact",
+      "manufacturerPartNumber": "PT 16 N OG · 3212144",
+      "manufacturerDimensionsMm": {
+        "width": 12.2,
+        "height": 75.4,
+        "depth": 52.6
+      },
+      "sourceUrl": "https://www.phoenixcontact.com/en-sg/products/feed-through-terminal-block-pt-16-n-og-3212144",
+      "projectAssumption": true,
+      "representation": "Editable terminal footprint; electrical instance remains on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-x1-label",
+      "x": 152,
+      "y": 682,
+      "text": "X1",
+      "stroke": "#713f12",
+      "deviceTag": "X1",
+      "manufacturerPartNumber": "3212144"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-x2-footprint",
+      "x": 199,
+      "y": 639,
+      "x2": 223.4,
+      "y2": 790,
+      "stroke": "#a16207",
+      "fill": "#fff7ed",
+      "strokeWidth": 2,
+      "deviceTag": "X2",
+      "manufacturer": "Phoenix Contact",
+      "manufacturerPartNumber": "PT 16 N OG · 3212144",
+      "manufacturerDimensionsMm": {
+        "width": 12.2,
+        "height": 75.4,
+        "depth": 52.6
+      },
+      "sourceUrl": "https://www.phoenixcontact.com/en-sg/products/feed-through-terminal-block-pt-16-n-og-3212144",
+      "projectAssumption": true,
+      "representation": "Editable terminal footprint; electrical instance remains on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-x2-label",
+      "x": 201,
+      "y": 682,
+      "text": "X2",
+      "stroke": "#713f12",
+      "deviceTag": "X2",
+      "manufacturerPartNumber": "3212144"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-x3-footprint",
+      "x": 248,
+      "y": 639,
+      "x2": 272.4,
+      "y2": 790,
+      "stroke": "#a16207",
+      "fill": "#fff7ed",
+      "strokeWidth": 2,
+      "deviceTag": "X3",
+      "manufacturer": "Phoenix Contact",
+      "manufacturerPartNumber": "PT 16 N OG · 3212144",
+      "manufacturerDimensionsMm": {
+        "width": 12.2,
+        "height": 75.4,
+        "depth": 52.6
+      },
+      "sourceUrl": "https://www.phoenixcontact.com/en-sg/products/feed-through-terminal-block-pt-16-n-og-3212144",
+      "projectAssumption": true,
+      "representation": "Editable terminal footprint; electrical instance remains on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-x3-label",
+      "x": 250,
+      "y": 682,
+      "text": "X3",
+      "stroke": "#713f12",
+      "deviceTag": "X3",
+      "manufacturerPartNumber": "3212144"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-x4-footprint",
+      "x": 297,
+      "y": 639,
+      "x2": 321.4,
+      "y2": 790,
+      "stroke": "#a16207",
+      "fill": "#fff7ed",
+      "strokeWidth": 2,
+      "deviceTag": "X4",
+      "manufacturer": "Phoenix Contact",
+      "manufacturerPartNumber": "PT 16 N OG · 3212144",
+      "manufacturerDimensionsMm": {
+        "width": 12.2,
+        "height": 75.4,
+        "depth": 52.6
+      },
+      "sourceUrl": "https://www.phoenixcontact.com/en-sg/products/feed-through-terminal-block-pt-16-n-og-3212144",
+      "projectAssumption": true,
+      "representation": "Editable terminal footprint; electrical instance remains on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-x4-label",
+      "x": 299,
+      "y": 682,
+      "text": "X4",
+      "stroke": "#713f12",
+      "deviceTag": "X4",
+      "manufacturerPartNumber": "3212144"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-x5-footprint",
+      "x": 346,
+      "y": 639,
+      "x2": 370.4,
+      "y2": 790,
+      "stroke": "#a16207",
+      "fill": "#fff7ed",
+      "strokeWidth": 2,
+      "deviceTag": "X5",
+      "manufacturer": "Phoenix Contact",
+      "manufacturerPartNumber": "PT 16 N OG · 3212144",
+      "manufacturerDimensionsMm": {
+        "width": 12.2,
+        "height": 75.4,
+        "depth": 52.6
+      },
+      "sourceUrl": "https://www.phoenixcontact.com/en-sg/products/feed-through-terminal-block-pt-16-n-og-3212144",
+      "projectAssumption": true,
+      "representation": "Editable terminal footprint; electrical instance remains on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-x5-label",
+      "x": 348,
+      "y": 682,
+      "text": "X5",
+      "stroke": "#713f12",
+      "deviceTag": "X5",
+      "manufacturerPartNumber": "3212144"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "rect",
+      "id": "star-delta-layout-x6-footprint",
+      "x": 395,
+      "y": 639,
+      "x2": 419.4,
+      "y2": 790,
+      "stroke": "#a16207",
+      "fill": "#fff7ed",
+      "strokeWidth": 2,
+      "deviceTag": "X6",
+      "manufacturer": "Phoenix Contact",
+      "manufacturerPartNumber": "PT 16 N OG · 3212144",
+      "manufacturerDimensionsMm": {
+        "width": 12.2,
+        "height": 75.4,
+        "depth": 52.6
+      },
+      "sourceUrl": "https://www.phoenixcontact.com/en-sg/products/feed-through-terminal-block-pt-16-n-og-3212144",
+      "projectAssumption": true,
+      "representation": "Editable terminal footprint; electrical instance remains on A2/0001."
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-x6-label",
+      "x": 397,
+      "y": 682,
+      "text": "X6",
+      "stroke": "#713f12",
+      "deviceTag": "X6",
+      "manufacturerPartNumber": "3212144"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-terminals-dims",
+      "x": 150,
+      "y": 745,
+      "text": "X1–X6 each: 12.2 W × 75.4 H × 52.6 D mm on NS 35/7.5 · manufacturer",
+      "stroke": "#713f12",
+      "sourceUrl": "https://www.phoenixcontact.com/en-sg/products/feed-through-terminal-block-pt-16-n-og-3212144"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-offboard-title",
+      "x": 1110,
+      "y": 180,
+      "text": "DOOR / FIELD EQUIPMENT",
+      "stroke": "#0f3b57"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-offboard-1",
+      "x": 1110,
+      "y": 225,
+      "text": "S0 stop and S1 start: door locations unassigned",
+      "stroke": "#13263b",
+      "deviceTag": "S0/S1"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-offboard-2",
+      "x": 1110,
+      "y": 265,
+      "text": "M1 motor: external installation",
+      "stroke": "#13263b",
+      "deviceTag": "M1"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-offboard-3",
+      "x": 1110,
+      "y": 305,
+      "text": "X1–X6 mark electrical field boundaries",
+      "stroke": "#13263b"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-assumptions",
+      "x": 1110,
+      "y": 385,
+      "text": "Project assumptions: 500 × 400 mm usable backplate; rail lengths, positions, terminal count and device locations are preliminary.",
+      "stroke": "#7c2d12",
+      "projectAssumption": true
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-clearances",
+      "x": 1110,
+      "y": 465,
+      "text": "Check Q1 and contactor clearances, overload pairing, wiring, heat, enclosure and installation requirements before use. Not construction-ready.",
+      "stroke": "#7c2d12"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-canonical-model",
+      "x": 1110,
+      "y": 555,
+      "text": "Native drawing footprints are editable. A2/0001 remains the canonical electrical model; layout footprints do not add BOM items.",
+      "stroke": "#475569"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-source-q1",
+      "x": 1110,
+      "y": 650,
+      "text": "Siemens Q1 3RV2021-4AA10 · 45 × 97 × 97 mm",
+      "stroke": "#334155",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RV2021-4AA10"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-source-km",
+      "x": 1110,
+      "y": 682,
+      "text": "Siemens contactor 3RT2026-2KB40 · 45 × 102 × 107 mm",
+      "stroke": "#334155",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RT2026-2KB40"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-source-f1",
+      "x": 1110,
+      "y": 714,
+      "text": "Siemens overload 3RU2126-4AB0 · 45 × 85 × 85 mm",
+      "stroke": "#334155",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RU2126-4AB0"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-source-k1",
+      "x": 1110,
+      "y": 746,
+      "text": "Siemens timer 3RP2576-2NW30 · 22.5 × 100 × 90 mm",
+      "stroke": "#334155",
+      "sourceUrl": "https://support.industry.siemens.com/teddatasheet/?caller=SIOS&format=pdf&language=en&mlfbs=3RP25762NW30"
+    },
+    {
+      "sheetId": "star-delta-panel-layout",
+      "schemaVersion": 1,
+      "kind": "text",
+      "id": "star-delta-layout-source-x",
+      "x": 1110,
+      "y": 778,
+      "text": "Phoenix Contact terminal item 3212144 · 12.2 × 75.4 × 52.6 mm",
+      "stroke": "#334155",
+      "sourceUrl": "https://www.phoenixcontact.com/en-sg/products/feed-through-terminal-block-pt-16-n-og-3212144"
+    }
+  ]
+}

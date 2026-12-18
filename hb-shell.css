@@ -1,0 +1,349 @@
+.hb-company-bar,
+.hb-company-footer {
+  box-sizing: border-box;
+  font:
+    13px system-ui,
+    sans-serif;
+  color: #eaf5ff;
+  background: #08121e;
+  border: 0;
+  border-bottom: 1px solid #284857;
+  width: 100%;
+  margin: 0;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 60;
+  min-width: 0;
+  max-width: none;
+  flex: none;
+}
+.hb-company-bar a,
+.hb-company-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.hb-company-bar a:hover,
+.hb-company-footer a:hover {
+  color: #7ef4ea;
+}
+.hb-company-bar a:focus-visible,
+.hb-company-footer a:focus-visible {
+  outline: 2px solid #75f9e9;
+  outline-offset: 3px;
+}
+.hb-company-identity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: none;
+}
+.hb-company-identity img {
+  display: block;
+  width: 68px;
+  height: 40px;
+  object-fit: contain;
+}
+.hb-company-name {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  max-width: 90px;
+  line-height: 1.4;
+}
+.hb-company-bar .hb-brand-links,
+.hb-company-footer .hb-brand-links {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  flex: none;
+  background: none;
+  white-space: nowrap;
+}
+.hb-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  font-size: 12px;
+}
+.hb-brand-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.hb-studio-link {
+  margin-left: auto;
+  border: 1px solid #439b9a;
+  border-radius: 8px;
+  padding: 9px 13px;
+  background: #102e38;
+  font-weight: 750;
+  white-space: nowrap;
+  flex: none;
+}
+.hb-company-footer {
+  padding: 10px 18px;
+  flex-wrap: wrap;
+  border-top: 1px solid #284857;
+  border-bottom: 0;
+  gap: 8px 18px;
+  font-size: 11px;
+}
+.hb-footer-identity {
+  font-weight: 750;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+.hb-company-footer .hb-brand-links {
+  gap: 7px;
+}
+.hb-company-footer .hb-brand-label {
+  font-size: 10px;
+}
+.hb-company-footer .hb-brand-icon {
+  font-size: 12px;
+}
+.hb-social-links {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.hb-social-link {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  min-height: 28px;
+}
+.hb-social-icon {
+  display: none;
+}
+body.hb-studio-mode:not([data-hb-direct]) {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+body.hb-studio-mode:not([data-hb-direct]) > #hb-company-header {
+  grid-row: 1;
+}
+body.hb-studio-mode:not([data-hb-direct]) > #app {
+  grid-row: 2;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+body.hb-studio-mode:not([data-hb-direct]) > #hb-company-footer {
+  grid-row: 3;
+}
+body.hb-studio-mode .hb-company-footer {
+  padding-block: 3px;
+  gap: 3px 14px;
+}
+body.hb-studio-mode .hb-company-footer .hb-social-label {
+  display: none;
+}
+body.hb-studio-mode .hb-social-icon {
+  display: inline;
+}
+body.hb-studio-mode .hb-social-link {
+  width: 26px;
+  justify-content: center;
+}
+body[data-hb-direct].hb-studio-mode {
+  padding-top: calc(var(--hb-header-height, 60px) + 8px);
+  padding-bottom: calc(var(--hb-footer-height, 38px) + 8px);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+body[data-hb-direct] > #hb-company-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+}
+body[data-hb-direct] > #hb-company-footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 100;
+}
+body[data-hb-direct].floating-workspace > main {
+  top: var(--hb-header-height, 60px);
+  bottom: var(--hb-footer-height, 38px);
+}
+body[data-hb-direct].floating-workspace > #page-dock,
+body[data-hb-direct] #workspace-controls {
+  bottom: calc(var(--hb-footer-height, 38px) + 8px);
+}
+body[data-hb-direct] #bot-launcher {
+  bottom: calc(var(--hb-footer-height, 38px) + 62px);
+}
+@media (max-width: 1050px) {
+  .hb-company-name {
+    display: none;
+  }
+  .hb-company-bar .hb-brand-links {
+    gap: 9px;
+  }
+  .hb-social-label {
+    display: none;
+  }
+  .hb-social-icon {
+    display: inline;
+  }
+  .hb-social-link {
+    min-width: 25px;
+    justify-content: center;
+  }
+  .hb-company-footer .hb-brand-label {
+    display: none;
+  }
+  .hb-company-footer .hb-brand-icon {
+    font-size: 15px;
+  }
+}
+@media (max-width: 650px) {
+  .hb-company-bar {
+    padding: 7px 8px;
+    gap: 7px;
+  }
+  .hb-company-identity img {
+    width: 42px;
+    height: 32px;
+  }
+  .hb-company-bar .hb-brand-links {
+    gap: 1px;
+  }
+  .hb-company-bar .hb-brand-label {
+    display: none;
+  }
+  .hb-company-bar .hb-brand-link {
+    width: 27px;
+    min-height: 34px;
+    justify-content: center;
+  }
+  .hb-studio-link {
+    font-size: 10px;
+    padding: 8px 7px;
+  }
+  .hb-company-footer {
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    gap: 4px 10px;
+  }
+  .hb-footer-identity {
+    font-size: 9px;
+  }
+  .hb-company-footer .hb-brand-links {
+    gap: 2px;
+    margin-left: auto;
+  }
+  .hb-company-footer .hb-brand-link {
+    min-height: 22px;
+    width: 22px;
+    justify-content: center;
+  }
+  .hb-social-links {
+    width: 100%;
+    justify-content: space-between;
+    margin: 0;
+    gap: 2px;
+  }
+  .hb-social-link {
+    min-height: 26px;
+  }
+  .hb-company-footer .hb-social-link {
+    width: 26px;
+  }
+  .hb-studio-mode .hb-company-footer {
+    padding-bottom: calc(3px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 350px) {
+  .hb-company-bar {
+    gap: 3px;
+  }
+  .hb-company-identity img {
+    width: 35px;
+  }
+  .hb-company-bar .hb-brand-link {
+    width: 25px;
+  }
+  .hb-studio-link {
+    font-size: 9px;
+    padding-inline: 5px;
+  }
+}
+
+
+#hb-company-header.hb-company-bar{position:sticky;top:0}body.hb-studio-mode>#app{height:100%!important;width:100%;min-width:0;min-height:0;grid-row:2}body.hb-studio-mode #app>.studio-canvas-hud,body.hb-studio-mode #app>.canvas-status,body.hb-studio-mode #app>.studio-chrome-menu,body.hb-studio-mode #compactUtilities{position:absolute!important}.hb-product-eyebrow{font:700 11px ui-monospace,monospace;letter-spacing:.13em;color:#8ff8ec}body.hb-studio-mode #app>.topbar .brandmark{display:none}.overview-nav{display:none}
+@media(max-width:640px){
+ body.hb-studio-mode #app>.topbar{gap:5px;padding-inline:6px;max-width:calc(100% - 16px)}
+ body.hb-studio-mode .topbar .studio-back span{display:none}
+ body.hb-studio-mode .topbar .brandname{font-size:11px}
+ body.hb-studio-mode .topbar .brand-meta{display:none}
+ body.hb-studio-mode #openCommands{min-width:30px;width:30px;padding:4px;justify-content:center}
+ body.hb-studio-mode #openCommands>span,body.hb-studio-mode #openCommands>kbd{display:none}
+}
+@media(max-width:350px){
+ body.hb-studio-mode #app>.topbar{gap:3px;padding-inline:4px}
+ body.hb-studio-mode .topbar .brandname{font-size:10px}
+ body.hb-studio-mode .topbar .studio-back{padding:3px;min-width:20px}
+ body.hb-studio-mode #cadLanguage{font-size:9px;max-width:48px;min-width:0}
+ body.hb-studio-mode .cad-account-launch{min-width:34px!important;width:34px;padding:5px;justify-content:center}
+}
+@media(max-width:640px){
+ /* Product identity remains in the fixed footer; keep native commands and account controls visible. */
+ body.hb-studio-mode #app>.topbar>div:has(>.brandname){display:none!important}
+ body.hb-studio-mode #app #cadLanguage{width:48px!important;max-width:48px!important;min-width:0!important}
+}
+
+#hb-company-footer .adigun-bot{position:static;right:auto;bottom:auto;z-index:auto;display:flex;align-items:center;flex:none;margin-left:3px}
+#hb-company-footer .adigun-bot-launch{width:30px;min-width:30px;height:30px;min-height:30px;padding:3px;gap:0;border-radius:7px;box-shadow:none}
+#hb-company-footer .adigun-bot-launch span{display:none}
+#hb-company-footer .adigun-bot-launch svg{width:20px;height:20px}
+/* Fixed company chrome around the existing native document and renderer. */
+html,body{height:100%;margin:0}body{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;overflow:hidden}
+#hb-company-header{grid-row:1;position:relative!important;padding:5px 12px;gap:12px}#hb-company-footer{grid-row:3;padding:3px 10px;gap:10px;min-height:36px}#hb-company-footer>.hb-brand-links{display:none}
+body>#overview{grid-row:2;height:100%;min-height:0;overflow:hidden}body.hb-studio-mode>#app{position:relative!important;inset:auto!important;grid-row:2;height:100%!important;min-height:0}body.hb-studio-mode #app:has(.workspace.maximized)>.topbar{position:absolute!important}
+.overview-content{height:100%;min-height:0;padding:12px!important;display:grid;grid-template-rows:minmax(0,1fr)}.overview-hero{height:100%;min-height:0;margin:0!important;padding:0!important;align-items:center!important;gap:22px!important}.overview-hero h1{font-size:clamp(28px,4vw,54px)!important}.studio-preview{height:100%;min-height:0;margin:0!important;padding:10px!important;display:grid!important;grid-template-rows:auto minmax(50px,1fr) auto auto auto;gap:5px!important}.studio-preview svg{width:100%!important;height:100%!important;max-height:none!important;min-height:0;background:#0d1727}.studio-preview #overviewNet{margin:0;padding-left:16px;font-size:11px;line-height:1.25}.studio-preview figcaption,.hb-trace-note{margin:0!important;font-size:11px!important;line-height:1.25!important}#hbTrace,#hbReferenceOpen,#hbTheme,#hbLanguage{font:inherit;color:inherit;background:#153040;border:1px solid #456678;border-radius:6px;padding:5px 8px;min-height:30px}#hbTrace{justify-self:start}.hb-preferences{display:flex;align-items:center;gap:5px;margin-left:auto}#hbLanguage{max-width:118px}#hbTheme{min-width:32px}.hb-tracing #overviewSchematic path[data-preview-wire]:not(.preview-wire){opacity:.14}.hb-tracing #overviewSchematic .preview-wire{stroke-width:5}
+#hbReference{color:#eaf5ff;background:#0e1a2b;border:1px solid #456678;border-radius:10px;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px}#hbReference>.overview-guide{display:block!important;margin:12px 0!important}#hbReference .overview-cards{display:grid;grid-template-columns:1fr!important;gap:10px}#hbReference>button{position:sticky;top:0;padding:7px 12px;background:#153040;color:inherit;border:1px solid #456678;border-radius:6px}
+html[data-hb-theme=light] #overview{background:#edf3f8;color:#142a43}html[data-hb-theme=light] .overview-hero p{color:#40566c}html[data-hb-theme=light] .studio-preview{background:#fff;color:#142a43;border-color:#aac1cf}html[data-hb-theme=light] .hb-company-bar,html[data-hb-theme=light] .hb-company-footer{background:#edf3f8;color:#142a43}html[data-hb-theme=light] .hb-preferences>*{background:#fff;color:#142a43}html[data-hb-theme=light] #hbTrace,html[data-hb-theme=light] #hbReferenceOpen{background:#fff;color:#142a43}
+@media(max-width:700px){#hb-company-header{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 7px;padding:4px 8px}.hb-company-identity img{width:40px;height:28px}.hb-company-name{display:none}.hb-company-bar .hb-brand-links{gap:5px;justify-content:center}.hb-company-bar .hb-brand-label{display:none}.hb-company-bar .hb-brand-link{min-width:22px;justify-content:center}.hb-company-bar .hb-brand-icon{font-size:16px}.hb-preferences{grid-column:3;grid-row:1;margin:0}#hbLanguage{width:54px;font-size:10px;padding:4px}#hbTheme{min-width:28px;padding:4px}.hb-studio-link{grid-row:2;grid-column:1/-1;justify-self:end;padding:5px 8px;font-size:11px}body.hb-studio-mode #hbLanguage{display:none}.overview-hero{grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr);gap:5px!important}.overview-hero>div{padding:0!important}.overview-hero h1{font-size:23px!important;line-height:1.05!important;margin:0!important;letter-spacing:normal!important}.overview-hero h1 br{display:none}.overview-hero h1 em{margin-left:5px}.overview-hero>div>p:not(.hb-product-eyebrow),.overview-hero>div>.studio-pill{display:none}.hb-product-eyebrow{margin:0 0 3px!important;font-size:9px!important}.overview-content{padding:6px 8px!important}.studio-preview{padding:6px!important}.hb-trace-note{display:none}#hb-company-footer .hb-footer-identity{font-size:9px;white-space:nowrap}#hbReferenceOpen{font-size:10px;padding:3px 5px}#hb-company-footer .hb-social-links{overflow:auto;min-width:0;flex:1;justify-content:flex-start}.hb-social-label{display:none}}
+@media(max-height:450px){#hb-company-header{display:flex;flex-wrap:nowrap;gap:7px;padding:3px 8px}.hb-company-name{display:none}.hb-company-identity img{width:40px;height:25px}.hb-company-bar .hb-brand-label{display:none}.hb-company-bar .hb-brand-links{gap:5px}.hb-studio-link{margin-left:auto;font-size:10px;padding:4px 6px}.hb-preferences{margin-left:auto}#hbLanguage{width:58px}.overview-hero{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)!important;grid-template-rows:minmax(0,1fr)!important}.overview-hero>div>p,.overview-hero>div>.studio-pill{display:none}.overview-hero h1{font-size:23px!important}.studio-preview #overviewNet{font-size:9px}.studio-preview figcaption{font-size:9px!important}.hb-trace-note{display:none}}
+
+/* Keep official destinations reachable in one compact footer row. */
+#hb-company-footer{flex-wrap:nowrap;max-width:100%;overflow:hidden}#hb-company-footer .hb-social-links{width:auto;flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:3px}#hb-company-footer .hb-social-link{flex:none}#hb-company-footer .hb-footer-identity,#hbReferenceOpen{flex:none}
+
+@media(max-width:700px){.overview-hero>div>.studio-pill{display:none!important}}
+
+body.hb-studio-mode #app>#studioComponentDock,body.hb-studio-mode #app>#studioContinuity{position:absolute!important}
+
+/* Existing native short-workspace fix: keep component collection tabs inside
+   the sidebar when Project Explorer and Symbols/Macros are both open. */
+@media(max-height:650px){
+  body.hb-studio-mode #sidepanel:has(#projectPanel:not([hidden])):has(#symbolsPanel:not([hidden])){
+    grid-template-rows:minmax(60px,1fr) minmax(min(235px,calc(100% - 60px)),2fr);
+  }
+  body.hb-studio-mode #sidepanel #symbolsPanel{overflow-y:auto}
+}
+#hbReference video{display:block;width:100%;height:auto;max-height:65dvh;background:#07101e}
+
+html[data-hb-theme=light] #hb-company-header :is(#hbLanguage,#hbTheme,.hb-studio-link){background:#fff;color:#142a43}
+
+@media(max-width:1100px){body.hb-studio-mode #app>.topbar>div:has(>.brandname){display:none!important}body.hb-studio-mode .topbar .studio-back span{display:none}body.hb-studio-mode #openCommands{min-width:30px;width:30px;flex:none;padding:4px;justify-content:center}body.hb-studio-mode #openCommands>span,body.hb-studio-mode #openCommands>kbd{display:none}body.hb-studio-mode .topnav{flex:1 1 0;min-width:0;overflow-x:auto;overflow-y:hidden;margin-left:0}body.hb-studio-mode .topnav button{flex:none;padding-inline:5px}body.hb-studio-mode .cad-account-launch{min-width:34px!important;width:34px;flex:none;padding:5px;justify-content:center}body.hb-studio-mode .cad-account-launch span{display:none}body.hb-studio-mode #cadLanguage{max-width:70px!important}}
+
+/* Keep the existing portrait disclosure above the quick component dock. */
+@media(max-width:430px) and (min-height:451px){body.hb-studio-mode #app>.studio-chrome-menu{bottom:140px}}

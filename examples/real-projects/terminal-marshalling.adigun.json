@@ -1,0 +1,7309 @@
+{
+  "product": "AdigunAiAutoCad",
+  "project": "Controller-to-field terminal marshalling",
+  "revision": "1.23",
+  "description": "Feed-through marshalling for two sensors, operator station requests, a PLC-driven field indicator, and separate protective-earth boundaries.",
+  "activeSheet": "marshalling-cabinet",
+  "sheets": [
+    {
+      "id": "marshalling-cabinet",
+      "number": "A2/001",
+      "name": "Controller and XT1 terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-field",
+      "number": "A2/002",
+      "name": "Field XT2 and sensor wiring",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-operator-station",
+      "number": "A2/003",
+      "name": "XT3 operator station requests",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-protective-earth",
+      "number": "A2/004",
+      "name": "Protective-earth terminal distribution",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-analog-pressure",
+      "number": "A2/005",
+      "name": "XT5 pressure transducer to AI0",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-field-indicator",
+      "number": "A2/006",
+      "name": "XT6 field indicator from DQ a.0",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-indicator-earth",
+      "number": "A2/007",
+      "name": "XT7 indicator enclosure protective earth",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-cpu-disconnect",
+      "number": "A2/008",
+      "name": "XT8 CPU control-supply disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-pressure-disconnect",
+      "number": "A2/009",
+      "name": "XT9 pressure signal disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-ai0-test",
+      "number": "A2/010",
+      "name": "XT10 PLC-side AI0 voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-cpu-supply-test",
+      "number": "A2/011",
+      "name": "XT11 CPU supply voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-indicator-test",
+      "number": "A2/012",
+      "name": "XT12 field indicator voltage test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-operator-test",
+      "number": "A2/013",
+      "name": "XT13 operator request test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-proximity-test",
+      "number": "A2/014",
+      "name": "XT14 proximity sensor test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-transmitter-test",
+      "number": "A2/015",
+      "name": "XT15 pressure transmitter field-side test terminals",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-indicator-disconnect",
+      "number": "A2/016",
+      "name": "XT16 field indicator command disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-incoming-supply-test",
+      "number": "A2/017",
+      "name": "XT17 incoming 24 V supply test",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-station-disconnect",
+      "number": "A2/018",
+      "name": "XT18 operator station feed disconnect",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-station-feed-test",
+      "number": "A2/019",
+      "name": "XT19 operator station feed continuity",
+      "projectSectionId": "A2"
+    },
+    {
+      "id": "marshalling-cable-schedule",
+      "number": "A4/001",
+      "name": "Field cable core terminations",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-io-schedule",
+      "number": "A4/002",
+      "name": "PLC I/O and connected terminals",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-terminal-index-3",
+      "number": "A4/003",
+      "name": "Terminal index XT0–XT2",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-terminal-index-4",
+      "number": "A4/004",
+      "name": "Terminal index XT3–XT8",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-terminal-index-5",
+      "number": "A4/005",
+      "name": "Terminal index XT9–XT19",
+      "projectSectionId": "A4"
+    },
+    {
+      "id": "marshalling-isolation-continuity",
+      "number": "A4/006",
+      "name": "X31, X32 and X47 continuity checks",
+      "projectSectionId": "A4"
+    }
+  ],
+  "objects": [
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x1",
+      "componentId": "phoenix-contact-3210567",
+      "ref": "X1",
+      "x": 310,
+      "y": 327,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "1",
+        "marking": "Sensor supply and return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x2",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X2",
+      "x": 310,
+      "y": 440,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "2",
+        "marking": "Sensor switching signal",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x3",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X3",
+      "x": 495,
+      "y": 195,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT0",
+        "position": "1",
+        "marking": "External +24 V DC",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x4",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X4",
+      "x": 495,
+      "y": 245,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT0",
+        "position": "2",
+        "marking": "External 0 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "a1",
+      "componentId": "siemens-6es7212-1ae40-0xb0",
+      "ref": "A1",
+      "x": 850,
+      "y": 390,
+      "rotation": 0,
+      "properties": {
+        "marking": "",
+        "position": "",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x5",
+      "componentId": "phoenix-contact-3210567",
+      "ref": "X5",
+      "x": 325,
+      "y": 360,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT2",
+        "position": "1",
+        "marking": "Sensor supply and return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-field"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x6",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X6",
+      "x": 325,
+      "y": 470,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT2",
+        "position": "2",
+        "marking": "Sensor switching signal",
+        "comment": ""
+      },
+      "sheetId": "marshalling-field"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b1",
+      "componentId": "ifm-ifs204",
+      "ref": "B1",
+      "x": 650,
+      "y": 365,
+      "rotation": 0,
+      "properties": {
+        "marking": "Field proximity sensor",
+        "position": "",
+        "sensingTarget": "",
+        "comment": ""
+      },
+      "sheetId": "marshalling-field"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x31",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X31",
+      "x": 565,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT8",
+        "position": "1",
+        "marking": "CPU L+ disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "marshalling-cpu-disconnect"
+    },
+    {
+      "id": "cpu-feed-in-cabinet-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 530,
+      "y": 195,
+      "x1": 530,
+      "y1": 195,
+      "x2": 645,
+      "y2": 195,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x3",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "cpu-feed-in-terminal-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 530,
+      "y": 350,
+      "x1": 530,
+      "y1": 350,
+      "x2": 235,
+      "y2": 350,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x31",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 405,
+          "y": 350,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "cpu-feed-out-cabinet-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 720,
+      "y": 264,
+      "x1": 720,
+      "y1": 264,
+      "x2": 650,
+      "y2": 264,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x10-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "cpu-feed-out-terminal-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 600,
+      "y": 350,
+      "x1": 600,
+      "y1": 350,
+      "x2": 920,
+      "y2": 350,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x31",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 745,
+          "y": 350,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "external-return-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 530,
+      "y": 245,
+      "x1": 530,
+      "y1": 245,
+      "x2": 620,
+      "y2": 245,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x4",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 545,
+          "y": 245,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "external-return-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 620,
+      "y": 245,
+      "x1": 620,
+      "y1": 245,
+      "x2": 620,
+      "y2": 282,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 620,
+          "y": 260,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "external-return-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 620,
+      "y": 282,
+      "x1": 620,
+      "y1": 282,
+      "x2": 720,
+      "y2": 282,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x10-2"
+        }
+      }
+    },
+    {
+      "id": "sensor-plus-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 345,
+      "y": 312,
+      "x1": 345,
+      "y1": 312,
+      "x2": 525,
+      "y2": 312,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x1",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "sensor-plus-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 525,
+      "y": 312,
+      "x1": 525,
+      "y1": 312,
+      "x2": 525,
+      "y2": 318,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "sensor-plus-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 525,
+      "y": 318,
+      "x1": 525,
+      "y1": 318,
+      "x2": 720,
+      "y2": 318,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x10-4"
+        }
+      }
+    },
+    {
+      "id": "sensor-return-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 345,
+      "y": 342,
+      "x1": 345,
+      "y1": 342,
+      "x2": 525,
+      "y2": 342,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x1",
+          "pinId": "level-2-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "sensor-return-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 525,
+      "y": 342,
+      "x1": 525,
+      "y1": 342,
+      "x2": 525,
+      "y2": 336,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "sensor-return-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 525,
+      "y": 336,
+      "x1": 525,
+      "y1": 336,
+      "x2": 720,
+      "y2": 336,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x10-5"
+        }
+      }
+    },
+    {
+      "id": "return-reference-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 690,
+      "y": 282,
+      "x1": 690,
+      "y1": 282,
+      "x2": 690,
+      "y2": 336,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "return-reference-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 690,
+      "y": 336,
+      "x1": 690,
+      "y1": 336,
+      "x2": 690,
+      "y2": 354,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "return-reference-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 690,
+      "y": 354,
+      "x1": 690,
+      "y1": 354,
+      "x2": 720,
+      "y2": 354,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x10-6"
+        }
+      }
+    },
+    {
+      "id": "sensor-input-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 345,
+      "y": 440,
+      "x1": 345,
+      "y1": 440,
+      "x2": 560,
+      "y2": 440,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x2",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "sensor-input-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 560,
+      "y": 440,
+      "x1": 560,
+      "y1": 440,
+      "x2": 560,
+      "y2": 372,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "sensor-input-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 560,
+      "y": 372,
+      "x1": 560,
+      "y1": 372,
+      "x2": 720,
+      "y2": 372,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x10-7"
+        }
+      }
+    },
+    {
+      "id": "sensor-power-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 360,
+      "y": 345,
+      "x1": 360,
+      "y1": 345,
+      "x2": 600,
+      "y2": 345,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x5",
+          "pinId": "level-1-right"
+        },
+        "end": {
+          "instanceId": "b1",
+          "pinId": "pin-1-lplus"
+        }
+      },
+      "bends": [
+        {
+          "x": 465,
+          "y": 345,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "sensor-ground-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 360,
+      "y": 375,
+      "x1": 360,
+      "y1": 375,
+      "x2": 505,
+      "y2": 375,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x5",
+          "pinId": "level-2-right"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 455,
+          "y": 375,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "sensor-ground-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 505,
+      "y": 375,
+      "x1": 505,
+      "y1": 375,
+      "x2": 505,
+      "y2": 385,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "sensor-ground-3",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 505,
+      "y": 385,
+      "x1": 505,
+      "y1": 385,
+      "x2": 600,
+      "y2": 385,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "b1",
+          "pinId": "pin-3-lminus"
+        }
+      }
+    },
+    {
+      "id": "sensor-output-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 700,
+      "y": 365,
+      "x1": 700,
+      "y1": 365,
+      "x2": 805,
+      "y2": 365,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b1",
+          "pinId": "pin-4-output"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 765,
+          "y": 365,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "sensor-output-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 805,
+      "y": 365,
+      "x1": 805,
+      "y1": 365,
+      "x2": 805,
+      "y2": 470,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "sensor-output-3",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 805,
+      "y": 470,
+      "x1": 805,
+      "y1": 470,
+      "x2": 360,
+      "y2": 470,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x6",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "w01-cabinet-1-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 275,
+      "y": 312,
+      "x1": 275,
+      "y1": 312,
+      "x2": 190,
+      "y2": 312,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x1",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "1"
+    },
+    {
+      "id": "w01-field-1-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 290,
+      "y": 345,
+      "x1": 290,
+      "y1": 345,
+      "x2": 190,
+      "y2": 345,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x5",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "1"
+    },
+    {
+      "id": "w01-cabinet-2-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 275,
+      "y": 342,
+      "x1": 275,
+      "y1": 342,
+      "x2": 190,
+      "y2": 342,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x1",
+          "pinId": "level-2-left"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "2"
+    },
+    {
+      "id": "w01-field-2-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 290,
+      "y": 375,
+      "x1": 290,
+      "y1": 375,
+      "x2": 190,
+      "y2": 375,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x5",
+          "pinId": "level-2-left"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "2"
+    },
+    {
+      "id": "w01-cabinet-3-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 275,
+      "y": 440,
+      "x1": 275,
+      "y1": 440,
+      "x2": 190,
+      "y2": 440,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x2",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "3"
+    },
+    {
+      "id": "w01-field-3-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 290,
+      "y": 470,
+      "x1": 290,
+      "y1": 470,
+      "x2": 190,
+      "y2": 470,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x6",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-01",
+      "coreId": "3"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x7",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X7",
+      "x": 310,
+      "y": 274,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "3",
+        "marking": "Operator station feed",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x8",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X8",
+      "x": 310,
+      "y": 480,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "4",
+        "marking": "Start request",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x9",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X9",
+      "x": 310,
+      "y": 520,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "5",
+        "marking": "Operational stop request",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x10",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X10",
+      "x": 310,
+      "y": 250,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT3",
+        "position": "1",
+        "marking": "Operator station feed",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-station"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x11",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X11",
+      "x": 795,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT3",
+        "position": "2",
+        "marking": "Start request",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-station"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x12",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X12",
+      "x": 795,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT3",
+        "position": "3",
+        "marking": "Operational stop request",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-station"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "s1",
+      "componentId": "schneider-electric-xb5aa31",
+      "ref": "S1",
+      "x": 575,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "",
+        "marking": "Start request",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-station"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "s2",
+      "componentId": "schneider-electric-xb5aa42",
+      "ref": "S2",
+      "x": 575,
+      "y": 420,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "",
+        "position": "",
+        "marking": "Operational stop request",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-station"
+    },
+    {
+      "id": "station-feed-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 500,
+      "y": 312,
+      "x1": 500,
+      "y1": 312,
+      "x2": 500,
+      "y2": 274,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-feed-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 500,
+      "y": 274,
+      "x1": 500,
+      "y1": 274,
+      "x2": 345,
+      "y2": 274,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x7",
+          "pinId": "level-1-right"
+        }
+      }
+    },
+    {
+      "id": "start-input-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 345,
+      "y": 480,
+      "x1": 345,
+      "y1": 480,
+      "x2": 590,
+      "y2": 480,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x8",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "start-input-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 590,
+      "y": 480,
+      "x1": 590,
+      "y1": 480,
+      "x2": 590,
+      "y2": 390,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "start-input-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 590,
+      "y": 390,
+      "x1": 590,
+      "y1": 390,
+      "x2": 720,
+      "y2": 390,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x10-8"
+        }
+      }
+    },
+    {
+      "id": "stop-input-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 345,
+      "y": 520,
+      "x1": 345,
+      "y1": 520,
+      "x2": 615,
+      "y2": 520,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x9",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "stop-input-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 615,
+      "y": 520,
+      "x1": 615,
+      "y1": 520,
+      "x2": 615,
+      "y2": 408,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "stop-input-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 615,
+      "y": 408,
+      "x1": 615,
+      "y1": 408,
+      "x2": 720,
+      "y2": 408,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x10-9"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x51",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X51",
+      "x": 565,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT18",
+        "position": "1",
+        "marking": "Start and Stop common feed",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "marshalling-station-disconnect"
+    },
+    {
+      "id": "station-feed-in-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 345,
+      "y": 250,
+      "x1": 345,
+      "y1": 250,
+      "x2": 350,
+      "y2": 250,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x10",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "station-feed-in-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 350,
+      "y": 250,
+      "x1": 350,
+      "y1": 250,
+      "x2": 350,
+      "y2": 170,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-feed-in-3",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 350,
+      "y": 170,
+      "x1": 350,
+      "y1": 170,
+      "x2": 505,
+      "y2": 170,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-feed-in-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-station-disconnect",
+      "x": 530,
+      "y": 350,
+      "x1": 530,
+      "y1": 350,
+      "x2": 235,
+      "y2": 350,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x51",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 405,
+          "y": 350,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "station-feed-trunk-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 375,
+      "y": 250,
+      "x1": 375,
+      "y1": 250,
+      "x2": 410,
+      "y2": 250,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "bends": [
+        {
+          "x": 380,
+          "y": 250,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "station-feed-trunk-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 410,
+      "y": 250,
+      "x1": 410,
+      "y1": 250,
+      "x2": 410,
+      "y2": 300,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-feed-trunk-3",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 410,
+      "y": 300,
+      "x1": 410,
+      "y1": 300,
+      "x2": 410,
+      "y2": 420,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-feed-trunk-4",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 410,
+      "y": 420,
+      "x1": 410,
+      "y1": 420,
+      "x2": 520,
+      "y2": 420,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "s2",
+          "pinId": "contact-21"
+        }
+      }
+    },
+    {
+      "id": "station-feed-out-1",
+      "kind": "wire",
+      "sheetId": "marshalling-station-disconnect",
+      "x": 600,
+      "y": 350,
+      "x1": 600,
+      "y1": 350,
+      "x2": 920,
+      "y2": 350,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x51",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 745,
+          "y": 350,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "station-start-feed-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 410,
+      "y": 300,
+      "x1": 410,
+      "y1": 300,
+      "x2": 520,
+      "y2": 300,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "s1",
+          "pinId": "contact-13"
+        }
+      }
+    },
+    {
+      "id": "station-start-return-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 630,
+      "y": 300,
+      "x1": 630,
+      "y1": 300,
+      "x2": 760,
+      "y2": 300,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "s1",
+          "pinId": "contact-14"
+        },
+        "end": {
+          "instanceId": "x11",
+          "pinId": "level-1-left"
+        }
+      },
+      "bends": [
+        {
+          "x": 710,
+          "y": 300,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "station-stop-return-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 630,
+      "y": 420,
+      "x1": 630,
+      "y1": 420,
+      "x2": 760,
+      "y2": 420,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "s2",
+          "pinId": "contact-22"
+        },
+        "end": {
+          "instanceId": "x12",
+          "pinId": "level-1-left"
+        }
+      },
+      "bends": [
+        {
+          "x": 710,
+          "y": 420,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "w02-cabinet-1-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 275,
+      "y": 274,
+      "x1": 275,
+      "y1": 274,
+      "x2": 190,
+      "y2": 274,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x7",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-02",
+      "coreId": "1"
+    },
+    {
+      "id": "w02-field-1-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 275,
+      "y": 250,
+      "x1": 275,
+      "y1": 250,
+      "x2": 190,
+      "y2": 250,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x10",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-02",
+      "coreId": "1"
+    },
+    {
+      "id": "w02-cabinet-2-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 275,
+      "y": 480,
+      "x1": 275,
+      "y1": 480,
+      "x2": 190,
+      "y2": 480,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x8",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-02",
+      "coreId": "2"
+    },
+    {
+      "id": "w02-field-2-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 830,
+      "y": 300,
+      "x1": 830,
+      "y1": 300,
+      "x2": 920,
+      "y2": 300,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x11",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-02",
+      "coreId": "2"
+    },
+    {
+      "id": "w02-cabinet-3-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 275,
+      "y": 520,
+      "x1": 275,
+      "y1": 520,
+      "x2": 190,
+      "y2": 520,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x9",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-02",
+      "coreId": "3"
+    },
+    {
+      "id": "w02-field-3-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 830,
+      "y": 420,
+      "x1": 830,
+      "y1": 420,
+      "x2": 920,
+      "y2": 420,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x12",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-02",
+      "coreId": "3"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x13",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X13",
+      "x": 310,
+      "y": 690,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT0",
+        "position": "3",
+        "marking": "Incoming PE boundary",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x14",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X14",
+      "x": 310,
+      "y": 275,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT4",
+        "position": "1",
+        "marking": "PE entry",
+        "comment": ""
+      },
+      "sheetId": "marshalling-protective-earth"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x15",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X15",
+      "x": 650,
+      "y": 275,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT4",
+        "position": "2",
+        "marking": "Field PE branch",
+        "comment": ""
+      },
+      "sheetId": "marshalling-protective-earth"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x16",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X16",
+      "x": 650,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT4",
+        "position": "3",
+        "marking": "Operator station PE branch",
+        "comment": ""
+      },
+      "sheetId": "marshalling-protective-earth"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x17",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X17",
+      "x": 410,
+      "y": 690,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT2",
+        "position": "3",
+        "marking": "Field equipment PE boundary",
+        "comment": ""
+      },
+      "sheetId": "marshalling-field"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x18",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X18",
+      "x": 410,
+      "y": 715,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT3",
+        "position": "4",
+        "marking": "Operator enclosure PE boundary",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-station"
+    },
+    {
+      "id": "pe-trunk-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 345,
+      "y": 275,
+      "x1": 345,
+      "y1": 275,
+      "x2": 615,
+      "y2": 275,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x14",
+          "pinId": "connection-2"
+        },
+        "end": {
+          "instanceId": "x15",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "id": "pe-operator-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 490,
+      "y": 275,
+      "x1": 490,
+      "y1": 275,
+      "x2": 490,
+      "y2": 410,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pe-operator-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 490,
+      "y": 410,
+      "x1": 490,
+      "y1": 410,
+      "x2": 615,
+      "y2": 410,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x16",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "id": "pe-incoming-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 275,
+      "y": 690,
+      "x1": 275,
+      "y1": 690,
+      "x2": 190,
+      "y2": 690,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x13",
+          "pinId": "connection-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pe-incoming-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 275,
+      "y": 275,
+      "x1": 275,
+      "y1": 275,
+      "x2": 190,
+      "y2": 275,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x14",
+          "pinId": "connection-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pe-field-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 685,
+      "y": 275,
+      "x1": 685,
+      "y1": 275,
+      "x2": 870,
+      "y2": 275,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x15",
+          "pinId": "connection-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pe-field-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 375,
+      "y": 690,
+      "x1": 375,
+      "y1": 690,
+      "x2": 190,
+      "y2": 690,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x17",
+          "pinId": "connection-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pe-operator-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 685,
+      "y": 410,
+      "x1": 685,
+      "y1": 410,
+      "x2": 870,
+      "y2": 410,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x16",
+          "pinId": "connection-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pe-operator-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 375,
+      "y": 715,
+      "x1": 375,
+      "y1": 715,
+      "x2": 190,
+      "y2": 715,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x18",
+          "pinId": "connection-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x19",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X19",
+      "x": 1100,
+      "y": 200,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "6",
+        "marking": "Pressure sensor supply",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x20",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X20",
+      "x": 1100,
+      "y": 230,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "7",
+        "marking": "Pressure sensor and AI0 return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x21",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X21",
+      "x": 1100,
+      "y": 282,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "8",
+        "marking": "Pressure signal to AI0",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x22",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X22",
+      "x": 325,
+      "y": 300,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT5",
+        "position": "1",
+        "marking": "Pressure sensor supply",
+        "comment": ""
+      },
+      "sheetId": "marshalling-analog-pressure"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x23",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X23",
+      "x": 325,
+      "y": 425,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT5",
+        "position": "2",
+        "marking": "Pressure sensor return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-analog-pressure"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x24",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X24",
+      "x": 865,
+      "y": 340,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT5",
+        "position": "3",
+        "marking": "OUT2 analog voltage",
+        "comment": ""
+      },
+      "sheetId": "marshalling-analog-pressure"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "b2",
+      "componentId": "ifm-pn2070",
+      "ref": "B2",
+      "x": 650,
+      "y": 365,
+      "rotation": 0,
+      "properties": {
+        "marking": "Field pressure transducer",
+        "position": "",
+        "processPoint": "",
+        "signalConfigurationNote": "Illustrative connection assumes OUT2 configured for 0–10 V.",
+        "comment": ""
+      },
+      "sheetId": "marshalling-analog-pressure"
+    },
+    {
+      "id": "pressure-feed-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 585,
+      "y": 195,
+      "x1": 585,
+      "y1": 195,
+      "x2": 585,
+      "y2": 126,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-feed-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 585,
+      "y": 126,
+      "x1": 585,
+      "y1": 126,
+      "x2": 1055,
+      "y2": 126,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-feed-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1055,
+      "y": 126,
+      "x1": 1055,
+      "y1": 126,
+      "x2": 1055,
+      "y2": 180,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-feed-4",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1055,
+      "y": 180,
+      "x1": 1055,
+      "y1": 180,
+      "x2": 1055,
+      "y2": 200,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-feed-5",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1055,
+      "y": 200,
+      "x1": 1055,
+      "y1": 200,
+      "x2": 1065,
+      "y2": 200,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x19",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "pressure-return-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 565,
+      "y": 245,
+      "x1": 565,
+      "y1": 245,
+      "x2": 565,
+      "y2": 155,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-return-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 565,
+      "y": 155,
+      "x1": 565,
+      "y1": 155,
+      "x2": 1020,
+      "y2": 155,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-return-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1020,
+      "y": 155,
+      "x1": 1020,
+      "y1": 155,
+      "x2": 1020,
+      "y2": 230,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-return-4",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1020,
+      "y": 230,
+      "x1": 1020,
+      "y1": 230,
+      "x2": 1065,
+      "y2": 230,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x20",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "pressure-reference-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1020,
+      "y": 230,
+      "x1": 1020,
+      "y1": 230,
+      "x2": 1020,
+      "y2": 250,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-reference-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1020,
+      "y": 250,
+      "x1": 1020,
+      "y1": 250,
+      "x2": 1020,
+      "y2": 264,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-reference-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1020,
+      "y": 264,
+      "x1": 1020,
+      "y1": 264,
+      "x2": 980,
+      "y2": 264,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x11-1"
+        }
+      },
+      "bends": [
+        {
+          "x": 1000,
+          "y": 264,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x32",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X32",
+      "x": 565,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT9",
+        "position": "1",
+        "marking": "AI0 signal disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "marshalling-pressure-disconnect"
+    },
+    {
+      "id": "pressure-signal-in-cabinet-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1065,
+      "y": 282,
+      "x1": 1065,
+      "y1": 282,
+      "x2": 1058,
+      "y2": 282,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x21",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pressure-signal-in-cabinet-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1058,
+      "y": 282,
+      "x1": 1058,
+      "y1": 282,
+      "x2": 1058,
+      "y2": 254,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-signal-in-cabinet-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1058,
+      "y": 254,
+      "x1": 1058,
+      "y1": 254,
+      "x2": 1160,
+      "y2": 254,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-signal-in-terminal-1",
+      "kind": "wire",
+      "sheetId": "marshalling-pressure-disconnect",
+      "x": 530,
+      "y": 350,
+      "x1": 530,
+      "y1": 350,
+      "x2": 235,
+      "y2": 350,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x32",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pressure-signal-out-cabinet-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 980,
+      "y": 282,
+      "x1": 980,
+      "y1": 282,
+      "x2": 998,
+      "y2": 282,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x11-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pressure-signal-out-cabinet-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 998,
+      "y": 282,
+      "x1": 998,
+      "y1": 282,
+      "x2": 998,
+      "y2": 313,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-signal-out-cabinet-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 998,
+      "y": 313,
+      "x1": 998,
+      "y1": 313,
+      "x2": 1085,
+      "y2": 313,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pressure-signal-out-terminal-1",
+      "kind": "wire",
+      "sheetId": "marshalling-pressure-disconnect",
+      "x": 600,
+      "y": 350,
+      "x1": 600,
+      "y1": 350,
+      "x2": 920,
+      "y2": 350,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x32",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 735,
+          "y": 350,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "transducer-feed-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 360,
+      "y": 300,
+      "x1": 360,
+      "y1": 300,
+      "x2": 485,
+      "y2": 300,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x22",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 430,
+          "y": 300,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "transducer-feed-2",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 485,
+      "y": 300,
+      "x1": 485,
+      "y1": 300,
+      "x2": 485,
+      "y2": 340,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "transducer-feed-3",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 485,
+      "y": 340,
+      "x1": 485,
+      "y1": 340,
+      "x2": 585,
+      "y2": 340,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "b2",
+          "pinId": "pin-1-lplus"
+        }
+      }
+    },
+    {
+      "id": "transducer-return-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 360,
+      "y": 425,
+      "x1": 360,
+      "y1": 425,
+      "x2": 485,
+      "y2": 425,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x23",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 430,
+          "y": 425,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "transducer-return-2",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 485,
+      "y": 425,
+      "x1": 485,
+      "y1": 425,
+      "x2": 485,
+      "y2": 390,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "transducer-return-3",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 485,
+      "y": 390,
+      "x1": 485,
+      "y1": 390,
+      "x2": 585,
+      "y2": 390,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "b2",
+          "pinId": "pin-3-lminus"
+        }
+      }
+    },
+    {
+      "id": "transducer-output-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 715,
+      "y": 340,
+      "x1": 715,
+      "y1": 340,
+      "x2": 830,
+      "y2": 340,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "b2",
+          "pinId": "pin-2-out2"
+        },
+        "end": {
+          "instanceId": "x24",
+          "pinId": "level-1-left"
+        }
+      },
+      "bends": [
+        {
+          "x": 775,
+          "y": 340,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "w03-core-1-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1135,
+      "y": 200,
+      "x1": 1135,
+      "y1": 200,
+      "x2": 1220,
+      "y2": 200,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x19",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-03",
+      "coreId": "1"
+    },
+    {
+      "id": "w03-core-1-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 290,
+      "y": 300,
+      "x1": 290,
+      "y1": 300,
+      "x2": 190,
+      "y2": 300,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x22",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-03",
+      "coreId": "1"
+    },
+    {
+      "id": "w03-core-2-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1135,
+      "y": 230,
+      "x1": 1135,
+      "y1": 230,
+      "x2": 1220,
+      "y2": 230,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x20",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-03",
+      "coreId": "2"
+    },
+    {
+      "id": "w03-core-2-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 290,
+      "y": 425,
+      "x1": 290,
+      "y1": 425,
+      "x2": 190,
+      "y2": 425,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x23",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-03",
+      "coreId": "2"
+    },
+    {
+      "id": "w03-core-3-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1135,
+      "y": 282,
+      "x1": 1135,
+      "y1": 282,
+      "x2": 1220,
+      "y2": 282,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x21",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-03",
+      "coreId": "3"
+    },
+    {
+      "id": "w03-core-3-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 900,
+      "y": 340,
+      "x1": 900,
+      "y1": 340,
+      "x2": 1010,
+      "y2": 340,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x24",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-03",
+      "coreId": "3"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x25",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X25",
+      "x": 1100,
+      "y": 414,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "9",
+        "marking": "Field indication output",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x26",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X26",
+      "x": 1100,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT1",
+        "position": "10",
+        "marking": "Field indication return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cabinet"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x27",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X27",
+      "x": 325,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT6",
+        "position": "1",
+        "marking": "Switched +24 V from DQ a.0",
+        "comment": ""
+      },
+      "sheetId": "marshalling-field-indicator"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x28",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X28",
+      "x": 870,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT6",
+        "position": "2",
+        "marking": "Indicator 0 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-field-indicator"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "h1",
+      "componentId": "schneider-electric-xb5avb3",
+      "ref": "H1",
+      "x": 610,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "marking": "PLC-controlled field indication",
+        "comment": ""
+      },
+      "sheetId": "marshalling-field-indicator"
+    },
+    {
+      "id": "digital-output-feed-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1055,
+      "y": 180,
+      "x1": 1055,
+      "y1": 180,
+      "x2": 1045,
+      "y2": 180,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "digital-output-feed-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1045,
+      "y": 180,
+      "x1": 1045,
+      "y1": 180,
+      "x2": 1045,
+      "y2": 382,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "digital-output-feed-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1045,
+      "y": 382,
+      "x1": 1045,
+      "y1": 382,
+      "x2": 980,
+      "y2": 382,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x12-1"
+        }
+      }
+    },
+    {
+      "id": "digital-output-common-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1020,
+      "y": 250,
+      "x1": 1020,
+      "y1": 250,
+      "x2": 1028,
+      "y2": 250,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "digital-output-common-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1028,
+      "y": 250,
+      "x1": 1028,
+      "y1": 250,
+      "x2": 1028,
+      "y2": 350,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "digital-output-common-3",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1028,
+      "y": 350,
+      "x1": 1028,
+      "y1": 350,
+      "x2": 1028,
+      "y2": 398,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "digital-output-common-4",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1028,
+      "y": 398,
+      "x1": 1028,
+      "y1": 398,
+      "x2": 980,
+      "y2": 398,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "a1",
+          "pinId": "x12-2"
+        }
+      }
+    },
+    {
+      "id": "indicator-return-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1028,
+      "y": 350,
+      "x1": 1028,
+      "y1": 350,
+      "x2": 1065,
+      "y2": 350,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x26",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "id": "indicator-output-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 980,
+      "y": 414,
+      "x1": 980,
+      "y1": 414,
+      "x2": 1065,
+      "y2": 414,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "a1",
+          "pinId": "x12-3"
+        },
+        "end": {
+          "instanceId": "x25",
+          "pinId": "level-1-left"
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x47",
+      "componentId": "phoenix-contact-3210156",
+      "ref": "X47",
+      "x": 565,
+      "y": 350,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT16",
+        "position": "1",
+        "marking": "H1 command disconnect",
+        "comment": "",
+        "knifePosition": "closed"
+      },
+      "sheetId": "marshalling-indicator-disconnect"
+    },
+    {
+      "id": "lamp-command-in-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 360,
+      "y": 330,
+      "x1": 360,
+      "y1": 330,
+      "x2": 405,
+      "y2": 330,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x27",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "lamp-command-in-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-disconnect",
+      "x": 530,
+      "y": 350,
+      "x1": 530,
+      "y1": 350,
+      "x2": 235,
+      "y2": 350,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x47",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "lamp-command-out-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-disconnect",
+      "x": 600,
+      "y": 350,
+      "x1": 600,
+      "y1": 350,
+      "x2": 920,
+      "y2": 350,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x47",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "lamp-input-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 583,
+      "y": 330,
+      "x1": 583,
+      "y1": 330,
+      "x2": 493,
+      "y2": 330,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1",
+          "pinId": "x1"
+        },
+        "end": null
+      },
+      "bends": [
+        {
+          "x": 540,
+          "y": 330,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "lamp-return-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 637,
+      "y": 330,
+      "x1": 637,
+      "y1": 330,
+      "x2": 835,
+      "y2": 330,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "h1",
+          "pinId": "x2"
+        },
+        "end": {
+          "instanceId": "x28",
+          "pinId": "level-1-left"
+        }
+      },
+      "bends": [
+        {
+          "x": 750,
+          "y": 330,
+          "junction": true
+        }
+      ]
+    },
+    {
+      "id": "w04-core-1-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1135,
+      "y": 414,
+      "x1": 1135,
+      "y1": 414,
+      "x2": 1220,
+      "y2": 414,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x25",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "1"
+    },
+    {
+      "id": "w04-core-1-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 290,
+      "y": 330,
+      "x1": 290,
+      "y1": 330,
+      "x2": 190,
+      "y2": 330,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x27",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "1"
+    },
+    {
+      "id": "w04-core-2-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1135,
+      "y": 350,
+      "x1": 1135,
+      "y1": 350,
+      "x2": 1220,
+      "y2": 350,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x26",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "2"
+    },
+    {
+      "id": "w04-core-2-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 905,
+      "y": 330,
+      "x1": 905,
+      "y1": 330,
+      "x2": 1040,
+      "y2": 330,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x28",
+          "pinId": "level-1-right"
+        },
+        "end": null
+      },
+      "cableId": "W-04",
+      "coreId": "2"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x29",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X29",
+      "x": 650,
+      "y": 480,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT4",
+        "position": "4",
+        "marking": "Indicator enclosure PE branch",
+        "comment": ""
+      },
+      "sheetId": "marshalling-protective-earth"
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x30",
+      "componentId": "phoenix-contact-3209536",
+      "ref": "X30",
+      "x": 700,
+      "y": 330,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT7",
+        "position": "1",
+        "marking": "Indicator enclosure bonding boundary",
+        "comment": ""
+      },
+      "sheetId": "marshalling-indicator-earth"
+    },
+    {
+      "id": "pe-indicator-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 490,
+      "y": 410,
+      "x1": 490,
+      "y1": 410,
+      "x2": 490,
+      "y2": 480,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "pe-indicator-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 490,
+      "y": 480,
+      "x1": 490,
+      "y1": 480,
+      "x2": 615,
+      "y2": 480,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": null,
+        "end": {
+          "instanceId": "x29",
+          "pinId": "connection-1"
+        }
+      }
+    },
+    {
+      "id": "pe-indicator-source-1",
+      "kind": "wire",
+      "sheetId": "marshalling-protective-earth",
+      "x": 685,
+      "y": 480,
+      "x1": 685,
+      "y1": 480,
+      "x2": 870,
+      "y2": 480,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x29",
+          "pinId": "connection-2"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "pe-indicator-target-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-earth",
+      "x": 665,
+      "y": 330,
+      "x1": 665,
+      "y1": 330,
+      "x2": 260,
+      "y2": 330,
+      "potential": "PE",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x30",
+          "pinId": "connection-1"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "ai0-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-pressure-disconnect",
+      "x": 735,
+      "y": 350,
+      "x1": 735,
+      "y1": 350,
+      "x2": 735,
+      "y2": 445,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "ai0-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-pressure-disconnect",
+      "x": 735,
+      "y": 445,
+      "x1": 735,
+      "y1": 445,
+      "x2": 845,
+      "y2": 445,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x33",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X33",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT10",
+        "position": "1",
+        "marking": "AI0 after X32",
+        "comment": ""
+      },
+      "sheetId": "marshalling-ai0-test"
+    },
+    {
+      "id": "ai0-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-ai0-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x33",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "2m-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1000,
+      "y": 264,
+      "x1": 1000,
+      "y1": 264,
+      "x2": 1000,
+      "y2": 298,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "2m-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 1000,
+      "y": 298,
+      "x1": 1000,
+      "y1": 298,
+      "x2": 1160,
+      "y2": 298,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x34",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X34",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT10",
+        "position": "2",
+        "marking": "2M analog common",
+        "comment": ""
+      },
+      "sheetId": "marshalling-ai0-test"
+    },
+    {
+      "id": "2m-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-ai0-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x34",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "cpu-plus-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 745,
+      "y": 350,
+      "x1": 745,
+      "y1": 350,
+      "x2": 745,
+      "y2": 445,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "cpu-plus-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 745,
+      "y": 445,
+      "x1": 745,
+      "y1": 445,
+      "x2": 855,
+      "y2": 445,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x35",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X35",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT11",
+        "position": "1",
+        "marking": "CPU L+ after X31",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cpu-supply-test"
+    },
+    {
+      "id": "cpu-plus-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-supply-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x35",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "cpu-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 545,
+      "y": 245,
+      "x1": 545,
+      "y1": 245,
+      "x2": 545,
+      "y2": 220,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "cpu-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 545,
+      "y": 220,
+      "x1": 545,
+      "y1": 220,
+      "x2": 355,
+      "y2": 220,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x36",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X36",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT11",
+        "position": "2",
+        "marking": "CPU M / control 0 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-cpu-supply-test"
+    },
+    {
+      "id": "cpu-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-supply-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x36",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "incoming-plus-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 405,
+      "y": 350,
+      "x1": 405,
+      "y1": 350,
+      "x2": 405,
+      "y2": 445,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "incoming-plus-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cpu-disconnect",
+      "x": 405,
+      "y": 445,
+      "x1": 405,
+      "y1": 445,
+      "x2": 300,
+      "y2": 445,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x49",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X49",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "1",
+        "marking": "Incoming +24 V before X31",
+        "comment": ""
+      },
+      "sheetId": "marshalling-incoming-supply-test"
+    },
+    {
+      "id": "incoming-plus-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-incoming-supply-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x49",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "incoming-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 620,
+      "y": 260,
+      "x1": 620,
+      "y1": 260,
+      "x2": 620,
+      "y2": 270,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "incoming-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-cabinet",
+      "x": 620,
+      "y": 270,
+      "x1": 620,
+      "y1": 270,
+      "x2": 340,
+      "y2": 270,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x50",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X50",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT17",
+        "position": "2",
+        "marking": "Incoming control 0 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-incoming-supply-test"
+    },
+    {
+      "id": "incoming-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-incoming-supply-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x50",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "indicator-output-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 540,
+      "y": 330,
+      "x1": 540,
+      "y1": 330,
+      "x2": 540,
+      "y2": 435,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "indicator-output-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 540,
+      "y": 435,
+      "x1": 540,
+      "y1": 435,
+      "x2": 260,
+      "y2": 435,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x37",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X37",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT12",
+        "position": "1",
+        "marking": "H1 switched output",
+        "comment": ""
+      },
+      "sheetId": "marshalling-indicator-test"
+    },
+    {
+      "id": "indicator-output-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "H1 switched output",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x37",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "indicator-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 750,
+      "y": 330,
+      "x1": 750,
+      "y1": 330,
+      "x2": 750,
+      "y2": 435,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "indicator-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field-indicator",
+      "x": 750,
+      "y": 435,
+      "x1": 750,
+      "y1": 435,
+      "x2": 960,
+      "y2": 435,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x38",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X38",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT12",
+        "position": "2",
+        "marking": "H1 control 0 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-indicator-test"
+    },
+    {
+      "id": "indicator-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-indicator-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x38",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "start-request-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 710,
+      "y": 300,
+      "x1": 710,
+      "y1": 300,
+      "x2": 710,
+      "y2": 350,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "start-request-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 710,
+      "y": 350,
+      "x1": 710,
+      "y1": 350,
+      "x2": 1000,
+      "y2": 350,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x39",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X39",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT13",
+        "position": "1",
+        "marking": "Start request to DI a.1",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-test"
+    },
+    {
+      "id": "start-request-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "Start request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x39",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "stop-request-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 710,
+      "y": 420,
+      "x1": 710,
+      "y1": 420,
+      "x2": 710,
+      "y2": 470,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "stop-request-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 710,
+      "y": 470,
+      "x1": 710,
+      "y1": 470,
+      "x2": 1000,
+      "y2": 470,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x40",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X40",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT13",
+        "position": "2",
+        "marking": "Operational stop request to DI a.2",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-test"
+    },
+    {
+      "id": "stop-request-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Operational stop request",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x40",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "operator-feed-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 380,
+      "y": 250,
+      "x1": 380,
+      "y1": 250,
+      "x2": 380,
+      "y2": 200,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "operator-feed-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-station",
+      "x": 380,
+      "y": 200,
+      "x1": 380,
+      "y1": 200,
+      "x2": 215,
+      "y2": 200,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x48",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X48",
+      "x": 560,
+      "y": 230,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT13",
+        "position": "3",
+        "marking": "Operator station common feed",
+        "comment": ""
+      },
+      "sheetId": "marshalling-operator-test"
+    },
+    {
+      "id": "operator-feed-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-operator-test",
+      "x": 525,
+      "y": 230,
+      "x1": 525,
+      "y1": 230,
+      "x2": 240,
+      "y2": 230,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x48",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "station-line-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-station-disconnect",
+      "x": 405,
+      "y": 350,
+      "x1": 405,
+      "y1": 350,
+      "x2": 405,
+      "y2": 440,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-line-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-station-disconnect",
+      "x": 405,
+      "y": 440,
+      "x1": 405,
+      "y1": 440,
+      "x2": 275,
+      "y2": 440,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x52",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X52",
+      "x": 560,
+      "y": 320,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT19",
+        "position": "1",
+        "marking": "W-02 feed before X51",
+        "comment": ""
+      },
+      "sheetId": "marshalling-station-feed-test"
+    },
+    {
+      "id": "station-line-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-station-feed-test",
+      "x": 525,
+      "y": 320,
+      "x1": 525,
+      "y1": 320,
+      "x2": 240,
+      "y2": 320,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x52",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "station-load-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-station-disconnect",
+      "x": 745,
+      "y": 350,
+      "x1": 745,
+      "y1": 350,
+      "x2": 745,
+      "y2": 440,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "station-load-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-station-disconnect",
+      "x": 745,
+      "y": 440,
+      "x1": 745,
+      "y1": 440,
+      "x2": 900,
+      "y2": 440,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x53",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X53",
+      "x": 560,
+      "y": 410,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT19",
+        "position": "2",
+        "marking": "Start and Stop feed after X51",
+        "comment": ""
+      },
+      "sheetId": "marshalling-station-feed-test"
+    },
+    {
+      "id": "station-load-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-station-feed-test",
+      "x": 525,
+      "y": 410,
+      "x1": 525,
+      "y1": 410,
+      "x2": 240,
+      "y2": 410,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x53",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "proximity-feed-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 465,
+      "y": 345,
+      "x1": 465,
+      "y1": 345,
+      "x2": 465,
+      "y2": 275,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "proximity-feed-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 465,
+      "y": 275,
+      "x1": 465,
+      "y1": 275,
+      "x2": 250,
+      "y2": 275,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x41",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X41",
+      "x": 560,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "1",
+        "marking": "B1 sensor +24 V",
+        "comment": ""
+      },
+      "sheetId": "marshalling-proximity-test"
+    },
+    {
+      "id": "proximity-feed-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-proximity-test",
+      "x": 525,
+      "y": 270,
+      "x1": 525,
+      "y1": 270,
+      "x2": 240,
+      "y2": 270,
+      "potential": "Sensor +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x41",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "proximity-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 455,
+      "y": 375,
+      "x1": 455,
+      "y1": 375,
+      "x2": 455,
+      "y2": 418,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "proximity-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 455,
+      "y": 418,
+      "x1": 455,
+      "y1": 418,
+      "x2": 230,
+      "y2": 418,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x42",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X42",
+      "x": 560,
+      "y": 360,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "2",
+        "marking": "B1 sensor return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-proximity-test"
+    },
+    {
+      "id": "proximity-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-proximity-test",
+      "x": 525,
+      "y": 360,
+      "x1": 525,
+      "y1": 360,
+      "x2": 240,
+      "y2": 360,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x42",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "proximity-output-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 765,
+      "y": 365,
+      "x1": 765,
+      "y1": 365,
+      "x2": 765,
+      "y2": 405,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "proximity-output-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-field",
+      "x": 765,
+      "y": 405,
+      "x1": 765,
+      "y1": 405,
+      "x2": 970,
+      "y2": 405,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x43",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X43",
+      "x": 560,
+      "y": 450,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT14",
+        "position": "3",
+        "marking": "B1 output to DI a.0",
+        "comment": ""
+      },
+      "sheetId": "marshalling-proximity-test"
+    },
+    {
+      "id": "proximity-output-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-proximity-test",
+      "x": 525,
+      "y": 450,
+      "x1": 525,
+      "y1": 450,
+      "x2": 240,
+      "y2": 450,
+      "potential": "B1 switching signal",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x43",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "transmitter-feed-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 430,
+      "y": 300,
+      "x1": 430,
+      "y1": 300,
+      "x2": 430,
+      "y2": 255,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "transmitter-feed-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 430,
+      "y": 255,
+      "x1": 430,
+      "y1": 255,
+      "x2": 235,
+      "y2": 255,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x44",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X44",
+      "x": 560,
+      "y": 270,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "1",
+        "marking": "B2 supply",
+        "comment": ""
+      },
+      "sheetId": "marshalling-transmitter-test"
+    },
+    {
+      "id": "transmitter-feed-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-transmitter-test",
+      "x": 525,
+      "y": 270,
+      "x1": 525,
+      "y1": 270,
+      "x2": 240,
+      "y2": 270,
+      "potential": "External +24 V",
+      "stroke": "#b42318",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x44",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "transmitter-return-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 430,
+      "y": 425,
+      "x1": 430,
+      "y1": 425,
+      "x2": 430,
+      "y2": 485,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "transmitter-return-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 430,
+      "y": 485,
+      "x1": 430,
+      "y1": 485,
+      "x2": 235,
+      "y2": 485,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x45",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X45",
+      "x": 560,
+      "y": 360,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "2",
+        "marking": "B2 return",
+        "comment": ""
+      },
+      "sheetId": "marshalling-transmitter-test"
+    },
+    {
+      "id": "transmitter-return-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-transmitter-test",
+      "x": 525,
+      "y": 360,
+      "x1": 525,
+      "y1": 360,
+      "x2": 240,
+      "y2": 360,
+      "potential": "Sensor return",
+      "stroke": "#164eac",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x45",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "transmitter-output-test-branch-1",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 775,
+      "y": 340,
+      "x1": 775,
+      "y1": 340,
+      "x2": 775,
+      "y2": 405,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "id": "transmitter-output-test-branch-2",
+      "kind": "wire",
+      "sheetId": "marshalling-analog-pressure",
+      "x": 775,
+      "y": 405,
+      "x1": 775,
+      "y1": 405,
+      "x2": 1020,
+      "y2": 405,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5
+    },
+    {
+      "schemaVersion": 1,
+      "kind": "component-instance",
+      "id": "x46",
+      "componentId": "phoenix-contact-3209510",
+      "ref": "X46",
+      "x": 560,
+      "y": 450,
+      "rotation": 0,
+      "properties": {
+        "terminalStrip": "XT15",
+        "position": "3",
+        "marking": "B2 OUT2 before X32",
+        "comment": ""
+      },
+      "sheetId": "marshalling-transmitter-test"
+    },
+    {
+      "id": "transmitter-output-test-landing-1",
+      "kind": "wire",
+      "sheetId": "marshalling-transmitter-test",
+      "x": 525,
+      "y": 450,
+      "x1": 525,
+      "y1": 450,
+      "x2": 240,
+      "y2": 450,
+      "potential": "B2 analog voltage",
+      "stroke": "#38734b",
+      "strokeWidth": 1.5,
+      "pinAttachments": {
+        "start": {
+          "instanceId": "x46",
+          "pinId": "level-1-left"
+        },
+        "end": null
+      }
+    },
+    {
+      "id": "marshalling-cabinet-title",
+      "sheetId": "marshalling-cabinet",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT1 · CONTROLLER MARSHALLING"
+    },
+    {
+      "id": "marshalling-cabinet-note",
+      "sheetId": "marshalling-cabinet",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "XT0 is the external supply boundary. A1 sensor supply feeds XT1; X10:7 receives the PNP switching signal."
+    },
+    {
+      "id": "marshalling-cabinet-scope",
+      "sheetId": "marshalling-cabinet",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-field-title",
+      "sheetId": "marshalling-field",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT2 · FIELD SENSOR MARSHALLING"
+    },
+    {
+      "id": "marshalling-field-note",
+      "sheetId": "marshalling-field",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "W-01 cores 1, 2 and 3 carry sensor supply, return and switching signal through XT2."
+    },
+    {
+      "id": "marshalling-field-scope",
+      "sheetId": "marshalling-field",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-operator-station-title",
+      "sheetId": "marshalling-operator-station",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT3 · OPERATOR STATION MARSHALLING"
+    },
+    {
+      "id": "marshalling-operator-station-note",
+      "sheetId": "marshalling-operator-station",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "W-02 carries a common feed, a normally open Start request and a normally closed operational Stop request."
+    },
+    {
+      "id": "marshalling-operator-station-scope",
+      "sheetId": "marshalling-operator-station",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-protective-earth-title",
+      "sheetId": "marshalling-protective-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT4 · PROTECTIVE-EARTH DISTRIBUTION"
+    },
+    {
+      "id": "marshalling-protective-earth-note",
+      "sheetId": "marshalling-protective-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "Incoming PE is routed separately to the field equipment and operator enclosure terminal boundaries."
+    },
+    {
+      "id": "marshalling-protective-earth-scope",
+      "sheetId": "marshalling-protective-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-analog-pressure-title",
+      "sheetId": "marshalling-analog-pressure",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT5 · FIELD PRESSURE INPUT"
+    },
+    {
+      "id": "marshalling-analog-pressure-note",
+      "sheetId": "marshalling-analog-pressure",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "W-03 carries external +24 V, the shared 0 V reference and B2 OUT2 to A1 AI0."
+    },
+    {
+      "id": "marshalling-analog-pressure-scope",
+      "sheetId": "marshalling-analog-pressure",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-field-indicator-title",
+      "sheetId": "marshalling-field-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT6 · PLC FIELD INDICATION"
+    },
+    {
+      "id": "marshalling-field-indicator-note",
+      "sheetId": "marshalling-field-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "W-04 carries DQ a.0 switched power and 0 V to the H1 indicator."
+    },
+    {
+      "id": "marshalling-field-indicator-scope",
+      "sheetId": "marshalling-field-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-indicator-earth-title",
+      "sheetId": "marshalling-indicator-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT7 · INDICATOR ENCLOSURE PE"
+    },
+    {
+      "id": "marshalling-indicator-earth-note",
+      "sheetId": "marshalling-indicator-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X30 records the enclosure bonding boundary on the separate XT4 protective-earth net."
+    },
+    {
+      "id": "marshalling-indicator-earth-scope",
+      "sheetId": "marshalling-indicator-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-cpu-disconnect-title",
+      "sheetId": "marshalling-cpu-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT8 · CPU CONTROL-SUPPLY DISCONNECT"
+    },
+    {
+      "id": "marshalling-cpu-disconnect-note",
+      "sheetId": "marshalling-cpu-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "Open X31 to separate CPU L+ from XT0. The pressure transmitter and DQ output-group feed retain continuity to XT0."
+    },
+    {
+      "id": "marshalling-cpu-disconnect-scope",
+      "sheetId": "marshalling-cpu-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-pressure-disconnect-title",
+      "sheetId": "marshalling-pressure-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT9 · PRESSURE SIGNAL DISCONNECT"
+    },
+    {
+      "id": "marshalling-pressure-disconnect-note",
+      "sheetId": "marshalling-pressure-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "Open X32 to separate B2 OUT2 from AI0. B2 supply and analog common retain continuity."
+    },
+    {
+      "id": "marshalling-pressure-disconnect-scope",
+      "sheetId": "marshalling-pressure-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-ai0-test-title",
+      "sheetId": "marshalling-ai0-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT10 · PLC-SIDE AI0 VOLTAGE TEST"
+    },
+    {
+      "id": "marshalling-ai0-test-note",
+      "sheetId": "marshalling-ai0-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X33 follows AI0 downstream of X32. X34 provides the separate 2M reference."
+    },
+    {
+      "id": "marshalling-ai0-test-scope",
+      "sheetId": "marshalling-ai0-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-cpu-supply-test-title",
+      "sheetId": "marshalling-cpu-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT11 · CPU SUPPLY VOLTAGE TEST"
+    },
+    {
+      "id": "marshalling-cpu-supply-test-note",
+      "sheetId": "marshalling-cpu-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X35 follows CPU L+ downstream of X31. X36 connects to CPU M and the control 0 V net."
+    },
+    {
+      "id": "marshalling-cpu-supply-test-scope",
+      "sheetId": "marshalling-cpu-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-indicator-test-title",
+      "sheetId": "marshalling-indicator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT12 · FIELD INDICATOR VOLTAGE TEST"
+    },
+    {
+      "id": "marshalling-indicator-test-note",
+      "sheetId": "marshalling-indicator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X37 follows the DQ a.0 signal at H1:X1. X38 follows the 0 V return at H1:X2."
+    },
+    {
+      "id": "marshalling-indicator-test-scope",
+      "sheetId": "marshalling-indicator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-operator-test-title",
+      "sheetId": "marshalling-operator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT13 · OPERATOR REQUEST TEST TERMINALS"
+    },
+    {
+      "id": "marshalling-operator-test-note",
+      "sheetId": "marshalling-operator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X48 traces the common feed. X39 traces Start to DI a.1 and X40 traces operational Stop to DI a.2."
+    },
+    {
+      "id": "marshalling-operator-test-scope",
+      "sheetId": "marshalling-operator-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-proximity-test-title",
+      "sheetId": "marshalling-proximity-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT14 · PROXIMITY SENSOR TEST TERMINALS"
+    },
+    {
+      "id": "marshalling-proximity-test-note",
+      "sheetId": "marshalling-proximity-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X41 traces B1 supply, X42 traces sensor return, and X43 traces B1 OUT to DI a.0."
+    },
+    {
+      "id": "marshalling-proximity-test-scope",
+      "sheetId": "marshalling-proximity-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-transmitter-test-title",
+      "sheetId": "marshalling-transmitter-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT15 · PRESSURE TRANSMITTER FIELD TEST"
+    },
+    {
+      "id": "marshalling-transmitter-test-note",
+      "sheetId": "marshalling-transmitter-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X44 and X45 trace B2 supply and return. X46 stays with B2 OUT2 when X32 disconnects the PLC input."
+    },
+    {
+      "id": "marshalling-transmitter-test-scope",
+      "sheetId": "marshalling-transmitter-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-indicator-disconnect-title",
+      "sheetId": "marshalling-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT16 · FIELD INDICATOR COMMAND DISCONNECT"
+    },
+    {
+      "id": "marshalling-indicator-disconnect-note",
+      "sheetId": "marshalling-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "Open X47 to separate H1 and X37 from DQ a.0. H1 and X38 retain their 0 V return."
+    },
+    {
+      "id": "marshalling-indicator-disconnect-scope",
+      "sheetId": "marshalling-indicator-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-incoming-supply-test-title",
+      "sheetId": "marshalling-incoming-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT17 · INCOMING CONTROL SUPPLY TEST"
+    },
+    {
+      "id": "marshalling-incoming-supply-test-note",
+      "sheetId": "marshalling-incoming-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X49 traces incoming +24 V before X31. X50 traces the incoming 0 V boundary."
+    },
+    {
+      "id": "marshalling-incoming-supply-test-scope",
+      "sheetId": "marshalling-incoming-supply-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-station-disconnect-title",
+      "sheetId": "marshalling-station-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT18 · OPERATOR STATION FEED DISCONNECT"
+    },
+    {
+      "id": "marshalling-station-disconnect-note",
+      "sheetId": "marshalling-station-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "Open X51 to isolate the Start and Stop common feed without changing their PLC input wiring."
+    },
+    {
+      "id": "marshalling-station-disconnect-scope",
+      "sheetId": "marshalling-station-disconnect",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-station-feed-test-title",
+      "sheetId": "marshalling-station-feed-test",
+      "kind": "text",
+      "x": 105,
+      "y": 97,
+      "text": "XT19 · OPERATOR STATION FEED CONTINUITY"
+    },
+    {
+      "id": "marshalling-station-feed-test-note",
+      "sheetId": "marshalling-station-feed-test",
+      "kind": "text",
+      "x": 105,
+      "y": 565,
+      "text": "X52 traces the W-02 feed before X51. X53 traces the shared Start and Stop feed after X51."
+    },
+    {
+      "id": "marshalling-station-feed-test-scope",
+      "sheetId": "marshalling-station-feed-test",
+      "kind": "text",
+      "x": 105,
+      "y": 602,
+      "text": "Reference drawing. External supply hardware, cable construction, conductor sizing and PLC logic remain unassigned."
+    },
+    {
+      "id": "marshalling-operator-station-operational-scope",
+      "sheetId": "marshalling-operator-station",
+      "kind": "text",
+      "x": 105,
+      "y": 640,
+      "text": "The Stop contact documents a PLC input request. Emergency-stop and safety functions are outside this drawing."
+    },
+    {
+      "id": "marshalling-protective-earth-scope-review",
+      "sheetId": "marshalling-protective-earth",
+      "kind": "text",
+      "x": 105,
+      "y": 640,
+      "text": "The drawing defines terminal connectivity. Physical bonding paths, rail mounting and protective-conductor sizing require review."
+    },
+    {
+      "id": "marshalling-analog-pressure-configuration",
+      "sheetId": "marshalling-analog-pressure",
+      "kind": "text",
+      "x": 105,
+      "y": 640,
+      "text": "Set OUT2 to voltage mode and verify load and scaling against actual equipment. OUT1 is unused; no process range is assigned."
+    },
+    {
+      "id": "marshalling-field-indicator-function",
+      "sheetId": "marshalling-field-indicator",
+      "kind": "text",
+      "x": 105,
+      "y": 640,
+      "text": "H1 indicates an energized output. The drawing leaves its PLC command and process meaning unassigned."
+    },
+    {
+      "id": "marshalling-cable-schedule-title",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "FIELD CABLE CORE TERMINATIONS"
+    },
+    {
+      "id": "marshalling-cable-schedule-columns",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 140,
+      "text": "Cable and core | Signal | Drawing and terminal at each end"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-01:1",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 180,
+      "text": "W-01:1 | Sensor +24 V | A2/001 X1:1:1 | A2/002 X5:1:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-01:2",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 223,
+      "text": "W-01:2 | Sensor return | A2/001 X1:2:1 | A2/002 X5:2:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-01:3",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 266,
+      "text": "W-01:3 | B1 switching signal | A2/001 X2:1 | A2/002 X6:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-02:1",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 309,
+      "text": "W-02:1 | Sensor +24 V | A2/001 X7:1 | A2/003 X10:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-02:2",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 352,
+      "text": "W-02:2 | Start request | A2/001 X8:1 | A2/003 X11:2"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-02:3",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 395,
+      "text": "W-02:3 | Operational stop request | A2/001 X9:1 | A2/003 X12:2"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-03:1",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 438,
+      "text": "W-03:1 | External +24 V | A2/001 X19:2 | A2/005 X22:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-03:2",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 481,
+      "text": "W-03:2 | Sensor return | A2/001 X20:2 | A2/005 X23:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-03:3",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 524,
+      "text": "W-03:3 | B2 analog voltage | A2/001 X21:2 | A2/005 X24:2"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-04:1",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 567,
+      "text": "W-04:1 | H1 switched output | A2/001 X25:2 | A2/006 X27:1"
+    },
+    {
+      "id": "marshalling-cable-schedule-W-04:2",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 610,
+      "text": "W-04:2 | Sensor return | A2/001 X26:2 | A2/006 X28:2"
+    },
+    {
+      "id": "marshalling-cable-schedule-scope",
+      "sheetId": "marshalling-cable-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 690,
+      "text": "Export the Cable Schedule after editing to get the current cable assignments."
+    },
+    {
+      "id": "marshalling-io-schedule-title",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "WIRED PLC CHANNELS AND CONNECTED TERMINALS"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-7",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 146,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X10:7 | DI a.0"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-7-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 171,
+      "text": "A2/001 X2:1 · A2/001 X2:2 · A2/002 B1:4 · A2/002 X6:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-7-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 196,
+      "text": "A2/002 X6:2 · A2/014 X43:1 · A2/014 X43:2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-8",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 242,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X10:8 | DI a.1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-8-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 267,
+      "text": "A2/001 X8:1 · A2/001 X8:2 · A2/003 S1:14 · A2/003 X11:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-8-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 292,
+      "text": "A2/003 X11:2 · A2/013 X39:1 · A2/013 X39:2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-9",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 338,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X10:9 | DI a.2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-9-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 363,
+      "text": "A2/001 X9:1 · A2/001 X9:2 · A2/003 S2:22 · A2/003 X12:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x10-9-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 388,
+      "text": "A2/003 X12:2 · A2/013 X40:1 · A2/013 X40:2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x11-2",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 434,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X11:2 | AI 0"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x11-2-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 459,
+      "text": "A2/001 X21:1 · A2/001 X21:2 · A2/005 B2:2 · A2/005 X24:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x11-2-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 484,
+      "text": "A2/005 X24:2 · A2/009 X32:1 · A2/009 X32:2 · A2/010 X33:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x11-2-pins-8",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 509,
+      "text": "A2/010 X33:2 · A2/015 X46:1 · A2/015 X46:2"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x12-3",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 555,
+      "text": "A2/001 | A1 | 6ES7212-1AE40-0XB0 | X12:3 | DQ a.0"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x12-3-pins-0",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 580,
+      "text": "A2/001 X25:1 · A2/001 X25:2 · A2/006 H1:X1 · A2/006 X27:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x12-3-pins-4",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 605,
+      "text": "A2/006 X27:2 · A2/012 X37:1 · A2/012 X37:2 · A2/016 X47:1"
+    },
+    {
+      "id": "marshalling-io-schedule-a1-x12-3-pins-8",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 135,
+      "y": 630,
+      "text": "A2/016 X47:2"
+    },
+    {
+      "id": "marshalling-io-schedule-scope",
+      "sheetId": "marshalling-io-schedule",
+      "kind": "text",
+      "x": 105,
+      "y": 676,
+      "text": "Export the PLC I/O list after editing to get the current channel assignments."
+    },
+    {
+      "id": "marshalling-terminal-index-3-title",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "TERMINAL INDEX XT0–XT2"
+    },
+    {
+      "id": "marshalling-terminal-index-3-columns",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 135,
+      "text": "Strip:Position | Tag | Drawing | Part number | Marking"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x3",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 165,
+      "text": "XT0:1 | X3 | A2/001 | 3209510 | External +24 V DC"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x4",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 193,
+      "text": "XT0:2 | X4 | A2/001 | 3209510 | External 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x13",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 221,
+      "text": "XT0:3 | X13 | A2/001 | 3209536 | Incoming PE boundary"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x1",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 249,
+      "text": "XT1:1 | X1 | A2/001 | 3210567 | Sensor supply and return"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x2",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 277,
+      "text": "XT1:2 | X2 | A2/001 | 3209510 | Sensor switching signal"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x7",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 305,
+      "text": "XT1:3 | X7 | A2/001 | 3209510 | Operator station feed"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x8",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 333,
+      "text": "XT1:4 | X8 | A2/001 | 3209510 | Start request"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x9",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 361,
+      "text": "XT1:5 | X9 | A2/001 | 3209510 | Operational stop request"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x19",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 389,
+      "text": "XT1:6 | X19 | A2/001 | 3209510 | Pressure sensor supply"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x20",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 417,
+      "text": "XT1:7 | X20 | A2/001 | 3209510 | Pressure sensor and AI0 return"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x21",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 445,
+      "text": "XT1:8 | X21 | A2/001 | 3209510 | Pressure signal to AI0"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x25",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 473,
+      "text": "XT1:9 | X25 | A2/001 | 3209510 | Field indication output"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x26",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 501,
+      "text": "XT1:10 | X26 | A2/001 | 3209510 | Field indication return"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x5",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 529,
+      "text": "XT2:1 | X5 | A2/002 | 3210567 | Sensor supply and return"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x6",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 557,
+      "text": "XT2:2 | X6 | A2/002 | 3209510 | Sensor switching signal"
+    },
+    {
+      "id": "marshalling-terminal-index-3-x17",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "XT2:3 | X17 | A2/002 | 3209536 | Field equipment PE boundary"
+    },
+    {
+      "id": "marshalling-terminal-index-3-scope",
+      "sheetId": "marshalling-terminal-index-3",
+      "kind": "text",
+      "x": 105,
+      "y": 715,
+      "text": "Export the Terminal List after editing for current positions and pin connectivity."
+    },
+    {
+      "id": "marshalling-terminal-index-4-title",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "TERMINAL INDEX XT3–XT8"
+    },
+    {
+      "id": "marshalling-terminal-index-4-columns",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 135,
+      "text": "Strip:Position | Tag | Drawing | Part number | Marking"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x10",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 165,
+      "text": "XT3:1 | X10 | A2/003 | 3209510 | Operator station feed"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x11",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 193,
+      "text": "XT3:2 | X11 | A2/003 | 3209510 | Start request"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x12",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 221,
+      "text": "XT3:3 | X12 | A2/003 | 3209510 | Operational stop request"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x18",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 249,
+      "text": "XT3:4 | X18 | A2/003 | 3209536 | Operator enclosure PE boundary"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x14",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 277,
+      "text": "XT4:1 | X14 | A2/004 | 3209536 | PE entry"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x15",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 305,
+      "text": "XT4:2 | X15 | A2/004 | 3209536 | Field PE branch"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x16",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 333,
+      "text": "XT4:3 | X16 | A2/004 | 3209536 | Operator station PE branch"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x29",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 361,
+      "text": "XT4:4 | X29 | A2/004 | 3209536 | Indicator enclosure PE branch"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x22",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 389,
+      "text": "XT5:1 | X22 | A2/005 | 3209510 | Pressure sensor supply"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x23",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 417,
+      "text": "XT5:2 | X23 | A2/005 | 3209510 | Pressure sensor return"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x24",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 445,
+      "text": "XT5:3 | X24 | A2/005 | 3209510 | OUT2 analog voltage"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x27",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 473,
+      "text": "XT6:1 | X27 | A2/006 | 3209510 | Switched +24 V from DQ a.0"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x28",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 501,
+      "text": "XT6:2 | X28 | A2/006 | 3209510 | Indicator 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x30",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 529,
+      "text": "XT7:1 | X30 | A2/007 | 3209536 | Indicator enclosure bonding boundary"
+    },
+    {
+      "id": "marshalling-terminal-index-4-x31",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 557,
+      "text": "XT8:1 | X31 | A2/008 | 3210156 | CPU L+ disconnect"
+    },
+    {
+      "id": "marshalling-terminal-index-4-scope",
+      "sheetId": "marshalling-terminal-index-4",
+      "kind": "text",
+      "x": 105,
+      "y": 715,
+      "text": "Export the Terminal List after editing for current positions and pin connectivity."
+    },
+    {
+      "id": "marshalling-terminal-index-5-title",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "TERMINAL INDEX XT9–XT19"
+    },
+    {
+      "id": "marshalling-terminal-index-5-columns",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 135,
+      "text": "Strip:Position | Tag | Drawing | Part number | Marking"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x32",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 165,
+      "text": "XT9:1 | X32 | A2/009 | 3210156 | AI0 signal disconnect"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x33",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 193,
+      "text": "XT10:1 | X33 | A2/010 | 3209510 | AI0 after X32"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x34",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 221,
+      "text": "XT10:2 | X34 | A2/010 | 3209510 | 2M analog common"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x35",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 249,
+      "text": "XT11:1 | X35 | A2/011 | 3209510 | CPU L+ after X31"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x36",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 277,
+      "text": "XT11:2 | X36 | A2/011 | 3209510 | CPU M / control 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x37",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 305,
+      "text": "XT12:1 | X37 | A2/012 | 3209510 | H1 switched output"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x38",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 333,
+      "text": "XT12:2 | X38 | A2/012 | 3209510 | H1 control 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x39",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 361,
+      "text": "XT13:1 | X39 | A2/013 | 3209510 | Start request to DI a.1"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x40",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 389,
+      "text": "XT13:2 | X40 | A2/013 | 3209510 | Operational stop request to DI a.2"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x48",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 417,
+      "text": "XT13:3 | X48 | A2/013 | 3209510 | Operator station common feed"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x41",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 445,
+      "text": "XT14:1 | X41 | A2/014 | 3209510 | B1 sensor +24 V"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x42",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 473,
+      "text": "XT14:2 | X42 | A2/014 | 3209510 | B1 sensor return"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x43",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 501,
+      "text": "XT14:3 | X43 | A2/014 | 3209510 | B1 output to DI a.0"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x44",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 529,
+      "text": "XT15:1 | X44 | A2/015 | 3209510 | B2 supply"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x45",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 557,
+      "text": "XT15:2 | X45 | A2/015 | 3209510 | B2 return"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x46",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 585,
+      "text": "XT15:3 | X46 | A2/015 | 3209510 | B2 OUT2 before X32"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x47",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 613,
+      "text": "XT16:1 | X47 | A2/016 | 3210156 | H1 command disconnect"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x49",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 641,
+      "text": "XT17:1 | X49 | A2/017 | 3209510 | Incoming +24 V before X31"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x50",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 669,
+      "text": "XT17:2 | X50 | A2/017 | 3209510 | Incoming control 0 V"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x51",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 697,
+      "text": "XT18:1 | X51 | A2/018 | 3210156 | Start and Stop common feed"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x52",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 725,
+      "text": "XT19:1 | X52 | A2/019 | 3209510 | W-02 feed before X51"
+    },
+    {
+      "id": "marshalling-terminal-index-5-x53",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 753,
+      "text": "XT19:2 | X53 | A2/019 | 3209510 | Start and Stop feed after X51"
+    },
+    {
+      "id": "marshalling-terminal-index-5-scope",
+      "sheetId": "marshalling-terminal-index-5",
+      "kind": "text",
+      "x": 105,
+      "y": 715,
+      "text": "Export the Terminal List after editing for current positions and pin connectivity."
+    },
+    {
+      "id": "marshalling-isolation-continuity-title",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 96,
+      "text": "CPU SUPPLY, PRESSURE SIGNAL AND INDICATOR CONTINUITY"
+    },
+    {
+      "id": "marshalling-isolation-continuity-columns",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 144,
+      "text": "Terminal pair | Knife closed | Knife open"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X31-title",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 194,
+      "text": "X31 · CPU supply disconnect"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X31-X3",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 226,
+      "text": "X3:2 to X35:1 | Connected | Separated"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X31-X35",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 258,
+      "text": "X35:1 to A1:X10:1 | Connected | Connected"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X31-X36",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 290,
+      "text": "X36:1 to A1:X10:2 | Connected | Connected"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X32-title",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 346,
+      "text": "X32 · Pressure signal disconnect"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X32-X46",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 378,
+      "text": "X46:1 to X33:1 | Connected | Separated"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X32-X33",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 410,
+      "text": "X33:1 to A1:X11:2 | Connected | Connected"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X32-X34",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 442,
+      "text": "X34:1 to A1:X11:1 | Connected | Connected"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X47-title",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 498,
+      "text": "X47 · Field indicator command disconnect"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X47-A1",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 530,
+      "text": "A1:X12:3 to X37:1 | Connected | Separated"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X47-X37",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 562,
+      "text": "X37:1 to H1:X1 | Connected | Connected"
+    },
+    {
+      "id": "marshalling-isolation-continuity-X47-X38",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 594,
+      "text": "X38:1 to H1:X2 | Connected | Connected"
+    },
+    {
+      "id": "marshalling-isolation-continuity-scope",
+      "sheetId": "marshalling-isolation-continuity",
+      "kind": "text",
+      "x": 105,
+      "y": 650,
+      "text": "Expected connectivity from the CAD model. Field measurement results are unassigned."
+    }
+  ],
+  "crossSheetConnections": [
+    {
+      "id": "cpu-feed-in",
+      "name": "External +24 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "cpu-feed-in-cabinet-1",
+          "point": {
+            "x": 645,
+            "y": 195
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cpu-disconnect",
+            "targetRef": "X31"
+          }
+        },
+        {
+          "sheetId": "marshalling-cpu-disconnect",
+          "wireId": "cpu-feed-in-terminal-1",
+          "point": {
+            "x": 235,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-feed-out",
+      "name": "CPU L+ after X31",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "cpu-feed-out-cabinet-1",
+          "point": {
+            "x": 650,
+            "y": 264
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cpu-disconnect",
+            "targetRef": "X31"
+          }
+        },
+        {
+          "sheetId": "marshalling-cpu-disconnect",
+          "wireId": "cpu-feed-out-terminal-1",
+          "point": {
+            "x": 920,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w01-core-1",
+      "name": "W-01:1 · Sensor +24 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w01-cabinet-1-1",
+          "point": {
+            "x": 190,
+            "y": 312
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "X5"
+          }
+        },
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "w01-field-1-1",
+          "point": {
+            "x": 190,
+            "y": 345
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w01-core-2",
+      "name": "W-01:2 · Sensor return",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w01-cabinet-2-1",
+          "point": {
+            "x": 190,
+            "y": 342
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "X5"
+          }
+        },
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "w01-field-2-1",
+          "point": {
+            "x": 190,
+            "y": 375
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w01-core-3",
+      "name": "W-01:3 · B1 switching signal",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w01-cabinet-3-1",
+          "point": {
+            "x": 190,
+            "y": 440
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "X6"
+          }
+        },
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "w01-field-3-1",
+          "point": {
+            "x": 190,
+            "y": 470
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-feed-in",
+      "name": "W-02 feed to X51",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "station-feed-in-3",
+          "point": {
+            "x": 505,
+            "y": 170
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-station-disconnect",
+            "targetRef": "X51"
+          }
+        },
+        {
+          "sheetId": "marshalling-station-disconnect",
+          "wireId": "station-feed-in-landing-1",
+          "point": {
+            "x": 235,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "X10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-feed-out",
+      "name": "X51 to Start and Stop common",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-station-disconnect",
+          "wireId": "station-feed-out-1",
+          "point": {
+            "x": 920,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "S1"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "station-feed-trunk-1",
+          "point": {
+            "x": 375,
+            "y": 250
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-station-disconnect",
+            "targetRef": "X51"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-core-1",
+      "name": "W-02:1 · Sensor +24 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w02-cabinet-1-1",
+          "point": {
+            "x": 190,
+            "y": 274
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "X10"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "w02-field-1-1",
+          "point": {
+            "x": 190,
+            "y": 250
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-core-2",
+      "name": "W-02:2 · Start request",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w02-cabinet-2-1",
+          "point": {
+            "x": 190,
+            "y": 480
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "X11"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "w02-field-2-1",
+          "point": {
+            "x": 920,
+            "y": 300
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w02-core-3",
+      "name": "W-02:3 · Operational stop request",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w02-cabinet-3-1",
+          "point": {
+            "x": 190,
+            "y": 520
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "X12"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "w02-field-3-1",
+          "point": {
+            "x": 920,
+            "y": 420
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pe-incoming",
+      "name": "Incoming PE",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "pe-incoming-source-1",
+          "point": {
+            "x": 190,
+            "y": 690
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-protective-earth",
+            "targetRef": "X14"
+          }
+        },
+        {
+          "sheetId": "marshalling-protective-earth",
+          "wireId": "pe-incoming-target-1",
+          "point": {
+            "x": 190,
+            "y": 275
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X13"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pe-field",
+      "name": "Field protective conductor",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-protective-earth",
+          "wireId": "pe-field-source-1",
+          "point": {
+            "x": 870,
+            "y": 275
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "X17"
+          }
+        },
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "pe-field-target-1",
+          "point": {
+            "x": 190,
+            "y": 690
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-protective-earth",
+            "targetRef": "X15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pe-operator",
+      "name": "Operator station protective conductor",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-protective-earth",
+          "wireId": "pe-operator-source-1",
+          "point": {
+            "x": 870,
+            "y": 410
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "X18"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "pe-operator-target-1",
+          "point": {
+            "x": 190,
+            "y": 715
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-protective-earth",
+            "targetRef": "X16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure-signal-in",
+      "name": "XT1 pressure signal",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "pressure-signal-in-cabinet-3",
+          "point": {
+            "x": 1160,
+            "y": 254
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-pressure-disconnect",
+            "targetRef": "X32"
+          }
+        },
+        {
+          "sheetId": "marshalling-pressure-disconnect",
+          "wireId": "pressure-signal-in-terminal-1",
+          "point": {
+            "x": 235,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pressure-signal-out",
+      "name": "CPU AI0 signal",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "pressure-signal-out-cabinet-3",
+          "point": {
+            "x": 1085,
+            "y": 313
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-pressure-disconnect",
+            "targetRef": "X32"
+          }
+        },
+        {
+          "sheetId": "marshalling-pressure-disconnect",
+          "wireId": "pressure-signal-out-terminal-1",
+          "point": {
+            "x": 920,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w03-core-1",
+      "name": "W-03:1 · External +24 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w03-core-1-source-1",
+          "point": {
+            "x": 1220,
+            "y": 200
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "X22"
+          }
+        },
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "w03-core-1-target-1",
+          "point": {
+            "x": 190,
+            "y": 300
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X19"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w03-core-2",
+      "name": "W-03:2 · Sensor return",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w03-core-2-source-1",
+          "point": {
+            "x": 1220,
+            "y": 230
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "X23"
+          }
+        },
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "w03-core-2-target-1",
+          "point": {
+            "x": 190,
+            "y": 425
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w03-core-3",
+      "name": "W-03:3 · B2 analog voltage",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w03-core-3-source-1",
+          "point": {
+            "x": 1220,
+            "y": 282
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "X24"
+          }
+        },
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "w03-core-3-target-1",
+          "point": {
+            "x": 1010,
+            "y": 340
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X21"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamp-command-in",
+      "name": "W-04 command to X47",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "lamp-command-in-source-1",
+          "point": {
+            "x": 405,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-indicator-disconnect",
+            "targetRef": "X47"
+          }
+        },
+        {
+          "sheetId": "marshalling-indicator-disconnect",
+          "wireId": "lamp-command-in-target-1",
+          "point": {
+            "x": 235,
+            "y": 350
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "X27"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamp-command-out",
+      "name": "X47 to H1",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-indicator-disconnect",
+          "wireId": "lamp-command-out-source-1",
+          "point": {
+            "x": 920,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "H1"
+          }
+        },
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "lamp-input-1",
+          "point": {
+            "x": 493,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-indicator-disconnect",
+            "targetRef": "X47"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-core-1",
+      "name": "W-04:1 · H1 switched output",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w04-core-1-source-1",
+          "point": {
+            "x": 1220,
+            "y": 414
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "X27"
+          }
+        },
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "w04-core-1-target-1",
+          "point": {
+            "x": 190,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "w04-core-2",
+      "name": "W-04:2 · Control 0 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "w04-core-2-source-1",
+          "point": {
+            "x": 1220,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "X28"
+          }
+        },
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "w04-core-2-target-1",
+          "point": {
+            "x": 1040,
+            "y": 330
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X26"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pe-indicator",
+      "name": "Indicator enclosure protective conductor",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-protective-earth",
+          "wireId": "pe-indicator-source-1",
+          "point": {
+            "x": 870,
+            "y": 480
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-indicator-earth",
+            "targetRef": "X30"
+          }
+        },
+        {
+          "sheetId": "marshalling-indicator-earth",
+          "wireId": "pe-indicator-target-1",
+          "point": {
+            "x": 260,
+            "y": 330
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-protective-earth",
+            "targetRef": "X29"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai0-test",
+      "name": "AI0 after X32",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-pressure-disconnect",
+          "wireId": "ai0-test-branch-2",
+          "point": {
+            "x": 845,
+            "y": 445
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-ai0-test",
+            "targetRef": "X33"
+          }
+        },
+        {
+          "sheetId": "marshalling-ai0-test",
+          "wireId": "ai0-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-pressure-disconnect",
+            "targetRef": "X32"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2m-test",
+      "name": "2M analog common",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "2m-test-branch-2",
+          "point": {
+            "x": 1160,
+            "y": 298
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-ai0-test",
+            "targetRef": "X34"
+          }
+        },
+        {
+          "sheetId": "marshalling-ai0-test",
+          "wireId": "2m-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "A1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-plus-test",
+      "name": "CPU L+ after X31",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cpu-disconnect",
+          "wireId": "cpu-plus-test-branch-2",
+          "point": {
+            "x": 855,
+            "y": 445
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-cpu-supply-test",
+            "targetRef": "X35"
+          }
+        },
+        {
+          "sheetId": "marshalling-cpu-supply-test",
+          "wireId": "cpu-plus-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cpu-disconnect",
+            "targetRef": "X31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cpu-return-test",
+      "name": "CPU M / control 0 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "cpu-return-test-branch-2",
+          "point": {
+            "x": 355,
+            "y": 220
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cpu-supply-test",
+            "targetRef": "X36"
+          }
+        },
+        {
+          "sheetId": "marshalling-cpu-supply-test",
+          "wireId": "cpu-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incoming-plus-test",
+      "name": "Incoming +24 V before X31",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cpu-disconnect",
+          "wireId": "incoming-plus-test-branch-2",
+          "point": {
+            "x": 300,
+            "y": 445
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-incoming-supply-test",
+            "targetRef": "X49"
+          }
+        },
+        {
+          "sheetId": "marshalling-incoming-supply-test",
+          "wireId": "incoming-plus-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cpu-disconnect",
+            "targetRef": "X31"
+          }
+        }
+      ]
+    },
+    {
+      "id": "incoming-return-test",
+      "name": "Incoming control 0 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-cabinet",
+          "wireId": "incoming-return-test-branch-2",
+          "point": {
+            "x": 340,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-incoming-supply-test",
+            "targetRef": "X50"
+          }
+        },
+        {
+          "sheetId": "marshalling-incoming-supply-test",
+          "wireId": "incoming-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-cabinet",
+            "targetRef": "X4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-output-test",
+      "name": "H1 switched output",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "indicator-output-test-branch-2",
+          "point": {
+            "x": 260,
+            "y": 435
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-indicator-test",
+            "targetRef": "X37"
+          }
+        },
+        {
+          "sheetId": "marshalling-indicator-test",
+          "wireId": "indicator-output-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "H1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-return-test",
+      "name": "H1 control 0 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field-indicator",
+          "wireId": "indicator-return-test-branch-2",
+          "point": {
+            "x": 960,
+            "y": 435
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-indicator-test",
+            "targetRef": "X38"
+          }
+        },
+        {
+          "sheetId": "marshalling-indicator-test",
+          "wireId": "indicator-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field-indicator",
+            "targetRef": "H1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-request-test",
+      "name": "Start request to DI a.1",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "start-request-test-branch-2",
+          "point": {
+            "x": 1000,
+            "y": 350
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-operator-test",
+            "targetRef": "X39"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-test",
+          "wireId": "start-request-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "S1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stop-request-test",
+      "name": "Operational stop request to DI a.2",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "stop-request-test-branch-2",
+          "point": {
+            "x": 1000,
+            "y": 470
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-operator-test",
+            "targetRef": "X40"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-test",
+          "wireId": "stop-request-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "S2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "operator-feed-test",
+      "name": "Operator station common feed",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-operator-station",
+          "wireId": "operator-feed-test-branch-2",
+          "point": {
+            "x": 215,
+            "y": 200
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-test",
+            "targetRef": "X48"
+          }
+        },
+        {
+          "sheetId": "marshalling-operator-test",
+          "wireId": "operator-feed-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 230
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-operator-station",
+            "targetRef": "X10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-line-test",
+      "name": "W-02 feed before X51",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-station-disconnect",
+          "wireId": "station-line-test-branch-2",
+          "point": {
+            "x": 275,
+            "y": 440
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-station-feed-test",
+            "targetRef": "X52"
+          }
+        },
+        {
+          "sheetId": "marshalling-station-feed-test",
+          "wireId": "station-line-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 320
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-station-disconnect",
+            "targetRef": "X51"
+          }
+        }
+      ]
+    },
+    {
+      "id": "station-load-test",
+      "name": "Start and Stop feed after X51",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-station-disconnect",
+          "wireId": "station-load-test-branch-2",
+          "point": {
+            "x": 900,
+            "y": 440
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-station-feed-test",
+            "targetRef": "X53"
+          }
+        },
+        {
+          "sheetId": "marshalling-station-feed-test",
+          "wireId": "station-load-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 410
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-station-disconnect",
+            "targetRef": "X51"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proximity-feed-test",
+      "name": "B1 sensor +24 V",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "proximity-feed-test-branch-2",
+          "point": {
+            "x": 250,
+            "y": 275
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-proximity-test",
+            "targetRef": "X41"
+          }
+        },
+        {
+          "sheetId": "marshalling-proximity-test",
+          "wireId": "proximity-feed-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proximity-return-test",
+      "name": "B1 sensor return",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "proximity-return-test-branch-2",
+          "point": {
+            "x": 230,
+            "y": 418
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-proximity-test",
+            "targetRef": "X42"
+          }
+        },
+        {
+          "sheetId": "marshalling-proximity-test",
+          "wireId": "proximity-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 360
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "proximity-output-test",
+      "name": "B1 output to DI a.0",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-field",
+          "wireId": "proximity-output-test-branch-2",
+          "point": {
+            "x": 970,
+            "y": 405
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-proximity-test",
+            "targetRef": "X43"
+          }
+        },
+        {
+          "sheetId": "marshalling-proximity-test",
+          "wireId": "proximity-output-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 450
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-field",
+            "targetRef": "B1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transmitter-feed-test",
+      "name": "B2 supply",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "transmitter-feed-test-branch-2",
+          "point": {
+            "x": 235,
+            "y": 255
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-transmitter-test",
+            "targetRef": "X44"
+          }
+        },
+        {
+          "sheetId": "marshalling-transmitter-test",
+          "wireId": "transmitter-feed-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 270
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "B2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transmitter-return-test",
+      "name": "B2 return",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "transmitter-return-test-branch-2",
+          "point": {
+            "x": 235,
+            "y": 485
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-transmitter-test",
+            "targetRef": "X45"
+          }
+        },
+        {
+          "sheetId": "marshalling-transmitter-test",
+          "wireId": "transmitter-return-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 360
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "B2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "transmitter-output-test",
+      "name": "B2 OUT2 before X32",
+      "endpoints": [
+        {
+          "sheetId": "marshalling-analog-pressure",
+          "wireId": "transmitter-output-test-branch-2",
+          "point": {
+            "x": 1020,
+            "y": 405
+          },
+          "connector": {
+            "direction": "right",
+            "targetSheetId": "marshalling-transmitter-test",
+            "targetRef": "X46"
+          }
+        },
+        {
+          "sheetId": "marshalling-transmitter-test",
+          "wireId": "transmitter-output-test-landing-1",
+          "point": {
+            "x": 240,
+            "y": 450
+          },
+          "connector": {
+            "direction": "left",
+            "targetSheetId": "marshalling-analog-pressure",
+            "targetRef": "B2"
+          }
+        }
+      ]
+    }
+  ],
+  "format": "adigun-ai-autocad-workspace",
+  "version": 2,
+  "componentSchemaVersion": 1,
+  "netSchemaVersion": 1
+}

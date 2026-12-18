@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "library": "Adigun AI AutoCAD source-backed electrical project library",
+  "scaleTarget": {
+    "minimumSheetsPerProject": 100,
+    "minimumConnectedSheetsPerProject": 70,
+    "firstGateDistinctProjects": 5,
+    "fullLibraryProjects": 50
+  },
+  "projects": [
+    {
+      "id": "relay-contactor-24v",
+      "title": "24 V DC relay-operated contactor coil",
+      "topologyId": "relay-contactor-control",
+      "path": "examples/real-projects/24v-relay-contactor-control.adigun.json",
+      "role": "multi-sheet-reference-package",
+      "domain": "Relay control",
+      "standardProfile": "IEC-style symbols"
+    },
+    {
+      "id": "ifm-sensor-plc-input",
+      "title": "IFM IFS204 sensor to Siemens S7-1200 input",
+      "topologyId": "sensor-to-plc-input",
+      "path": "examples/real-projects/ifm-ifs204-siemens-s7-1200-sensor-input.adigun.json",
+      "role": "standalone-example",
+      "domain": "PLC instrumentation",
+      "standardProfile": "IEC-style symbols"
+    },
+    {
+      "id": "siemens-3rm12-reversing",
+      "title": "Siemens 3RM12 reversing starter",
+      "topologyId": "reversing-starter",
+      "path": "examples/real-projects/siemens-3rm12-reversing-starter.adigun.json",
+      "role": "multi-sheet-reference-package",
+      "domain": "Motor reversing",
+      "standardProfile": "IEC-style symbols",
+      "briefId": "01"
+    },
+    {
+      "id": "dol-motor-feeder",
+      "title": "DOL motor feeder",
+      "topologyId": "direct-on-line-motor-feeder",
+      "path": "examples/real-projects/siemens-schneider-sew-dol-starter.adigun.json",
+      "role": "standalone-example",
+      "domain": "Direct-on-line motor control",
+      "standardProfile": "IEC-style symbols"
+    },
+    {
+      "id": "star-delta-starter",
+      "title": "Siemens/SEW star-delta starter",
+      "topologyId": "star-delta-starter",
+      "path": "examples/real-projects/siemens-sew-star-delta-starter.adigun.json",
+      "role": "standalone-example",
+      "domain": "Star-delta motor control",
+      "standardProfile": "IEC-style symbols",
+      "briefId": "02"
+    },
+    {
+      "id": "star-delta-100-sheet",
+      "title": "Star-delta 102-sheet reference package",
+      "topologyId": "star-delta-starter",
+      "path": "examples/real-projects/siemens-sew-star-delta-reference.adigun.json",
+      "role": "multi-sheet-reference-package",
+      "extendsProjectId": "star-delta-starter",
+      "domain": "Star-delta motor control",
+      "standardProfile": "IEC-style symbols",
+      "briefId": "02"
+    },
+    {
+      "id": "dol-reference-opening",
+      "title": "DOL motor feeder 100-sheet reference project opening",
+      "topologyId": "direct-on-line-motor-feeder",
+      "path": "examples/real-projects/siemens-schneider-sew-dol-reference.adigun.json",
+      "role": "multi-sheet-reference-package",
+      "extendsProjectId": "dol-motor-feeder",
+      "domain": "Direct-on-line motor control",
+      "standardProfile": "IEC-style symbols"
+    },
+    {
+      "id": "sitop-24v-dc-distribution",
+      "title": "SITOP 24 V DC two-branch terminal distribution",
+      "topologyId": "dc-two-branch-terminal-distribution",
+      "path": "examples/real-projects/sitop-24v-dc-distribution.adigun.json",
+      "role": "standalone-example",
+      "domain": "DC distribution and PLC instrumentation",
+      "standardProfile": "IEC-style symbols"
+    },
+    {
+      "id": "terminal-marshalling",
+      "title": "Controller-to-field terminal marshalling",
+      "topologyId": "two-ended-sensor-terminal-marshalling",
+      "path": "examples/real-projects/terminal-marshalling.adigun.json",
+      "role": "standalone-example",
+      "domain": "Terminal and cable marshalling",
+      "standardProfile": "IEC-style symbols",
+      "briefId": "44"
+    },
+    {
+      "id": "relay-test-bench",
+      "title": "Relay changeover test bench",
+      "topologyId": "relay-changeover-two-supply-test-fixture",
+      "path": "examples/real-projects/relay-test-bench.adigun.json",
+      "role": "standalone-example",
+      "domain": "Industrial test instrumentation",
+      "standardProfile": "IEC-style symbols",
+      "briefId": "40"
+    },
+    {
+      "id": "irrigation-controller",
+      "title": "Irrigation pressure monitoring and pump request",
+      "topologyId": "irrigation-pressure-dual-output-isolated-request",
+      "path": "examples/real-projects/irrigation-controller.adigun.json",
+      "role": "standalone-example",
+      "domain": "Irrigation instrumentation and pump control",
+      "standardProfile": "IEC-style symbols",
+      "briefId": "46"
+    },
+    {
+      "id": "pneumatic-pick-place",
+      "title": "Pneumatic pick-and-place controls",
+      "topologyId": "pneumatic-two-position-two-isolated-pilot-interfaces",
+      "path": "examples/real-projects/pneumatic-pick-place.adigun.json",
+      "role": "standalone-example",
+      "domain": "Pneumatic automation controls",
+      "standardProfile": "IEC-style symbols",
+      "briefId": "34"
+    },
+    {
+      "id": "water-treatment-dosing",
+      "title": "Water-treatment dosing and pressure monitoring",
+      "topologyId": "water-treatment-dual-pressure-isolated-dosing",
+      "path": "examples/real-projects/water-treatment-dosing.adigun.json",
+      "role": "standalone-example",
+      "domain": "Water-treatment instrumentation and dosing controls",
+      "standardProfile": "IEC-style symbols",
+      "briefId": "12"
+    },
+    {
+      "id": "s7-1200-io-loopback",
+      "title": "Siemens S7-1200 digital I/O loopback",
+      "topologyId": "plc-module-digital-loopback",
+      "path": "examples/real-projects/s7-1200-io-loopback.adigun.json",
+      "role": "standalone-example",
+      "domain": "PLC I/O commissioning",
+      "standardProfile": "IEC-style symbols"
+    }
+  ],
+  "briefs": [
+    {
+      "id": "01",
+      "category": "Industrial motor/control",
+      "title": "Reversing three-phase motor starter with interlocks"
+    },
+    {
+      "id": "02",
+      "category": "Industrial motor/control",
+      "title": "Star–delta motor starter and timing sequence"
+    },
+    {
+      "id": "03",
+      "category": "Industrial motor/control",
+      "title": "VFD-driven conveyor line with sensors and PLC"
+    },
+    {
+      "id": "04",
+      "category": "Industrial motor/control",
+      "title": "Multi-axis servo motion cell with encoder feedback"
+    },
+    {
+      "id": "05",
+      "category": "Industrial motor/control",
+      "title": "Soft-starter pump station with duty/standby operation"
+    },
+    {
+      "id": "06",
+      "category": "Industrial motor/control",
+      "title": "Multi-motor production line with segmented MCC"
+    },
+    {
+      "id": "07",
+      "category": "Industrial motor/control",
+      "title": "Industrial fan bank with process instrumentation"
+    },
+    {
+      "id": "08",
+      "category": "Industrial motor/control",
+      "title": "Packaging machine power and PLC controls"
+    },
+    {
+      "id": "09",
+      "category": "Industrial motor/control",
+      "title": "Hoist/crane control with advisory safety circuits"
+    },
+    {
+      "id": "10",
+      "category": "Industrial motor/control",
+      "title": "Hydraulic power unit and electrovalve controls"
+    },
+    {
+      "id": "11",
+      "category": "PLC, process and automation",
+      "title": "Modular PLC I/O cabinet with remote I/O"
+    },
+    {
+      "id": "12",
+      "category": "PLC, process and automation",
+      "title": "Water-treatment dosing and monitoring plant"
+    },
+    {
+      "id": "13",
+      "category": "PLC, process and automation",
+      "title": "Wastewater lift-station control and telemetry"
+    },
+    {
+      "id": "14",
+      "category": "PLC, process and automation",
+      "title": "Food processing line with sensors and drives"
+    },
+    {
+      "id": "15",
+      "category": "PLC, process and automation",
+      "title": "Chemical batch reactor instrumentation/control"
+    },
+    {
+      "id": "16",
+      "category": "PLC, process and automation",
+      "title": "Brewery/CIP skid automation"
+    },
+    {
+      "id": "17",
+      "category": "PLC, process and automation",
+      "title": "Industrial oven heating and temperature loops"
+    },
+    {
+      "id": "18",
+      "category": "PLC, process and automation",
+      "title": "HVAC air-handling unit control system"
+    },
+    {
+      "id": "19",
+      "category": "PLC, process and automation",
+      "title": "Cold-storage refrigeration supervisory controls"
+    },
+    {
+      "id": "20",
+      "category": "PLC, process and automation",
+      "title": "Warehouse automated conveyor/sorter system"
+    },
+    {
+      "id": "21",
+      "category": "Building, power and energy",
+      "title": "Commercial low-voltage distribution board"
+    },
+    {
+      "id": "22",
+      "category": "Building, power and energy",
+      "title": "Industrial subdistribution and feeder schedules"
+    },
+    {
+      "id": "23",
+      "category": "Building, power and energy",
+      "title": "Emergency lighting and transfer-control circuits"
+    },
+    {
+      "id": "24",
+      "category": "Building, power and energy",
+      "title": "Building automation and field controller cabinets"
+    },
+    {
+      "id": "25",
+      "category": "Building, power and energy",
+      "title": "Solar PV inverter and AC distribution documentation"
+    },
+    {
+      "id": "26",
+      "category": "Building, power and energy",
+      "title": "Battery energy storage auxiliary/control circuits"
+    },
+    {
+      "id": "27",
+      "category": "Building, power and energy",
+      "title": "EV charging site electrical/control schematics"
+    },
+    {
+      "id": "28",
+      "category": "Building, power and energy",
+      "title": "Generator ATS supervisory/control panel"
+    },
+    {
+      "id": "29",
+      "category": "Building, power and energy",
+      "title": "UPS monitoring and bypass control system"
+    },
+    {
+      "id": "30",
+      "category": "Building, power and energy",
+      "title": "Data-center auxiliary electrical and alarm panels"
+    },
+    {
+      "id": "31",
+      "category": "Manufacturing and robotics",
+      "title": "Robotic welding cell control cabinet"
+    },
+    {
+      "id": "32",
+      "category": "Manufacturing and robotics",
+      "title": "CNC machine auxiliary electrical controls"
+    },
+    {
+      "id": "33",
+      "category": "Manufacturing and robotics",
+      "title": "Assembly-line safety relay and access interlocks"
+    },
+    {
+      "id": "34",
+      "category": "Manufacturing and robotics",
+      "title": "Pneumatic pick-and-place automation"
+    },
+    {
+      "id": "35",
+      "category": "Manufacturing and robotics",
+      "title": "Injection molding machine auxiliary controls"
+    },
+    {
+      "id": "36",
+      "category": "Manufacturing and robotics",
+      "title": "Printing press multi-drive control"
+    },
+    {
+      "id": "37",
+      "category": "Manufacturing and robotics",
+      "title": "Textile production machine control system"
+    },
+    {
+      "id": "38",
+      "category": "Manufacturing and robotics",
+      "title": "Pharmaceutical filling-line control"
+    },
+    {
+      "id": "39",
+      "category": "Manufacturing and robotics",
+      "title": "Automated palletizer control"
+    },
+    {
+      "id": "40",
+      "category": "Manufacturing and robotics",
+      "title": "Industrial test bench and instrumentation rack"
+    },
+    {
+      "id": "41",
+      "category": "Specialized international designs",
+      "title": "IEC-style European machine control panel"
+    },
+    {
+      "id": "42",
+      "category": "Specialized international designs",
+      "title": "NFPA 79-oriented US machine control panel"
+    },
+    {
+      "id": "43",
+      "category": "Specialized international designs",
+      "title": "UL 508A-oriented panel documentation example"
+    },
+    {
+      "id": "44",
+      "category": "Specialized international designs",
+      "title": "International terminal/cable marshalling cabinet"
+    },
+    {
+      "id": "45",
+      "category": "Specialized international designs",
+      "title": "Marine auxiliary electrical control panel (advisory only)"
+    },
+    {
+      "id": "46",
+      "category": "Specialized international designs",
+      "title": "Agricultural irrigation automation controller"
+    },
+    {
+      "id": "47",
+      "category": "Specialized international designs",
+      "title": "Railway station auxiliary control circuits (not signaling safety design)"
+    },
+    {
+      "id": "48",
+      "category": "Specialized international designs",
+      "title": "Mining ventilation auxiliary control panel (not hazardous-area certification)"
+    },
+    {
+      "id": "49",
+      "category": "Specialized international designs",
+      "title": "Hospital facility auxiliary alarm/monitoring panel (not life-support design)"
+    },
+    {
+      "id": "50",
+      "category": "Specialized international designs",
+      "title": "Modular training/commissioning lab with realistic PLC, motors and sensors"
+    }
+  ]
+}
