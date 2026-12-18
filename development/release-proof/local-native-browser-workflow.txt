@@ -1,0 +1,10 @@
+Dense Chromium drawing timings: {"sheets":1,"components":250,"wireSegments":1200,"openMs":2880,"nativeObjectCount":1450,"nativeNodesPreserved":true,"medianCameraFrameMs":385,"slowestCameraFrameMs":1005.5}
+✔ browser workflow creates, edits, saves, closes, and reopens a native project (436697.545602ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 439038.613485

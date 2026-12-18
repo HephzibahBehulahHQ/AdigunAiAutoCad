@@ -13,7 +13,15 @@
     "canonicalPublisherJob": 154857367953,
     "allTheseChecks": "success",
     "publicByteMatches": 47,
-    "actualPublicBrowserChecks": 4
+    "actualPublicBrowserChecks": 4,
+    "localOriginalFullNativeWorkflow": {
+      "status": "passed",
+      "tests": 1,
+      "failures": 0,
+      "skips": 0,
+      "durationMs": 439038.613485,
+      "command": "CAD_BROWSER_WORKFLOW=1 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --test --test-name-pattern='browser workflow creates, edits, saves, closes, and reopens a native project' cad-engine-project.test.js"
+    }
   },
   "proofs": {
     "privateReceipt": "adigunaiautocad-cinematic-preview-receipt.json",
