@@ -14,6 +14,8 @@ on:
       - "scripts/test-private-*.mjs"
       - "development/verify-cinema.cjs"
       - "scripts/product-release-gate.mjs"
+      - "scripts/verify-production-candidate.mjs"
+      - "tests/production-candidate.test.mjs"
       - "development/product-release-evidence.json"
       - "supabase/migrations/**"
       - "scripts/stage-account-preview.mjs"
@@ -61,6 +63,8 @@ on:
       - "scripts/test-private-*.mjs"
       - "development/verify-cinema.cjs"
       - "scripts/product-release-gate.mjs"
+      - "scripts/verify-production-candidate.mjs"
+      - "tests/production-candidate.test.mjs"
       - "development/product-release-evidence.json"
       - "supabase/migrations/**"
       - "scripts/stage-account-preview.mjs"
@@ -133,7 +137,7 @@ jobs:
         run: node scripts/project-library-validation.js --check
       - name: Verify account Worker and preview packaging
         run: |
-          node --test tests/product-account-worker.test.mjs tests/account-rate-budget.test.mjs
+          node --test tests/product-account-worker.test.mjs tests/account-rate-budget.test.mjs tests/production-candidate.test.mjs
           node --test tests/product-bot.test.mjs tests/product-template.test.mjs
           node scripts/stage-account-preview.mjs
       - name: Upload editor verification screenshots
