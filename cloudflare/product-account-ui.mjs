@@ -391,7 +391,12 @@ export function mountProductAccount() {
     const walker = document.createTreeWalker(dialog, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (node.parentElement?.closest("[data-private-profile]")) continue;
+      if (
+        node.parentElement?.closest(
+          "[data-private-profile], [data-guest-limit]",
+        )
+      )
+        continue;
       const original = originalText.get(node) ?? node.textContent;
       originalText.set(node, original);
       const trimmed = original.trim();
@@ -401,6 +406,7 @@ export function mountProductAccount() {
     submit.textContent = accountText(
       verifying ? "Verify email code" : "Send email code",
     );
+    find("[data-guest-limit]").textContent = accountText(guestDownloadWarning);
     dialog.lang = document.documentElement.lang || "en";
   }
   function showAccount(manual = true) {
@@ -660,6 +666,10 @@ export function mountProductAccount() {
     .catch(() => {
       /* Private additions stay unavailable; existing auth/native tools continue. */
     });
+  new MutationObserver(localizeDialog).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
   mountedAccount = { bindButton };
   window.addEventListener("hashchange", syncRoute);
   new MutationObserver(syncRoute).observe(workspace, {

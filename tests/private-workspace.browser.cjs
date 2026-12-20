@@ -630,6 +630,34 @@ const { chromium } = require("playwright");
       await disabledPage.evaluate(() => Boolean(window.AdigunCADAccountSaving)),
       false,
     );
+    for (const [language, warning] of [
+      [
+        "en",
+        "Download your guest project before signing in or closing this tab. Changing accounts clears the current canvas.",
+      ],
+      [
+        "de",
+        "Lade dein Gastprojekt vor der Anmeldung oder vor dem Schließen dieses Tabs herunter. Ein Kontowechsel leert die aktuelle Zeichenfläche.",
+      ],
+      [
+        "yo",
+        "Gba iṣẹ́ àlejò rẹ sí ẹ̀rọ kí o tó wọlé tàbí pa táàbù yìí. Yíyí àkọọlẹ̀ padà yóò mú àwòrán lọwọlọwọ kúrò.",
+      ],
+      [
+        "pcm",
+        "Download your guest project before you sign in or close this tab. Account change go clear this canvas.",
+      ],
+    ]) {
+      // Expired guest canvas is deliberately inert; exercise the real locale observer.
+      await disabledPage.evaluate((language) => {
+        document.documentElement.lang = language;
+      }, language);
+      await disabledPage.waitForFunction(
+        (warning) =>
+          document.querySelector("[data-guest-limit]").textContent === warning,
+        warning,
+      );
+    }
     await disabledPage.close();
     console.log(
       "PASS production-default capability hides new private UI while existing account controls remain functional",
