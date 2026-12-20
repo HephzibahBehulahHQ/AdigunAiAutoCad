@@ -10,6 +10,7 @@ on:
       - "tests/product-template.test.mjs"
       - "tests/native-chrome.browser.cjs"
       - "tests/private-workspace.browser.cjs"
+      - "tests/svg-preview.browser.cjs"
       - "tests/account-rate-budget.test.mjs"
       - "scripts/test-private-*.mjs"
       - "development/verify-cinema.cjs"
@@ -59,6 +60,7 @@ on:
       - "tests/product-template.test.mjs"
       - "tests/native-chrome.browser.cjs"
       - "tests/private-workspace.browser.cjs"
+      - "tests/svg-preview.browser.cjs"
       - "tests/account-rate-budget.test.mjs"
       - "scripts/test-private-*.mjs"
       - "development/verify-cinema.cjs"
@@ -127,6 +129,8 @@ jobs:
           CAD_SCREENSHOT_DIR: ${{ runner.temp }}/cad-screenshots
       - name: Verify native chrome and persistent controls
         run: node tests/native-chrome.browser.cjs
+      - name: Verify isolated native SVG preview and owner cancellation
+        run: node tests/svg-preview.browser.cjs
       - name: Verify actual native private workspace (synthetic transport)
         run: node tests/private-workspace.browser.cjs
         env:

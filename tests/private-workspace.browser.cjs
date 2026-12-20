@@ -70,7 +70,8 @@ const { chromium } = require("playwright");
       holdLogout = false,
       releaseLogout = null;
     const counts = {};
-    let privateEnabled = true;
+    let privateEnabled = true,
+      guestRemaining = 240000;
     const profiles = new Map(),
       projects = new Map();
     const reply = (route, json, status = 200) =>
@@ -98,7 +99,7 @@ const { chromium } = require("playwright");
                 loginNonce: nonce,
                 user: { id: owner, is_anonymous: false },
               }
-            : { step: "guest", remainingMs: 240000 },
+            : { step: "guest", remainingMs: guestRemaining },
         );
       if (b.step === "begin") {
         email = b.email;
@@ -585,6 +586,48 @@ const { chromium } = require("playwright");
     );
     assert.equal(
       await disabledPage.locator("[data-guest-choice]").isVisible(),
+      false,
+    );
+    owner = null;
+    guestRemaining = 20;
+    await disabledPage.evaluate(() => {
+      const api = window.AdigunCADWorkspace;
+      api.open(
+        JSON.stringify({
+          format: "adigun-ai-autocad-workspace",
+          version: 1,
+          project: "Disabled capability guest evidence",
+          objects: [],
+          sheets: [],
+          activeSheet: "control",
+        }),
+        api.identity().instance,
+      );
+      document.querySelector("dialog.product-account").close();
+      window.dispatchEvent(
+        new PageTransitionEvent("pageshow", { persisted: true }),
+      );
+    });
+    await disabledPage
+      .locator("dialog.product-account")
+      .waitFor({ state: "visible" });
+    assert.equal(
+      await disabledPage.locator("[data-guest-download]").isVisible(),
+      true,
+    );
+    assert.equal(
+      await disabledPage.locator("[data-guest-choice]").isVisible(),
+      false,
+    );
+    const downloadReady = disabledPage.waitForEvent("download");
+    await disabledPage.locator("[data-guest-download]").click();
+    const actualDownload = await downloadReady;
+    const downloaded = JSON.parse(
+      fs.readFileSync(await actualDownload.path(), "utf8"),
+    );
+    assert.equal(downloaded.project, "Disabled capability guest evidence");
+    assert.equal(
+      await disabledPage.evaluate(() => Boolean(window.AdigunCADAccountSaving)),
       false,
     );
     await disabledPage.close();

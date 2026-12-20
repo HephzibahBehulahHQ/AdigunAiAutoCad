@@ -167,6 +167,14 @@ accountTranslations.yo[guestLimit] =
   "Gbé iṣẹ́ wọlé tàbí gba á sí ẹ̀rọ kí o tó pa táàbù yìí. A kò ní dá àwọn iṣẹ́ àlejò tí kò tíì wọlé padà láìfọwọ́sí.";
 accountTranslations.pcm[guestLimit] =
   "Import or download before you close this tab. Pending guest imports no go restore by themselves.";
+const guestDownloadWarning =
+  "Download your guest project before signing in or closing this tab. Changing accounts clears the current canvas.";
+accountTranslations.de[guestDownloadWarning] =
+  "Lade dein Gastprojekt vor der Anmeldung oder vor dem Schließen dieses Tabs herunter. Ein Kontowechsel leert die aktuelle Zeichenfläche.";
+accountTranslations.yo[guestDownloadWarning] =
+  "Gba iṣẹ́ àlejò rẹ sí ẹ̀rọ kí o tó wọlé tàbí pa táàbù yìí. Yíyí àkọọlẹ̀ padà yóò mú àwòrán lọwọlọwọ kúrò.";
+accountTranslations.pcm[guestDownloadWarning] =
+  "Download your guest project before you sign in or close this tab. Account change go clear this canvas.";
 function accountText(text) {
   return accountTranslations[document.documentElement.lang]?.[text] || text;
 }
@@ -347,7 +355,7 @@ export function mountProductAccount() {
       signedIn = false;
       setAccountState("signed-out");
       verifiedIdentity = null;
-      selectVerifiedOwner(null, true);
+      if (currentOwnerScope().userId) selectVerifiedOwner(null, true);
     }
   }
   function clearPrivateWorkspace() {
@@ -398,13 +406,13 @@ export function mountProductAccount() {
   function showAccount(manual = true) {
     localizeDialog();
     manualDialog = Boolean(manual);
-    const canKeepGuest =
-      privateWorkspaceEnabled &&
-      !signedIn &&
-      Boolean(window.AdigunCADWorkspace.capture());
+    const canDownloadGuest =
+      !signedIn && Boolean(window.AdigunCADWorkspace.capture());
+    const canKeepGuest = privateWorkspaceEnabled && canDownloadGuest;
     find("[data-guest-choice]").hidden = !canKeepGuest;
-    find("[data-guest-download]").hidden = !canKeepGuest;
-    find("[data-guest-limit]").hidden = !canKeepGuest;
+    find("[data-guest-download]").hidden = !canDownloadGuest;
+    find("[data-guest-limit]").hidden = !canDownloadGuest;
+    find("[data-guest-limit]").textContent = accountText(guestDownloadWarning);
     form.hidden = signedIn;
     signout.hidden = !signedIn;
     guest.hidden = !trialAvailable || !workspace.inert;

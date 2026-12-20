@@ -31,3 +31,7 @@ The counted Worker fixture verifies normal operations, excess-operation rejectio
 ## Default activation fence
 
 `PRIVATE_WORKSPACE_ENABLED` defaults closed and is explicitly `"false"` in both deployed environment configurations. The Worker rejects all new workspace/profile operations while disabled, even with an otherwise valid login. The UI obtains the server capability before mounting private profiles, cloud storage, guest transfer or the new destination chooser. Existing authentication, trial and original native CAD/file tools continue. Synthetic preview fixtures explicitly enable the capability; this is not hosted acceptance. Only an independently reviewed configuration change after hosted acceptance may enable these additions.
+
+Guest download and the loss warning remain available independently of this activation flag, including after guest expiry or unknown capability. Guest-only restoration preserves that current document until explicit account change; account import remains gated. The actual browser regression downloads and reads back the preserved native JSON bytes under disabled capability.
+
+Imported SVG remains a read-only isolated image: native image decoding validates it without converting imported text into a DOM document. Actual browser checks cover a working preview, malformed rejection, inert embedded script and stale-owner cancellation.
