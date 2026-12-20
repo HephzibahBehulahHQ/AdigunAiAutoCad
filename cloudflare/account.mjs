@@ -669,7 +669,7 @@ async function workspaceRequest(body, session, env, dependencies) {
   if (new TextEncoder().encode(JSON.stringify(data)).length > 5 * 1024 * 1024)
     return reply(413, { error: "workspace-limit" });
   if (operation === "project-save") {
-    const checked = dependencies.validateProjectImport?.(data.document);
+    const checked = await dependencies.validateProjectImport?.(data.document);
     if (!checked?.valid || checked.project?.projectModel?.id !== data.id)
       return reply(400, { error: "invalid-native-project" });
     data.document = checked.project;

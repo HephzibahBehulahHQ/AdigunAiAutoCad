@@ -1,7 +1,7 @@
 // Actual Worker and sealed sessions; counted synthetic binding/provider, no live email.
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
-import worker from "../cloudflare/account.mjs";
+import worker from "../cloudflare/index.mjs";
 const origin = "https://aiautocad.synthetic.invalid",
   subject = "11111111-1111-4111-a111-111111111111",
   sid = "22222222-2222-4222-a222-222222222222";
@@ -60,6 +60,11 @@ test("native data budgets preserve email limits and allow logout while excessive
       workspaceCalls++;
       assert.equal(body.expected_owner, subject);
       assert.equal(body.expected_session, sid);
+      if (body.operation === "project-save")
+        assert.equal(
+          body.payload.document.format,
+          "adigun-ai-autocad-workspace",
+        );
       return Response.json({
         ok: true,
         ...(body.operation === "profile-read"
@@ -123,6 +128,53 @@ test("native data budgets preserve email limits and allow logout while excessive
       workspaceCalls,
       12,
       "More than the original shared10-request budget supports the normal native journey",
+    );
+    await import("../cad-engine.js");
+    const engine = globalThis.AdigunCADEngine,
+      model = engine.createProjectModel(
+        "rate-native-project",
+        "Actual native validator",
+      );
+    const native = engine.parseProject(
+      engine.serializeProject({
+        product: "AdigunAiAutoCad",
+        project: model.name,
+        projectModel: model,
+        objects: [],
+        sheets: [],
+        sheetViews: {},
+        sheetLabels: {},
+        crossSheetConnections: [],
+        activeSheet: null,
+      }),
+    ).project;
+    const saveNative = (document, id = model.id) =>
+      post(
+        {
+          step: "workspace",
+          expectedUserId: subject,
+          expectedLoginNonce: login.loginNonce,
+          payload: {
+            operation: "project-save",
+            id,
+            document,
+            expectedRevision: null,
+          },
+        },
+        session,
+      );
+    assert.equal(
+      (await saveNative(native)).status,
+      200,
+      "Actual asynchronous native validator must be awaited before SQL",
+    );
+    const afterValid = workspaceCalls;
+    assert.equal((await saveNative({})).status, 400);
+    assert.equal((await saveNative(native, "wrong-native-id")).status, 400);
+    assert.equal(
+      workspaceCalls,
+      afterValid,
+      "Invalid native documents never reach SQL",
     );
     for (let n = 0; n < 4; n++)
       assert.equal((await data("project-list")).status, 200);

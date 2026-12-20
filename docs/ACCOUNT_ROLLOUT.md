@@ -35,3 +35,7 @@ The counted Worker fixture verifies normal operations, excess-operation rejectio
 Guest download and the loss warning remain available independently of this activation flag, including after guest expiry or unknown capability. Guest-only restoration preserves that current document until explicit account change; account import remains gated. The actual browser regression downloads and reads back the preserved native JSON bytes under disabled capability.
 
 Imported SVG remains a read-only isolated image: native image decoding validates it without converting imported text into a DOM document. Actual browser checks cover a working preview, malformed rejection, inert embedded script and stale-owner cancellation.
+
+## Worker cold-start correction
+
+The first production attempt at `4702bc0` was rejected by Cloudflare error 10021 (startup CPU) because a top-level native-engine import initialized the full catalogue. The previous public release remained served. The follow-up retains the real native parser, initializes it lazily only for an authorized, explicitly enabled project write, and awaits its result before any SQL write. Cold account/BOT/asset paths do not initialize that catalogue. Required validation now dry-builds with pinned Wrangler and imports the actual bundle in an isolated process to check lazy initialization. These checks do not replace hosted private-account acceptance; activation flags remain false.
