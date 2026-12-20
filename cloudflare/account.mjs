@@ -52,7 +52,7 @@ async function handleRequest(request, env, origin, dependencies) {
     const bucket =
       body?.step === "guest"
         ? "guest:"
-        : body?.step === "session"
+        : ["session", "capabilities"].includes(body?.step)
           ? accountPrefix(env) + ":session:"
           : body?.step === "sign-out"
             ? accountPrefix(env) + ":logout:"
@@ -66,6 +66,10 @@ async function handleRequest(request, env, origin, dependencies) {
               : "ip:";
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
+    if (body?.step === "capabilities")
+      return reply(200, {
+        privateWorkspaceEnabled: env.PRIVATE_WORKSPACE_ENABLED === "true",
+      });
     if (["guest", "session"].includes(body?.step)) {
       const denied = readCookie(request, logoutCookieName) === "1";
       const restored = denied ? null : await restoreSession(request, env);
@@ -79,6 +83,8 @@ async function handleRequest(request, env, origin, dependencies) {
       return guestTrial(body, request, env);
     }
     if (body?.step === "workspace") {
+      if (env.PRIVATE_WORKSPACE_ENABLED !== "true")
+        return reply(503, { error: "private-workspace-not-enabled" });
       if (readCookie(request, logoutCookieName) === "1")
         return reply(401, { error: "account-required" });
       const restored = await restoreSession(request, env, (session) =>

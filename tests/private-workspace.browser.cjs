@@ -70,6 +70,7 @@ const { chromium } = require("playwright");
       holdLogout = false,
       releaseLogout = null;
     const counts = {};
+    let privateEnabled = true;
     const profiles = new Map(),
       projects = new Map();
     const reply = (route, json, status = 200) =>
@@ -83,6 +84,10 @@ const { chromium } = require("playwright");
             : "project"
           : b.step;
       counts[category] = (counts[category] || 0) + 1;
+      if (b.step === "capabilities")
+        return route.fulfill({
+          json: { privateWorkspaceEnabled: privateEnabled },
+        });
       if (b.step === "guest" || b.step === "session")
         return reply(
           route,
@@ -554,6 +559,37 @@ const { chromium } = require("playwright");
     );
     console.log(
       "PASS quota-full logout/new-tab denial, fresh OTP with3 focus cycles and delayed logout response",
+    );
+    privateEnabled = false;
+    const disabledPage = await context.newPage();
+    await disabledPage.goto(address);
+    await disabledPage.waitForFunction(
+      () =>
+        window.AdigunCADWorkspace &&
+        document.querySelector("dialog.product-account"),
+    );
+    await disabledPage.waitForTimeout(100);
+    assert.equal(
+      await disabledPage.evaluate(() => Boolean(window.AdigunCADAccountSaving)),
+      false,
+    );
+    assert.equal(
+      await disabledPage.locator("[data-private-profile]").textContent(),
+      "",
+    );
+    if (!(await disabledPage.locator("dialog.product-account").isVisible()))
+      await disabledPage.locator(".cad-account-launch").click();
+    assert.equal(
+      await disabledPage.getByLabel("Email", { exact: true }).isVisible(),
+      true,
+    );
+    assert.equal(
+      await disabledPage.locator("[data-guest-choice]").isVisible(),
+      false,
+    );
+    await disabledPage.close();
+    console.log(
+      "PASS production-default capability hides new private UI while existing account controls remain functional",
     );
     assert.deepEqual(errors, []);
     console.log(

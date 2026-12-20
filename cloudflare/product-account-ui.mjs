@@ -194,6 +194,7 @@ export function mountProductAccount() {
     return;
   }
   const workspace = document.querySelector("#app");
+  let privateWorkspaceEnabled = false;
 
   const accountStateLabels = {
     en: ["Account active", "Account signed out", "Account status unverified"],
@@ -241,9 +242,9 @@ export function mountProductAccount() {
       </div>
       <label data-code hidden>Email code <input name="code" inputmode="numeric"
         autocomplete="one-time-code" pattern="[0-9]{6,10}" disabled required></label>
-      <label data-guest-choice><input type="checkbox" data-guest-consent>Keep this guest project for explicit import after sign-in</label>
-      <button type="button" data-guest-download>Download guest project before signing in</button>
-      <p data-guest-limit>Import or download before closing this tab. Pending guest imports are not restored automatically.</p>
+      <label data-guest-choice hidden><input type="checkbox" data-guest-consent>Keep this guest project for explicit import after sign-in</label>
+      <button type="button" data-guest-download hidden>Download guest project before signing in</button>
+      <p data-guest-limit hidden>Import or download before closing this tab. Pending guest imports are not restored automatically.</p>
       <button type="submit">Send email code</button>
       <button type="button" data-restart hidden>Start again</button>
     </form>
@@ -398,7 +399,9 @@ export function mountProductAccount() {
     localizeDialog();
     manualDialog = Boolean(manual);
     const canKeepGuest =
-      !signedIn && Boolean(window.AdigunCADWorkspace.capture());
+      privateWorkspaceEnabled &&
+      !signedIn &&
+      Boolean(window.AdigunCADWorkspace.capture());
     find("[data-guest-choice]").hidden = !canKeepGuest;
     find("[data-guest-download]").hidden = !canKeepGuest;
     find("[data-guest-limit]").hidden = !canKeepGuest;
@@ -623,24 +626,32 @@ export function mountProductAccount() {
       throw new Error("Private storage unavailable");
     return result.data;
   }
-  mountPrivateWorkspace({
-    container: find("[data-private-profile]"),
-    accountButton,
-    request: privateRequest,
-    identity: currentAccountIdentity,
-    verifySession: async (owner) => {
-      const before = currentAccountIdentity(),
-        result = await accountRequest({ step: "session" });
-      if (
-        !owner.active ||
-        result.step !== "signed-in" ||
-        result.user?.id !== owner.userId ||
-        result.loginNonce !== before?.nonce
-      )
-        throw new Error("Sign in again before saving private work");
-    },
-    closeAccount: () => dialog.close(),
-  });
+  void accountRequest({ step: "capabilities" })
+    .then((capabilities) => {
+      if (capabilities.privateWorkspaceEnabled !== true) return;
+      privateWorkspaceEnabled = true;
+      mountPrivateWorkspace({
+        container: find("[data-private-profile]"),
+        accountButton,
+        request: privateRequest,
+        identity: currentAccountIdentity,
+        verifySession: async (owner) => {
+          const before = currentAccountIdentity(),
+            result = await accountRequest({ step: "session" });
+          if (
+            !owner.active ||
+            result.step !== "signed-in" ||
+            result.user?.id !== owner.userId ||
+            result.loginNonce !== before?.nonce
+          )
+            throw new Error("Sign in again before saving private work");
+        },
+        closeAccount: () => dialog.close(),
+      });
+    })
+    .catch(() => {
+      /* Private additions stay unavailable; existing auth/native tools continue. */
+    });
   mountedAccount = { bindButton };
   window.addEventListener("hashchange", syncRoute);
   new MutationObserver(syncRoute).observe(workspace, {
@@ -707,9 +718,10 @@ export function mountProductAccount() {
     event.preventDefault();
     const attemptChallenge = challengeId;
     const transfer = guestAttempt;
-    const requestedTransfer = find("[data-guest-consent]").checked
-      ? captureGuestTransfer()
-      : null;
+    const requestedTransfer =
+      privateWorkspaceEnabled && find("[data-guest-consent]").checked
+        ? captureGuestTransfer()
+        : null;
     const attemptCode = code.value;
     const credentials = {
       mode: mode.value,

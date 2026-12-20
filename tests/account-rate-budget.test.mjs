@@ -21,6 +21,7 @@ test("native data budgets preserve email limits and allow logout while excessive
     revokeCalls = 0,
     workspaceCalls = 0;
   const env = {
+    PRIVATE_WORKSPACE_ENABLED: "true",
     SUPABASE_URL: "https://provider.synthetic.invalid",
     SUPABASE_PUBLISHABLE_KEY: "synthetic-public-key",
     ACCOUNT_SECRET: "synthetic-account-secret",
@@ -171,4 +172,41 @@ test("native data budgets preserve email limits and allow logout while excessive
   } finally {
     provider.mock.restore();
   }
+});
+
+test("new private operations default closed, explicit preview capability is required", async () => {
+  const env = {
+    SUPABASE_URL: "https://provider.synthetic.invalid",
+    SUPABASE_PUBLISHABLE_KEY: "fixture",
+    ACCOUNT_SECRET: "fixture",
+    ACCOUNT_RPC_PROOF: "fixture",
+    ACCOUNT_LIMITER: { limit: async () => ({ success: true }) },
+  };
+  const post = (body) =>
+    worker.fetch(
+      new Request(origin + "/api/account", {
+        method: "POST",
+        headers: { Origin: origin, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
+      env,
+    );
+  assert.deepEqual(await (await post({ step: "capabilities" })).json(), {
+    privateWorkspaceEnabled: false,
+  });
+  assert.equal(
+    (await post({ step: "workspace", payload: { operation: "project-list" } }))
+      .status,
+    503,
+  );
+  env.PRIVATE_WORKSPACE_ENABLED = "true";
+  assert.deepEqual(await (await post({ step: "capabilities" })).json(), {
+    privateWorkspaceEnabled: true,
+  });
+  assert.notEqual(
+    (await post({ step: "workspace", payload: { operation: "project-list" } }))
+      .status,
+    200,
+    "enabling never bypasses authentication",
+  );
 });

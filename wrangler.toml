@@ -6,6 +6,7 @@ preview_urls = false
 
 [vars]
 PRODUCT_ACCOUNT_PREFIX = "adigunaiautocad_preview"
+PRIVATE_WORKSPACE_ENABLED = "false"
 
 [assets]
 directory = ".wrangler/account-assets"
@@ -33,6 +34,7 @@ routes = [{ pattern = "adigunaiautocad.hephzibahbehulah.com/*", zone_name = "hep
 
 [env.production.vars]
 PRODUCT_ACCOUNT_PREFIX = "adigunaiautocad"
+PRIVATE_WORKSPACE_ENABLED = "false"
 
 [env.production.assets]
 directory = ".wrangler/account-assets"
