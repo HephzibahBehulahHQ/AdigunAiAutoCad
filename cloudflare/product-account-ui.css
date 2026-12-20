@@ -23,3 +23,8 @@
   .topbar .cad-account-launch span { display: none; }
 }
 
+
+.product-account{overflow:auto;background:var(--navy-2,#101a2a);color:var(--text,#e9f2fa);}
+body.aiautocad-owner-check #app,body.aiautocad-owner-check [data-private-profile]{visibility:hidden;pointer-events:none;}
+
+.product-save{width:min(28rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;padding:1.5rem;border:1px solid var(--line,#34465e);border-radius:1rem;background:var(--navy-2,#101a2a);color:var(--text,#e9f2fa)}.product-save::backdrop{background:#020617cc}.product-save label{display:grid;gap:.35rem;margin-bottom:.8rem}.product-save input,.product-save select{width:100%}.product-save button{margin:.25rem;padding:.5rem}.product-account [data-private-profile] ul{padding-left:1rem}.product-account [data-private-profile] li{margin-block:.5rem;overflow-wrap:anywhere}

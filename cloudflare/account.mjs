@@ -2,13 +2,15 @@ const cookieName = "__Host-adigunaiautocad-account";
 const guestCookieName = "__Host-adigunaiautocad-trial";
 const sessionCookieName = "__Host-adigunaiautocad-session";
 const sessionAge = 8 * 60 * 60;
+const sessionDuration = sessionAge * 1000;
+const logoutCookieName = "__Host-adigunaiautocad-local-logout";
 const guestDuration = 240_000;
 const guestCookieAge = 365 * 24 * 60 * 60;
 const challengeTime = 10 * 60_000;
 const textEncoder = new TextEncoder();
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, dependencies = {}) {
     const url = new URL(request.url);
     if (url.pathname !== "/api/account")
       return reply(404, { error: "not-found" });
@@ -16,11 +18,11 @@ export default {
     if (origin !== url.origin) return reply(403, { error: "origin-required" });
     if (request.method !== "POST")
       return reply(405, { error: "method-not-allowed" });
-    return handleRequest(request, env, origin);
+    return handleRequest(request, env, origin, dependencies);
   },
 };
 
-async function handleRequest(request, env, origin) {
+async function handleRequest(request, env, origin, dependencies) {
   if (
     !env.SUPABASE_URL ||
     !env.SUPABASE_PUBLISHABLE_KEY ||
@@ -35,12 +37,85 @@ async function handleRequest(request, env, origin) {
     if (!request.headers.get("Content-Type")?.startsWith("application/json"))
       return reply(415, { error: "json-required" });
     const body = await request.json().catch(() => null);
-    const bucket = body?.step === "guest" ? "guest:" : "ip:";
+    // Fixed categories keep native storage traffic from consuming email-code
+    // or logout allowance. Every category retains the configured binding cap;
+    // untrusted values can never create an unbounded limiter key.
+    const operations = new Set([
+      "profile-read",
+      "profile-save",
+      "profile-delete",
+      "project-list",
+      "project-read",
+      "project-save",
+      "project-delete",
+    ]);
+    const bucket =
+      body?.step === "guest"
+        ? "guest:"
+        : body?.step === "session"
+          ? accountPrefix(env) + ":session:"
+          : body?.step === "sign-out"
+            ? accountPrefix(env) + ":logout:"
+            : body?.step === "workspace"
+              ? operations.has(body.payload?.operation)
+                ? accountPrefix(env) +
+                  ":workspace:" +
+                  body.payload.operation +
+                  ":"
+                : accountPrefix(env) + ":workspace:invalid:"
+              : "ip:";
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
-    if (body?.step === "guest") return await guestTrial(body, request, env);
-    if (body?.step === "sign-out")
-      return reply(200, { step: "signed-out" }, cookie("", 0, sessionCookieName));
+    if (["guest", "session"].includes(body?.step)) {
+      const denied = readCookie(request, logoutCookieName) === "1";
+      const restored = denied ? null : await restoreSession(request, env);
+      if (restored) return restored;
+      if (body.step === "session")
+        return reply(
+          200,
+          { step: "signed-out" },
+          denied ? cookie("", 0, sessionCookieName) : undefined,
+        );
+      return guestTrial(body, request, env);
+    }
+    if (body?.step === "workspace") {
+      if (readCookie(request, logoutCookieName) === "1")
+        return reply(401, { error: "account-required" });
+      const restored = await restoreSession(request, env, (session) =>
+        workspaceRequest(body, session, env, dependencies),
+      );
+      return restored || reply(401, { error: "account-required" });
+    }
+    if (body?.step === "sign-out") {
+      const saved = await openSession(
+        env,
+        readCookie(request, sessionCookieName) || "",
+      );
+      if (
+        saved?.kind === "session" &&
+        saved.origin === origin &&
+        typeof saved.accessToken === "string"
+      ) {
+        const revoked = await provider(
+          env,
+          "/rest/v1/rpc/" + accountPrefix(env) + "_revoke_product_session",
+          {},
+          saved.accessToken,
+          "public",
+        );
+        if (!revoked.ok)
+          return reply(
+            503,
+            { error: "sign-out-unavailable" },
+            cookie("", 0, sessionCookieName),
+          );
+      }
+      return reply(
+        200,
+        { step: "signed-out" },
+        cookie("", 0, sessionCookieName),
+      );
+    }
     if (body?.step === "begin") {
       return await begin(body, env, origin);
     }
@@ -62,9 +137,6 @@ function readCookie(request, name) {
 }
 
 async function guestTrial(body, request, env) {
-  const session = await open(env, readCookie(request, sessionCookieName));
-  if (session?.kind === "session" && session.expiresAt > Date.now())
-    return reply(200, { step: "signed-in", remainingMs: session.expiresAt - Date.now() });
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
   const now = Date.now();
@@ -76,7 +148,11 @@ async function guestTrial(body, request, env) {
     });
   }
   if (saved || body.allowStart !== true)
-    return reply(200, { step: "guest", remainingMs: 0, trialAvailable: !saved });
+    return reply(200, {
+      step: "guest",
+      remainingMs: 0,
+      trialAvailable: !saved,
+    });
   const value = await seal(env, {
     kind: "guest",
     expiresAt: now + guestDuration,
@@ -143,7 +219,9 @@ async function begin(body, env, origin) {
     }
   }
 
+  const challengeId = crypto.randomUUID();
   const challenge = await seal(env, {
+    challengeId,
     mode,
     email,
     passwordProof,
@@ -152,7 +230,7 @@ async function begin(body, env, origin) {
   });
   return reply(
     200,
-    { step: "verify" },
+    { step: "verify", challengeId },
     cookie(challenge, challengeTime / 1000),
   );
 }
@@ -162,6 +240,8 @@ async function verify(body, request, env, origin) {
   const challenge = await open(env, saved);
   if (
     !challenge ||
+    typeof body.challengeId !== "string" ||
+    body.challengeId !== challenge.challengeId ||
     challenge.origin !== origin ||
     challenge.expiresAt <= Date.now()
   )
@@ -214,14 +294,36 @@ async function verify(body, request, env, origin) {
     );
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  const sessionValue = await seal(env, {
+  const durable = {
     kind: "session",
-    expiresAt: Date.now() + sessionAge * 1000,
-  });
-  return reply(200, { step: "signed-in", remainingMs: sessionAge * 1000 }, [
-    cleared,
-    cookie(sessionValue, sessionAge, sessionCookieName),
-  ]);
+    origin,
+    subject: session.user.id,
+    loginNonce: challenge.challengeId,
+    accessToken: session.access_token,
+    refreshToken: session.refresh_token,
+    expiresAt: Date.now() + sessionDuration,
+  };
+  if (typeof durable.subject !== "string" || !durable.subject)
+    return reply(503, { error: "account-unavailable" });
+  return reply(
+    200,
+    {
+      step: "signed-in",
+      remainingMs: sessionDuration,
+      challengeId: challenge.challengeId,
+      loginNonce: durable.loginNonce,
+      user: {
+        id: durable.subject,
+        is_anonymous: false,
+        email: session.user.email,
+      },
+    },
+    [
+      cleared,
+      cookie(await sealSession(env, durable), sessionAge, sessionCookieName),
+      cookie("", 0, logoutCookieName),
+    ],
+  );
 }
 
 function provider(env, path, data, token, schema) {
@@ -327,4 +429,291 @@ async function open(env, value) {
   } catch {
     return null;
   }
+}
+
+function accountPrefix(env) {
+  const prefix = env.PRODUCT_ACCOUNT_PREFIX || "adigunaiautocad";
+  if (!["adigunaiautocad", "adigunaiautocad_preview"].includes(prefix))
+    throw Error("Invalid account namespace");
+  return prefix;
+}
+async function sessionKey(env) {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    textEncoder.encode("adigunaiautocad:session:" + env.ACCOUNT_SECRET),
+  );
+  return crypto.subtle.importKey("raw", digest, "AES-GCM", false, [
+    "encrypt",
+    "decrypt",
+  ]);
+}
+function base64url(bytes) {
+  return btoa(String.fromCharCode(...new Uint8Array(bytes)))
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
+    .replace(/=+$/, "");
+}
+function unbase64url(value) {
+  return Uint8Array.from(
+    atob(value.replaceAll("-", "+").replaceAll("_", "/")),
+    (char) => char.charCodeAt(0),
+  );
+}
+async function sealSession(env, data) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const encrypted = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv },
+    await sessionKey(env),
+    textEncoder.encode(JSON.stringify(data)),
+  );
+  const value = base64url(iv) + "." + base64url(encrypted);
+  if (value.length > 3800) throw new Error("Account session unavailable");
+  return value;
+}
+async function openSession(env, value) {
+  try {
+    if (
+      typeof value !== "string" ||
+      value.length > 3800 ||
+      !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value)
+    )
+      return null;
+    const [iv, encrypted] = value.split(".");
+    const bytes = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: unbase64url(iv) },
+      await sessionKey(env),
+      unbase64url(encrypted),
+    );
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    return null;
+  }
+}
+async function sessionMembership(env, accessToken) {
+  const prefix = accountPrefix(env);
+  const response = await provider(
+    env,
+    "/rest/v1/rpc/" + prefix + "_has_verified_product_session",
+    {},
+    accessToken,
+    "public",
+  );
+  if (response.status === 401) return null;
+  if (!response.ok) throw new Error("Account session unavailable");
+  const result = await response.json();
+  if (typeof result !== "boolean")
+    throw new Error("Account session unavailable");
+  return result;
+}
+async function restoreSession(request, env, operation) {
+  const saved = readCookie(request, sessionCookieName);
+  if (!saved) return null;
+  const expired = () =>
+    reply(200, { step: "signed-out" }, cookie("", 0, sessionCookieName));
+  const value = await openSession(env, saved);
+  if (
+    !value ||
+    value.kind !== "session" ||
+    value.origin !== new URL(request.url).origin ||
+    !Number.isSafeInteger(value.expiresAt) ||
+    value.expiresAt <= Date.now() ||
+    value.expiresAt > Date.now() + sessionDuration ||
+    typeof value.loginNonce !== "string" ||
+    !value.loginNonce ||
+    typeof value.subject !== "string" ||
+    !value.subject ||
+    typeof value.accessToken !== "string" ||
+    !value.accessToken ||
+    typeof value.refreshToken !== "string" ||
+    !value.refreshToken
+  )
+    return expired();
+  let allowed = await sessionMembership(env, value.accessToken);
+  let renewed = false;
+  if (allowed === null) {
+    const response = await provider(
+      env,
+      "/auth/v1/token?grant_type=refresh_token",
+      { refresh_token: value.refreshToken },
+    );
+    if (response.status >= 500 || response.status === 429)
+      throw new Error("Account session unavailable");
+    if (!response.ok) return expired();
+    const refreshed = await response.json();
+    if (
+      typeof refreshed.access_token !== "string" ||
+      !refreshed.access_token ||
+      typeof refreshed.refresh_token !== "string" ||
+      !refreshed.refresh_token ||
+      refreshed.user?.id !== value.subject ||
+      refreshed.user?.is_anonymous ||
+      !refreshed.user?.email_confirmed_at
+    )
+      return expired();
+    value.accessToken = refreshed.access_token;
+    value.refreshToken = refreshed.refresh_token;
+    allowed = await sessionMembership(env, value.accessToken);
+    renewed = true;
+  }
+  if (allowed !== true) return expired();
+  const remainingMs = Math.max(0, value.expiresAt - Date.now());
+  if (!remainingMs) return expired();
+  if (operation) {
+    const response = await operation(value);
+    if (renewed)
+      response.headers.append(
+        "Set-Cookie",
+        cookie(
+          await sealSession(env, value),
+          Math.ceil(remainingMs / 1000),
+          sessionCookieName,
+        ),
+      );
+    return response;
+  }
+  return reply(
+    200,
+    {
+      step: "signed-in",
+      remainingMs,
+      loginNonce: value.loginNonce,
+      user: { id: value.subject, is_anonymous: false },
+    },
+    renewed
+      ? cookie(
+          await sealSession(env, value),
+          Math.ceil(remainingMs / 1000),
+          sessionCookieName,
+        )
+      : undefined,
+  );
+}
+
+function verifiedTokenSession(accessToken, subject) {
+  try {
+    const raw = accessToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const claims = JSON.parse(atob(raw));
+    if (
+      claims.sub !== subject ||
+      typeof claims.session_id !== "string" ||
+      !/^[0-9a-f-]{36}$/i.test(claims.session_id) ||
+      typeof claims.exp !== "number" ||
+      claims.exp * 1000 <= Date.now()
+    )
+      return null;
+    return claims.session_id;
+  } catch {
+    return null;
+  }
+}
+export function validRaster(photo) {
+  if (photo === null) return true;
+  if (typeof photo !== "string" || photo.length > 350000) return false;
+  const match =
+    /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(photo);
+  if (!match) return false;
+  try {
+    const raw = atob(match[2]);
+    if (btoa(raw) !== match[2]) return false;
+    if (match[1] === "png") {
+      if (
+        raw.length < 33 ||
+        !raw.startsWith("\x89PNG\r\n\x1a\n") ||
+        raw.slice(12, 16) !== "IHDR"
+      )
+        return false;
+      const integer = (offset) =>
+        raw.charCodeAt(offset) * 2 ** 24 +
+        (raw.charCodeAt(offset + 1) << 16) +
+        (raw.charCodeAt(offset + 2) << 8) +
+        raw.charCodeAt(offset + 3);
+      const width = integer(16),
+        height = integer(20);
+      return width > 0 && height > 0 && width <= 512 && height <= 512;
+    }
+    // Current private uploader always re-encodes pixels as PNG. Older unvalidated
+    // JPEG/WebP payloads must be decoded and converted through that uploader.
+    return false;
+  } catch {
+    return false;
+  }
+}
+async function workspaceRequest(body, session, env, dependencies) {
+  if (
+    body.expectedUserId !== session.subject ||
+    body.expectedLoginNonce !== session.loginNonce
+  )
+    return reply(409, { error: "account-workspace-changed" });
+  const payload = body.payload;
+  if (!payload || typeof payload !== "object" || Array.isArray(payload))
+    return reply(400, { error: "invalid-workspace-request" });
+  const { operation, ...data } = payload;
+  if (
+    ![
+      "project-list",
+      "project-read",
+      "project-save",
+      "project-delete",
+      "profile-read",
+      "profile-save",
+      "profile-delete",
+    ].includes(operation)
+  )
+    return reply(400, { error: "invalid-workspace-request" });
+  if (new TextEncoder().encode(JSON.stringify(data)).length > 5 * 1024 * 1024)
+    return reply(413, { error: "workspace-limit" });
+  if (operation === "project-save") {
+    const checked = dependencies.validateProjectImport?.(data.document);
+    if (!checked?.valid || checked.project?.projectModel?.id !== data.id)
+      return reply(400, { error: "invalid-native-project" });
+    data.document = checked.project;
+  }
+  if (operation === "profile-save" && !validRaster(data.avatar))
+    return reply(400, { error: "invalid-profile-photo" });
+  const expectedSession = verifiedTokenSession(
+    session.accessToken,
+    session.subject,
+  );
+  if (!expectedSession) return reply(401, { error: "account-required" });
+  const response = await provider(
+    env,
+    "/rest/v1/rpc/" + accountPrefix(env) + "_workspace",
+    {
+      operation,
+      expected_owner: session.subject,
+      expected_session: expectedSession,
+      payload: data,
+    },
+    session.accessToken,
+    "public",
+  );
+  if (!response.ok)
+    return reply(response.status >= 500 ? 503 : 403, {
+      error: "workspace-unavailable",
+    });
+  const result = await response.json();
+  if (result?.ok !== true) {
+    const error = result?.error;
+    return reply(
+      error === "conflict"
+        ? 409
+        : error === "not-found"
+          ? 404
+          : error === "limit"
+            ? 413
+            : 403,
+      {
+        error: [
+          "unauthorized",
+          "conflict",
+          "invalid",
+          "not-found",
+          "limit",
+        ].includes(error)
+          ? error
+          : "workspace-unavailable",
+      },
+    );
+  }
+  return reply(200, { step: "workspace", data: result });
 }

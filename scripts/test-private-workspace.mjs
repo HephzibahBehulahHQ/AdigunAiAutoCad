@@ -26,9 +26,9 @@ const original = engine.parseProject(
 assert.equal(engine.validateProject(original).valid, true);
 const migration = (name) =>
   readFile(new URL("../supabase/migrations/" + name, import.meta.url), "utf8");
-const sql = await migration("DRAFT_20261220_aiautocad_private_workspace.sql");
+const sql = await migration("20261220135651_aiautocad_private_workspace.sql");
 const sessionSQL = await migration(
-  "DRAFT_20261220_aiautocad_session_lifecycle.sql",
+  "20261220135624_aiautocad_session_lifecycle.sql",
 );
 const avatar =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==";

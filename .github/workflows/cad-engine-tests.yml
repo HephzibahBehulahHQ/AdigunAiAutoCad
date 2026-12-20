@@ -9,6 +9,9 @@ on:
       - "tests/product-bot.test.mjs"
       - "tests/product-template.test.mjs"
       - "tests/native-chrome.browser.cjs"
+      - "tests/private-workspace.browser.cjs"
+      - "tests/account-rate-budget.test.mjs"
+      - "scripts/test-private-*.mjs"
       - "development/verify-cinema.cjs"
       - "scripts/product-release-gate.mjs"
       - "development/product-release-evidence.json"
@@ -53,6 +56,9 @@ on:
       - "tests/product-bot.test.mjs"
       - "tests/product-template.test.mjs"
       - "tests/native-chrome.browser.cjs"
+      - "tests/private-workspace.browser.cjs"
+      - "tests/account-rate-budget.test.mjs"
+      - "scripts/test-private-*.mjs"
       - "development/verify-cinema.cjs"
       - "scripts/product-release-gate.mjs"
       - "development/product-release-evidence.json"
@@ -113,6 +119,10 @@ jobs:
           CAD_SCREENSHOT_DIR: ${{ runner.temp }}/cad-screenshots
       - name: Verify native chrome and persistent controls
         run: node tests/native-chrome.browser.cjs
+      - name: Verify actual native private workspace (synthetic transport)
+        run: node tests/private-workspace.browser.cjs
+        env:
+          CAD_ACCOUNT_SCREENSHOT_DIR: ${{ runner.temp }}/cad-screenshots
       - name: Verify cinematic native frontend interactions
         run: node development/verify-cinema.cjs
       - name: Validate local cinematic gate records (pending scopes stay pending)
@@ -123,7 +133,7 @@ jobs:
         run: node scripts/project-library-validation.js --check
       - name: Verify account Worker and preview packaging
         run: |
-          node --test tests/product-account-worker.test.mjs
+          node --test tests/product-account-worker.test.mjs tests/account-rate-budget.test.mjs
           node --test tests/product-bot.test.mjs tests/product-template.test.mjs
           node scripts/stage-account-preview.mjs
       - name: Upload editor verification screenshots
@@ -134,3 +144,18 @@ jobs:
           path: ${{ runner.temp }}/cad-screenshots
           retention-days: 1
 
+  private-postgresql-roles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install isolated pinned PostgreSQL fixture
+        run: npm install --prefix "$RUNNER_TEMP/account-pg" --no-save --package-lock=false @electric-sql/pglite@0.6.3
+      - name: Verify actual private SQL roles and session lifecycle
+        run: |
+          node scripts/test-private-session-lifecycle.mjs
+          node scripts/test-private-workspace.mjs
+        env:
+          PGLITE_MODULE: ${{ runner.temp }}/account-pg/node_modules/@electric-sql/pglite/dist/index.js

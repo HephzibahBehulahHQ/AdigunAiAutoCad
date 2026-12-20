@@ -6,7 +6,7 @@ const { PGlite } = await import(
 );
 const source = await readFile(
   new URL(
-    "../supabase/migrations/DRAFT_20261220_aiautocad_session_lifecycle.sql",
+    "../supabase/migrations/20261220135624_aiautocad_session_lifecycle.sql",
     import.meta.url,
   ),
   "utf8",
