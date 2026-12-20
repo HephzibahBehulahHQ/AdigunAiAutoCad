@@ -489,6 +489,28 @@ const { chromium } = require("playwright");
     }
     await page.locator("#cadLanguage").selectOption("en");
     console.log("PASS actual private account controls in all4 native locales");
+    const legacy = await page.evaluate(() => {
+      const api = window.AdigunCADWorkspace,
+        owner = api.identity();
+      const doc = {
+        format: "adigun-ai-autocad-workspace",
+        version: 1,
+        project: "Legacy native electrical drawing",
+        objects: [],
+        sheets: [],
+        activeSheet: "control",
+      };
+      api.open(JSON.stringify(doc), owner.instance);
+      const captured = JSON.parse(api.capture());
+      const saved = api.prepareNamedSave("Renamed legacy drawing");
+      api.saveBrowser(saved.serialized, owner.instance);
+      api.acknowledgeSave(saved, owner.instance);
+      return {
+        id: captured.projectModel?.id || null,
+        name: JSON.parse(api.capture()).project,
+      };
+    });
+    assert.deepEqual(legacy, { id: null, name: "Renamed legacy drawing" });
     await page.evaluate(() => {
       Storage.prototype.setItem = () => {
         throw new DOMException("Full", "QuotaExceededError");
