@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {inspectCandidate,verifyProductionCandidate} from '../scripts/verify-production-candidate.mjs';
@@ -20,4 +21,11 @@ test('API errors, missing evidence and main advancement fail closed; pending can
  await assert.rejects(verifyProductionCandidate(env,{fetchImpl:async url=>({ok:true,json:async()=>url.includes('/git/ref/')?{object:{sha}}:{workflow_runs:[]}}),attempts:1}),/remains blocked/);
  let refs=0; await assert.rejects(verifyProductionCandidate(env,{fetchImpl:async url=>({ok:true,json:async()=>url.includes('/git/ref/')?{object:{sha:++refs===1?sha:'b'.repeat(40)}}:{workflow_runs:[run]}}),attempts:1}),/advanced/);
  let calls=0,pauses=0; await verifyProductionCandidate(env,{fetchImpl:async url=>url.includes('/git/ref/')?good(url):{ok:true,json:async()=>({workflow_runs:++calls===1?[]:[run]})},pause:async()=>{pauses++;},attempts:2}); assert.equal(pauses,1);
+});
+
+test('every automatic production path also triggers main native verification',()=>{
+ const deployment=readFileSync(new URL('../.github/workflows/cloudflare-worker.yml',import.meta.url),'utf8').split('  workflow_dispatch:')[0];
+ const verification=readFileSync(new URL('../.github/workflows/cad-engine-tests.yml',import.meta.url),'utf8').split('  push:')[1].split('permissions:')[0];
+ const paths=text=>[...text.matchAll(/^      - "([^"\n]+)"/gm)].map(match=>match[1]);
+ for(const path of paths(deployment)) assert.ok(paths(verification).includes(path),'Missing main verification trigger: '+path);
 });
