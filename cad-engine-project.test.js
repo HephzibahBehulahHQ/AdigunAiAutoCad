@@ -283,7 +283,7 @@ test('Save As uses a local project file picker and subsequent Save writes to tha
   const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].find(match => !/\bsrc\s*=/.test(match[1]))[2];
   assert.match(inline, /\['Save project as…','save-as','Ctrl Shift S'\]/);
   assert.match(inline, /window\.showSaveFilePicker/);
-  assert.match(inline, /projectSaveHandle\.createWritable\(\)/);
+  assert.match(inline, /const handle=projectSaveHandle;[\s\S]*?handle\.createWritable\(\);assertNativeIdentity\(owner\)/);
   assert.match(inline, /if\(e\.ctrlKey&&e\.shiftKey&&e\.key\.toLowerCase\(\)==='s'\)\{e\.preventDefault\(\);saveProjectAs\(\);return;\}/);
   assert.match(inline, /openNativeProject\(parsed\.project,f\.name\)/);
   assert.match(inline, /function openNativeProject[\s\S]*?projectSaveHandle=null;state\.projectName/);

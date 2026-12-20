@@ -9,8 +9,14 @@ on:
       - "tests/product-bot.test.mjs"
       - "tests/product-template.test.mjs"
       - "tests/native-chrome.browser.cjs"
+      - "tests/private-workspace.browser.cjs"
+      - "tests/svg-preview.browser.cjs"
+      - "tests/account-rate-budget.test.mjs"
+      - "scripts/test-private-*.mjs"
       - "development/verify-cinema.cjs"
       - "scripts/product-release-gate.mjs"
+      - "scripts/verify-production-candidate.mjs"
+      - "tests/production-candidate.test.mjs"
       - "development/product-release-evidence.json"
       - "supabase/migrations/**"
       - "scripts/stage-account-preview.mjs"
@@ -20,7 +26,7 @@ on:
       - "cad-engine.test.js"
       - "cad-engine-project.test.js"
       - "scripts/export-component-bank.js"
-      - "docs/reports/component-bank.*"
+      - "docs/reports/**"
       - ".github/workflows/cad-engine-tests.yml"
       - ".github/workflows/cloudflare-worker.yml"
       - "index.html"
@@ -34,7 +40,7 @@ on:
       - "service-worker.js"
       - "cad-dxf.js"
       - "vendor/**"
-      - "examples/real-projects/**"
+      - "examples/**"
       - "docs/components/**"
       - "docs/reports/project-library-validation.json"
       - "scripts/project-library-validation.js"
@@ -53,8 +59,14 @@ on:
       - "tests/product-bot.test.mjs"
       - "tests/product-template.test.mjs"
       - "tests/native-chrome.browser.cjs"
+      - "tests/private-workspace.browser.cjs"
+      - "tests/svg-preview.browser.cjs"
+      - "tests/account-rate-budget.test.mjs"
+      - "scripts/test-private-*.mjs"
       - "development/verify-cinema.cjs"
       - "scripts/product-release-gate.mjs"
+      - "scripts/verify-production-candidate.mjs"
+      - "tests/production-candidate.test.mjs"
       - "development/product-release-evidence.json"
       - "supabase/migrations/**"
       - "scripts/stage-account-preview.mjs"
@@ -64,17 +76,21 @@ on:
       - "cad-engine.test.js"
       - "cad-engine-project.test.js"
       - "scripts/export-component-bank.js"
-      - "docs/reports/component-bank.*"
+      - "docs/reports/**"
       - ".github/workflows/cad-engine-tests.yml"
       - ".github/workflows/cloudflare-worker.yml"
       - "index.html"
       - "cinema.js"
       - "cinema.css"
       - "media/**"
+      - "hb-shell.js"
+      - "hb-controls.js"
+      - "hb-shell.css"
+      - "hb-official.jpg"
       - "service-worker.js"
       - "cad-dxf.js"
       - "vendor/**"
-      - "examples/real-projects/**"
+      - "examples/**"
       - "docs/components/**"
       - "docs/reports/project-library-validation.json"
       - "scripts/project-library-validation.js"
@@ -113,6 +129,12 @@ jobs:
           CAD_SCREENSHOT_DIR: ${{ runner.temp }}/cad-screenshots
       - name: Verify native chrome and persistent controls
         run: node tests/native-chrome.browser.cjs
+      - name: Verify isolated native SVG preview and owner cancellation
+        run: node tests/svg-preview.browser.cjs
+      - name: Verify actual native private workspace (synthetic transport)
+        run: node tests/private-workspace.browser.cjs
+        env:
+          CAD_ACCOUNT_SCREENSHOT_DIR: ${{ runner.temp }}/cad-screenshots
       - name: Verify cinematic native frontend interactions
         run: node development/verify-cinema.cjs
       - name: Validate local cinematic gate records (pending scopes stay pending)
@@ -123,7 +145,7 @@ jobs:
         run: node scripts/project-library-validation.js --check
       - name: Verify account Worker and preview packaging
         run: |
-          node --test tests/product-account-worker.test.mjs
+          node --test tests/product-account-worker.test.mjs tests/account-rate-budget.test.mjs tests/production-candidate.test.mjs
           node --test tests/product-bot.test.mjs tests/product-template.test.mjs
           node scripts/stage-account-preview.mjs
       - name: Upload editor verification screenshots
@@ -134,3 +156,18 @@ jobs:
           path: ${{ runner.temp }}/cad-screenshots
           retention-days: 1
 
+  private-postgresql-roles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install isolated pinned PostgreSQL fixture
+        run: npm install --prefix "$RUNNER_TEMP/account-pg" --no-save --package-lock=false @electric-sql/pglite@0.6.3
+      - name: Verify actual private SQL roles and session lifecycle
+        run: |
+          node scripts/test-private-session-lifecycle.mjs
+          node scripts/test-private-workspace.mjs
+        env:
+          PGLITE_MODULE: ${{ runner.temp }}/account-pg/node_modules/@electric-sql/pglite/dist/index.js

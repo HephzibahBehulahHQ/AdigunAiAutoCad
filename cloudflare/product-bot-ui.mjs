@@ -62,6 +62,8 @@ const minimizeButton = root.querySelector("[data-minimize]");
 const maximizeButton = root.querySelector("[data-maximize]");
 let messages = [];
 let busy = false;
+let ownerRevision=0,requestController=null;
+window.addEventListener("adigun-cad-owner-changed",()=>{ownerRevision++;requestController?.abort();requestController=null;messages=[];busy=false;log.replaceChildren();input.value="";form.querySelector("button[type=submit]").disabled=false;toggle(false);});
 let drag = null;
 let saveTimer;
 
@@ -237,6 +239,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const text = input.value.trim();
   if (!text || busy) return;
+  const revision=ownerRevision;requestController=new AbortController();const signal=requestController.signal;
   busy = true;
   input.value = "";
   messages.push({ role: "user", content: text });
@@ -246,9 +249,11 @@ form.addEventListener("submit", async (event) => {
   try {
     const response = await fetch("/api/bot", {
       method: "POST",
+      signal,
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ messages, language: language() }),
     });
+    if(revision!==ownerRevision)return;
     if (!response.ok) throw new Error("unavailable");
     const type = response.headers.get("content-type") || "";
     if (type.includes("text/event-stream") && response.body) {
@@ -258,6 +263,7 @@ form.addEventListener("submit", async (event) => {
       let result = "";
       while (true) {
         const { value, done } = await reader.read();
+        if(revision!==ownerRevision){await reader.cancel();return;}
         buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
         const lines = buffer.split("\n");
         buffer = lines.pop() || "";
@@ -277,15 +283,18 @@ form.addEventListener("submit", async (event) => {
       messages.push({ role: "assistant", content: answer.textContent });
     } else {
       const payload = await response.json();
+      if(revision!==ownerRevision)return;
       if (!payload.answer) throw new Error("empty-response");
       answer.textContent = payload.answer;
       messages.push({ role: "assistant", content: payload.answer });
     }
     messages = messages.slice(-10);
   } catch {
+    if(revision!==ownerRevision)return;
     answer.textContent = copy().error;
     messages.pop();
   } finally {
+    if(revision!==ownerRevision)return;
     busy = false;
     form.querySelector("button[type=submit]").disabled = false;
     input.focus();

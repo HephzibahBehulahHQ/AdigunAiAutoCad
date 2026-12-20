@@ -1,3 +1,4 @@
+import "../cad-engine.js";
 import accountWorker from "./account.mjs";
 import productBot from "./product-bot.mjs";
 
@@ -60,7 +61,7 @@ export default {
     if (path === "/docs/reports/component-bank.csv") return componentBankReport(request, env, "component-bank.csv");
     if (path === "/docs/reports/component-bank.json") return componentBankReport(request, env, "component-bank.json");
     if (path === "/api/account")
-      return accountWorker.fetch(request, env);
+      return accountWorker.fetch(request, env,{validateProjectImport:input=>globalThis.AdigunCADEngine.parseProject(JSON.stringify(input))});
     if (path === "/api/bot") return productBot.fetch(request, env);
     return env.ASSETS.fetch(request);
   },
