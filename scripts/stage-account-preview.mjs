@@ -7,6 +7,7 @@ const assets = [
   ".well-known/hb-product.json",
   "index.html", "cinema.js", "cinema.css", "hb-controls.js", "hb-shell.js", "hb-shell.css", "hb-official.jpg", "terminal-catalog.js", "cad-engine.js", "cad-dxf.js",
   "service-worker.js", "CNAME", ".nojekyll",
+  "manifest.webmanifest", "app-icon-192.png", "app-icon-512.png", "robots.txt", "sitemap.xml",
   "media/open-cabinet-inspection.webm", "media/open-cabinet-inspection.mp4", "media/open-cabinet-inspection.jpg", "media/open-cabinet-inspection.provenance.json", "media/Pixabay-license-reference.txt", "media/autocad-native-studio.webm", "media/native-film-provenance.json",
   "media/autocad-native-studio.mp4", "media/autocad-native-studio-poster.png", "media/autocad-native-studio.vtt",
   "docs/reports/project-library-validation.json",
